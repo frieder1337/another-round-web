@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="de">
+  <script>(function(){try{var v=localStorage.getItem("another-round-lang");var l=(v==="de"||v==="en")?v:((navigator.language||"").toLowerCase().indexOf("de")===0?"de":"en");document.documentElement.lang=l;}catch(e){}})();</script>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -548,10 +549,8 @@
       }
       .place-line { font-weight: 800; color: var(--gold-strong); font-size: 15px; margin-top: 4px; overflow-wrap: anywhere; }
       .status-card .place-line { font-size: 16px; }
-      .map-list-item .place-line { display: block; margin-top: 2px; }
-      .leaflet-popup-content .place-line { margin-top: 2px; }
-      #map .leaflet-tile-pane { filter: saturate(0.85) sepia(0.18); }
-      #map.map-dark .leaflet-tile-pane { filter: invert(92%) hue-rotate(185deg) brightness(0.88) contrast(0.92) saturate(0.65); }
+      .map-list-item .place-line { display: block; margin-top: 2px; color: #d63d00; }
+      .leaflet-popup-content .place-line { margin-top: 2px; color: #d63d00; }
 
       /* ---------- Feed ---------- */
       .refresh-btn {
@@ -645,63 +644,68 @@
       }
 
       /* ---------- Karte ---------- */
+      /* Strava-style map: clean light tiles in both themes, orange pins */
       #map {
-        height: 430px; border-radius: 24px;
-        border: 1px solid var(--border); box-shadow: var(--shadow);
-        z-index: 0; background: var(--surface-2);
+        height: 430px; border-radius: 16px;
+        border: 1px solid #e3e3e8; box-shadow: 0 2px 10px rgba(36, 36, 40, 0.10);
+        z-index: 0; background: #f2f2f2; color: #242428;
         overflow: hidden;
       }
       .map-pin {
         position: relative;
-        width: 44px; height: 44px; border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, var(--gold-strong), var(--gold));
-        border: 3px solid #fff6e3;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.38);
-        display: grid; place-items: center;
+        width: 40px; height: 40px; border-radius: 50%;
+        background: #FC4C02;
+        border: 3px solid #ffffff;
+        box-shadow: 0 3px 10px rgba(36, 36, 40, 0.35);
+        display: grid; place-items: center; color: #ffffff;
       }
       .map-pin::after {
-        content: ""; position: absolute; left: 50%; bottom: -7px;
-        width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
-        background: var(--gold); border-right: 3px solid #fff6e3; border-bottom: 3px solid #fff6e3;
-        border-bottom-right-radius: 4px; z-index: -1;
+        content: ""; position: absolute; left: 50%; bottom: -6px;
+        width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg);
+        background: #FC4C02; border-right: 3px solid #ffffff; border-bottom: 3px solid #ffffff;
+        border-bottom-right-radius: 3px; z-index: -1;
       }
-      .map-pin span { font-size: 22px; line-height: 1; }
+      .map-pin .ico { width: 21px; height: 21px; vertical-align: 0; stroke-width: 2; }
       .map-pin.mine {
-        width: 52px; height: 52px;
-        background: radial-gradient(circle at 35% 30%, #ffc95e, var(--gold-strong));
-        outline: 4px solid var(--gold-soft);
-        box-shadow: 0 10px 26px rgba(0,0,0,0.45), 0 0 0 7px rgba(242,179,61,0.28);
+        width: 48px; height: 48px;
+        box-shadow: 0 4px 14px rgba(36, 36, 40, 0.4), 0 0 0 6px rgba(252, 76, 2, 0.22);
       }
-      .map-pin.mine span { font-size: 26px; }
+      .map-pin.mine .ico { width: 25px; height: 25px; }
       .leaflet-popup-content-wrapper {
-        background: var(--surface); color: var(--text);
-        border: 1px solid var(--border); border-radius: 16px;
-        box-shadow: var(--shadow);
+        background: #ffffff; color: #242428;
+        border: 1px solid #e6e6eb; border-radius: 12px;
+        box-shadow: 0 6px 24px rgba(36, 36, 40, 0.18);
       }
-      .leaflet-popup-tip { background: var(--surface); }
+      .leaflet-popup-tip { background: #ffffff; }
       .leaflet-popup-content { font-family: inherit; font-size: 14px; line-height: 1.5; margin: 13px 16px; }
-      .leaflet-popup-close-button { color: var(--muted) !important; }
+      .leaflet-popup-close-button { color: #6d6d78 !important; }
+      .leaflet-bar { border: 1px solid #e3e3e8 !important; box-shadow: 0 2px 8px rgba(36,36,40,0.14); border-radius: 10px; overflow: hidden; }
       .leaflet-bar a {
-        background: var(--surface); color: var(--gold-strong);
-        border-color: var(--border);
+        background: #ffffff; color: #242428;
+        border-color: #e3e3e8;
       }
+      .leaflet-bar a:hover { background: #f7f7fa; color: #FC4C02; }
       .leaflet-control-attribution {
-        background: var(--surface) !important; color: var(--muted) !important;
-        font-size: 10px !important; opacity: 0.92;
+        background: rgba(255,255,255,0.88) !important; color: #6d6d78 !important;
+        font-size: 10px !important;
       }
-      .leaflet-control-attribution a { color: var(--muted) !important; }
+      .leaflet-control-attribution a { color: #6d6d78 !important; }
       .map-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
       .map-list-item {
         display: flex; align-items: center; gap: 12px; text-align: left;
-        background: var(--surface); border: 1px solid var(--border);
-        border-radius: var(--radius); padding: 12px 14px; width: 100%;
+        background: #ffffff; color: #242428; border: 1px solid #e6e6eb;
+        border-radius: 14px; padding: 12px 14px; width: 100%;
+        box-shadow: 0 1px 4px rgba(36, 36, 40, 0.06);
       }
+      .map-list-item:active { background: #f7f7fa; }
       .map-list-item .drink-emoji {
-        width: 46px; height: 46px; flex: none; border-radius: 14px;
-        background: var(--surface-2); display: grid; place-items: center; font-size: 25px;
+        width: 46px; height: 46px; flex: none; border-radius: 50%;
+        background: #fff0e8; color: #FC4C02; display: grid; place-items: center;
       }
       .map-list-item .body { flex: 1; min-width: 0; }
-      .map-list-item .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .map-list-item .meta { color: #6d6d78; font-size: 13px; margin-top: 2px; }
+      .map-list-item .map-chevron { color: #b9b9c2; display: grid; place-items: center; }
+      .map-list .empty { background: #ffffff; color: #6d6d78; border-color: #e3e3e8; }
       .map-empty { margin-top: 16px; }
 
       /* ---------- Toast ---------- */
@@ -716,60 +720,122 @@
       }
       #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+      /* ---------- SVG icons ---------- */
+      .ico {
+        width: 1.15em; height: 1.15em; flex: none; display: inline-block;
+        vertical-align: -0.22em; fill: none; stroke: currentColor;
+        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      }
+      .ico-lg { width: 1.5em; height: 1.5em; }
+      .btn-ico { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+      .auth-card .beer .ico { width: 68px; height: 68px; color: var(--gold-strong); stroke-width: 1.5; }
+      .boot .beer .ico { width: 62px; height: 62px; color: var(--gold-strong); stroke-width: 1.5; }
+      .username-mark .ico { width: 56px; height: 56px; color: var(--gold-strong); stroke-width: 1.5; }
+      .bottom-nav button .nav-ico { display: grid; place-items: center; line-height: 1; }
+      .bottom-nav button .nav-ico .ico { width: 24px; height: 24px; vertical-align: 0; }
+      .empty .big .ico { width: 44px; height: 44px; color: var(--gold); stroke-width: 1.5; }
+      .status-card .big-drink {
+        width: 58px; height: 58px; flex: none; border-radius: 18px;
+        background: var(--surface); border: 1px solid var(--border);
+        display: grid; place-items: center; color: var(--gold-strong);
+      }
+      .status-card .big-drink .ico { width: 34px; height: 34px; vertical-align: 0; }
+      .feed-card .drink-emoji .ico, .map-list-item .drink-emoji .ico { width: 30px; height: 30px; vertical-align: 0; }
+      .prost-btn .ico, .prost-static .ico { width: 24px; height: 24px; vertical-align: 0; }
+      .photo-slot .cam .ico { width: 30px; height: 30px; color: var(--gold-strong); vertical-align: 0; }
+      .place-line .ico { width: 1em; height: 1em; vertical-align: -0.14em; }
+      .group-chevron .ico { width: 22px; height: 22px; vertical-align: 0; }
+      .settings-head { display: flex; align-items: center; gap: 9px; }
+      .settings-head .ico { color: var(--gold-strong); width: 22px; height: 22px; vertical-align: 0; }
+      .spin .ico { animation: ico-spin 1s linear infinite; }
+      @keyframes ico-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spin .ico { animation: none; } }
+
       .boot { text-align: center; padding: 22vh 20px; color: var(--muted); }
       .boot .beer { font-size: 54px; display: block; margin-bottom: 14px; animation: clink 0.7s ease-in-out infinite alternate; }
       @media (prefers-reduced-motion: reduce) { .boot .beer { animation: none; } }
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-beer" viewBox="0 0 24 24"><path d="M6 5h11v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><path d="M17 8h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M6 5c-1.2 0-2-1-1.7-2.1C4.6 1.8 5.7 1.3 6.6 1.8 7.3.9 8.7.7 9.6 1.4c.9-.7 2.3-.5 3 .4.9-.5 2 0 2.3 1.1C15.2 4 14.4 5 13.2 5"/><path d="M9.5 9v7M13.5 9v7"/></symbol>
+        <symbol id="i-cheers" viewBox="0 0 24 24"><g transform="rotate(-13 8 13)"><path d="M4.8 7h6.4v10.5a2.2 2.2 0 0 1-2.2 2.2H7a2.2 2.2 0 0 1-2.2-2.2z"/><path d="M4.8 10H3.6a2.2 2.2 0 0 0 0 4.4h1.2"/><path d="M7 10.5v6M9.2 10.5v6"/></g><g transform="rotate(13 16 13)"><path d="M12.8 7h6.4v10.5a2.2 2.2 0 0 1-2.2 2.2h-2a2.2 2.2 0 0 1-2.2-2.2z"/><path d="M19.2 10h1.2a2.2 2.2 0 0 1 0 4.4h-1.2"/><path d="M14.8 10.5v6M17 10.5v6"/></g><path d="M12 2.2v2.4M8.6 3l1.1 2M15.4 3l-1.1 2"/></symbol>
+        <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.8a3.2 3.2 0 0 1 0 5.6M17.8 15.4c1.5.7 2.4 2 2.7 4.1"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21.5v-17"/><path d="M5.5 4.5c3.5-2 6.5 2 10 0l3-1.5v9l-3 1.5c-3.5 2-6.5-2-10 0"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h2.5l1.7-2.5h7.6L17.5 8H20a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 3.5v4h-4"/></symbol>
+        <symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17H9l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="i-wine" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M7 7h10M12 13v7M8.5 20.5h7"/></symbol>
+        <symbol id="i-cocktail" viewBox="0 0 24 24"><path d="M4 5h16l-8 8z"/><path d="M12 13v7M8.5 20.5h7M15.5 5 18 2"/></symbol>
+        <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.8 2.8 0 0 1 0 5.6H17M8.5 6.5c0-1.2 1-1.3 1-2.5M12.5 6.5c0-1.2 1-1.3 1-2.5"/></symbol>
+        <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 8h12l-1.4 11a2 2 0 0 1-2 1.7H9.4a2 2 0 0 1-2-1.7z"/><path d="M5.5 8h13M13.5 8 15.5 3h3"/></symbol>
+        <symbol id="i-shot" viewBox="0 0 24 24"><path d="M7 5h10l-1.2 13a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z"/><path d="M7.6 10h8.8"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M10.5 6 4.5 12l6 6"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+        <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 7c3-1.5 6-2 9-2s6 .5 9 2c0 6-3.5 10-9 10S3 13 3 7z"/><circle cx="8.5" cy="10.5" r="1.3"/><circle cx="15.5" cy="10.5" r="1.3"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/></symbol>
+      </defs>
+    </svg>
     <main class="wrap">
       <!-- Boot / loading -->
       <section id="bootView" class="boot">
-        <span class="beer">🍺</span>
-        <p>Zapfhahn wird geöffnet …</p>
+        <span class="beer"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></span>
+        <p data-i18n="boot">Zapfhahn wird geöffnet …</p>
       </section>
 
       <!-- Auth -->
       <section id="authView" class="hidden">
         <div class="auth-card">
-          <div class="beer">🍻</div>
+          <div class="beer"><svg class="ico" aria-hidden="true"><use href="#i-cheers"></use></svg></div>
           <h1>Another Round</h1>
-          <p class="sub">Zeig deinen Freund:innen, was du gerade trinkst – egal, wo auf der Welt.</p>
+          <p class="sub" data-i18n="authSub">Zeig deinen Freund:innen, was du gerade trinkst – egal, wo auf der Welt.</p>
           <div class="tabs" role="tablist">
-            <button id="tabLogin" type="button" class="active">Anmelden</button>
-            <button id="tabRegister" type="button">Registrieren</button>
+            <button id="tabLogin" type="button" class="active" data-i18n="login">Anmelden</button>
+            <button id="tabRegister" type="button" data-i18n="register">Registrieren</button>
           </div>
           <form id="authForm" novalidate>
             <label class="field">
-              <span>E-Mail</span>
-              <input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="du@beispiel.de" required />
+              <span data-i18n="email">E-Mail</span>
+              <input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="du@beispiel.de" data-i18n-placeholder="emailPlaceholder" required />
             </label>
             <label class="field">
-              <span>Passwort</span>
-              <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen" required />
+              <span data-i18n="password">Passwort</span>
+              <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen" data-i18n-placeholder="passwordPlaceholder" required />
             </label>
             <button id="authSubmit" class="primary" type="submit">Anmelden</button>
             <p id="authMsg" class="form-msg" role="status"></p>
           </form>
-          <p class="hint">Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.</p>
+          <p class="hint" data-i18n="authHint">Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.</p>
         </div>
       </section>
 
       <!-- Username -->
       <section id="usernameView" class="hidden">
         <div class="auth-card">
-          <div class="beer">🎭</div>
-          <h1>Wie heißt du hier?</h1>
-          <p class="sub">Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.</p>
+          <div class="beer username-mark"><svg class="ico" aria-hidden="true"><use href="#i-mask"></use></svg></div>
+          <h1 data-i18n="usernameTitle">Wie heißt du hier?</h1>
+          <p class="sub" data-i18n="usernameSub">Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.</p>
           <form id="usernameForm" novalidate>
             <label class="field">
-              <span>Username</span>
-              <input id="usernameInput" type="text" autocomplete="off" autocapitalize="none" maxlength="30" placeholder="z. B. FrieDURSTI" required />
+              <span data-i18n="username">Username</span>
+              <input id="usernameInput" type="text" autocomplete="off" autocapitalize="none" maxlength="30" placeholder="z. B. FrieDURSTI" data-i18n-placeholder="usernamePlaceholder" required />
             </label>
-            <button id="usernameSubmit" class="primary" type="submit">Los geht’s 🍺</button>
+            <button id="usernameSubmit" class="primary" type="submit" data-i18n="letsGo">Los geht’s</button>
             <p id="usernameMsg" class="form-msg" role="status"></p>
           </form>
-          <p class="hint"><button id="usernameLogout" type="button" class="btn-ghost" style="min-height:40px;">Doch abmelden</button></p>
+          <p class="hint"><button id="usernameLogout" type="button" class="btn-ghost" style="min-height:40px;" data-i18n="logOutInstead">Doch abmelden</button></p>
         </div>
       </section>
 
@@ -781,26 +847,26 @@
             <div class="name" id="whoName">…</div>
             <div class="mail" id="whoMail"></div>
           </div>
-          <button id="themeBtn" class="icon-btn" type="button" aria-label="Design wechseln">🌙</button>
-          <button id="logoutBtn" class="icon-btn" type="button">Abmelden</button>
+          <button id="themeBtn" class="icon-btn btn-ico" type="button" aria-label="Design wechseln" data-i18n-aria="themeToggle"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></button>
+          <button id="logoutBtn" class="icon-btn" type="button" data-i18n="logOut">Abmelden</button>
         </header>
 
         <div id="viewRunde">
           <div id="statusCard" class="status-card hidden">
             <div class="row">
-              <div class="big-drink" id="statusEmoji">🍺</div>
+              <div class="big-drink" id="statusEmoji"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></div>
               <div>
-                <h2 id="statusTitle">Du trinkst gerade …</h2>
+                <h2 id="statusTitle" data-i18n="statusDrinkingShort">Du trinkst gerade …</h2>
                 <div class="place-line" id="statusPlace"></div>
                 <div class="meta" id="statusMeta"></div>
               </div>
             </div>
             <div class="tagline-row">
-              <input id="taglineInput" type="text" maxlength="120" placeholder="Tagline dazu? (optional)" autocomplete="off" />
-              <button id="taglineSave" class="btn-gold" type="button">Speichern</button>
+              <input id="taglineInput" type="text" maxlength="120" placeholder="Tagline dazu? (optional)" data-i18n-placeholder="taglinePlaceholder" autocomplete="off" />
+              <button id="taglineSave" class="btn-gold" type="button" data-i18n="save">Speichern</button>
             </div>
-            <button id="dualPhotoBtn" class="primary dual-btn" type="button">📸 Dual-Foto – Drink + Selfie</button>
-            <p class="photo-head">Oder einzeln hinzufügen <span class="opt">(optional)</span></p>
+            <button id="dualPhotoBtn" class="primary dual-btn btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span data-i18n="dualPhoto">Dual-Foto – Drink + Selfie</span></button>
+            <p class="photo-head"><span data-i18n="orAddIndividually">Oder einzeln hinzufügen</span> <span class="opt" data-i18n="optional">(optional)</span></p>
             <div class="photo-row">
               <button id="drinkPhotoSlot" class="photo-slot" type="button"></button>
               <button id="selfieSlot" class="photo-slot" type="button"></button>
@@ -808,45 +874,45 @@
             <input id="drinkPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
             <input id="selfieInput" type="file" accept="image/*" capture="user" class="hidden" />
             <div class="end-row">
-              <button id="endCheckin" class="btn-ghost" type="button">Check-in beenden</button>
+              <button id="endCheckin" class="btn-ghost" type="button" data-i18n="endCheckin">Check-in beenden</button>
             </div>
           </div>
 
           <div class="section-head">
-            <h2 id="checkinTitle">Was trinkst du?</h2>
-            <div class="note">Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken. <span id="checkinNote">Gilt 3 Stunden.</span></div>
+            <h2 id="checkinTitle" data-i18n="whatDrinking">Was trinkst du?</h2>
+            <div class="note"><span data-i18n-html="checkinNoteSwipe">Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken.</span> <span id="checkinNote">Gilt 3 Stunden.</span></div>
           </div>
-          <div class="mode-toggle" role="group" aria-label="Check-in-Art">
-            <button id="modeAlone" type="button" class="active">🧍 Alleine</button>
-            <button id="modeFriends" type="button">👥 Mit Freunden</button>
+          <div class="mode-toggle" role="group" aria-label="Check-in-Art" data-i18n-aria="checkinTypeAria">
+            <button id="modeAlone" type="button" class="active btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span data-i18n="modeAlone">Alleine</span></button>
+            <button id="modeFriends" type="button" class="btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg><span data-i18n="modeFriends">Mit Freunden</span></button>
           </div>
-          <div id="friendPicker" class="friend-picker hidden" role="group" aria-label="Freunde für den Check-in auswählen">
+          <div id="friendPicker" class="friend-picker hidden" role="group" aria-label="Freunde für den Check-in auswählen" data-i18n-aria="friendPickerAria">
             <div class="friend-picker-head">
-              <strong>Wer ist dabei?</strong>
+              <strong data-i18n="whosWithYou">Wer ist dabei?</strong>
               <span id="friendPickerCount" class="friend-picker-count"></span>
             </div>
-            <p id="friendPickerNote" class="friend-picker-note" role="status">Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.</p>
+            <p id="friendPickerNote" class="friend-picker-note" role="status" data-i18n="pickerNote">Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.</p>
             <div id="friendPickerList" class="friend-picker-list"></div>
           </div>
-          <div class="slot-machine" aria-label="Getränke-Auswahl">
-            <div class="slot-label">Kategorie</div>
+          <div class="slot-machine" aria-label="Getränke-Auswahl" data-i18n-aria="drinkSelectionAria">
+            <div class="slot-label" data-i18n="category">Kategorie</div>
             <div class="slot-wheel-wrap">
               <div class="slot-center-frame" aria-hidden="true"></div>
-              <div id="catWheel" class="slot-wheel cat-wheel" aria-label="Kategorie wählen"></div>
+              <div id="catWheel" class="slot-wheel cat-wheel" aria-label="Kategorie wählen" data-i18n-aria="chooseCategory"></div>
             </div>
-            <div class="slot-divider" aria-hidden="true">🍻</div>
-            <div class="slot-label">Sorte</div>
+            <div class="slot-divider" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-cheers"></use></svg></div>
+            <div class="slot-label" data-i18n="drinkType">Sorte</div>
             <div class="slot-wheel-wrap">
               <div class="slot-center-frame" aria-hidden="true"></div>
-              <div id="varWheel" class="slot-wheel var-wheel" aria-label="Sorte wählen"></div>
+              <div id="varWheel" class="slot-wheel var-wheel" aria-label="Sorte wählen" data-i18n-aria="chooseDrink"></div>
             </div>
             <div id="slotSelection" class="slot-selection" aria-live="polite"></div>
-            <button id="slotCheckinBtn" class="primary slot-checkin-btn" type="button">🍺 Prost! Einchecken</button>
+            <button id="slotCheckinBtn" class="primary slot-checkin-btn" type="button" data-i18n="checkInNow">Prost! Einchecken</button>
           </div>
 
           <div class="section-head">
-            <h2>Gerade am Trinken</h2>
-            <button id="refreshBtn" class="refresh-btn" type="button">↻ Aktualisieren</button>
+            <h2 data-i18n="drinkingNow">Gerade am Trinken</h2>
+            <button id="refreshBtn" class="refresh-btn btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg><span data-i18n="refresh">Aktualisieren</span></button>
           </div>
           <div id="feed" class="feed"></div>
           <p id="feedStatus" class="feed-status"></p>
@@ -854,34 +920,34 @@
 
         <div id="viewKarte" class="hidden">
           <div class="section-head">
-            <h2>Karte</h2>
-            <div class="note">Alle aktiven Check-ins<br />auf einen Blick.</div>
+            <h2 data-i18n="map">Karte</h2>
+            <div class="note" data-i18n-html="mapNote">Alle aktiven Check-ins<br />auf einen Blick.</div>
           </div>
-          <div id="map" aria-label="Karte mit aktiven Check-ins"></div>
+          <div id="map" aria-label="Karte mit aktiven Check-ins" data-i18n-aria="mapAria"></div>
           <div id="mapList" class="map-list"></div>
         </div>
 
         <div id="viewFreunde" class="hidden">
           <div class="section-head">
-            <h2>Freunde</h2>
-            <div class="note">Check-ins deiner Freunde<br />siehst du in Runde &amp; Karte.</div>
+            <h2 data-i18n="friends">Freunde</h2>
+            <div class="note" data-i18n-html="friendsNote">Check-ins deiner Freunde<br />siehst du in Runde &amp; Karte.</div>
           </div>
           <div class="panel">
-            <h3>Freund:in finden</h3>
-            <p class="panel-note">Such nach dem anonymen Username und schick eine Anfrage.</p>
+            <h3 data-i18n="findFriend">Freund:in finden</h3>
+            <p class="panel-note" data-i18n="findFriendNote">Such nach dem anonymen Username und schick eine Anfrage.</p>
             <form id="friendSearchForm" class="inline-form">
-              <input id="friendSearchInput" class="text-input" type="text" autocomplete="off" autocapitalize="none" placeholder="Username, z. B. FrieDURSTI" />
-              <button id="friendSearchBtn" class="btn-gold" type="submit">Suchen</button>
+              <input id="friendSearchInput" class="text-input" type="text" autocomplete="off" autocapitalize="none" placeholder="Username, z. B. FrieDURSTI" data-i18n-placeholder="friendSearchPlaceholder" />
+              <button id="friendSearchBtn" class="btn-gold btn-ico" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span data-i18n="search">Suchen</span></button>
             </form>
             <div id="friendSearchResults"></div>
           </div>
           <div class="panel">
-            <h3>Anfragen an dich</h3>
-            <div id="friendRequests"><p class="panel-note">Wird geladen …</p></div>
+            <h3 data-i18n="requestsToYou">Anfragen an dich</h3>
+            <div id="friendRequests"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
           <div class="panel">
-            <h3>Deine Freunde</h3>
-            <div id="friendList"><p class="panel-note">Wird geladen …</p></div>
+            <h3 data-i18n="yourFriends">Deine Freunde</h3>
+            <div id="friendList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
         </div>
 
@@ -889,73 +955,73 @@
           <div id="groupDetail" class="hidden"></div>
           <div id="groupsMain">
           <div class="section-head">
-            <h2>Gruppen</h2>
-            <div class="note">Gemeinsam trinken,<br />auch über Distanz.</div>
+            <h2 data-i18n="groups">Gruppen</h2>
+            <div class="note" data-i18n-html="groupsNote">Gemeinsam trinken,<br />auch über Distanz.</div>
           </div>
           <div class="panel">
-            <h3>Neue Gruppe gründen</h3>
+            <h3 data-i18n="newGroup">Neue Gruppe gründen</h3>
             <form id="groupCreateForm">
               <label class="field">
-                <span>Name</span>
-                <input id="groupName" class="text-input" type="text" maxlength="60" placeholder="z. B. Stammtisch Kreuzberg" required />
+                <span data-i18n="name">Name</span>
+                <input id="groupName" class="text-input" type="text" maxlength="60" placeholder="z. B. Stammtisch Kreuzberg" data-i18n-placeholder="groupNamePlaceholder" required />
               </label>
               <label class="field">
-                <span>Emoji</span>
+                <span data-i18n="emoji">Emoji</span>
                 <select id="groupEmoji" class="text-input">
-                  <option value="🍺">🍺 Bier</option>
-                  <option value="🍻">🍻 Anstoßen</option>
-                  <option value="🥂">🥂 Sekt</option>
-                  <option value="🍷">🍷 Wein</option>
-                  <option value="🍹">🍹 Cocktails</option>
-                  <option value="🎉">🎉 Party</option>
-                  <option value="🏖️">🏖️ Urlaub</option>
-                  <option value="⚽">⚽ Sport</option>
-                  <option value="🎸">🎸 Musik</option>
-                  <option value="☕">☕ Kaffee</option>
+                  <option value="🍺" data-i18n="emojiBeer">🍺 Bier</option>
+                  <option value="🍻" data-i18n="emojiCheers">🍻 Anstoßen</option>
+                  <option value="🥂" data-i18n="emojiSparkling">🥂 Sekt</option>
+                  <option value="🍷" data-i18n="emojiWine">🍷 Wein</option>
+                  <option value="🍹" data-i18n="emojiCocktails">🍹 Cocktails</option>
+                  <option value="🎉" data-i18n="emojiParty">🎉 Party</option>
+                  <option value="🏖️" data-i18n="emojiVacation">🏖️ Urlaub</option>
+                  <option value="⚽" data-i18n="emojiSport">⚽ Sport</option>
+                  <option value="🎸" data-i18n="emojiMusic">🎸 Musik</option>
+                  <option value="☕" data-i18n="emojiCoffee">☕ Kaffee</option>
                 </select>
               </label>
               <label class="field">
-                <span>Worum geht’s? (optional)</span>
-                <textarea id="groupAbout" class="text-input" maxlength="240" placeholder="Kurze Beschreibung für deine Runde …"></textarea>
+                <span data-i18n="groupAboutLabel">Worum geht’s? (optional)</span>
+                <textarea id="groupAbout" class="text-input" maxlength="240" placeholder="Kurze Beschreibung für deine Runde …" data-i18n-placeholder="groupAboutPlaceholder"></textarea>
               </label>
-              <div class="seg-toggle" role="group" aria-label="Sichtbarkeit">
-                <button id="groupVisPublic" type="button" class="active">🌍 Öffentlich</button>
-                <button id="groupVisPrivate" type="button">🔒 Privat</button>
+              <div class="seg-toggle" role="group" aria-label="Sichtbarkeit" data-i18n-aria="visibility">
+                <button id="groupVisPublic" type="button" class="active btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg><span data-i18n="public">Öffentlich</span></button>
+                <button id="groupVisPrivate" type="button" class="btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg><span data-i18n="private">Privat</span></button>
               </div>
               <p id="groupVisNote" class="mode-note">Öffentliche Gruppen findet jede:r und kann direkt beitreten.</p>
-              <button id="groupCreateBtn" class="primary" type="submit">Gruppe gründen</button>
+              <button id="groupCreateBtn" class="primary" type="submit" data-i18n="createGroup">Gruppe gründen</button>
             </form>
             <div id="groupCodeBox" class="code-box hidden">
-              <div>Dein Einladungscode – teil ihn mit deinen Freund:innen:</div>
+              <div data-i18n="inviteCodeShare">Dein Einladungscode – teil ihn mit deinen Freund:innen:</div>
               <div class="code" id="groupCodeValue">000000</div>
-              <button id="groupCodeCopy" class="btn-gold btn-small" type="button">Code kopieren</button>
-              <div style="margin-top:10px">Den Code findest du jederzeit unter „Deine Gruppen“ – dort kannst du ihn sehen und teilen.</div>
+              <button id="groupCodeCopy" class="btn-gold btn-small btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span data-i18n="copyCode">Code kopieren</span></button>
+              <div style="margin-top:10px" data-i18n="codeFindNote">Den Code findest du jederzeit unter „Deine Gruppen“ – dort kannst du ihn sehen und teilen.</div>
             </div>
           </div>
           <div class="panel">
-            <h3>Privater Gruppe beitreten</h3>
-            <p class="panel-note">Gib den 6-stelligen Code ein, den du bekommen hast.</p>
+            <h3 data-i18n="joinPrivate">Privater Gruppe beitreten</h3>
+            <p class="panel-note" data-i18n="joinPrivateNote">Gib den 6-stelligen Code ein, den du bekommen hast.</p>
             <form id="groupJoinForm" class="inline-form">
               <input id="groupJoinCode" class="text-input code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
-              <button id="groupJoinBtn" class="btn-gold" type="submit">Beitreten</button>
+              <button id="groupJoinBtn" class="btn-gold" type="submit" data-i18n="join">Beitreten</button>
             </form>
           </div>
           <div class="panel">
-            <h3>Deine Gruppen</h3>
-            <p class="panel-note">Tippe auf eine Gruppe für Details, Mitglieder und Einladungscode.</p>
-            <div id="myGroupList"><p class="panel-note">Wird geladen …</p></div>
+            <h3 data-i18n="yourGroups">Deine Gruppen</h3>
+            <p class="panel-note" data-i18n="yourGroupsNote">Tippe auf eine Gruppe für Details, Mitglieder und Einladungscode.</p>
+            <div id="myGroupList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
           <div class="panel">
-            <h3>Öffentliche Gruppen entdecken</h3>
-            <div id="publicGroupList"><p class="panel-note">Wird geladen …</p></div>
+            <h3 data-i18n="discoverPublic">Öffentliche Gruppen entdecken</h3>
+            <div id="publicGroupList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
           </div>
         </div>
 
         <div id="viewProfil" class="hidden">
           <div class="section-head">
-            <h2>Profil</h2>
-            <div class="note">So sehen dich<br />deine Freund:innen.</div>
+            <h2 data-i18n="profile">Profil</h2>
+            <div class="note" data-i18n-html="profileNote">So sehen dich<br />deine Freund:innen.</div>
           </div>
           <div class="panel">
             <div class="profile-head">
@@ -965,78 +1031,86 @@
                 <div class="mail" id="profileMail"></div>
               </div>
             </div>
-            <button id="avatarBtn" class="btn-ghost" type="button" style="width:100%">📷 Profilbild ändern</button>
+            <button id="avatarBtn" class="btn-ghost btn-ico" type="button" style="width:100%"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span data-i18n="changeProfilePicture">Profilbild ändern</span></button>
             <input id="avatarInput" type="file" accept="image/*" class="hidden" />
           </div>
           <form id="profileForm" class="panel">
-            <h3>Tagline &amp; Lieblingsgetränke</h3>
-            <p class="panel-note">Deine Tagline und deine drei Favoriten stehen in deinem Profil.</p>
+            <h3 data-i18n="taglineFavorites">Tagline &amp; Lieblingsgetränke</h3>
+            <p class="panel-note" data-i18n="taglineFavoritesNote">Deine Tagline und deine drei Favoriten stehen in deinem Profil.</p>
             <label class="field">
-              <span>Tagline</span>
-              <input id="profileTagline" class="text-input" type="text" maxlength="120" placeholder="z. B. Immer für ein Helles zu haben 🍺" autocomplete="off" />
+              <span data-i18n="tagline">Tagline</span>
+              <input id="profileTagline" class="text-input" type="text" maxlength="120" placeholder="z. B. Immer für ein Helles zu haben" data-i18n-placeholder="profileTaglinePlaceholder" autocomplete="off" />
             </label>
             <div class="fav-grid">
-              <label class="field" style="margin:0"><span>Lieblingsgetränk 1</span><select id="favDrink1" class="text-input"></select></label>
-              <label class="field" style="margin:0"><span>Lieblingsgetränk 2</span><select id="favDrink2" class="text-input"></select></label>
-              <label class="field" style="margin:0"><span>Lieblingsgetränk 3</span><select id="favDrink3" class="text-input"></select></label>
+              <label class="field" style="margin:0"><span data-i18n="favoriteDrink1">Lieblingsgetränk 1</span><select id="favDrink1" class="text-input"></select></label>
+              <label class="field" style="margin:0"><span data-i18n="favoriteDrink2">Lieblingsgetränk 2</span><select id="favDrink2" class="text-input"></select></label>
+              <label class="field" style="margin:0"><span data-i18n="favoriteDrink3">Lieblingsgetränk 3</span><select id="favDrink3" class="text-input"></select></label>
             </div>
-            <button id="profileSaveBtn" class="primary" type="submit" style="margin-top:16px">Profil speichern</button>
+            <button id="profileSaveBtn" class="primary" type="submit" style="margin-top:16px" data-i18n="saveProfile">Profil speichern</button>
             <p id="profileMsg" class="form-msg" role="status"></p>
           </form>
           <div class="panel">
-            <h3>Einstellungen</h3>
-            <p class="panel-note">Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.</p>
+            <h3 class="settings-head"><svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg><span data-i18n="settings">Einstellungen</span></h3>
+            <label class="field">
+              <span data-i18n="language">Sprache</span>
+              <select id="languageSelect" class="text-input">
+                <option value="system">System</option>
+                <option value="de">Deutsch</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <p class="panel-note" data-i18n="drinkPaceNote">Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.</p>
             <label class="field" style="margin:0">
-              <span>Trinktempo – Dauer pro Getränk</span>
+              <span data-i18n="drinkPace">Trinktempo – Dauer pro Getränk</span>
               <select id="drinkMinutesSelect" class="text-input">
-                <option value="30">30 Minuten</option>
-                <option value="45">45 Minuten</option>
-                <option value="60">60 Minuten (1 Stunde)</option>
-                <option value="90">90 Minuten (1,5 Stunden)</option>
-                <option value="120">120 Minuten (2 Stunden)</option>
-                <option value="180" selected>180 Minuten (3 Stunden)</option>
+                <option value="30" data-i18n="pace30">30 Minuten</option>
+                <option value="45" data-i18n="pace45">45 Minuten</option>
+                <option value="60" data-i18n="pace60">60 Minuten (1 Stunde)</option>
+                <option value="90" data-i18n="pace90">90 Minuten (1,5 Stunden)</option>
+                <option value="120" data-i18n="pace120">120 Minuten (2 Stunden)</option>
+                <option value="180" selected data-i18n="pace180">180 Minuten (3 Stunden)</option>
               </select>
             </label>
             <p id="settingsMsg" class="form-msg" role="status"></p>
           </div>
           <div class="panel">
-            <button id="profileLogoutBtn" class="btn-ghost" type="button" style="width:100%;color:var(--danger)">Abmelden</button>
+            <button id="profileLogoutBtn" class="btn-ghost" type="button" style="width:100%;color:var(--danger)" data-i18n="logOut">Abmelden</button>
           </div>
         </div>
 
-        <nav class="bottom-nav" aria-label="Hauptnavigation">
-          <button id="tabRunde" type="button" class="active"><span class="nav-ico">🍺</span>Runde</button>
-          <button id="tabKarte" type="button"><span class="nav-ico">🗺️</span>Karte</button>
-          <button id="tabFreunde" type="button"><span class="nav-ico">👥</span>Freunde</button>
-          <button id="tabGruppen" type="button"><span class="nav-ico">🎉</span>Gruppen</button>
-          <button id="tabProfil" type="button"><span class="nav-ico">🎭</span>Profil</button>
+        <nav class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="mainNav">
+          <button id="tabRunde" type="button" class="active"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></span><span data-i18n="navRound">Runde</span></button>
+          <button id="tabKarte" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg></span><span data-i18n="navMap">Karte</span></button>
+          <button id="tabFreunde" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></span><span data-i18n="navFriends">Freunde</span></button>
+          <button id="tabGruppen" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg></span><span data-i18n="navGroups">Gruppen</span></button>
+          <button id="tabProfil" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg></span><span data-i18n="navProfile">Profil</span></button>
         </nav>
       </section>
     </main>
 
-    <div id="dualOverlay" class="dual-overlay hidden" role="dialog" aria-label="Dual-Foto aufnehmen">
+    <div id="dualOverlay" class="dual-overlay hidden" role="dialog" aria-label="Dual-Foto aufnehmen" data-i18n-aria="dualAria">
       <div class="dual-head">
         <span style="width:44px"></span>
-        <h2 id="dualTitle">📸 Dual-Foto</h2>
-        <button id="dualClose" class="dual-close" type="button" aria-label="Kamera schließen">✕</button>
+        <h2 id="dualTitle" data-i18n="dualTitle">Dual-Foto</h2>
+        <button id="dualClose" class="dual-close" type="button" aria-label="Kamera schließen" data-i18n-aria="dualClose">✕</button>
       </div>
       <div class="dual-stage">
-        <img id="dualBgImg" class="dual-main hidden" alt="Dein Drink-Foto" />
+        <img id="dualBgImg" class="dual-main hidden" alt="Dein Drink-Foto" data-i18n-alt="dualDrinkAlt" />
         <video id="dualMainVideo" class="dual-main" autoplay muted playsinline></video>
-        <div id="dualPipWrap" class="dual-pip-wrap hidden" aria-label="Selfie-Vorschau">
+        <div id="dualPipWrap" class="dual-pip-wrap hidden" aria-label="Selfie-Vorschau" data-i18n-aria="dualPipAria">
           <video id="dualPipVideo" class="dual-pip dual-mirror" autoplay muted playsinline></video>
         </div>
-        <img id="dualPreviewImg" class="dual-main hidden" alt="Vorschau deines Dual-Fotos" />
-        <div id="dualHint" class="dual-hint">Schritt 1/2 · Drink-Foto 🍺</div>
+        <img id="dualPreviewImg" class="dual-main hidden" alt="Vorschau deines Dual-Fotos" data-i18n-alt="dualPreviewAlt" />
+        <div id="dualHint" class="dual-hint" data-i18n="dualStep1Hint">Schritt 1/2 · Drink-Foto</div>
       </div>
-      <p id="dualMsg" class="dual-msg">Kamera wird gestartet …</p>
-      <button id="dualCapture" class="dual-capture" type="button" aria-label="Foto aufnehmen">📸</button>
-      <div class="dual-capture-label" id="dualCaptureLabel">Drink-Foto aufnehmen</div>
+      <p id="dualMsg" class="dual-msg" data-i18n="dualCameraStarting">Kamera wird gestartet …</p>
+      <button id="dualCapture" class="dual-capture" type="button" aria-label="Foto aufnehmen" data-i18n-aria="capturePhoto"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg></button>
+      <div class="dual-capture-label" id="dualCaptureLabel" data-i18n="dualCaptureDrink">Drink-Foto aufnehmen</div>
       <div id="dualActions" class="dual-actions hidden">
-        <button id="dualRedo" class="dual-redo" type="button">↩ Nochmal</button>
-        <button id="dualUpload" class="primary" type="button">Hochladen 🍻</button>
+        <button id="dualRedo" class="dual-redo btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg><span data-i18n="dualRedo">Nochmal</span></button>
+        <button id="dualUpload" class="primary" type="button" data-i18n="dualUpload">Hochladen</button>
       </div>
-      <button id="dualFileBtn" class="dual-file-btn" type="button">Stattdessen Foto aus Dateien wählen</button>
+      <button id="dualFileBtn" class="dual-file-btn" type="button" data-i18n="dualFileBtn">Stattdessen Foto aus Dateien wählen</button>
     </div>
 
     <div id="toast" role="status"></div>
@@ -1050,6 +1124,548 @@
       var SUPABASE_KEY = "sb_publishable_43nWLaH-9HMoK0wO4pU02w_b6Hk4Lhl";
       var SESSION_KEY = "another-round-session";
       var THEME_KEY = "another-round-theme";
+      /* ================= i18n (Deutsch / English) ================= */
+      var LANG_KEY = "another-round-lang";
+      var STRINGS = {
+        de: {
+          boot: "Zapfhahn wird geöffnet …",
+          authSub: "Zeig deinen Freund:innen, was du gerade trinkst – egal, wo auf der Welt.",
+          login: "Anmelden", register: "Registrieren", email: "E-Mail", password: "Passwort",
+          emailPlaceholder: "du@beispiel.de", passwordPlaceholder: "Mindestens 6 Zeichen",
+          authHint: "Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.",
+          createAccount: "Konto erstellen", loggingIn: "Anmelden …", creatingAccount: "Konto wird erstellt …",
+          usernameTitle: "Wie heißt du hier?",
+          usernameSub: "Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.",
+          username: "Username", usernamePlaceholder: "z. B. FrieDURSTI", letsGo: "Los geht’s",
+          logOutInstead: "Doch abmelden", usernameLength: "Der Username braucht 3 bis 30 Zeichen.",
+          saving: "Wird gespeichert …", usernameTaken: "Dieser Username ist schon vergeben. Such dir einen anderen aus.",
+          saveFailedRetry: "Speichern hat nicht geklappt. Versuch es noch einmal.",
+          saveFailedConnection: "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
+          welcome: "Willkommen, {name}!", offline: "Keine Verbindung zum Server. Bist du online?",
+          signedOut: "Du bist abgemeldet. Bis zur nächsten Runde!",
+          enterValidEmail: "Bitte gib eine gültige E-Mail ein.",
+          passwordMin: "Das Passwort braucht mindestens 6 Zeichen.",
+          authInvalid: "E-Mail oder Passwort stimmt nicht. Versuch’s noch einmal.",
+          authEmailConfirm: "Bitte bestätige zuerst deine E-Mail – schau in dein Postfach (auch im Spam).",
+          authAlready: "Diese E-Mail ist schon registriert. Meld dich einfach an.",
+          authEmailInvalid: "Diese E-Mail-Adresse sieht nicht gültig aus.",
+          authRate: "Zu viele Versuche in kurzer Zeit. Warte kurz und probier es dann wieder.",
+          authGeneric: "Das hat leider nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
+          authConfirmSent: "Fast geschafft! Wir haben dir eine Bestätigungs-Mail geschickt. Klick auf den Link darin und meld dich dann hier an.",
+          authFailedRetry: "Anmeldung hat nicht geklappt. Versuch es noch einmal.",
+          somethingWrongLogin: "Etwas ist schiefgelaufen. Meld dich bitte noch einmal an.",
+          themeToggle: "Design wechseln", logOut: "Abmelden",
+          statusDrinkingShort: "Du trinkst gerade …", statusDrinking: "Du trinkst gerade {drink}",
+          checkedInAgo: "Eingecheckt {time}",
+          taglinePlaceholder: "Tagline dazu? (optional)", save: "Speichern",
+          dualPhoto: "Dual-Foto – Drink + Selfie", dualUploading: "Dual-Foto wird hochgeladen …",
+          orAddIndividually: "Oder einzeln hinzufügen", optional: "(optional)",
+          endCheckin: "Check-in beenden", ending: "Wird beendet …",
+          checkinEnded: "Check-in beendet. Bis zur nächsten Runde!",
+          endFailed: "Beenden hat nicht geklappt. Versuch es noch einmal.",
+          taglineSaved: "Tagline gespeichert", taglineRemoved: "Tagline entfernt.",
+          taglineSaveFailed: "Tagline konnte nicht gespeichert werden.",
+          whatDrinking: "Was trinkst du?", anotherRoundQ: "Noch eine Runde?",
+          checkinNoteSwipe: "Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken.",
+          validFor: "Gilt {duration}.",
+          modeAlone: "Alleine", modeFriends: "Mit Freunden", checkinTypeAria: "Check-in-Art",
+          friendPickerAria: "Freunde für den Check-in auswählen", whosWithYou: "Wer ist dabei?",
+          selectedCount: "{count} ausgewählt",
+          pickerNote: "Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.",
+          pickerLoading: "Deine Freunde werden geladen …",
+          pickerError: "Deine Freunde konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+          reloadFriends: "Freunde erneut laden",
+          pickerEmpty: "Du hast noch keine bestätigten Freunde hier. Füg zuerst jemanden unter „Freunde“ hinzu – danach kannst du gemeinsam einchecken.",
+          goFriends: "Zu den Freunden",
+          pickerStale: "Die Freundesliste konnte gerade nicht aktualisiert werden. Deine bisherige Auswahl kannst du trotzdem verwenden.",
+          pickerUpdating: "Deine Freunde werden aktualisiert …",
+          friendFallback: "Freund:in", isWithAria: "{name} ist dabei",
+          category: "Kategorie", drinkType: "Sorte", drinkSelectionAria: "Getränke-Auswahl",
+          chooseCategory: "Kategorie wählen", chooseDrink: "Sorte wählen",
+          tapToCheckin: "Antippen = einchecken",
+          checkInDrinkAria: "{drink} einchecken", categoryAria: "Kategorie {category}",
+          checkingIn: "Wird eingecheckt …", checkedInAs: "✓ {drink} – du bist eingecheckt",
+          prostCheckin: "Prost! {drink} einchecken", checkInNow: "Prost! Einchecken",
+          pickerStillLoading: "Deine Freunde werden noch geladen – gleich kannst du auswählen, wer dabei ist.",
+          pickerStillLoadingToast: "Einen Moment: Deine Freunde werden noch geladen.",
+          needFriendsToast: "Für einen Gruppen-Check-in brauchst du zuerst bestätigte Freunde.",
+          pickAtLeastOne: "Wähl mindestens eine:n Freund:in aus, damit ihr gemeinsam eingecheckt seid.",
+          pickWhosWithYou: "Wähl noch aus, wer mit dir dabei ist.",
+          checkingInToast: "{drink} wird eingecheckt …",
+          participantsFailed: "Dein Check-in ist drin, aber deine Freunde konnten nicht hinzugefügt werden. Check für eine neue Runde noch einmal mit ihnen ein.",
+          checkedInWith: "Prost! Du bist mit {names} eingecheckt.",
+          locationFallbackSuffix: " Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.",
+          checkedInFallback: "Eingecheckt! Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.",
+          checkedInToast: "Prost! Du bist mit {drink} eingecheckt.",
+          checkinFailed: "Check-in hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
+          drinkingNow: "Gerade am Trinken", refresh: "Aktualisieren",
+          feedLoading: "Feed wird geladen …",
+          feedError: "Der Feed konnte nicht geladen werden.<br />Prüfe deine Verbindung und tippe auf „Aktualisieren“.",
+          feedUpdated: "Zuletzt aktualisiert um {time} Uhr · aktualisiert sich automatisch",
+          feedRefreshFailed: "Aktualisieren hat nicht geklappt – bist du online?",
+          feedEmpty: "Gerade trinkt niemand.<br />Sei die erste Person und check oben ein Getränk ein!",
+          thatsYou: "das bist du", withParticipants: "mit {names}",
+          prostOne: "{count} Prost", prostMany: "{count} Prosts", prostBtn: "Prost",
+          isDrinking: "{name} trinkt {drink}",
+          comments: "Kommentare", commentsEmpty: "Noch keine Kommentare – sag was dazu!",
+          delete: "Löschen", deleteOwnComment: "Eigenen Kommentar löschen",
+          commentPlaceholder: "Kommentar schreiben …", send: "Senden", sending: "Senden …",
+          commentSent: "Kommentar gesendet",
+          commentFailed: "Kommentar konnte nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal.",
+          commentDeleted: "Kommentar gelöscht.",
+          deleteFailed: "Löschen hat nicht geklappt. Versuch es noch einmal.",
+          prostToast: "Prost!", prostFailed: "Prost hat nicht geklappt. Versuch es noch einmal.",
+          map: "Karte", mapNote: "Alle aktiven Check-ins<br />auf einen Blick.",
+          mapAria: "Karte mit aktiven Check-ins",
+          mapEmpty: "Gerade ist niemand eingecheckt.<br />Check in der Runde ein Getränk ein, dann tauchst du hier auf der Karte auf.",
+          mapLoadFailed: "Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.",
+          osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>-Mitwirkende",
+          drinkPhoto: "Drink-Foto", selfie: "Selfie", uploading: "Wird hochgeladen …",
+          change: "Ändern", addPhoto: "Foto hinzufügen",
+          photoDone: "{label} ist drin!",
+          photoFailed: "{label} konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+          dualPhotoAlt: "Dual-Foto von {name}", drinkPhotoOf: "Drink-Foto von {name}",
+          selfieOf: "Selfie von {name}", profilePicture: "Profilbild",
+          location: "Standort", noLocation: "Ohne Standort",
+          distanceM: "{n} m von dir", distanceKm: "{n} km von dir",
+          remainingMin: "noch {n} Min. aktiv", remainingH: "noch {h} Std. aktiv",
+          remainingHM: "noch {h} Std. {m} Min. aktiv", expiring: "läuft gerade aus",
+          friends: "Freunde", friendsNote: "Check-ins deiner Freunde<br />siehst du in Runde &amp; Karte.",
+          findFriend: "Freund:in finden",
+          findFriendNote: "Such nach dem anonymen Username und schick eine Anfrage.",
+          friendSearchPlaceholder: "Username, z. B. FrieDURSTI", search: "Suchen",
+          requestsToYou: "Anfragen an dich", yourFriends: "Deine Freunde", loading: "Wird geladen …",
+          friendsLoadFailed: "Freunde konnten nicht geladen werden. Prüfe deine Verbindung.",
+          noRequests: "Keine offenen Anfragen. Such oben nach einem Username!",
+          wantsToBeFriend: "möchte dein:e Freund:in sein", accept: "Annehmen", decline: "Ablehnen",
+          requestSentWaiting: "Anfrage gesendet – wartet auf Antwort", withdraw: "Zurückziehen",
+          requestWithdrawn: "Anfrage zurückgezogen.",
+          noFriendsYet: "Noch keine Freunde hier. Lad deine Runde ein und trinkt zusammen, egal wo ihr seid!",
+          mutualCheckins: "Ihr seht gegenseitig eure Check-ins", remove: "Entfernen",
+          friendRemoved: "Freund:in entfernt.",
+          friendshipAccepted: "Freundschaft angenommen!", requestDeclined: "Anfrage abgelehnt.",
+          actionFailed: "Das hat nicht geklappt. Versuch es noch einmal.",
+          alreadyConnected: "Ihr seid schon verbunden oder die Anfrage läuft schon.",
+          requestSentTo: "Anfrage an {name} gesendet!", requestSentCheck: "Anfrage gesendet ✓",
+          requestFailed: "Anfrage konnte nicht gesendet werden. Versuch es noch einmal.",
+          requestBtn: "Anfragen", searchMinChars: "Gib mindestens 2 Zeichen ein.",
+          searching: "Suche …", searchRunning: "Suche läuft …",
+          nobodyFound: "Niemand mit diesem Username gefunden. Schreibweise geprüft?",
+          thatsYouSelf: "Das bist du selbst", alreadyFriends: "Schon Freunde ✓",
+          requestPending: "Anfrage läuft",
+          searchFailed: "Suche hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
+          groups: "Gruppen", groupsNote: "Gemeinsam trinken,<br />auch über Distanz.",
+          newGroup: "Neue Gruppe gründen", name: "Name",
+          groupNamePlaceholder: "z. B. Stammtisch Kreuzberg", emoji: "Emoji",
+          emojiBeer: "🍺 Bier", emojiCheers: "🍻 Anstoßen", emojiSparkling: "🥂 Sekt",
+          emojiWine: "🍷 Wein", emojiCocktails: "🍹 Cocktails", emojiParty: "🎉 Party",
+          emojiVacation: "🏖️ Urlaub", emojiSport: "⚽ Sport", emojiMusic: "🎸 Musik",
+          emojiCoffee: "☕ Kaffee",
+          groupAboutLabel: "Worum geht’s? (optional)",
+          groupAboutPlaceholder: "Kurze Beschreibung für deine Runde …",
+          visibility: "Sichtbarkeit", public: "Öffentlich", private: "Privat",
+          publicNote: "Öffentliche Gruppen findet jede:r und kann direkt beitreten.",
+          privateNote: "Private Gruppen sind nur per 6-stelligem Einladungscode zugänglich. Den Code siehst du nach dem Gründen jederzeit unter „Deine Gruppen“.",
+          createGroup: "Gruppe gründen",
+          inviteCodeShare: "Dein Einladungscode – teil ihn mit deinen Freund:innen:",
+          copyCode: "Code kopieren",
+          codeFindNote: "Den Code findest du jederzeit unter „Deine Gruppen“ – dort kannst du ihn sehen und teilen.",
+          joinPrivate: "Privater Gruppe beitreten",
+          joinPrivateNote: "Gib den 6-stelligen Code ein, den du bekommen hast.",
+          join: "Beitreten", yourGroups: "Deine Gruppen",
+          yourGroupsNote: "Tippe auf eine Gruppe für Details, Mitglieder und Einladungscode.",
+          discoverPublic: "Öffentliche Gruppen entdecken",
+          groupsLoadFailed: "Gruppen konnten nicht geladen werden. Prüfe deine Verbindung.",
+          noGroupsYet: "Du bist noch in keiner Gruppe. Gründe oben deine erste Runde oder tritt einer öffentlichen bei!",
+          inAllPublic: "Du bist schon in allen öffentlichen Gruppen. Prost!",
+          noPublicYet: "Noch keine öffentlichen Gruppen da. Gründe die erste!",
+          memberOne: "1 Mitglied", members: "{count} Mitglieder",
+          youAreAdmin: "du bist Admin", groupFallback: "Gruppe",
+          openGroupAria: "Gruppe {name} öffnen",
+          codeCopied: "Code kopiert: {code}", copied: "Kopiert ✓",
+          codeSelectedCopy: "Code ist markiert – bitte jetzt kopieren: {code}",
+          copy: "Kopieren", codeLabel: "Code:",
+          inviteCodeShareShort: "Einladungscode – teil ihn mit deinen Freund:innen:",
+          codeAnytime: "Code kannst du jederzeit hier sehen und teilen.",
+          codeNotSaved: "Code wird beim nächsten Erstellen gespeichert",
+          codeLoadFailed: "Code konnte nicht geladen werden.",
+          generateNewCode: "Neuen Code erzeugen", generating: "Erzeuge …",
+          newCodeGenerated: "Neuer Code erzeugt: {code}",
+          newCodeFailed: "Neuer Code konnte nicht erzeugt werden. Versuch es noch einmal.",
+          oldCodeInvalidConfirm: "Alter Code wird ungültig – wirklich erzeugen?",
+          oldCodeWarning: "Ein früher geteilter Code gilt danach nicht mehr – der neue steht dann dauerhaft hier.",
+          codeLoading: "Code wird geladen …", backToGroups: "Zurück zu Gruppen",
+          privateGroupNote: "Private Gruppe – neue Mitglieder kommen nur mit dem Einladungscode des Admins dazu.",
+          membersHeading: "Mitglieder", membersLoading: "Mitglieder werden geladen …",
+          membersLoadFailed: "Mitglieder konnten nicht geladen werden. Prüfe deine Verbindung.",
+          noMembersYet: "Noch keine Mitglieder hier.", youSuffix: " (du)",
+          admin: "Admin", member: "Mitglied",
+          leaveGroup: "Gruppe verlassen",
+          leaveConfirm: "Wirklich „{name}“ verlassen? Du siehst die Gruppe danach nicht mehr.",
+          yesLeave: "Ja, Gruppe verlassen", cancel: "Abbrechen", leaving: "Verlasse …",
+          leftGroup: "Du hast „{name}“ verlassen.",
+          leaveFailed: "Verlassen hat nicht geklappt. Versuch es noch einmal.",
+          joining: "Trete bei …", alreadyInGroup: "Du bist schon in dieser Gruppe.",
+          welcomeGroup: "Willkommen bei „{name}“!",
+          joinFailed: "Beitreten hat nicht geklappt. Versuch es noch einmal.",
+          joinFailedConnection: "Beitreten hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
+          groupNameRequired: "Gib deiner Gruppe einen Namen.",
+          creatingGroup: "Gruppe wird gegründet …", groupCreated: "Gruppe „{name}“ gegründet!",
+          groupCreateFailed: "Gruppe konnte nicht gegründet werden. Prüfe deine Verbindung und versuch es noch einmal.",
+          codeSixDigits: "Der Code besteht aus genau 6 Ziffern.", checking: "Prüfe …",
+          codeWrong: "Dieser Code stimmt nicht. Tippfehler? Frag am besten die Person, die dich eingeladen hat.",
+          joinedGroup: "Du bist dabei! Willkommen in der Gruppe",
+          profile: "Profil", profileNote: "So sehen dich<br />deine Freund:innen.",
+          changeProfilePicture: "Profilbild ändern",
+          uploadingProfilePicture: "Profilbild wird hochgeladen …",
+          profilePictureDone: "Profilbild ist drin!",
+          profilePictureFailed: "Profilbild konnte nicht hochgeladen werden. Versuch es noch einmal.",
+          taglineFavorites: "Tagline & Lieblingsgetränke",
+          taglineFavoritesNote: "Deine Tagline und deine drei Favoriten stehen in deinem Profil.",
+          tagline: "Tagline", profileTaglinePlaceholder: "z. B. Immer für ein Helles zu haben",
+          favoriteDrink1: "Lieblingsgetränk 1", favoriteDrink2: "Lieblingsgetränk 2",
+          favoriteDrink3: "Lieblingsgetränk 3", saveProfile: "Profil speichern",
+          profileSaved: "Profil gespeichert", settings: "Einstellungen", language: "Sprache",
+          drinkPaceNote: "Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.",
+          drinkPace: "Trinktempo – Dauer pro Getränk",
+          pace30: "30 Minuten", pace45: "45 Minuten", pace60: "60 Minuten (1 Stunde)",
+          pace90: "90 Minuten (1,5 Stunden)", pace120: "120 Minuten (2 Stunden)",
+          pace180: "180 Minuten (3 Stunden)",
+          paceSaved: "Trinktempo gespeichert: {duration} pro Getränk – gilt für neue Check-ins",
+          paceSavedToast: "Trinktempo gespeichert",
+          durationMinutes: "{n} Minuten", durationHourOne: "1 Stunde",
+          durationHours: "{n} Stunden",
+          navRound: "Runde", navMap: "Karte", navFriends: "Freunde",
+          navGroups: "Gruppen", navProfile: "Profil", mainNav: "Hauptnavigation",
+          dualAria: "Dual-Foto aufnehmen", dualTitle: "Dual-Foto", dualClose: "Kamera schließen",
+          dualDrinkAlt: "Dein Drink-Foto", dualPipAria: "Selfie-Vorschau",
+          dualPreviewAlt: "Vorschau deines Dual-Fotos",
+          dualStep1Hint: "Schritt 1/2 · Drink-Foto", dualStep2Hint: "Schritt 2/2 · Jetzt dein Selfie",
+          dualStep1Title: "1/2 · Drink-Foto", dualStep2Title: "2/2 · Selfie",
+          dualCaptureDrink: "Drink-Foto aufnehmen", dualCaptureSelfie: "Selfie aufnehmen",
+          dualCameraStarting: "Kamera wird gestartet …",
+          dualRearStarting: "Rückkamera wird gestartet …",
+          dualSelfieStarting: "Drink-Foto ist drin! Selfie-Kamera wird gestartet …",
+          dualShowDrink: "Zeig dein Getränk! Auslösen, wenn’s passt.",
+          dualNowYou: "Und jetzt du! Dein Drink ist schon im Hintergrund.",
+          dualSelfieFailed: "Selfie-Kamera ging nicht – wir nehmen nur das Drink-Foto.",
+          dualCameraDenied: "Kamera-Zugriff wurde abgelehnt. Erlaub die Kamera in den Browser-Einstellungen – oder wähl unten ein Foto aus deinen Dateien.",
+          dualCameraFailed: "Kamera konnte nicht gestartet werden. Wähl unten ein Foto aus deinen Dateien.",
+          dualCameraUnavailable: "Kamera nicht verfügbar",
+          dualBrowserNoCamera: "Dein Browser kann hier keine Kamera öffnen. Wähl unten ein Foto aus deinen Dateien – Drink-Foto und Selfie einzeln geht immer.",
+          dualHintUnavailable: "Kamera hier nicht verfügbar",
+          dualPreviewHint: "So sieht dein Dual-Foto aus",
+          dualPreviewMsg: "Drink groß, du klein oben links. Hochladen oder nochmal?",
+          dualPreviewDrinkOnly: "Nur Drink-Foto. Hochladen oder nochmal?",
+          dualUploadingMsg: "Wird hochgeladen …", dualRedo: "Nochmal", dualUpload: "Hochladen",
+          dualFileBtn: "Stattdessen Foto aus Dateien wählen",
+          dualCheckinFirst: "Check erst ein Getränk ein, dann kommt das Dual-Foto.",
+          dualBlack: "Das Bild war noch schwarz. Warte kurz und löse nochmal aus.",
+          dualUploadDone: "Dual-Foto ist drin! Prost!",
+          dualUploadFailed: "Dual-Foto konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+          checkinNoLongerActive: "Dein Check-in ist nicht mehr aktiv.",
+          capturePhoto: "Foto aufnehmen",
+          somethingTasty: "Etwas Leckeres",
+          catBeer: "Bier", catWine: "Wein & Sekt", catCocktail: "Cocktail",
+          catLongdrink: "Longdrink", catNonAlcoholic: "Alkoholfrei",
+          catCoffeeTea: "Kaffee & Tee", catShot: "Shot"
+        },
+        en: {
+          boot: "Opening the tap …",
+          authSub: "Show your friends what you're drinking right now – wherever you are in the world.",
+          login: "Log in", register: "Sign up", email: "Email", password: "Password",
+          emailPlaceholder: "you@example.com", passwordPlaceholder: "At least 6 characters",
+          authHint: "Your username stays anonymous – friends only see the name you choose.",
+          createAccount: "Create account", loggingIn: "Logging in …", creatingAccount: "Creating account …",
+          usernameTitle: "What's your name here?",
+          usernameSub: "Pick an anonymous username (3–30 characters). That's what your friends see in the feed.",
+          username: "Username", usernamePlaceholder: "e.g. FrieDURSTI", letsGo: "Let's go",
+          logOutInstead: "Log out instead", usernameLength: "Your username needs 3 to 30 characters.",
+          saving: "Saving …", usernameTaken: "That username is already taken. Pick another one.",
+          saveFailedRetry: "Saving didn't work. Please try again.",
+          saveFailedConnection: "Saving didn't work. Check your connection and try again.",
+          welcome: "Welcome, {name}!", offline: "No connection to the server. Are you online?",
+          signedOut: "You're logged out. See you next round!",
+          enterValidEmail: "Please enter a valid email address.",
+          passwordMin: "Your password needs at least 6 characters.",
+          authInvalid: "Email or password isn't right. Please try again.",
+          authEmailConfirm: "Please confirm your email first – check your inbox (and spam).",
+          authAlready: "This email is already registered. Just log in.",
+          authEmailInvalid: "That email address doesn't look valid.",
+          authRate: "Too many attempts in a short time. Wait a moment and try again.",
+          authGeneric: "That didn't work. Check your connection and try again.",
+          authConfirmSent: "Almost there! We've sent you a confirmation email. Tap the link in it, then log in here.",
+          authFailedRetry: "Logging in didn't work. Please try again.",
+          somethingWrongLogin: "Something went wrong. Please log in again.",
+          themeToggle: "Toggle theme", logOut: "Log out",
+          statusDrinkingShort: "You're drinking …", statusDrinking: "You're drinking {drink}",
+          checkedInAgo: "Checked in {time}",
+          taglinePlaceholder: "Add a tagline? (optional)", save: "Save",
+          dualPhoto: "Dual photo – drink + selfie", dualUploading: "Uploading dual photo …",
+          orAddIndividually: "Or add them individually", optional: "(optional)",
+          endCheckin: "End check-in", ending: "Ending …",
+          checkinEnded: "Check-in ended. See you next round!",
+          endFailed: "Ending it didn't work. Please try again.",
+          taglineSaved: "Tagline saved", taglineRemoved: "Tagline removed.",
+          taglineSaveFailed: "Your tagline couldn't be saved.",
+          whatDrinking: "What are you drinking?", anotherRoundQ: "Another round?",
+          checkinNoteSwipe: "Swipe the category on top, the drink below.<br />Tap the middle to check in.",
+          validFor: "Lasts {duration}.",
+          modeAlone: "On my own", modeFriends: "With friends", checkinTypeAria: "Check-in type",
+          friendPickerAria: "Choose friends for this check-in", whosWithYou: "Who's with you?",
+          selectedCount: "{count} selected",
+          pickerNote: "Pick your friends, then check in a drink as usual.",
+          pickerLoading: "Loading your friends …",
+          pickerError: "Your friends couldn't be loaded. Check your connection and try again.",
+          reloadFriends: "Reload friends",
+          pickerEmpty: "You don't have any confirmed friends here yet. Add someone under “Friends” first – then you can check in together.",
+          goFriends: "Go to friends",
+          pickerStale: "The friends list couldn't be refreshed just now. You can still use your current selection.",
+          pickerUpdating: "Refreshing your friends …",
+          friendFallback: "Friend", isWithAria: "{name} is joining",
+          category: "Category", drinkType: "Drink", drinkSelectionAria: "Drink selection",
+          chooseCategory: "Choose a category", chooseDrink: "Choose a drink",
+          tapToCheckin: "Tap to check in",
+          checkInDrinkAria: "Check in with {drink}", categoryAria: "Category {category}",
+          checkingIn: "Checking in …", checkedInAs: "✓ {drink} – you're checked in",
+          prostCheckin: "Cheers! Check in with {drink}", checkInNow: "Cheers! Check in",
+          pickerStillLoading: "Your friends are still loading – you'll be able to pick who's joining in a moment.",
+          pickerStillLoadingToast: "One moment: your friends are still loading.",
+          needFriendsToast: "For a group check-in you first need confirmed friends.",
+          pickAtLeastOne: "Pick at least one friend so you're checked in together.",
+          pickWhosWithYou: "Pick who's joining you first.",
+          checkingInToast: "Checking in with {drink} …",
+          participantsFailed: "Your check-in is in, but your friends couldn't be added. Check in again with them for a new round.",
+          checkedInWith: "Cheers! You're checked in with {names}.",
+          locationFallbackSuffix: " Location wasn't available – we used Berlin Kreuzberg.",
+          checkedInFallback: "Checked in! Location wasn't available – we used Berlin Kreuzberg.",
+          checkedInToast: "Cheers! You're checked in with {drink}.",
+          checkinFailed: "Check-in didn't work. Check your connection and try again.",
+          drinkingNow: "Drinking now", refresh: "Refresh",
+          feedLoading: "Loading feed …",
+          feedError: "The feed couldn't be loaded.<br />Check your connection and tap “Refresh”.",
+          feedUpdated: "Last updated at {time} · refreshes automatically",
+          feedRefreshFailed: "Refreshing didn't work – are you online?",
+          feedEmpty: "Nobody's drinking right now.<br />Be the first and check in a drink above!",
+          thatsYou: "that's you", withParticipants: "with {names}",
+          prostOne: "{count} cheers", prostMany: "{count} cheers", prostBtn: "Cheers",
+          isDrinking: "{name} is drinking {drink}",
+          comments: "Comments", commentsEmpty: "No comments yet – say something!",
+          delete: "Delete", deleteOwnComment: "Delete your comment",
+          commentPlaceholder: "Write a comment …", send: "Send", sending: "Sending …",
+          commentSent: "Comment sent",
+          commentFailed: "Your comment couldn't be sent. Check your connection and try again.",
+          commentDeleted: "Comment deleted.",
+          deleteFailed: "Deleting didn't work. Please try again.",
+          prostToast: "Cheers!", prostFailed: "That didn't work. Please try again.",
+          map: "Map", mapNote: "All active check-ins<br />at a glance.",
+          mapAria: "Map with active check-ins",
+          mapEmpty: "Nobody's checked in right now.<br />Check in a drink in the Round tab and you'll show up here on the map.",
+          mapLoadFailed: "The map couldn't be loaded.<br />The list below shows all active check-ins.",
+          osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+          drinkPhoto: "Drink photo", selfie: "Selfie", uploading: "Uploading …",
+          change: "Change", addPhoto: "Add photo",
+          photoDone: "{label} is in!",
+          photoFailed: "{label} couldn't be uploaded. Check your connection and try again.",
+          dualPhotoAlt: "Dual photo by {name}", drinkPhotoOf: "Drink photo by {name}",
+          selfieOf: "Selfie by {name}", profilePicture: "Profile picture",
+          location: "Location", noLocation: "No location",
+          distanceM: "{n} m from you", distanceKm: "{n} km from you",
+          remainingMin: "{n} min left", remainingH: "{h}h left",
+          remainingHM: "{h}h {m}m left", expiring: "expiring now",
+          friends: "Friends", friendsNote: "You'll see your friends' check-ins<br />in Round &amp; Map.",
+          findFriend: "Find a friend",
+          findFriendNote: "Search by anonymous username and send a request.",
+          friendSearchPlaceholder: "Username, e.g. FrieDURSTI", search: "Search",
+          requestsToYou: "Requests for you", yourFriends: "Your friends", loading: "Loading …",
+          friendsLoadFailed: "Friends couldn't be loaded. Check your connection.",
+          noRequests: "No open requests. Search for a username above!",
+          wantsToBeFriend: "wants to be your friend", accept: "Accept", decline: "Decline",
+          requestSentWaiting: "Request sent – waiting for a reply", withdraw: "Withdraw",
+          requestWithdrawn: "Request withdrawn.",
+          noFriendsYet: "No friends here yet. Invite your round and drink together, wherever you are!",
+          mutualCheckins: "You can see each other's check-ins", remove: "Remove",
+          friendRemoved: "Friend removed.",
+          friendshipAccepted: "Friendship accepted!", requestDeclined: "Request declined.",
+          actionFailed: "That didn't work. Please try again.",
+          alreadyConnected: "You're already connected, or the request is already pending.",
+          requestSentTo: "Request sent to {name}!", requestSentCheck: "Request sent ✓",
+          requestFailed: "The request couldn't be sent. Please try again.",
+          requestBtn: "Request", searchMinChars: "Enter at least 2 characters.",
+          searching: "Searching …", searchRunning: "Searching …",
+          nobodyFound: "Nobody found with that username. Checked the spelling?",
+          thatsYouSelf: "That's you", alreadyFriends: "Already friends ✓",
+          requestPending: "Request pending",
+          searchFailed: "Search didn't work. Check your connection and try again.",
+          groups: "Groups", groupsNote: "Drink together,<br />even from afar.",
+          newGroup: "Start a new group", name: "Name",
+          groupNamePlaceholder: "e.g. Kreuzberg regulars", emoji: "Emoji",
+          emojiBeer: "🍺 Beer", emojiCheers: "🍻 Cheers", emojiSparkling: "🥂 Sparkling",
+          emojiWine: "🍷 Wine", emojiCocktails: "🍹 Cocktails", emojiParty: "🎉 Party",
+          emojiVacation: "🏖️ Vacation", emojiSport: "⚽ Sport", emojiMusic: "🎸 Music",
+          emojiCoffee: "☕ Coffee",
+          groupAboutLabel: "What's it about? (optional)",
+          groupAboutPlaceholder: "A short description for your round …",
+          visibility: "Visibility", public: "Public", private: "Private",
+          publicNote: "Anyone can find public groups and join right away.",
+          privateNote: "Private groups are only accessible with a 6-digit invite code. After creating one, you'll always find the code under “Your groups”.",
+          createGroup: "Create group",
+          inviteCodeShare: "Your invite code – share it with your friends:",
+          copyCode: "Copy code",
+          codeFindNote: "You'll always find the code under “Your groups” – you can view and share it there.",
+          joinPrivate: "Join a private group",
+          joinPrivateNote: "Enter the 6-digit code you were given.",
+          join: "Join", yourGroups: "Your groups",
+          yourGroupsNote: "Tap a group for details, members and the invite code.",
+          discoverPublic: "Discover public groups",
+          groupsLoadFailed: "Groups couldn't be loaded. Check your connection.",
+          noGroupsYet: "You're not in any group yet. Start your first round above or join a public one!",
+          inAllPublic: "You're already in all public groups. Cheers!",
+          noPublicYet: "No public groups yet. Start the first one!",
+          memberOne: "1 member", members: "{count} members",
+          youAreAdmin: "you're the admin", groupFallback: "Group",
+          openGroupAria: "Open group {name}",
+          codeCopied: "Code copied: {code}", copied: "Copied ✓",
+          codeSelectedCopy: "Code is selected – please copy it now: {code}",
+          copy: "Copy", codeLabel: "Code:",
+          inviteCodeShareShort: "Invite code – share it with your friends:",
+          codeAnytime: "You can view and share the code here any time.",
+          codeNotSaved: "The code will be saved when you generate one",
+          codeLoadFailed: "The code couldn't be loaded.",
+          generateNewCode: "Generate a new code", generating: "Generating …",
+          newCodeGenerated: "New code generated: {code}",
+          newCodeFailed: "A new code couldn't be generated. Please try again.",
+          oldCodeInvalidConfirm: "The old code will stop working – generate anyway?",
+          oldCodeWarning: "A previously shared code will stop working – the new one will stay here permanently.",
+          codeLoading: "Loading code …", backToGroups: "Back to groups",
+          privateGroupNote: "Private group – new members can only join with the admin's invite code.",
+          membersHeading: "Members", membersLoading: "Loading members …",
+          membersLoadFailed: "Members couldn't be loaded. Check your connection.",
+          noMembersYet: "No members here yet.", youSuffix: " (you)",
+          admin: "Admin", member: "Member",
+          leaveGroup: "Leave group",
+          leaveConfirm: "Really leave “{name}”? You won't see the group afterwards.",
+          yesLeave: "Yes, leave group", cancel: "Cancel", leaving: "Leaving …",
+          leftGroup: "You left “{name}”.",
+          leaveFailed: "Leaving didn't work. Please try again.",
+          joining: "Joining …", alreadyInGroup: "You're already in this group.",
+          welcomeGroup: "Welcome to “{name}”!",
+          joinFailed: "Joining didn't work. Please try again.",
+          joinFailedConnection: "Joining didn't work. Check your connection and try again.",
+          groupNameRequired: "Give your group a name.",
+          creatingGroup: "Creating group …", groupCreated: "Group “{name}” created!",
+          groupCreateFailed: "The group couldn't be created. Check your connection and try again.",
+          codeSixDigits: "The code is exactly 6 digits.", checking: "Checking …",
+          codeWrong: "That code isn't right. Typo? Best ask the person who invited you.",
+          joinedGroup: "You're in! Welcome to the group",
+          profile: "Profile", profileNote: "This is how your<br />friends see you.",
+          changeProfilePicture: "Change profile picture",
+          uploadingProfilePicture: "Uploading profile picture …",
+          profilePictureDone: "Profile picture is in!",
+          profilePictureFailed: "Your profile picture couldn't be uploaded. Please try again.",
+          taglineFavorites: "Tagline & favorite drinks",
+          taglineFavoritesNote: "Your tagline and your three favorites appear on your profile.",
+          tagline: "Tagline", profileTaglinePlaceholder: "e.g. Always up for a Helles",
+          favoriteDrink1: "Favorite drink 1", favoriteDrink2: "Favorite drink 2",
+          favoriteDrink3: "Favorite drink 3", saveProfile: "Save profile",
+          profileSaved: "Profile saved", settings: "Settings", language: "Language",
+          drinkPaceNote: "How fast do you drink? Your check-in stays active that long – this applies to new check-ins; a running one keeps its remaining time.",
+          drinkPace: "Drinking pace – time per drink",
+          pace30: "30 minutes", pace45: "45 minutes", pace60: "60 minutes (1 hour)",
+          pace90: "90 minutes (1.5 hours)", pace120: "120 minutes (2 hours)",
+          pace180: "180 minutes (3 hours)",
+          paceSaved: "Drinking pace saved: {duration} per drink – applies to new check-ins",
+          paceSavedToast: "Drinking pace saved",
+          durationMinutes: "{n} minutes", durationHourOne: "1 hour",
+          durationHours: "{n} hours",
+          navRound: "Round", navMap: "Map", navFriends: "Friends",
+          navGroups: "Groups", navProfile: "Profile", mainNav: "Main navigation",
+          dualAria: "Take a dual photo", dualTitle: "Dual photo", dualClose: "Close camera",
+          dualDrinkAlt: "Your drink photo", dualPipAria: "Selfie preview",
+          dualPreviewAlt: "Preview of your dual photo",
+          dualStep1Hint: "Step 1/2 · Drink photo", dualStep2Hint: "Step 2/2 · Now your selfie",
+          dualStep1Title: "1/2 · Drink photo", dualStep2Title: "2/2 · Selfie",
+          dualCaptureDrink: "Take drink photo", dualCaptureSelfie: "Take selfie",
+          dualCameraStarting: "Starting camera …",
+          dualRearStarting: "Starting rear camera …",
+          dualSelfieStarting: "Drink photo done! Starting selfie camera …",
+          dualShowDrink: "Show your drink! Tap when it looks right.",
+          dualNowYou: "Now you! Your drink is already in the background.",
+          dualSelfieFailed: "The selfie camera didn't work – we'll just use the drink photo.",
+          dualCameraDenied: "Camera access was denied. Allow the camera in your browser settings – or pick a photo from your files below.",
+          dualCameraFailed: "The camera couldn't be started. Pick a photo from your files below.",
+          dualCameraUnavailable: "Camera unavailable",
+          dualBrowserNoCamera: "Your browser can't open a camera here. Pick a photo from your files below – adding drink photo and selfie individually always works.",
+          dualHintUnavailable: "Camera unavailable here",
+          dualPreviewHint: "Here's your dual photo",
+          dualPreviewMsg: "Drink big, you small in the top left. Upload or retake?",
+          dualPreviewDrinkOnly: "Drink photo only. Upload or retake?",
+          dualUploadingMsg: "Uploading …", dualRedo: "Retake", dualUpload: "Upload",
+          dualFileBtn: "Choose a photo from files instead",
+          dualCheckinFirst: "Check in a drink first, then take the dual photo.",
+          dualBlack: "That frame was still black. Wait a moment and tap again.",
+          dualUploadDone: "Dual photo is in! Cheers!",
+          dualUploadFailed: "The dual photo couldn't be uploaded. Check your connection and try again.",
+          checkinNoLongerActive: "Your check-in is no longer active.",
+          capturePhoto: "Take photo",
+          somethingTasty: "Something tasty",
+          catBeer: "Beer", catWine: "Wine & sparkling", catCocktail: "Cocktail",
+          catLongdrink: "Long drink", catNonAlcoholic: "Non-alcoholic",
+          catCoffeeTea: "Coffee & tea", catShot: "Shot"
+        }
+      };
+      var langPref = "system";
+      try {
+        var savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === "de" || savedLang === "en" || savedLang === "system") langPref = savedLang;
+      } catch (e) { /* ignore */ }
+      function effectiveLang() {
+        if (langPref === "de" || langPref === "en") return langPref;
+        return (navigator.language || "").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+      }
+      function locale() { return effectiveLang() === "de" ? "de-DE" : "en-GB"; }
+      function t(key, vars) {
+        var str = (STRINGS[effectiveLang()] && STRINGS[effectiveLang()][key]) || STRINGS.de[key] || key;
+        if (vars) {
+          Object.keys(vars).forEach(function (k) {
+            str = str.split("{" + k + "}").join(String(vars[k]));
+          });
+        }
+        return str;
+      }
+      function icon(name, cls) {
+        return '<svg class="' + (cls || "ico") + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+      }
+      var CATEGORY_KEYS = {
+        "Bier": "catBeer", "Wein & Sekt": "catWine", "Cocktail": "catCocktail",
+        "Longdrink": "catLongdrink", "Alkoholfrei": "catNonAlcoholic",
+        "Kaffee & Tee": "catCoffeeTea", "Shot": "catShot"
+      };
+      function categoryLabel(label) {
+        return CATEGORY_KEYS[label] ? t(CATEGORY_KEYS[label]) : label;
+      }
+      // Drink names themselves stay as they are; only the category part
+      // of a "Category · Drink" label is translated for display.
+      function drinkDisplayLabel(d) {
+        if (!d || !d.label) return t("somethingTasty");
+        if (d.label === "Etwas Leckeres") return t("somethingTasty");
+        var parts = String(d.label).split(" · ");
+        if (parts.length > 1 && CATEGORY_KEYS[parts[0]]) {
+          return categoryLabel(parts[0]) + " · " + parts.slice(1).join(" · ");
+        }
+        if (CATEGORY_KEYS[d.label]) return categoryLabel(d.label);
+        return d.label;
+      }
+      var CATEGORY_ICONS = {
+        "Bier": "beer", "Wein & Sekt": "wine", "Cocktail": "cocktail",
+        "Longdrink": "cocktail", "Alkoholfrei": "cup",
+        "Kaffee & Tee": "coffee", "Shot": "shot"
+      };
+      function drinkIcon(d) {
+        var cat = d && d.category;
+        if (!cat && d && d.label) cat = String(d.label).split(" · ")[0];
+        return icon(CATEGORY_ICONS[cat] || "beer");
+      }
       var FALLBACK_POS = { latitude: 52.4996, longitude: 13.4230 }; // Berlin Kreuzberg
 
       var CATEGORIES = [
@@ -1181,7 +1797,8 @@
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       function paintThemeBtn() {
-        $("themeBtn").textContent = effectiveTheme() === "dark" ? "☀️" : "🌙";
+        $("themeBtn").innerHTML = icon(effectiveTheme() === "dark" ? "sun" : "moon");
+        $("themeBtn").setAttribute("aria-label", t("themeToggle"));
       }
       (function initTheme() {
         try {
@@ -1196,7 +1813,6 @@
         document.documentElement.setAttribute("data-theme", next);
         try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
         paintThemeBtn();
-        if (typeof updateMapTiles === "function") updateMapTiles();
       });
 
       /* ================= Session storage ================= */
@@ -1285,21 +1901,21 @@
         });
       }
 
-      function germanAuthError(err) {
+      function localizedAuthError(err) {
         var m = (err.msg || "").toLowerCase();
         if (m.indexOf("invalid login credentials") !== -1)
-          return "E-Mail oder Passwort stimmt nicht. Versuch’s noch einmal.";
+          return t("authInvalid");
         if (m.indexOf("email not confirmed") !== -1)
-          return "Bitte bestätige zuerst deine E-Mail – schau in dein Postfach (auch im Spam).";
+          return t("authEmailConfirm");
         if (m.indexOf("already registered") !== -1 || m.indexOf("already been registered") !== -1)
-          return "Diese E-Mail ist schon registriert. Meld dich einfach an.";
+          return t("authAlready");
         if (m.indexOf("password should be at least") !== -1)
-          return "Das Passwort braucht mindestens 6 Zeichen.";
+          return t("passwordMin");
         if (m.indexOf("unable to validate email") !== -1 || m.indexOf("invalid email") !== -1)
-          return "Diese E-Mail-Adresse sieht nicht gültig aus.";
+          return t("authEmailInvalid");
         if (m.indexOf("rate limit") !== -1 || err.status === 429)
-          return "Zu viele Versuche in kurzer Zeit. Warte kurz und probier es dann wieder.";
-        return "Das hat leider nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.";
+          return t("authRate");
+        return t("authGeneric");
       }
 
       /* ================= Auth UI ================= */
@@ -1307,7 +1923,7 @@
         authMode = mode;
         $("tabLogin").classList.toggle("active", mode === "login");
         $("tabRegister").classList.toggle("active", mode === "register");
-        $("authSubmit").textContent = mode === "login" ? "Anmelden" : "Konto erstellen";
+        $("authSubmit").textContent = mode === "login" ? t("login") : t("createAccount");
         $("authPassword").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
         setAuthMsg("", "");
       }
@@ -1323,12 +1939,12 @@
         ev.preventDefault();
         var email = $("authEmail").value.trim();
         var password = $("authPassword").value;
-        if (!email || email.indexOf("@") === -1) { setAuthMsg("Bitte gib eine gültige E-Mail ein.", "error"); return; }
-        if (!password || password.length < 6) { setAuthMsg("Das Passwort braucht mindestens 6 Zeichen.", "error"); return; }
+        if (!email || email.indexOf("@") === -1) { setAuthMsg(t("enterValidEmail"), "error"); return; }
+        if (!password || password.length < 6) { setAuthMsg(t("passwordMin"), "error"); return; }
 
         var btn = $("authSubmit");
         btn.disabled = true;
-        btn.textContent = authMode === "login" ? "Anmelden …" : "Konto wird erstellt …";
+        btn.textContent = authMode === "login" ? t("loggingIn") : t("creatingAccount");
         setAuthMsg("", "");
 
         var path = authMode === "login"
@@ -1342,7 +1958,7 @@
         }).then(function (res) {
           if (!res.ok) {
             return readError(res).then(function (err) {
-              setAuthMsg(germanAuthError(err), "error");
+              setAuthMsg(localizedAuthError(err), "error");
             });
           }
           return res.json().then(function (data) {
@@ -1357,20 +1973,20 @@
               var identities = data && data.user && data.user.identities;
               if (identities && identities.length === 0) {
                 setAuthMode("login");
-                setAuthMsg("Diese E-Mail ist schon registriert. Meld dich einfach an.", "error");
+                setAuthMsg(t("authAlready"), "error");
               } else {
                 setAuthMode("login");
-                setAuthMsg("Fast geschafft! 📬 Wir haben dir eine Bestätigungs-Mail geschickt. Klick auf den Link darin und meld dich dann hier an.", "ok");
+                setAuthMsg(t("authConfirmSent"), "ok");
               }
             } else {
-              setAuthMsg("Anmeldung hat nicht geklappt. Versuch es noch einmal.", "error");
+              setAuthMsg(t("authFailedRetry"), "error");
             }
           });
         }).catch(function () {
-          setAuthMsg("Keine Verbindung zum Server. Bist du online?", "error");
+          setAuthMsg(t("offline"), "error");
         }).then(function () {
           btn.disabled = false;
-          btn.textContent = authMode === "login" ? "Anmelden" : "Konto erstellen";
+          btn.textContent = authMode === "login" ? t("login") : t("createAccount");
         });
       });
 
@@ -1393,7 +2009,7 @@
           stopAutoRefresh();
           show("authView");
           setAuthMode("login");
-          setAuthMsg("Du bist abgemeldet. Bis zur nächsten Runde! 👋", "ok");
+          setAuthMsg(t("signedOut"), "ok");
         };
         if (session && session.access_token) {
           fetch(SUPABASE_URL + "/auth/v1/logout", {
@@ -1426,13 +2042,13 @@
         var msg = $("usernameMsg");
         msg.className = "form-msg";
         if (name.length < 3 || name.length > 30) {
-          msg.textContent = "Der Username braucht 3 bis 30 Zeichen.";
+          msg.textContent = t("usernameLength");
           msg.classList.add("error");
           return;
         }
         var btn = $("usernameSubmit");
         btn.disabled = true;
-        btn.textContent = "Wird gespeichert …";
+        btn.textContent = t("saving");
         msg.textContent = "";
 
         api("/rest/v1/profiles", {
@@ -1445,7 +2061,7 @@
           }
         }).then(function (res) {
           if (res.status === 409) {
-            msg.textContent = "Dieser Username ist schon vergeben. Such dir einen anderen aus.";
+            msg.textContent = t("usernameTaken");
             msg.classList.add("error");
             return null;
           }
@@ -1453,9 +2069,9 @@
             return readError(res).then(function (err) {
               var m = (err.msg || "").toLowerCase();
               if (err.status === 409 || m.indexOf("duplicate") !== -1 || m.indexOf("unique") !== -1) {
-                msg.textContent = "Dieser Username ist schon vergeben. Such dir einen anderen aus.";
+                msg.textContent = t("usernameTaken");
               } else {
-                msg.textContent = "Speichern hat nicht geklappt. Versuch es noch einmal.";
+                msg.textContent = t("saveFailedRetry");
               }
               msg.classList.add("error");
               return null;
@@ -1465,20 +2081,20 @@
         }).then(function (rows) {
           if (rows && rows.length) {
             profile = rows[0];
-            toast("Willkommen, " + profile.username + "! 🍻");
+            toast(t("welcome", { name: profile.username }));
             startApp();
           } else if (rows) {
             // Created but no representation returned: fetch it.
             return fetchProfile().then(function (p) {
-              if (p) { toast("Willkommen, " + p.username + "! 🍻"); startApp(); }
+              if (p) { toast(t("welcome", { name: p.username })); startApp(); }
             });
           }
         }).catch(function () {
-          msg.textContent = "Keine Verbindung zum Server. Bist du online?";
+          msg.textContent = t("offline");
           msg.classList.add("error");
         }).then(function () {
           btn.disabled = false;
-          btn.textContent = "Los geht’s 🍺";
+          btn.textContent = t("letsGo");
         });
       });
 
@@ -1488,15 +2104,17 @@
         return DRINK_MINUTE_OPTIONS.indexOf(value) !== -1 ? value : 180;
       }
       function drinkDurationLabel(mins) {
-        if (mins === 60) return "1 Stunde";
-        if (mins === 90) return "1,5 Stunden";
-        if (mins === 120) return "2 Stunden";
-        if (mins === 180) return "3 Stunden";
-        return mins + " Minuten";
+        if (mins === 60) return t("durationHourOne");
+        if (mins >= 90) {
+          var hours = new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 })
+            .format(mins / 60);
+          return t("durationHours", { n: hours });
+        }
+        return t("durationMinutes", { n: mins });
       }
       function updateCheckinNote() {
         var el = $("checkinNote");
-        if (el) el.textContent = "Gilt " + drinkDurationLabel(drinkMinutes()) + ".";
+        if (el) el.textContent = t("validFor", { duration: drinkDurationLabel(drinkMinutes()) });
       }
 
       /* ================= App entry ================= */
@@ -1517,7 +2135,7 @@
               if (!p) show("usernameView"); else startApp();
             }).catch(function () {
               show("authView");
-              setAuthMsg("Etwas ist schiefgelaufen. Meld dich bitte noch einmal an.", "error");
+              setAuthMsg(t("somethingWrongLogin"), "error");
             });
           });
         });
@@ -1574,11 +2192,11 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "slot-tile";
-          btn.setAttribute("aria-label", isVariant ? item.label + " einchecken" : "Kategorie " + item.label);
+          btn.setAttribute("aria-label", isVariant ? t("checkInDrinkAria", { drink: item.label }) : t("categoryAria", { category: categoryLabel(item.label) }));
           btn.innerHTML =
             '<span class="emoji">' + item.emoji + "</span>" +
-            '<span class="slot-name">' + esc(item.label) + "</span>" +
-            (isVariant ? '<span class="tap-hint">Antippen = einchecken</span>' : "");
+            '<span class="slot-name">' + esc(isVariant ? item.label : categoryLabel(item.label)) + "</span>" +
+            (isVariant ? '<span class="tap-hint">' + esc(t("tapToCheckin")) + "</span>" : "");
           btn.addEventListener("click", function () {
             if (isVariant) {
               if (i === varIndex) checkIn(currentDrink(), btn);
@@ -1634,17 +2252,17 @@
         }
         var drink = currentDrink();
         $("slotSelection").innerHTML =
-          '<span class="sel-cat">' + esc(drink.category) + " ·</span> " + drink.emoji + " " + esc(drink.variantLabel);
+          '<span class="sel-cat">' + esc(categoryLabel(drink.category)) + " ·</span> " + esc(drink.variantLabel);
         var btn = $("slotCheckinBtn");
         if (checkingIn) {
           btn.disabled = true;
-          btn.textContent = drink.emoji + " Wird eingecheckt …";
+          btn.textContent = t("checkingIn");
         } else if (mine && mine.drink === drink.key) {
           btn.disabled = false;
-          btn.textContent = "✓ " + drink.variantLabel + " – du bist eingecheckt";
+          btn.textContent = t("checkedInAs", { drink: drink.variantLabel });
         } else {
           btn.disabled = false;
-          btn.textContent = drink.emoji + " Prost! " + drink.variantLabel + " einchecken";
+          btn.textContent = t("prostCheckin", { drink: drink.variantLabel });
         }
       }
 
@@ -1688,7 +2306,7 @@
       function renderDrinkGrid() {
         if (!slotBuilt) buildSlotMachine();
         updateSlotClasses();
-        $("checkinTitle").textContent = myCheckin() ? "Noch eine Runde?" : "Was trinkst du?";
+        $("checkinTitle").textContent = myCheckin() ? t("anotherRoundQ") : t("whatDrinking");
       }
 
       /* Alleine / Mit Freunden: Auswahl bestätigter Freunde für den Check-in */
@@ -1705,10 +2323,10 @@
           })
           .map(function (row) {
             var id = otherId(row);
-            return friendProfiles[id] || { id: id, username: usernames[id] || "Freund:in" };
+            return friendProfiles[id] || { id: id, username: usernames[id] || t("friendFallback") };
           })
           .sort(function (a, b) {
-            return String(a.username || "").localeCompare(String(b.username || ""), "de");
+            return String(a.username || "").localeCompare(String(b.username || ""), locale());
           });
       }
 
@@ -1733,7 +2351,7 @@
           });
         }
         var selectedCount = selectedAcceptedFriendIds().length;
-        $("friendPickerCount").textContent = selectedCount + " ausgewählt";
+        $("friendPickerCount").textContent = t("selectedCount", { count: selectedCount });
 
         var note = $("friendPickerNote");
         var list = $("friendPickerList");
@@ -1741,49 +2359,49 @@
         note.classList.remove("error");
 
         if (friendPickerLoading && !friends.length) {
-          note.textContent = "Deine Freunde werden geladen …";
+          note.textContent = t("pickerLoading");
           return;
         }
         if (friendPickerError && !friends.length) {
-          note.textContent = "Deine Freunde konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.";
+          note.textContent = t("pickerError");
           note.classList.add("error");
           var retry = document.createElement("button");
           retry.type = "button";
           retry.className = "btn-ghost friend-picker-empty-action";
-          retry.textContent = "Freunde erneut laden";
+          retry.textContent = t("reloadFriends");
           retry.addEventListener("click", function () { loadFriends(); });
           list.appendChild(retry);
           return;
         }
         if (!friends.length) {
-          note.textContent = "Du hast noch keine bestätigten Freunde hier. Füg zuerst jemanden unter „Freunde“ hinzu – danach kannst du gemeinsam einchecken.";
+          note.textContent = t("pickerEmpty");
           var openFriends = document.createElement("button");
           openFriends.type = "button";
           openFriends.className = "btn-gold friend-picker-empty-action";
-          openFriends.textContent = "Zu den Freunden";
+          openFriends.textContent = t("goFriends");
           openFriends.addEventListener("click", function () { setView("freunde"); });
           list.appendChild(openFriends);
           return;
         }
 
         if (friendPickerError) {
-          note.textContent = "Die Freundesliste konnte gerade nicht aktualisiert werden. Deine bisherige Auswahl kannst du trotzdem verwenden.";
+          note.textContent = t("pickerStale");
           note.classList.add("error");
         } else if (friendPickerLoading) {
-          note.textContent = "Deine Freunde werden aktualisiert …";
+          note.textContent = t("pickerUpdating");
         } else {
-          note.textContent = "Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.";
+          note.textContent = t("pickerNote");
         }
 
         friends.forEach(function (person) {
-          var name = person.username || "Freund:in";
+          var name = person.username || t("friendFallback");
           var label = document.createElement("label");
           label.className = "friend-picker-option" + (selectedFriendIds[person.id] ? " selected" : "");
 
           var checkbox = document.createElement("input");
           checkbox.type = "checkbox";
           checkbox.checked = !!selectedFriendIds[person.id];
-          checkbox.setAttribute("aria-label", name + " ist dabei");
+          checkbox.setAttribute("aria-label", t("isWithAria", { name: name }));
           checkbox.addEventListener("change", function () {
             if (checkbox.checked) selectedFriendIds[person.id] = true;
             else delete selectedFriendIds[person.id];
@@ -1835,6 +2453,13 @@
           $(views[key]).classList.toggle("hidden", key !== view);
         });
         window.scrollTo({ top: 0 });
+        if (view === "runde" && slotBuilt) {
+          requestAnimationFrame(function () {
+            scrollWheelTo($("catWheel"), catIndex, false);
+            scrollWheelTo($("varWheel"), varIndex, false);
+            updateSlotClasses();
+          });
+        }
         if (view === "karte") {
           initMap();
           renderMap();
@@ -1884,7 +2509,7 @@
       function participantDisplayNames(ids) {
         return ids.map(function (id) {
           var person = friendProfiles[id];
-          return "@" + ((person && person.username) || usernames[id] || "Freund:in");
+          return "@" + ((person && person.username) || usernames[id] || t("friendFallback"));
         });
       }
 
@@ -1920,14 +2545,14 @@
           renderFriendPicker();
           var note = $("friendPickerNote");
           if (friendPickerLoading && !acceptedFriends().length) {
-            note.textContent = "Deine Freunde werden noch geladen – gleich kannst du auswählen, wer dabei ist.";
-            toast("Einen Moment: Deine Freunde werden noch geladen.");
+            note.textContent = t("pickerStillLoading");
+            toast(t("pickerStillLoadingToast"));
           } else if (!acceptedFriends().length) {
-            toast("Für einen Gruppen-Check-in brauchst du zuerst bestätigte Freunde.");
+            toast(t("needFriendsToast"));
           } else {
-            note.textContent = "Wähl mindestens eine:n Freund:in aus, damit ihr gemeinsam eingecheckt seid.";
+            note.textContent = t("pickAtLeastOne");
             note.classList.add("error");
-            toast("Wähl noch aus, wer mit dir dabei ist. 👥");
+            toast(t("pickWhosWithYou"));
           }
           $("friendPicker").scrollIntoView({ behavior: "smooth", block: "center" });
           return;
@@ -1935,7 +2560,7 @@
         checkingIn = true;
         if (tile) tile.classList.add("busy");
         updateSlotClasses();
-        toast(drink.emoji + " " + (drink.variantLabel || drink.label) + " wird eingecheckt …");
+        toast(t("checkingInToast", { drink: drink.variantLabel || drink.label }));
 
         getPosition().then(function (result) {
           // Replace any previous check-in of mine first.
@@ -1975,26 +2600,25 @@
                   }
 
                   if (participantIds.length && !participantsOk) {
-                    var msg = "Dein Check-in ist drin, aber deine Freunde konnten nicht hinzugefügt werden. Check für eine neue Runde noch einmal mit ihnen ein.";
+                    var msg = t("participantsFailed");
                     var note = $("friendPickerNote");
                     note.textContent = msg;
                     note.classList.add("error");
                     toast(msg);
                   } else if (participantIds.length) {
-                    toast("Prost! " + drink.emoji + " Du bist mit " +
-                      participantDisplayNames(participantIds).join(", ") + " eingecheckt." +
-                      (result.fallback ? " 📍 Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen." : ""));
+                    toast(t("checkedInWith", { names: participantDisplayNames(participantIds).join(", ") }) +
+                      (result.fallback ? t("locationFallbackSuffix") : ""));
                   } else if (result.fallback) {
-                    toast("Eingecheckt! 📍 Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.");
+                    toast(t("checkedInFallback"));
                   } else {
-                    toast("Prost! " + drink.emoji + " Du bist mit " + (drink.variantLabel || drink.label) + " eingecheckt.");
+                    toast(t("checkedInToast", { drink: drink.variantLabel || drink.label }));
                   }
                   return refreshFeed(false);
                 });
             });
           });
         }).catch(function () {
-          toast("Check-in hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.");
+          toast(t("checkinFailed"));
         }).then(function () {
           checkingIn = false;
           if (tile) tile.classList.remove("busy");
@@ -2007,19 +2631,19 @@
         if (!mine) return;
         var btn = $("endCheckin");
         btn.disabled = true;
-        btn.textContent = "Wird beendet …";
+        btn.textContent = t("ending");
         api("/rest/v1/check_ins?id=eq." + encodeURIComponent(mine.id), { method: "DELETE" })
           .then(function (res) {
             if (!res.ok) throw new Error("end");
             feedItems = feedItems.filter(function (c) { return c.id !== mine.id; });
             renderAll();
-            toast("Check-in beendet. Bis zur nächsten Runde! 👋");
+            toast(t("checkinEnded"));
             return refreshFeed(false);
           })
-          .catch(function () { toast("Beenden hat nicht geklappt. Versuch es noch einmal."); })
+          .catch(function () { toast(t("endFailed")); })
           .then(function () {
             btn.disabled = false;
-            btn.textContent = "Check-in beenden";
+            btn.textContent = t("endCheckin");
           });
       });
 
@@ -2044,12 +2668,12 @@
             mine.tagline = value || null;
           }
           renderAll();
-          toast(value ? "Tagline gespeichert ✍️" : "Tagline entfernt.");
+          toast(value ? t("taglineSaved") : t("taglineRemoved"));
         }).catch(function () {
-          toast("Tagline konnte nicht gespeichert werden.");
+          toast(t("taglineSaveFailed"));
         }).then(function () {
           btn.disabled = false;
-          btn.textContent = "Speichern";
+          btn.textContent = t("save");
         });
       });
 
@@ -2125,7 +2749,7 @@
         if (!mine || uploadingPhoto) return;
         uploadingPhoto = kind;
         renderStatus();
-        var label = kind === "drink" ? "Drink-Foto" : "Selfie";
+        var label = kind === "drink" ? t("drinkPhoto") : t("selfie");
         // "-only" marks a separately uploaded photo. A dual composite
         // ("-dual", selfie already inset) and legacy "-drink"/"-selfie"
         // pairs must not get an extra selfie overlay in the feed.
@@ -2153,10 +2777,10 @@
             }
           });
         }).then(function () {
-          toast(label + " ist drin! 📸");
+          toast(t("photoDone", { label: label }));
           return refreshFeed(false);
         }).catch(function () {
-          toast(label + " konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuch es noch einmal.");
+          toast(t("photoFailed", { label: label }));
         }).then(function () {
           uploadingPhoto = null;
           renderAll();
@@ -2169,23 +2793,26 @@
         if (isNaN(then)) return "";
         var diff = Math.max(0, Date.now() - then);
         var mins = Math.floor(diff / 60000);
-        if (mins < 1) return "gerade eben";
-        if (mins < 60) return "vor " + mins + " Min.";
+        var rtf = new Intl.RelativeTimeFormat(locale(), { numeric: "auto" });
+        if (mins < 1) return rtf.format(0, "second");
+        if (mins < 60) return rtf.format(-mins, "minute");
         var hours = Math.floor(mins / 60);
         var rest = mins % 60;
-        if (rest === 0) return "vor " + hours + " Std.";
-        return "vor " + hours + " Std. " + rest + " Min.";
+        if (rest === 0) return rtf.format(-hours, "hour");
+        return rtf.format(-hours, "hour") + " " + rtf.format(-rest, "minute")
+          .replace(/^vor /, "").replace(/ ago$/, "");
       }
       function remaining(iso) {
         var until = new Date(iso).getTime();
         if (isNaN(until)) return "";
         var diff = until - Date.now();
-        if (diff <= 0) return "läuft gerade aus";
+        if (diff <= 0) return t("expiring");
         var mins = Math.round(diff / 60000);
-        if (mins < 60) return "noch " + mins + " Min. aktiv";
+        if (mins < 60) return t("remainingMin", { n: mins });
         var hours = Math.floor(mins / 60);
         var rest = mins % 60;
-        return "noch " + hours + " Std." + (rest ? " " + rest + " Min." : "") + " aktiv";
+        if (!rest) return t("remainingH", { h: hours });
+        return t("remainingHM", { h: hours, m: rest });
       }
 
       /* ================= Ort (Reverse-Geocoding) ================= */
@@ -2203,22 +2830,27 @@
           Math.cos(ownPos.latitude * Math.PI / 180) * Math.cos(c.latitude * Math.PI / 180) *
           Math.sin(dLon / 2) * Math.sin(dLon / 2);
         var meters = 2 * R * Math.asin(Math.sqrt(a));
-        if (meters < 950) return Math.round(meters / 10) * 10 + " m von dir";
-        return (meters / 1000).toFixed(1).replace(".", ",") + " km von dir";
+        if (meters < 950) return t("distanceM", { n: Math.round(meters / 10) * 10 });
+        return t("distanceKm", { n: new Intl.NumberFormat(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(meters / 1000) });
       }
       function placeLabel(c) {
         var venue = c.venue_name || c.venue;
         var dist = distanceLabel(c);
-        if (venue) return "📍 " + venue + (dist ? " · " + dist : "");
-        if (!validCoords(c)) return "📍 Ohne Standort";
-        var cached = placeCache[placeKey(c)];
-        if (cached) return "📍 " + cached + (dist ? " · " + dist : "");
-        return "📍 Standort" + (dist ? " · " + dist : "") + " …";
+        if (venue) return venue + (dist ? " · " + dist : "");
+        if (!validCoords(c)) return t("noLocation");
+        var key = placeKey(c);
+        if (Object.prototype.hasOwnProperty.call(placeCache, key)) {
+          return (placeCache[key] || t("location")) + (dist ? " · " + dist : "");
+        }
+        return t("location") + (dist ? " · " + dist : "") + " …";
+      }
+      function placeHtml(c) {
+        return icon("pin") + " " + esc(placeLabel(c));
       }
       function ensurePlace(c) {
         if (!c || c.venue_name || c.venue || !validCoords(c)) return;
         var key = placeKey(c);
-        if (placeCache[key] || placePending[key]) return;
+        if (Object.prototype.hasOwnProperty.call(placeCache, key) || placePending[key]) return;
         placePending[key] = true;
         placeQueue.push({ key: key, lat: c.latitude, lon: c.longitude });
         pumpPlaceQueue();
@@ -2229,11 +2861,11 @@
         var job = placeQueue.shift();
         var url = "https://nominatim.openstreetmap.org/reverse?format=json&lat=" +
           encodeURIComponent(job.lat) + "&lon=" + encodeURIComponent(job.lon) +
-          "&zoom=14&addressdetails=1&accept-language=de";
-        fetch(url, { headers: { "Accept-Language": "de" } })
+          "&zoom=14&addressdetails=1&accept-language=" + effectiveLang();
+        fetch(url, { headers: { "Accept-Language": effectiveLang() } })
           .then(function (res) { return res.ok ? res.json() : null; })
           .then(function (data) {
-            var label = "Standort";
+            var label = "";
             if (data && data.address) {
               var a = data.address;
               var local = a.neighbourhood || a.suburb || a.quarter || a.city_district ||
@@ -2246,7 +2878,7 @@
             }
             placeCache[job.key] = label;
           })
-          .catch(function () { placeCache[job.key] = "Standort"; })
+          .catch(function () { placeCache[job.key] = ""; })
           .then(function () {
             delete placePending[job.key];
             renderAll();
@@ -2257,7 +2889,7 @@
       function timeMeta(c, isMine) {
         var parts = [timeAgo(c.created_at)];
         if (c.expires_at) parts.push(remaining(c.expires_at));
-        if (isMine) parts.push("das bist du");
+        if (isMine) parts.push(t("thatsYou"));
         return parts.filter(Boolean).join(" · ");
       }
 
@@ -2265,7 +2897,7 @@
         if (!session || !profile) return Promise.resolve();
         var btn = $("refreshBtn");
         if (showLoading) {
-          $("feed").innerHTML = '<div class="empty"><span class="big">🍺</span>Feed wird geladen …</div>';
+          $("feed").innerHTML = '<div class="empty"><span class="big">' + icon("beer") + "</span>" + esc(t("feedLoading")) + "</div>";
         }
         btn.disabled = true;
         var nowIso = encodeURIComponent(new Date().toISOString());
@@ -2371,17 +3003,15 @@
           })
           .then(function () {
             renderAll();
-            var t = new Date();
-            var hh = String(t.getHours()).padStart(2, "0");
-            var mm = String(t.getMinutes()).padStart(2, "0");
-            $("feedStatus").textContent = "Zuletzt aktualisiert um " + hh + ":" + mm + " Uhr · aktualisiert sich automatisch";
+            lastFeedUpdate = new Date();
+            paintFeedStatus();
           })
           .catch(function () {
             if (showLoading) {
               $("feed").innerHTML =
-                '<div class="empty"><span class="big">😕</span>Der Feed konnte nicht geladen werden.<br />Prüfe deine Verbindung und tippe auf „Aktualisieren“.</div>';
+                '<div class="empty"><span class="big">' + icon("refresh") + '</span>' + t("feedError") + "</div>";
             }
-            $("feedStatus").textContent = "Aktualisieren hat nicht geklappt – bist du online?";
+            $("feedStatus").textContent = t("feedRefreshFailed");
           })
           .then(function () { btn.disabled = false; });
       }
@@ -2403,38 +3033,37 @@
         var card = $("statusCard");
         if (!mine) { card.classList.add("hidden"); return; }
         var d = drinkInfo(mine.drink);
-        $("statusEmoji").textContent = d.emoji;
-        $("statusTitle").textContent = "Du trinkst gerade " + d.label;
+        $("statusEmoji").innerHTML = drinkIcon(d);
+        $("statusTitle").textContent = t("statusDrinking", { drink: drinkDisplayLabel(d) });
         ensurePlace(mine);
-        $("statusPlace").textContent = placeLabel(mine);
-        var meta = "Eingecheckt " + timeAgo(mine.created_at);
+        $("statusPlace").innerHTML = placeHtml(mine);
+        var meta = t("checkedInAgo", { time: timeAgo(mine.created_at) });
         if (mine.expires_at) meta += " · " + remaining(mine.expires_at);
         $("statusMeta").textContent = meta;
         var input = $("taglineInput");
         if (document.activeElement !== input) input.value = mine.tagline || "";
-        renderPhotoSlot($("drinkPhotoSlot"), mine.drink_photo_url, "Drink-Foto", "drink");
-        renderPhotoSlot($("selfieSlot"), mine.selfie_url, "Selfie", "selfie");
+        renderPhotoSlot($("drinkPhotoSlot"), mine.drink_photo_url, t("drinkPhoto"), "drink");
+        renderPhotoSlot($("selfieSlot"), mine.selfie_url, t("selfie"), "selfie");
         var dualBtn = $("dualPhotoBtn");
         dualBtn.disabled = uploadingPhoto === "dual";
-        dualBtn.textContent = uploadingPhoto === "dual"
-          ? "⏳ Dual-Foto wird hochgeladen …"
-          : "📸 Dual-Foto – Drink + Selfie";
+        dualBtn.innerHTML = icon(uploadingPhoto === "dual" ? "refresh" : "camera") +
+          "<span>" + esc(t(uploadingPhoto === "dual" ? "dualUploading" : "dualPhoto")) + "</span>";
         card.classList.remove("hidden");
       }
 
       function renderPhotoSlot(slot, url, label, kind) {
         slot.disabled = uploadingPhoto === kind;
         if (uploadingPhoto === kind) {
-          slot.innerHTML = '<span class="cam">⏳</span><span>' + esc(label) + '</span><span class="sub">Wird hochgeladen …</span>';
+          slot.innerHTML = '<span class="cam spin">' + icon("refresh") + '</span><span>' + esc(label) + '</span><span class="sub">' + esc(t("uploading")) + "</span>";
         } else if (url) {
           slot.innerHTML =
             '<img src="' + esc(url) + '" alt="' + esc(label) + '" />' +
             '<span class="slot-label-on-photo">' + esc(label) + "</span>" +
-            '<span class="change">Ändern</span>';
+            '<span class="change">' + esc(t("change")) + "</span>";
         } else {
           slot.innerHTML =
-            '<span class="cam">📷</span><span>' + esc(label) + '</span>' +
-            '<span class="sub">Foto hinzufügen</span>';
+            '<span class="cam">' + icon("camera") + '</span><span>' + esc(label) + '</span>' +
+            '<span class="sub">' + esc(t("addPhoto")) + "</span>";
         }
       }
 
@@ -2442,7 +3071,7 @@
         var feed = $("feed");
         if (!feedItems.length) {
           feed.innerHTML =
-            '<div class="empty"><span class="big">🌵</span>Gerade trinkt niemand.<br />Sei die erste Person und check oben ein Getränk ein!</div>';
+            '<div class="empty"><span class="big">' + icon("beer") + '</span>' + t("feedEmpty") + "</div>";
           return;
         }
         // Keep focus + cursor in a comment field across re-renders
@@ -2455,7 +3084,7 @@
         feedItems.forEach(function (c) {
           var d = drinkInfo(c.drink);
           var isMine = c.user_id === session.user.id;
-          var name = isMine ? profile.username : (usernames[c.user_id] || "Freund:in");
+          var name = isMine ? profile.username : (usernames[c.user_id] || t("friendFallback"));
           ensurePlace(c);
           var count = prostCounts[c.id] || 0;
 
@@ -2469,8 +3098,8 @@
             var mainUrl = c.drink_photo_url || c.selfie_url;
             var isDual = !!(c.drink_photo_url && c.drink_photo_url.indexOf("-dual") !== -1);
             var mainAlt = isDual
-              ? "Dual-Foto von " + name
-              : (c.drink_photo_url ? "Drink-Foto von " + name : "Selfie von " + name);
+              ? t("dualPhotoAlt", { name: name })
+              : (c.drink_photo_url ? t("drinkPhotoOf", { name: name }) : t("selfieOf", { name: name }));
             // Selfie overlay only for separately uploaded photos
             // ("-drink-only" is definitely not a composite). A dual
             // composite already contains the selfie inset, and legacy
@@ -2481,7 +3110,7 @@
             photosHtml = '<div class="feed-photos">' +
               '<img class="main-photo" loading="lazy" src="' + esc(mainUrl) + '" alt="' + esc(mainAlt) + '" />' +
               (showSelfieOverlay
-                ? '<img class="selfie-overlay" loading="lazy" src="' + esc(c.selfie_url) + '" alt="Selfie von ' + esc(name) + '" />'
+                ? '<img class="selfie-overlay" loading="lazy" src="' + esc(c.selfie_url) + '" alt="' + esc(t("selfieOf", { name: name })) + '" />'
                 : "") +
               "</div>";
           }
@@ -2490,23 +3119,23 @@
             .filter(function (id, index, ids) {
               return id !== c.user_id && ids.indexOf(id) === index;
             })
-            .map(function (id) { return usernames[id] || "Freund:in"; })
-            .sort(function (a, b) { return a.localeCompare(b, "de"); });
+            .map(function (id) { return usernames[id] || t("friendFallback"); })
+            .sort(function (a, b) { return a.localeCompare(b, locale()); });
           var participantsHtml = participantNames.length
-            ? '<div class="participants-line">👥 mit ' +
-              participantNames.map(function (participantName) {
-                return "@" + esc(participantName);
-              }).join(", ") + "</div>"
+            ? '<div class="participants-line">' + icon("users") + " " +
+              esc(t("withParticipants", { names: participantNames.map(function (participantName) {
+                return "@" + participantName;
+              }).join(", ") })) + "</div>"
             : "";
 
           var main = document.createElement("div");
           main.className = "feed-main";
           main.innerHTML =
-            '<div class="drink-emoji">' + d.emoji + "</div>" +
+            '<div class="drink-emoji">' + drinkIcon(d) + "</div>" +
             '<div class="body">' +
-              '<div class="line1"><b>' + esc(name) + "</b> trinkt " + esc(d.label) + "</div>" +
+              '<div class="line1">' + t("isDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) + "</div>" +
               participantsHtml +
-              '<div class="place-line">' + esc(placeLabel(c)) + "</div>" +
+              '<div class="place-line">' + placeHtml(c) + "</div>" +
               '<div class="meta">' + esc(metaParts.join(" · ")) + "</div>" +
               (c.tagline ? '<div class="tagline">„' + esc(c.tagline) + '“</div>' : "") +
               photosHtml +
@@ -2525,14 +3154,14 @@
           if (isMine) {
             var stat = document.createElement("div");
             stat.className = "prost-static";
-            stat.innerHTML = "🍻<span class=\"count\">" + count + (count === 1 ? " Prost" : " Prosts") + "</span>";
+            stat.innerHTML = icon("cheers") + '<span class="count">' + esc(t(count === 1 ? "prostOne" : "prostMany", { count: count })) + "</span>";
             main.appendChild(stat);
           } else {
             var btn = document.createElement("button");
             btn.type = "button";
             var done = !!myProsts[c.id];
             btn.className = "prost-btn" + (done ? " done" : "");
-            btn.innerHTML = "🍻 Prost<span class=\"count\">" + count + (count === 1 ? " Prost" : " Prosts") + "</span>";
+            btn.innerHTML = icon("cheers") + "<span>" + esc(t("prostBtn")) + '</span><span class="count">' + esc(t(count === 1 ? "prostOne" : "prostMany", { count: count })) + "</span>";
             btn.setAttribute("aria-pressed", done ? "true" : "false");
             btn.addEventListener("click", function () { toggleProst(c, btn); });
             main.appendChild(btn);
@@ -2562,18 +3191,18 @@
 
         var head = document.createElement("div");
         head.className = "comments-head";
-        head.textContent = "💬 Kommentare" + (comments.length ? " (" + comments.length + ")" : "");
+        head.innerHTML = icon("comment") + " " + esc(t("comments")) + (comments.length ? " (" + comments.length + ")" : "");
         wrap.appendChild(head);
 
         if (!comments.length) {
           var empty = document.createElement("p");
           empty.className = "comments-empty";
-          empty.textContent = "Noch keine Kommentare – sag was dazu!";
+          empty.textContent = t("commentsEmpty");
           wrap.appendChild(empty);
         }
         comments.forEach(function (comment) {
           var isOwn = comment.user_id === session.user.id;
-          var author = isOwn ? profile.username : (usernames[comment.user_id] || "Freund:in");
+          var author = isOwn ? profile.username : (usernames[comment.user_id] || t("friendFallback"));
           var row = document.createElement("div");
           row.className = "comment";
           var body = document.createElement("div");
@@ -2587,8 +3216,8 @@
             var del = document.createElement("button");
             del.type = "button";
             del.className = "comment-delete";
-            del.textContent = "Löschen";
-            del.setAttribute("aria-label", "Eigenen Kommentar löschen");
+            del.textContent = t("delete");
+            del.setAttribute("aria-label", t("deleteOwnComment"));
             del.addEventListener("click", function () { deleteComment(c, comment); });
             row.appendChild(del);
           }
@@ -2601,8 +3230,8 @@
         input.type = "text";
         input.maxLength = 500;
         input.autocomplete = "off";
-        input.placeholder = "Kommentar schreiben …";
-        input.setAttribute("aria-label", "Kommentar schreiben");
+        input.placeholder = t("commentPlaceholder");
+        input.setAttribute("aria-label", t("commentPlaceholder"));
         input.dataset.commentFor = c.id;
         input.value = commentDrafts[c.id] || "";
         input.disabled = !!sendingComments[c.id];
@@ -2612,7 +3241,7 @@
         var send = document.createElement("button");
         send.type = "submit";
         send.className = "btn-gold";
-        send.textContent = sendingComments[c.id] ? "Senden …" : "Senden";
+        send.textContent = sendingComments[c.id] ? t("sending") : t("send");
         send.disabled = !!sendingComments[c.id];
         form.appendChild(input);
         form.appendChild(send);
@@ -2652,9 +3281,9 @@
           }
           usernames[session.user.id] = profile.username;
           delete commentDrafts[c.id];
-          toast("Kommentar gesendet 💬");
+          toast(t("commentSent"));
         }).catch(function () {
-          toast("Kommentar konnte nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal.");
+          toast(t("commentFailed"));
         }).then(function () {
           delete sendingComments[c.id];
           renderFeed();
@@ -2670,7 +3299,7 @@
           method: "DELETE"
         }).then(function (res) {
           if (!res.ok) throw new Error("comment-delete");
-          toast("Kommentar gelöscht.");
+          toast(t("commentDeleted"));
         }).catch(function () {
           if (!commentsByCheckin[c.id]) commentsByCheckin[c.id] = [];
           commentsByCheckin[c.id].push(comment);
@@ -2678,7 +3307,7 @@
             return new Date(a.created_at) - new Date(b.created_at);
           });
           renderFeed();
-          toast("Löschen hat nicht geklappt. Versuch es noch einmal.");
+          toast(t("deleteFailed"));
         });
       }
 
@@ -2705,7 +3334,7 @@
 
         req.then(function (res) {
           if (!res.ok && res.status !== 409) throw new Error("prost");
-          if (!wasDone) toast("Prost! 🍻");
+          if (!wasDone) toast(t("prostToast"));
         }).catch(function () {
           // Roll back
           if (wasDone) {
@@ -2716,7 +3345,7 @@
             prostCounts[id] = Math.max(0, (prostCounts[id] || 1) - 1);
           }
           renderFeed();
-          toast("Prost hat nicht geklappt. Versuch es noch einmal.");
+          toast(t("prostFailed"));
         });
       }
 
@@ -2730,7 +3359,7 @@
       function makeTileLayer(url) {
         var layer = L.tileLayer(url, {
           maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
+          attribution: t("osmAttribution")
         });
         layer.on("tileerror", function () {
           tileErrors++;
@@ -2744,8 +3373,7 @@
         return layer;
       }
       function updateMapTiles() {
-        // Same key-free OSM tiles in both themes; dark styling is a CSS filter.
-        $("map").classList.toggle("map-dark", effectiveTheme() === "dark");
+        // Clean light OpenStreetMap standard tiles in both themes (Strava style).
       }
       function initMap() {
         if (map || typeof L === "undefined") return;
@@ -2768,26 +3396,25 @@
 
         if (!feedItems.length) {
           list.innerHTML =
-            '<div class="empty map-empty"><span class="big">🗺️</span>Gerade ist niemand eingecheckt.<br />Check in der Runde ein Getränk ein, dann tauchst du hier auf der Karte auf.</div>';
+            '<div class="empty map-empty"><span class="big">' + icon("map") + '</span>' + t("mapEmpty") + "</div>";
         } else {
           list.innerHTML = "";
           feedItems.forEach(function (c) {
             var d = drinkInfo(c.drink);
             var isMine = c.user_id === session.user.id;
-            var name = isMine ? profile.username : (usernames[c.user_id] || "Freund:in");
+            var name = isMine ? profile.username : (usernames[c.user_id] || t("friendFallback"));
             var item = document.createElement("button");
             item.type = "button";
             item.className = "map-list-item";
             ensurePlace(c);
             item.innerHTML =
-              '<span class="drink-emoji">' + d.emoji + "</span>" +
-              '<span class="body"><b>' + esc(name) + "</b> trinkt " + esc(d.label) +
-              '<span class="place-line">' + esc(placeLabel(c)) + "</span>" +
+              '<span class="drink-emoji">' + drinkIcon(d) + "</span>" +
+              '<span class="body">' + t("isDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) +
+              '<span class="place-line">' + placeHtml(c) + "</span>" +
               '<span class="meta" style="display:block">' +
                 esc(timeMeta(c, isMine)) +
                 (c.tagline ? " · „" + esc(c.tagline) + "“" : "") +
-              "</span></span>" +
-              '<span aria-hidden="true">📍</span>';
+              '</span></span><span class="map-chevron" aria-hidden="true">' + icon("chevron") + "</span>";
             item.addEventListener("click", function () {
               if (map && validCoords(c)) {
                 map.flyTo([c.latitude, c.longitude], Math.max(map.getZoom(), 14));
@@ -2802,7 +3429,7 @@
 
         if (typeof L === "undefined") {
           $("map").innerHTML =
-            '<div class="empty" style="height:100%;display:grid;place-content:center">Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.</div>';
+            '<div class="empty" style="height:100%;display:grid;place-content:center;background:#fff;color:#6d6d78">' + t("mapLoadFailed") + "</div>";
           return;
         }
         initMap();
@@ -2813,19 +3440,19 @@
         withCoords.forEach(function (c) {
           var d = drinkInfo(c.drink);
           var isMine = c.user_id === session.user.id;
-          var name = isMine ? profile.username : (usernames[c.user_id] || "Freund:in");
-          var pinSize = isMine ? 52 : 44;
+          var name = isMine ? profile.username : (usernames[c.user_id] || t("friendFallback"));
+          var pinSize = isMine ? 48 : 40;
           var icon = L.divIcon({
             className: "",
-            html: '<div class="map-pin' + (isMine ? " mine" : "") + '"><span>' + d.emoji + "</span></div>",
+            html: '<div class="map-pin' + (isMine ? " mine" : "") + '">' + drinkIcon(d) + "</div>",
             iconSize: [pinSize, pinSize],
             iconAnchor: [pinSize / 2, pinSize + 6],
             popupAnchor: [0, -(pinSize + 4)]
           });
           var marker = L.marker([c.latitude, c.longitude], { icon: icon })
             .bindPopup(
-              "<b>" + esc(name) + "</b> trinkt " + esc(d.label) + " " + d.emoji +
-              '<div class="place-line">' + esc(placeLabel(c)) + "</div>" +
+              t("isDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) +
+              '<div class="place-line">' + placeHtml(c) + "</div>" +
               esc(timeMeta(c, isMine)) +
               (c.tagline ? "<br />„" + esc(c.tagline) + "“" : "")
             )
@@ -2854,11 +3481,11 @@
         var initial = profile && profile.username ? profile.username.charAt(0).toUpperCase() : "?";
         var url = profile && profile.avatar_url;
         var top = $("avatarInitial");
-        if (url) top.innerHTML = '<img src="' + esc(url) + '" alt="Profilbild" />';
+        if (url) top.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(t("profilePicture")) + '" />';
         else top.textContent = initial;
         var big = $("profileAvatar");
         if (big) {
-          if (url) big.innerHTML = '<img src="' + esc(url) + '" alt="Profilbild" />';
+          if (url) big.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(t("profilePicture")) + '" />';
           else big.textContent = initial;
         }
       }
@@ -2871,11 +3498,11 @@
           sel.innerHTML = "";
           CATEGORIES.forEach(function (cat) {
             var group = document.createElement("optgroup");
-            group.label = cat.emoji + " " + cat.label;
+            group.label = categoryLabel(cat.label);
             cat.variants.forEach(function (v) {
               var opt = document.createElement("option");
               opt.value = v.key;
-              opt.textContent = v.emoji + " " + v.label;
+              opt.textContent = v.label;
               group.appendChild(opt);
             });
             sel.appendChild(group);
@@ -2922,7 +3549,7 @@
         }
         select.disabled = true;
         msg.className = "form-msg";
-        msg.textContent = "Wird gespeichert …";
+        msg.textContent = t("saving");
         api("/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id), {
           method: "PATCH",
           prefer: "return=representation",
@@ -2935,13 +3562,12 @@
           else profile.drink_minutes = value;
           select.value = String(drinkMinutes());
           updateCheckinNote();
-          msg.textContent = "Trinktempo gespeichert: " + drinkDurationLabel(drinkMinutes()) +
-            " pro Getränk – gilt für neue Check-ins 🍺";
+          msg.textContent = t("paceSaved", { duration: drinkDurationLabel(drinkMinutes()) });
           msg.classList.add("ok");
-          toast("Trinktempo gespeichert ⏱️");
+          toast(t("paceSavedToast"));
         }).catch(function () {
           select.value = String(previous);
-          msg.textContent = "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.";
+          msg.textContent = t("saveFailedConnection");
           msg.classList.add("error");
         }).then(function () {
           select.disabled = false;
@@ -2953,7 +3579,7 @@
         var btn = $("profileSaveBtn");
         var msg = $("profileMsg");
         btn.disabled = true;
-        btn.textContent = "Wird gespeichert …";
+        btn.textContent = t("saving");
         msg.className = "form-msg";
         msg.textContent = "";
         var patch = {
@@ -2971,15 +3597,15 @@
           if (rows && rows.length) profile = rows[0];
           else { profile.tagline = patch.tagline; profile.favorite_drinks = patch.favorite_drinks; }
           renderProfile();
-          msg.textContent = "Profil gespeichert 🍻";
+          msg.textContent = t("profileSaved");
           msg.classList.add("ok");
-          toast("Profil gespeichert 🍻");
+          toast(t("profileSaved"));
         }).catch(function () {
-          msg.textContent = "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.";
+          msg.textContent = t("saveFailedConnection");
           msg.classList.add("error");
         }).then(function () {
           btn.disabled = false;
-          btn.textContent = "Profil speichern";
+          btn.textContent = t("saveProfile");
         });
       });
 
@@ -2990,7 +3616,7 @@
         if (!file) return;
         var btn = $("avatarBtn");
         btn.disabled = true;
-        btn.textContent = "⏳ Profilbild wird hochgeladen …";
+        btn.innerHTML = icon("refresh") + "<span>" + esc(t("uploadingProfilePicture")) + "</span>";
         var path = session.user.id + "/avatar.jpg";
         compressImage(file).then(function (blob) {
           return storageUpload(path, blob, false);
@@ -3010,12 +3636,12 @@
           });
         }).then(function () {
           paintAvatar();
-          toast("Profilbild ist drin! 📸");
+          toast(t("profilePictureDone"));
         }).catch(function () {
-          toast("Profilbild konnte nicht hochgeladen werden. Versuch es noch einmal.");
+          toast(t("profilePictureFailed"));
         }).then(function () {
           btn.disabled = false;
-          btn.textContent = "📷 Profilbild ändern";
+          btn.innerHTML = icon("camera") + '<span data-i18n="changeProfilePicture">' + esc(t("changeProfilePicture")) + "</span>";
         });
       });
       $("profileLogoutBtn").addEventListener("click", signOut);
@@ -3035,7 +3661,7 @@
       function personRow(person, meta, actions) {
         var row = document.createElement("div");
         row.className = "person-row";
-        var name = person.username || "Freund:in";
+        var name = person.username || t("friendFallback");
         var avatarHtml = person.avatar_url
           ? '<img src="' + esc(person.avatar_url) + '" alt="" />'
           : esc(name.charAt(0).toUpperCase());
@@ -3108,7 +3734,7 @@
             friendPickerError = true;
             renderFriendPicker();
             $("friendRequests").innerHTML = "";
-            $("friendRequests").appendChild(emptyNote("Freunde konnten nicht geladen werden. Prüfe deine Verbindung."));
+            $("friendRequests").appendChild(emptyNote(t("friendsLoadFailed")));
             $("friendList").innerHTML = "";
           });
       }
@@ -3121,32 +3747,32 @@
         var reqBox = $("friendRequests");
         reqBox.innerHTML = "";
         if (!incoming.length && !outgoing.length) {
-          reqBox.appendChild(emptyNote("Keine offenen Anfragen. Such oben nach einem Username! 🔍"));
+          reqBox.appendChild(emptyNote(t("noRequests")));
         }
         incoming.forEach(function (r) {
-          var person = friendProfiles[r.user_id] || { id: r.user_id, username: "Freund:in" };
-          reqBox.appendChild(personRow(person, person.tagline || "möchte dein:e Freund:in sein", [
-            { label: "Annehmen", primary: true, onClick: function (b) { respondFriendRequest(r, true, b); } },
-            { label: "Ablehnen", onClick: function (b) { respondFriendRequest(r, false, b); } }
+          var person = friendProfiles[r.user_id] || { id: r.user_id, username: t("friendFallback") };
+          reqBox.appendChild(personRow(person, person.tagline || t("wantsToBeFriend"), [
+            { label: t("accept"), primary: true, onClick: function (b) { respondFriendRequest(r, true, b); } },
+            { label: t("decline"), onClick: function (b) { respondFriendRequest(r, false, b); } }
           ]));
         });
         outgoing.forEach(function (r) {
-          var person = friendProfiles[r.friend_id] || { id: r.friend_id, username: "Freund:in" };
-          reqBox.appendChild(personRow(person, "Anfrage gesendet – wartet auf Antwort ⏳", [
-            { label: "Zurückziehen", onClick: function (b) { deleteFriendship(r, b, "Anfrage zurückgezogen."); } }
+          var person = friendProfiles[r.friend_id] || { id: r.friend_id, username: t("friendFallback") };
+          reqBox.appendChild(personRow(person, t("requestSentWaiting"), [
+            { label: t("withdraw"), onClick: function (b) { deleteFriendship(r, b, t("requestWithdrawn")); } }
           ]));
         });
 
         var listBox = $("friendList");
         listBox.innerHTML = "";
         if (!accepted.length) {
-          listBox.appendChild(emptyNote("Noch keine Freunde hier. Lad deine Runde ein und trinkt zusammen, egal wo ihr seid! 🍻"));
+          listBox.appendChild(emptyNote(t("noFriendsYet")));
         }
         accepted.forEach(function (r) {
           var oid = otherId(r);
-          var person = friendProfiles[oid] || { id: oid, username: "Freund:in" };
-          listBox.appendChild(personRow(person, person.tagline || "Ihr seht gegenseitig eure Check-ins", [
-            { label: "Entfernen", onClick: function (b) { deleteFriendship(r, b, "Freund:in entfernt."); } }
+          var person = friendProfiles[oid] || { id: oid, username: t("friendFallback") };
+          listBox.appendChild(personRow(person, person.tagline || t("mutualCheckins"), [
+            { label: t("remove"), onClick: function (b) { deleteFriendship(r, b, t("friendRemoved")); } }
           ]));
         });
       }
@@ -3160,11 +3786,11 @@
           : api(path, { method: "DELETE" });
         req.then(function (res) {
           if (!res.ok) throw new Error("respond");
-          toast(accept ? "Freundschaft angenommen! 🍻" : "Anfrage abgelehnt.");
+          toast(accept ? t("friendshipAccepted") : t("requestDeclined"));
           return loadFriends().then(function () { return refreshFeed(false); });
         }).catch(function () {
           btn.disabled = false;
-          toast("Das hat nicht geklappt. Versuch es noch einmal.");
+          toast(t("actionFailed"));
         });
       }
       function deleteFriendship(row, btn, doneMsg) {
@@ -3178,28 +3804,28 @@
           })
           .catch(function () {
             btn.disabled = false;
-            toast("Das hat nicht geklappt. Versuch es noch einmal.");
+            toast(t("actionFailed"));
           });
       }
       function sendFriendRequest(person, btn) {
         btn.disabled = true;
-        btn.textContent = "Wird gesendet …";
+        btn.textContent = t("sending");
         api("/rest/v1/friendships", {
           method: "POST",
           body: { user_id: session.user.id, friend_id: person.id, status: "pending" }
         }).then(function (res) {
           if (res.status === 409) {
-            toast("Ihr seid schon verbunden oder die Anfrage läuft schon.");
+            toast(t("alreadyConnected"));
             return loadFriends();
           }
           if (!res.ok) throw new Error("send-request");
-          toast("Anfrage an " + (person.username || "Freund:in") + " gesendet! 📬");
-          btn.textContent = "Anfrage gesendet ✓";
+          toast(t("requestSentTo", { name: person.username || t("friendFallback") }));
+          btn.textContent = t("requestSentCheck");
           return loadFriends();
         }).catch(function () {
           btn.disabled = false;
-          btn.textContent = "Anfragen";
-          toast("Anfrage konnte nicht gesendet werden. Versuch es noch einmal.");
+          btn.textContent = t("requestBtn");
+          toast(t("requestFailed"));
         });
       }
 
@@ -3209,14 +3835,14 @@
         var box = $("friendSearchResults");
         if (q.length < 2) {
           box.innerHTML = "";
-          box.appendChild(emptyNote("Gib mindestens 2 Zeichen ein."));
+          box.appendChild(emptyNote(t("searchMinChars")));
           return;
         }
         var btn = $("friendSearchBtn");
         btn.disabled = true;
-        btn.textContent = "Suche …";
+        btn.innerHTML = icon("search") + "<span>" + esc(t("searching")) + "</span>";
         box.innerHTML = "";
-        box.appendChild(emptyNote("Suche läuft … 🔍"));
+        box.appendChild(emptyNote(t("searchRunning")));
         api("/rest/v1/rpc/search_profile_by_username", { method: "POST", body: { q: q } })
           .then(function (res) {
             if (!res.ok) throw new Error("search");
@@ -3226,36 +3852,36 @@
             var results = Array.isArray(data) ? data : (data ? [data] : []);
             box.innerHTML = "";
             if (!results.length) {
-              box.appendChild(emptyNote("Niemand mit diesem Username gefunden. Schreibweise geprüft? 🤔"));
+              box.appendChild(emptyNote(t("nobodyFound")));
               return;
             }
             results.forEach(function (person) {
               if (!person || !person.id) return;
               if (person.id === session.user.id) {
-                box.appendChild(personRow(person, "Das bist du selbst 👋", []));
+                box.appendChild(personRow(person, t("thatsYouSelf"), []));
                 return;
               }
               var existing = friendshipWith(person.id);
               var actions;
               if (existing && existing.status === "accepted") {
-                actions = [{ label: "Schon Freunde ✓", disabled: true, onClick: function () {} }];
+                actions = [{ label: t("alreadyFriends"), disabled: true, onClick: function () {} }];
               } else if (existing && existing.status === "pending" && existing.user_id === session.user.id) {
-                actions = [{ label: "Anfrage läuft ⏳", disabled: true, onClick: function () {} }];
+                actions = [{ label: t("requestPending"), disabled: true, onClick: function () {} }];
               } else if (existing && existing.status === "pending") {
-                actions = [{ label: "Annehmen", primary: true, onClick: function (b) { respondFriendRequest(existing, true, b); } }];
+                actions = [{ label: t("accept"), primary: true, onClick: function (b) { respondFriendRequest(existing, true, b); } }];
               } else {
-                actions = [{ label: "Anfragen", primary: true, onClick: function (b) { sendFriendRequest(person, b); } }];
+                actions = [{ label: t("requestBtn"), primary: true, onClick: function (b) { sendFriendRequest(person, b); } }];
               }
               box.appendChild(personRow(person, person.tagline || "", actions));
             });
           })
           .catch(function () {
             box.innerHTML = "";
-            box.appendChild(emptyNote("Suche hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal."));
+            box.appendChild(emptyNote(t("searchFailed")));
           })
           .then(function () {
             btn.disabled = false;
-            btn.textContent = "Suchen";
+            btn.innerHTML = icon("search") + '<span data-i18n="search">' + esc(t("search")) + "</span>";
           });
       });
 
@@ -3280,9 +3906,7 @@
         groupVisibility = v;
         $("groupVisPublic").classList.toggle("active", v === "public");
         $("groupVisPrivate").classList.toggle("active", v === "private");
-        $("groupVisNote").textContent = v === "public"
-          ? "Öffentliche Gruppen findet jede:r und kann direkt beitreten."
-          : "Private Gruppen sind nur per 6-stelligem Einladungscode zugänglich. Den Code siehst du nach dem Gründen jederzeit unter „Deine Gruppen“.";
+        $("groupVisNote").textContent = v === "public" ? t("publicNote") : t("privateNote");
       }
       $("groupVisPublic").addEventListener("click", function () { setGroupVisibility("public"); });
       $("groupVisPrivate").addEventListener("click", function () { setGroupVisibility("private"); });
@@ -3310,11 +3934,11 @@
 
       function copyGroupCode(code, btn, valueEl) {
         function copied() {
-          toast("Code kopiert: " + code);
+          toast(t("codeCopied", { code: code }));
           if (btn) {
-            var old = btn.textContent;
-            btn.textContent = "Kopiert ✓";
-            setTimeout(function () { btn.textContent = old; }, 1600);
+            var old = btn.innerHTML;
+            btn.innerHTML = icon("check") + "<span>" + esc(t("copied")) + "</span>";
+            setTimeout(function () { btn.innerHTML = old; }, 1600);
           }
         }
         function fallbackSelect() {
@@ -3328,7 +3952,7 @@
               if (document.execCommand && document.execCommand("copy")) { copied(); return; }
             } catch (e) { /* Auswahl bleibt sichtbar */ }
           }
-          toast("Code ist markiert – bitte jetzt kopieren: " + code);
+          toast(t("codeSelectedCopy", { code: code }));
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).then(copied).catch(fallbackSelect);
@@ -3372,7 +3996,7 @@
       function regenerateGroupCode(group, btn) {
         var code = generateGroupCode();
         btn.disabled = true;
-        btn.textContent = "Erzeuge …";
+        btn.textContent = t("generating");
         sha256Hex(code).then(function (hash) {
           return api("/rest/v1/groups?id=eq." + encodeURIComponent(group.id), {
             method: "PATCH",
@@ -3383,12 +4007,12 @@
           if (!res.ok) throw new Error("regen-code");
           groupCodes[group.id] = code;
           delete groupCodeErrors[group.id];
-          toast("Neuer Code erzeugt: " + code + " 🎉");
+          toast(t("newCodeGenerated", { code: code }));
           renderGroups();
         }).catch(function () {
           btn.disabled = false;
-          btn.textContent = "Neuen Code erzeugen";
-          toast("Neuer Code konnte nicht erzeugt werden. Versuch es noch einmal.");
+          btn.textContent = t("generateNewCode");
+          toast(t("newCodeFailed"));
         });
       }
 
@@ -3396,12 +4020,12 @@
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn-small " + (primary ? "btn-gold" : "btn-ghost");
-        btn.textContent = "Neuen Code erzeugen";
+        btn.textContent = t("generateNewCode");
         btn.addEventListener("click", function (ev) {
           ev.stopPropagation();
           if (hasCode && !btn.dataset.confirm) {
             btn.dataset.confirm = "1";
-            btn.textContent = "Alter Code wird ungültig – wirklich erzeugen?";
+            btn.textContent = t("oldCodeInvalidConfirm");
             btn.classList.add("btn-danger");
             return;
           }
@@ -3422,7 +4046,7 @@
           if (prominent) {
             box.className = "code-box";
             var head = document.createElement("div");
-            head.textContent = "Einladungscode – teil ihn mit deinen Freund:innen:";
+            head.textContent = t("inviteCodeShareShort");
             var big = document.createElement("div");
             big.className = "code";
             big.textContent = code;
@@ -3430,8 +4054,8 @@
             actions.className = "code-actions";
             var copyBtn2 = document.createElement("button");
             copyBtn2.type = "button";
-            copyBtn2.className = "btn-small btn-gold";
-            copyBtn2.textContent = "Code kopieren";
+            copyBtn2.className = "btn-small btn-gold btn-ico";
+            copyBtn2.innerHTML = icon("copy") + "<span>" + esc(t("copyCode")) + "</span>";
             copyBtn2.addEventListener("click", function (ev) {
               ev.stopPropagation();
               copyGroupCode(code, copyBtn2, big);
@@ -3440,7 +4064,7 @@
             actions.appendChild(regenButton(group, true, false));
             var note2 = document.createElement("div");
             note2.className = "group-code-note";
-            note2.textContent = "Code kannst du jederzeit hier sehen und teilen.";
+            note2.textContent = t("codeAnytime");
             box.appendChild(head);
             box.appendChild(big);
             box.appendChild(actions);
@@ -3451,14 +4075,14 @@
           line.className = "group-code-line";
           var label = document.createElement("span");
           label.className = "group-code-label";
-          label.textContent = "Code:";
+          label.textContent = t("codeLabel");
           var value = document.createElement("span");
           value.className = "group-code-value";
           value.textContent = code;
           var copyBtn = document.createElement("button");
           copyBtn.type = "button";
-          copyBtn.className = "btn-small btn-gold";
-          copyBtn.textContent = "Kopieren";
+          copyBtn.className = "btn-small btn-gold btn-ico";
+          copyBtn.innerHTML = icon("copy") + "<span>" + esc(t("copy")) + "</span>";
           copyBtn.addEventListener("click", function (ev) {
             ev.stopPropagation();
             copyGroupCode(code, copyBtn, value);
@@ -3469,7 +4093,7 @@
           box.appendChild(line);
           var note = document.createElement("div");
           note.className = "group-code-note";
-          note.textContent = "Code kannst du jederzeit hier sehen und teilen.";
+          note.textContent = t("codeAnytime");
           box.appendChild(note);
           return box;
         }
@@ -3479,22 +4103,22 @@
           var msg = document.createElement("div");
           msg.className = prominent ? "" : "group-code-note";
           msg.textContent = code === null
-            ? "Code wird beim nächsten Erstellen gespeichert"
-            : "Code konnte nicht geladen werden.";
+            ? t("codeNotSaved")
+            : t("codeLoadFailed");
           box.appendChild(msg);
           var regen = regenButton(group, false, true);
           regen.style.marginTop = "10px";
           box.appendChild(regen);
           var warn = document.createElement("div");
           warn.className = "group-code-note";
-          warn.textContent = "Ein früher geteilter Code gilt danach nicht mehr – der neue steht dann dauerhaft hier.";
+          warn.textContent = t("oldCodeWarning");
           box.appendChild(warn);
           return box;
         }
 
         var loading = document.createElement("div");
         loading.className = prominent ? "code-box" : "group-code-note";
-        loading.textContent = "Code wird geladen …";
+        loading.textContent = t("codeLoading");
         box.appendChild(loading);
         fetchGroupCode(group);
         return box;
@@ -3551,7 +4175,7 @@
           .then(function () { renderGroups(); })
           .catch(function () {
             $("myGroupList").innerHTML = "";
-            $("myGroupList").appendChild(emptyNote("Gruppen konnten nicht geladen werden. Prüfe deine Verbindung."));
+            $("myGroupList").appendChild(emptyNote(t("groupsLoadFailed")));
             $("publicGroupList").innerHTML = "";
           });
       }
@@ -3562,15 +4186,17 @@
         row.className = "group-row" + (opts.clickable ? " clickable" : "");
         var count = groupCounts[group.id];
         var metaParts = [];
-        metaParts.push(group.visibility === "private" ? "🔒 Privat" : "🌍 Öffentlich");
         if (typeof count === "number" && count > 0) {
-          metaParts.push(count === 1 ? "1 Mitglied" : count + " Mitglieder");
+          metaParts.push(count === 1 ? t("memberOne") : t("members", { count: count }));
         }
-        if (myGroupRoles[group.id] === "admin") metaParts.push("du bist Admin 👑");
+        if (myGroupRoles[group.id] === "admin") metaParts.push(t("youAreAdmin"));
+        var visHtml = icon(group.visibility === "private" ? "lock" : "globe") + " " +
+          esc(t(group.visibility === "private" ? "private" : "public"));
         row.innerHTML =
           '<div class="group-emoji">' + esc(group.emoji || "🍺") + "</div>" +
-          '<div class="row-body"><div class="row-title">' + esc(group.name || "Gruppe") + "</div>" +
-          '<div class="row-meta">' + esc(metaParts.join(" · ")) +
+          '<div class="row-body"><div class="row-title">' + esc(group.name || t("groupFallback")) + "</div>" +
+          '<div class="row-meta">' + visHtml +
+          (metaParts.length ? " · " + esc(metaParts.join(" · ")) : "") +
           (group.about ? "<br />" + esc(group.about) : "") + "</div></div>";
         if (opts.showCode) row.querySelector(".row-body").appendChild(groupCodeArea(group, false));
         if (actions && actions.length) {
@@ -3591,11 +4217,11 @@
           var chevron = document.createElement("span");
           chevron.className = "group-chevron";
           chevron.setAttribute("aria-hidden", "true");
-          chevron.textContent = "›";
+          chevron.innerHTML = icon("chevron");
           row.appendChild(chevron);
           row.setAttribute("role", "button");
           row.setAttribute("tabindex", "0");
-          row.setAttribute("aria-label", "Gruppe " + (group.name || "") + " öffnen");
+          row.setAttribute("aria-label", t("openGroupAria", { name: group.name || "" }));
           row.addEventListener("click", function () { openGroupDetail(group); });
           row.addEventListener("keydown", function (ev) {
             if (ev.target === row && (ev.key === "Enter" || ev.key === " ")) {
@@ -3611,7 +4237,7 @@
         var mineBox = $("myGroupList");
         mineBox.innerHTML = "";
         if (!myGroups.length) {
-          mineBox.appendChild(emptyNote("Du bist noch in keiner Gruppe. Gründe oben deine erste Runde oder tritt einer öffentlichen bei! 🎉"));
+          mineBox.appendChild(emptyNote(t("noGroupsYet")));
         }
         myGroups.forEach(function (g) {
           var isMyPrivate = g.visibility === "private" && session && g.admin_id === session.user.id;
@@ -3623,12 +4249,12 @@
         var discover = publicGroups.filter(function (g) { return !myGroupRoles[g.id]; });
         if (!discover.length) {
           pubBox.appendChild(emptyNote(publicGroups.length
-            ? "Du bist schon in allen öffentlichen Gruppen. Prost! 🍻"
-            : "Noch keine öffentlichen Gruppen da. Gründe die erste! 🍺"));
+            ? t("inAllPublic")
+            : t("noPublicYet")));
         }
         discover.forEach(function (g) {
           pubBox.appendChild(groupRow(g, [
-            { label: "Beitreten", primary: true, onClick: function (b) { joinPublicGroup(g, b); } }
+            { label: t("join"), primary: true, onClick: function (b) { joinPublicGroup(g, b); } }
           ]));
         });
 
@@ -3690,13 +4316,13 @@
               return {
                 user_id: m.user_id,
                 role: (m.role === "admin" || group.admin_id === m.user_id) ? "admin" : "member",
-                username: p.username || (isMe && profile ? profile.username : "Mitglied"),
+                username: p.username || (isMe && profile ? profile.username : t("member")),
                 avatar_url: p.avatar_url || null,
                 isMe: !!isMe
               };
             }).sort(function (a, b) {
               if (a.role !== b.role) return a.role === "admin" ? -1 : 1;
-              return a.username.localeCompare(b.username);
+              return a.username.localeCompare(b.username, locale());
             });
             detailMembersError = false;
             renderGroupDetail();
@@ -3711,18 +4337,18 @@
 
       function leaveGroup(group, btn) {
         btn.disabled = true;
-        btn.textContent = "Verlasse …";
+        btn.textContent = t("leaving");
         api("/rest/v1/group_members?group_id=eq." + encodeURIComponent(group.id) +
             "&user_id=eq." + encodeURIComponent(session.user.id), { method: "DELETE" })
           .then(function (res) {
             if (!res.ok) throw new Error("leave");
-            toast("Du hast „" + (group.name || "Gruppe") + "“ verlassen.");
+            toast(t("leftGroup", { name: group.name || t("groupFallback") }));
             closeGroupDetail();
           })
           .catch(function () {
             btn.disabled = false;
-            btn.textContent = "Ja, Gruppe verlassen";
-            toast("Verlassen hat nicht geklappt. Versuch es noch einmal.");
+            btn.textContent = t("yesLeave");
+            toast(t("leaveFailed"));
           });
       }
 
@@ -3736,22 +4362,25 @@
 
         var back = document.createElement("button");
         back.type = "button";
-        back.className = "btn-ghost back-btn";
-        back.textContent = "← Zurück zu Gruppen";
+        back.className = "btn-ghost back-btn btn-ico";
+        back.innerHTML = icon("arrow-left") + "<span>" + esc(t("backToGroups")) + "</span>";
         back.addEventListener("click", closeGroupDetail);
         box.appendChild(back);
 
         var panel = document.createElement("div");
         panel.className = "panel";
-        var metaParts = [group.visibility === "private" ? "🔒 Privat" : "🌍 Öffentlich"];
+        var metaParts = [];
         if (typeof count === "number" && count > 0) {
-          metaParts.push(count === 1 ? "1 Mitglied" : count + " Mitglieder");
+          metaParts.push(count === 1 ? t("memberOne") : t("members", { count: count }));
         }
-        if (isAdmin) metaParts.push("du bist Admin 👑");
+        if (isAdmin) metaParts.push(t("youAreAdmin"));
+        var visHtml = icon(group.visibility === "private" ? "lock" : "globe") + " " +
+          esc(t(group.visibility === "private" ? "private" : "public"));
         panel.innerHTML =
           '<div class="detail-head"><div class="detail-emoji">' + esc(group.emoji || "🍺") + "</div>" +
-          "<div><h2>" + esc(group.name || "Gruppe") + "</h2>" +
-          '<div class="detail-meta">' + esc(metaParts.join(" · ")) + "</div></div></div>" +
+          "<div><h2>" + esc(group.name || t("groupFallback")) + "</h2>" +
+          '<div class="detail-meta">' + visHtml +
+          (metaParts.length ? " · " + esc(metaParts.join(" · ")) : "") + "</div></div></div>" +
           (group.about ? '<p class="detail-about">' + esc(group.about) + "</p>" : "");
         if (isAdmin && group.visibility === "private") {
           panel.appendChild(groupCodeArea(group, true));
@@ -3759,7 +4388,7 @@
           var privNote = document.createElement("p");
           privNote.className = "group-code-note";
           privNote.style.marginTop = "14px";
-          privNote.textContent = "Private Gruppe – neue Mitglieder kommen nur mit dem Einladungscode des Admins dazu.";
+          privNote.textContent = t("privateGroupNote");
           panel.appendChild(privNote);
         }
         box.appendChild(panel);
@@ -3767,14 +4396,14 @@
         var membersPanel = document.createElement("div");
         membersPanel.className = "panel";
         var mh = document.createElement("h3");
-        mh.textContent = "Mitglieder";
+        mh.textContent = t("membersHeading");
         membersPanel.appendChild(mh);
         if (!detailMembers) {
-          membersPanel.appendChild(emptyNote("Mitglieder werden geladen …"));
+          membersPanel.appendChild(emptyNote(t("membersLoading")));
         } else if (detailMembersError) {
-          membersPanel.appendChild(emptyNote("Mitglieder konnten nicht geladen werden. Prüfe deine Verbindung."));
+          membersPanel.appendChild(emptyNote(t("membersLoadFailed")));
         } else if (!detailMembers.length) {
-          membersPanel.appendChild(emptyNote("Noch keine Mitglieder hier."));
+          membersPanel.appendChild(emptyNote(t("noMembersYet")));
         } else {
           detailMembers.forEach(function (m) {
             var row = document.createElement("div");
@@ -3783,8 +4412,8 @@
             row.innerHTML =
               '<div class="person-avatar">' +
               (m.avatar_url ? '<img src="' + esc(m.avatar_url) + '" alt="" />' : esc(initial)) + "</div>" +
-              '<div class="row-body"><div class="row-title">' + esc(m.username) + (m.isMe ? " (du)" : "") + "</div>" +
-              '<div class="row-meta">' + (m.role === "admin" ? "Admin 👑" : "Mitglied") + "</div></div>";
+              '<div class="row-body"><div class="row-title">' + esc(m.username) + (m.isMe ? esc(t("youSuffix")) : "") + "</div>" +
+              '<div class="row-meta">' + esc(m.role === "admin" ? t("admin") : t("member")) + "</div></div>";
             membersPanel.appendChild(row);
           });
         }
@@ -3798,7 +4427,7 @@
             leaveBtn.type = "button";
             leaveBtn.className = "btn-ghost btn-danger";
             leaveBtn.style.width = "100%";
-            leaveBtn.textContent = "Gruppe verlassen";
+            leaveBtn.textContent = t("leaveGroup");
             leaveBtn.addEventListener("click", function () {
               detailConfirmLeave = true;
               renderGroupDetail();
@@ -3807,7 +4436,7 @@
           } else {
             var q = document.createElement("p");
             q.className = "panel-note";
-            q.textContent = "Wirklich „" + (group.name || "Gruppe") + "“ verlassen? Du siehst die Gruppe danach nicht mehr.";
+            q.textContent = t("leaveConfirm", { name: group.name || t("groupFallback") });
             leavePanel.appendChild(q);
             var rowBtns = document.createElement("div");
             rowBtns.style.display = "flex";
@@ -3816,13 +4445,13 @@
             yes.type = "button";
             yes.className = "btn-ghost btn-danger";
             yes.style.flex = "1";
-            yes.textContent = "Ja, Gruppe verlassen";
+            yes.textContent = t("yesLeave");
             yes.addEventListener("click", function () { leaveGroup(group, yes); });
             var no = document.createElement("button");
             no.type = "button";
             no.className = "btn-gold";
             no.style.flex = "1";
-            no.textContent = "Abbrechen";
+            no.textContent = t("cancel");
             no.addEventListener("click", function () {
               detailConfirmLeave = false;
               renderGroupDetail();
@@ -3836,32 +4465,32 @@
       }
       function joinPublicGroup(group, btn) {
         btn.disabled = true;
-        btn.textContent = "Trete bei …";
+        btn.textContent = t("joining");
         api("/rest/v1/group_members", {
           method: "POST",
           body: { group_id: group.id, user_id: session.user.id, role: "member" }
         }).then(function (res) {
           if (res.status === 409) {
-            toast("Du bist schon in dieser Gruppe.");
+            toast(t("alreadyInGroup"));
             return loadGroups();
           }
           if (!res.ok) throw new Error("join-public");
-          toast("Willkommen bei „" + (group.name || "Gruppe") + "“! 🎉");
+          toast(t("welcomeGroup", { name: group.name || t("groupFallback") }));
           return loadGroups();
         }).catch(function () {
           btn.disabled = false;
-          btn.textContent = "Beitreten";
-          toast("Beitreten hat nicht geklappt. Versuch es noch einmal.");
+          btn.textContent = t("join");
+          toast(t("joinFailed"));
         });
       }
 
       $("groupCreateForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var name = $("groupName").value.trim();
-        if (!name) { toast("Gib deiner Gruppe einen Namen."); return; }
+        if (!name) { toast(t("groupNameRequired")); return; }
         var btn = $("groupCreateBtn");
         btn.disabled = true;
-        btn.textContent = "Gruppe wird gegründet …";
+        btn.textContent = t("creatingGroup");
         $("groupCodeBox").classList.add("hidden");
         var code = null;
         var hashPromise = Promise.resolve(null);
@@ -3897,7 +4526,7 @@
             return group;
           });
         }).then(function (group) {
-          toast("Gruppe „" + group.name + "“ gegründet! 🎉");
+          toast(t("groupCreated", { name: group.name }));
           if (code) {
             groupCodes[group.id] = code;
             $("groupCodeValue").textContent = code;
@@ -3908,10 +4537,10 @@
           setGroupVisibility("public");
           return loadGroups();
         }).catch(function () {
-          toast("Gruppe konnte nicht gegründet werden. Prüfe deine Verbindung und versuch es noch einmal.");
+          toast(t("groupCreateFailed"));
         }).then(function () {
           btn.disabled = false;
-          btn.textContent = "Gruppe gründen";
+          btn.textContent = t("createGroup");
         });
       });
 
@@ -3919,12 +4548,12 @@
         ev.preventDefault();
         var code = $("groupJoinCode").value.trim();
         if (!/^\d{6}$/.test(code)) {
-          toast("Der Code besteht aus genau 6 Ziffern.");
+          toast(t("codeSixDigits"));
           return;
         }
         var btn = $("groupJoinBtn");
         btn.disabled = true;
-        btn.textContent = "Prüfe …";
+        btn.textContent = t("checking");
         sha256Hex(code).then(function (hash) {
           return api("/rest/v1/rpc/join_group_with_code", {
             method: "POST",
@@ -3935,17 +4564,17 @@
           return res.json().catch(function () { return null; });
         }).then(function (result) {
           if (result === null || result === false) {
-            toast("Dieser Code stimmt nicht. Tippfehler? Frag am besten die Person, die dich eingeladen hat.");
+            toast(t("codeWrong"));
             return null;
           }
-          toast("Du bist dabei! Willkommen in der Gruppe 🎉");
+          toast(t("joinedGroup"));
           $("groupJoinCode").value = "";
           return loadGroups();
         }).catch(function () {
-          toast("Beitreten hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.");
+          toast(t("joinFailedConnection"));
         }).then(function () {
           btn.disabled = false;
-          btn.textContent = "Beitreten";
+          btn.textContent = t("join");
         });
       });
 
@@ -3968,7 +4597,7 @@
         $("dualMainVideo").srcObject = null;
         $("dualPipVideo").srcObject = null;
       }
-      function dualMsg(text) { $("dualMsg").textContent = text; }
+      function dualMsg(text, key) { dual.msgKey = key || null; $("dualMsg").textContent = text; }
       function getCamStream(facing) {
         return navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: facing }, width: { ideal: 1280 } },
@@ -4038,16 +4667,16 @@
         $("dualCaptureLabel").classList.remove("hidden");
         $("dualFileBtn").classList.remove("hidden");
         if (step === 1) {
-          $("dualTitle").textContent = "📸 1/2 · Drink-Foto";
-          $("dualHint").textContent = "Schritt 1/2 · Drink-Foto 🍺";
-          $("dualCaptureLabel").textContent = "Drink-Foto aufnehmen";
+          $("dualTitle").textContent = t("dualStep1Title");
+          $("dualHint").textContent = t("dualStep1Hint");
+          $("dualCaptureLabel").textContent = t("dualCaptureDrink");
           $("dualBgImg").classList.add("hidden");
           $("dualPipWrap").classList.add("hidden");
           $("dualMainVideo").classList.remove("hidden");
         } else if (step === 2) {
-          $("dualTitle").textContent = "🤳 2/2 · Selfie";
-          $("dualHint").textContent = "Schritt 2/2 · Jetzt dein Selfie 🤳";
-          $("dualCaptureLabel").textContent = "Selfie aufnehmen";
+          $("dualTitle").textContent = t("dualStep2Title");
+          $("dualHint").textContent = t("dualStep2Hint");
+          $("dualCaptureLabel").textContent = t("dualCaptureSelfie");
           $("dualMainVideo").classList.add("hidden");
           $("dualBgImg").classList.remove("hidden");
           $("dualPipWrap").classList.remove("hidden");
@@ -4058,7 +4687,7 @@
         $("dualCapture").disabled = true;
         dual.busy = true;
         var facing = step === 1 ? "environment" : "user";
-        dualMsg(step === 1 ? "Rückkamera wird gestartet …" : "Drink-Foto ist drin! 📸 Selfie-Kamera wird gestartet …");
+        dualMsg(t(step === 1 ? "dualRearStarting" : "dualSelfieStarting"), step === 1 ? "dualRearStarting" : "dualSelfieStarting");
         // Give iOS a moment to fully release the previous camera.
         return new Promise(function (r) { setTimeout(r, 200); })
           .then(function () { return getCamStream(facing); })
@@ -4082,28 +4711,27 @@
           .then(function () {
             dual.busy = false;
             $("dualCapture").disabled = false;
-            dualMsg(step === 1
-              ? "Zeig dein Getränk! 🍺 Auslösen, wenn’s passt."
-              : "Und jetzt du! 🤳 Dein Drink ist schon im Hintergrund.");
+            dualMsg(t(step === 1 ? "dualShowDrink" : "dualNowYou"),
+              step === 1 ? "dualShowDrink" : "dualNowYou");
           })
           .catch(function (err) {
             dual.busy = false;
             stopDualStream();
             if (step === 2 && dual.rearCanvas) {
-              dualMsg("Selfie-Kamera ging nicht – wir nehmen nur das Drink-Foto.");
+              dualMsg(t("dualSelfieFailed"), "dualSelfieFailed");
               showDualPreview();
               return;
             }
             if (err && err.name === "NotAllowedError") {
-              dualMsg("Kamera-Zugriff wurde abgelehnt. Erlaub die Kamera in den Browser-Einstellungen – oder wähl unten ein Foto aus deinen Dateien. 📷");
+              dualMsg(t("dualCameraDenied"), "dualCameraDenied");
             } else {
-              dualMsg("Kamera konnte nicht gestartet werden. Wähl unten ein Foto aus deinen Dateien. 📷");
+              dualMsg(t("dualCameraFailed"), "dualCameraFailed");
             }
-            $("dualHint").textContent = "Kamera nicht verfügbar";
+            $("dualHint").textContent = t("dualCameraUnavailable");
           });
       }
       function openDual() {
-        if (!myCheckin()) { toast("Check erst ein Getränk ein, dann kommt das Dual-Foto."); return; }
+        if (!myCheckin()) { toast(t("dualCheckinFirst")); return; }
         if (dual.busy) return;
         dual.rearCanvas = null;
         dual.frontCanvas = null;
@@ -4111,8 +4739,8 @@
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           setDualStepUI(1);
           $("dualCapture").disabled = true;
-          dualMsg("Dein Browser kann hier keine Kamera öffnen. Wähl unten ein Foto aus deinen Dateien – Drink-Foto und Selfie einzeln geht immer. 📷");
-          $("dualHint").textContent = "Kamera hier nicht verfügbar";
+          dualMsg(t("dualBrowserNoCamera"), "dualBrowserNoCamera");
+          $("dualHint").textContent = t("dualHintUnavailable");
           return;
         }
         startDualStep(1);
@@ -4140,11 +4768,10 @@
         $("dualActions").classList.remove("hidden");
         $("dualUpload").disabled = false;
         $("dualRedo").disabled = false;
-        $("dualTitle").textContent = "📸 Dual-Foto";
-        $("dualHint").textContent = "So sieht dein Dual-Foto aus 🍻";
-        dualMsg(dual.frontCanvas
-          ? "Drink groß, du klein oben links. Hochladen oder nochmal?"
-          : "Nur Drink-Foto. Hochladen oder nochmal?");
+        $("dualTitle").textContent = t("dualTitle");
+        $("dualHint").textContent = t("dualPreviewHint");
+        dualMsg(t(dual.frontCanvas ? "dualPreviewMsg" : "dualPreviewDrinkOnly"),
+          dual.frontCanvas ? "dualPreviewMsg" : "dualPreviewDrinkOnly");
       }
       $("dualPhotoBtn").addEventListener("click", openDual);
       $("dualClose").addEventListener("click", closeDual);
@@ -4163,7 +4790,7 @@
         if (!rear) return;
         $("dualUpload").disabled = true;
         $("dualRedo").disabled = true;
-        dualMsg("Wird hochgeladen … ⏳");
+        dualMsg(t("dualUploadingMsg"), "dualUploadingMsg");
         uploadDual(rear, front);
       });
       $("dualCapture").addEventListener("click", function () {
@@ -4177,7 +4804,7 @@
           if (!canvas) {
             dual.busy = false;
             $("dualCapture").disabled = false;
-            dualMsg("Das Bild war noch schwarz 😅 Warte kurz und löse nochmal aus.");
+            dualMsg(t("dualBlack"), "dualBlack");
             return;
           }
           // Stop ALL tracks before the next camera opens (iOS requirement).
@@ -4272,7 +4899,7 @@
       function uploadDual(rearCanvas, frontCanvas) {
         var mine = myCheckin();
         closeDual();
-        if (!mine) { toast("Dein Check-in ist nicht mehr aktiv."); return; }
+        if (!mine) { toast(t("checkinNoLongerActive")); return; }
         uploadingPhoto = "dual";
         renderStatus();
         var composite = compositeDualCanvas(rearCanvas, frontCanvas);
@@ -4305,17 +4932,95 @@
             }
           });
         }).then(function () {
-          toast("Dual-Foto ist drin! 📸 Prost!");
+          toast(t("dualUploadDone"));
           return refreshFeed(false);
         }).catch(function () {
-          toast("Dual-Foto konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuch es noch einmal.");
+          toast(t("dualUploadFailed"));
         }).then(function () {
           uploadingPhoto = null;
           renderAll();
         });
       }
 
+
+      /* ================= Sprache anwenden ================= */
+      var lastFeedUpdate = null;
+      function paintFeedStatus() {
+        if (!lastFeedUpdate) return;
+        var time = new Intl.DateTimeFormat(locale(), { hour: "numeric", minute: "2-digit" })
+          .format(lastFeedUpdate);
+        $("feedStatus").textContent = t("feedUpdated", { time: time });
+      }
+      function applyI18n() {
+        document.documentElement.lang = effectiveLang();
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          el.innerHTML = t(el.getAttribute("data-i18n-html"));
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
+        });
+        var sel = $("languageSelect");
+        if (sel) sel.value = langPref;
+        paintThemeBtn();
+        setAuthMode(authMode);
+        updateCheckinNote();
+        setGroupVisibility(groupVisibility);
+        // Transient messages are re-created in the new language on demand.
+        ["profileMsg", "settingsMsg", "usernameMsg"].forEach(function (id) {
+          var el = $(id); if (el) { el.textContent = ""; el.className = "form-msg"; }
+        });
+        var searchBox = $("friendSearchResults");
+        if (searchBox) searchBox.innerHTML = "";
+        paintFeedStatus();
+        if (slotBuilt) buildSlotMachine();
+        renderFriendPicker();
+        if (session && profile) {
+          renderAll();
+          if (friendsLoaded) renderFriends();
+          renderGroups();
+          var favValues = [$("favDrink1").value, $("favDrink2").value, $("favDrink3").value];
+          favSelectsBuilt = false;
+          renderProfile();
+          if (favValues[0]) $("favDrink1").value = favValues[0];
+          if (favValues[1]) $("favDrink2").value = favValues[1];
+          if (favValues[2]) $("favDrink3").value = favValues[2];
+          if (currentView === "karte") renderMap();
+        }
+        if (dual && dual.step === 1 || dual && dual.step === 2) {
+          setDualStepUI(dual.step);
+          if (dual.msgKey) dualMsg(t(dual.msgKey));
+        } else if (dual && dual.step === 3) {
+          $("dualTitle").textContent = t("dualTitle");
+          $("dualHint").textContent = t("dualPreviewHint");
+          if (dual.msgKey) dualMsg(t(dual.msgKey));
+        }
+        if (mapTiles && map && map.attributionControl) {
+          try {
+            map.attributionControl.removeAttribution(mapTiles.options.attribution);
+            mapTiles.options.attribution = t("osmAttribution");
+            map.attributionControl.addAttribution(mapTiles.options.attribution);
+          } catch (e) { /* ignore */ }
+        }
+      }
+      $("languageSelect").addEventListener("change", function () {
+        var v = $("languageSelect").value;
+        langPref = (v === "de" || v === "en") ? v : "system";
+        try { localStorage.setItem(LANG_KEY, langPref); } catch (e) { /* ignore */ }
+        placeCache = {};
+        applyI18n();
+      });
+
       /* ================= Boot ================= */
+      applyI18n();
       paintThemeBtn();
       loadSession();
       if (session && session.access_token && session.user) {
