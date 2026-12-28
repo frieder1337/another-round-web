@@ -234,6 +234,37 @@
       }
       .mode-toggle button.active { background: var(--gold); color: var(--on-gold); }
       .mode-note { color: var(--muted); font-size: 13px; text-align: center; margin: 0 8px 10px; line-height: 1.45; }
+      .friend-picker {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 15px; margin: 0 0 14px;
+      }
+      .friend-picker-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      }
+      .friend-picker-head strong { font-size: 16px; }
+      .friend-picker-count { color: var(--gold-strong); font-size: 13px; font-weight: 800; white-space: nowrap; }
+      .friend-picker-note { color: var(--muted); font-size: 13.5px; line-height: 1.45; margin: 5px 0 10px; }
+      .friend-picker-note.error { color: var(--danger); font-weight: 650; }
+      .friend-picker-list { display: grid; gap: 8px; }
+      .friend-picker-option {
+        display: flex; align-items: center; gap: 11px; min-height: 54px;
+        padding: 8px 11px; border: 1px solid var(--border); border-radius: 14px;
+        background: var(--bg); cursor: pointer;
+      }
+      .friend-picker-option.selected { border-color: var(--gold); background: var(--gold-soft); }
+      .friend-picker-option input {
+        width: 22px; height: 22px; flex: none; margin: 0;
+        accent-color: var(--gold-strong);
+      }
+      .friend-picker-avatar {
+        width: 38px; height: 38px; flex: none; border-radius: 50%; overflow: hidden;
+        display: grid; place-items: center; background: var(--surface-2);
+        color: var(--gold-strong); font-weight: 850;
+      }
+      .friend-picker-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .friend-picker-name { flex: 1; min-width: 0; font-weight: 750; overflow-wrap: anywhere; }
+      .friend-picker-empty-action { width: 100%; margin-top: 2px; }
       .carousel-wrap { position: relative; margin-bottom: 6px; }
       .drink-carousel {
         position: relative;
@@ -571,6 +602,10 @@
       .feed-card .line1 { font-size: 16px; line-height: 1.35; }
       .feed-card .line1 b { font-weight: 750; }
       .feed-card .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
+      .feed-card .participants-line {
+        color: var(--gold-strong); font-size: 14.5px; font-weight: 750;
+        line-height: 1.4; margin-top: 5px; overflow-wrap: anywhere;
+      }
       .feed-card .tagline { margin-top: 7px; font-size: 15px; font-style: italic; overflow-wrap: anywhere; }
       .prost-btn {
         flex: none; min-height: 46px; min-width: 76px; padding: 6px 12px;
@@ -785,7 +820,14 @@
             <button id="modeAlone" type="button" class="active">🧍 Alleine</button>
             <button id="modeFriends" type="button">👥 Mit Freunden</button>
           </div>
-          <p id="modeNote" class="mode-note hidden">Gruppen-Check-in kommt bald – du checkst erstmal alleine ein, deine Freund:innen sehen dich im Feed und auf der Karte.</p>
+          <div id="friendPicker" class="friend-picker hidden" role="group" aria-label="Freunde für den Check-in auswählen">
+            <div class="friend-picker-head">
+              <strong>Wer ist dabei?</strong>
+              <span id="friendPickerCount" class="friend-picker-count"></span>
+            </div>
+            <p id="friendPickerNote" class="friend-picker-note" role="status">Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.</p>
+            <div id="friendPickerList" class="friend-picker-list"></div>
+          </div>
           <div class="slot-machine" aria-label="Getränke-Auswahl">
             <div class="slot-label">Kategorie</div>
             <div class="slot-wheel-wrap">
@@ -1083,6 +1125,10 @@
       var prostCounts = {};    // check_in_id -> count
       var myProsts = {};       // check_in_id -> true
       var commentsByCheckin = {}; // check_in_id -> [check_in_comments rows]
+      var participantsByCheckin = {}; // check_in_id -> [user_id]
+      var selectedFriendIds = {};     // user_id -> true, Auswahl für Gruppen-Check-in
+      var friendPickerLoading = false;
+      var friendPickerError = false;
       var commentDrafts = {};     // check_in_id -> unsent comment text
       var sendingComments = {};   // check_in_id -> true while posting
       var DRINK_MINUTE_OPTIONS = [30, 45, 60, 90, 120, 180];
@@ -1090,7 +1136,7 @@
       var checkingIn = false;
       var refreshTimer = null;
       var currentView = "runde";       // runde | karte | freunde | gruppen | profil
-      var checkinMode = "alone";       // alone | friends (friends visual-only for now)
+      var checkinMode = "alone";       // alone | friends
       var catIndex = 0;                // centered category (Bier)
       var varIndex = 0;                // centered variant (Helles)
       var variantMemory = {};          // category label -> last variant index
@@ -1334,8 +1380,16 @@
           profile = null;
           feedItems = [];
           commentsByCheckin = {};
+          participantsByCheckin = {};
+          selectedFriendIds = {};
+          friendPickerLoading = false;
+          friendPickerError = false;
+          friendRows = [];
+          friendProfiles = {};
+          friendsLoaded = false;
           commentDrafts = {};
           sendingComments = {};
+          setCheckinMode("alone");
           stopAutoRefresh();
           show("authView");
           setAuthMode("login");
@@ -1637,12 +1691,136 @@
         $("checkinTitle").textContent = myCheckin() ? "Noch eine Runde?" : "Was trinkst du?";
       }
 
-      /* Alleine / Mit Freunden toggle (group check-in backend comes later) */
+      /* Alleine / Mit Freunden: Auswahl bestätigter Freunde für den Check-in */
+      function acceptedFriends() {
+        if (!session) return [];
+        var seen = {};
+        return friendRows
+          .filter(function (row) {
+            if (row.status !== "accepted") return false;
+            var id = otherId(row);
+            if (seen[id]) return false;
+            seen[id] = true;
+            return true;
+          })
+          .map(function (row) {
+            var id = otherId(row);
+            return friendProfiles[id] || { id: id, username: usernames[id] || "Freund:in" };
+          })
+          .sort(function (a, b) {
+            return String(a.username || "").localeCompare(String(b.username || ""), "de");
+          });
+      }
+
+      function selectedAcceptedFriendIds() {
+        return acceptedFriends()
+          .filter(function (person) { return !!selectedFriendIds[person.id]; })
+          .map(function (person) { return person.id; });
+      }
+
+      function renderFriendPicker() {
+        var picker = $("friendPicker");
+        if (!picker) return;
+        picker.classList.toggle("hidden", checkinMode !== "friends");
+        if (checkinMode !== "friends") return;
+
+        var friends = acceptedFriends();
+        if (friendsLoaded) {
+          var acceptedIds = {};
+          friends.forEach(function (person) { acceptedIds[person.id] = true; });
+          Object.keys(selectedFriendIds).forEach(function (id) {
+            if (!acceptedIds[id]) delete selectedFriendIds[id];
+          });
+        }
+        var selectedCount = selectedAcceptedFriendIds().length;
+        $("friendPickerCount").textContent = selectedCount + " ausgewählt";
+
+        var note = $("friendPickerNote");
+        var list = $("friendPickerList");
+        list.innerHTML = "";
+        note.classList.remove("error");
+
+        if (friendPickerLoading && !friends.length) {
+          note.textContent = "Deine Freunde werden geladen …";
+          return;
+        }
+        if (friendPickerError && !friends.length) {
+          note.textContent = "Deine Freunde konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.";
+          note.classList.add("error");
+          var retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "btn-ghost friend-picker-empty-action";
+          retry.textContent = "Freunde erneut laden";
+          retry.addEventListener("click", function () { loadFriends(); });
+          list.appendChild(retry);
+          return;
+        }
+        if (!friends.length) {
+          note.textContent = "Du hast noch keine bestätigten Freunde hier. Füg zuerst jemanden unter „Freunde“ hinzu – danach kannst du gemeinsam einchecken.";
+          var openFriends = document.createElement("button");
+          openFriends.type = "button";
+          openFriends.className = "btn-gold friend-picker-empty-action";
+          openFriends.textContent = "Zu den Freunden";
+          openFriends.addEventListener("click", function () { setView("freunde"); });
+          list.appendChild(openFriends);
+          return;
+        }
+
+        if (friendPickerError) {
+          note.textContent = "Die Freundesliste konnte gerade nicht aktualisiert werden. Deine bisherige Auswahl kannst du trotzdem verwenden.";
+          note.classList.add("error");
+        } else if (friendPickerLoading) {
+          note.textContent = "Deine Freunde werden aktualisiert …";
+        } else {
+          note.textContent = "Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.";
+        }
+
+        friends.forEach(function (person) {
+          var name = person.username || "Freund:in";
+          var label = document.createElement("label");
+          label.className = "friend-picker-option" + (selectedFriendIds[person.id] ? " selected" : "");
+
+          var checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = !!selectedFriendIds[person.id];
+          checkbox.setAttribute("aria-label", name + " ist dabei");
+          checkbox.addEventListener("change", function () {
+            if (checkbox.checked) selectedFriendIds[person.id] = true;
+            else delete selectedFriendIds[person.id];
+            renderFriendPicker();
+          });
+
+          var avatar = document.createElement("span");
+          avatar.className = "friend-picker-avatar";
+          avatar.textContent = name.charAt(0).toUpperCase();
+          if (person.avatar_url) {
+            var img = document.createElement("img");
+            img.src = person.avatar_url;
+            img.alt = "";
+            img.addEventListener("error", function () { img.remove(); });
+            avatar.textContent = "";
+            avatar.appendChild(img);
+          }
+
+          var nameEl = document.createElement("span");
+          nameEl.className = "friend-picker-name";
+          nameEl.textContent = "@" + name;
+
+          label.appendChild(checkbox);
+          label.appendChild(avatar);
+          label.appendChild(nameEl);
+          list.appendChild(label);
+        });
+      }
+
       function setCheckinMode(mode) {
         checkinMode = mode;
         $("modeAlone").classList.toggle("active", mode === "alone");
         $("modeFriends").classList.toggle("active", mode === "friends");
-        $("modeNote").classList.toggle("hidden", mode !== "friends");
+        $("modeAlone").setAttribute("aria-pressed", mode === "alone" ? "true" : "false");
+        $("modeFriends").setAttribute("aria-pressed", mode === "friends" ? "true" : "false");
+        renderFriendPicker();
+        if (mode === "friends" && !friendPickerLoading) loadFriends();
       }
       $("modeAlone").addEventListener("click", function () { setCheckinMode("alone"); });
       $("modeFriends").addEventListener("click", function () { setCheckinMode("friends"); });
@@ -1703,8 +1881,57 @@
         });
       }
 
+      function participantDisplayNames(ids) {
+        return ids.map(function (id) {
+          var person = friendProfiles[id];
+          return "@" + ((person && person.username) || usernames[id] || "Freund:in");
+        });
+      }
+
+      function insertCheckinParticipants(checkinId, participantIds) {
+        if (!participantIds.length) return Promise.resolve(true);
+        if (!checkinId) return Promise.resolve(false);
+        return api("/rest/v1/check_in_participants", {
+          method: "POST",
+          prefer: "return=representation",
+          body: participantIds.map(function (userId) {
+            return { check_in_id: checkinId, user_id: userId };
+          })
+        }).then(function (res) {
+          return !!res.ok;
+        }).catch(function () {
+          return false;
+        });
+      }
+
+      function resolveInsertedCheckin(rows) {
+        if (rows && rows.length) return Promise.resolve(rows[0]);
+        return api("/rest/v1/check_ins?user_id=eq." + encodeURIComponent(session.user.id) +
+          "&select=*&order=created_at.desc&limit=1")
+          .then(function (res) { return res.ok ? res.json() : []; })
+          .then(function (latest) { return latest && latest.length ? latest[0] : null; })
+          .catch(function () { return null; });
+      }
+
       function checkIn(drink, tile) {
         if (checkingIn) return;
+        var participantIds = checkinMode === "friends" ? selectedAcceptedFriendIds() : [];
+        if (checkinMode === "friends" && !participantIds.length) {
+          renderFriendPicker();
+          var note = $("friendPickerNote");
+          if (friendPickerLoading && !acceptedFriends().length) {
+            note.textContent = "Deine Freunde werden noch geladen – gleich kannst du auswählen, wer dabei ist.";
+            toast("Einen Moment: Deine Freunde werden noch geladen.");
+          } else if (!acceptedFriends().length) {
+            toast("Für einen Gruppen-Check-in brauchst du zuerst bestätigte Freunde.");
+          } else {
+            note.textContent = "Wähl mindestens eine:n Freund:in aus, damit ihr gemeinsam eingecheckt seid.";
+            note.classList.add("error");
+            toast("Wähl noch aus, wer mit dir dabei ist. 👥");
+          }
+          $("friendPicker").scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         checkingIn = true;
         if (tile) tile.classList.add("busy");
         updateSlotClasses();
@@ -1730,19 +1957,41 @@
             if (!res.ok) throw new Error("checkin");
             return res.json().catch(function () { return []; });
           }).then(function (rows) {
-            if (!result.fallback) ownPos = result.pos;
-            if (result.fallback) {
-              toast("Eingecheckt! 📍 Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.");
-            } else {
-              toast("Prost! " + drink.emoji + " Du bist mit " + (drink.variantLabel || drink.label) + " eingecheckt.");
-            }
-            if (rows && rows.length) {
-              feedItems = feedItems.filter(function (c) { return c.user_id !== session.user.id; });
-              feedItems.unshift(rows[0]);
-              usernames[session.user.id] = profile.username;
-              renderAll();
-            }
-            return refreshFeed(false);
+            return resolveInsertedCheckin(rows).then(function (checkinRow) {
+              var checkinId = checkinRow && checkinRow.id;
+              return insertCheckinParticipants(checkinId, participantIds)
+                .then(function (participantsOk) {
+                  if (!result.fallback) ownPos = result.pos;
+                  if (checkinRow) {
+                    feedItems = feedItems.filter(function (c) { return c.user_id !== session.user.id; });
+                    feedItems.unshift(checkinRow);
+                    usernames[session.user.id] = profile.username;
+                    participantsByCheckin[checkinId] = participantsOk ? participantIds.slice() : [];
+                    participantIds.forEach(function (id) {
+                      var person = friendProfiles[id];
+                      if (person && person.username) usernames[id] = person.username;
+                    });
+                    renderAll();
+                  }
+
+                  if (participantIds.length && !participantsOk) {
+                    var msg = "Dein Check-in ist drin, aber deine Freunde konnten nicht hinzugefügt werden. Check für eine neue Runde noch einmal mit ihnen ein.";
+                    var note = $("friendPickerNote");
+                    note.textContent = msg;
+                    note.classList.add("error");
+                    toast(msg);
+                  } else if (participantIds.length) {
+                    toast("Prost! " + drink.emoji + " Du bist mit " +
+                      participantDisplayNames(participantIds).join(", ") + " eingecheckt." +
+                      (result.fallback ? " 📍 Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen." : ""));
+                  } else if (result.fallback) {
+                    toast("Eingecheckt! 📍 Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.");
+                  } else {
+                    toast("Prost! " + drink.emoji + " Du bist mit " + (drink.variantLabel || drink.label) + " eingecheckt.");
+                  }
+                  return refreshFeed(false);
+                });
+            });
           });
         }).catch(function () {
           toast("Check-in hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.");
@@ -2059,6 +2308,34 @@
                   .catch(function () { /* counts stay as they are */ })
               );
               jobs.push(
+                api("/rest/v1/check_in_participants?check_in_id=in.(" + checkIds.join(",") + ")&select=check_in_id,user_id")
+                  .then(function (res) { return res.ok ? res.json() : null; })
+                  .then(function (participants) {
+                    if (!participants) return null;
+                    var grouped = {};
+                    var missingParticipants = [];
+                    participants.forEach(function (participant) {
+                      if (!grouped[participant.check_in_id]) grouped[participant.check_in_id] = [];
+                      if (grouped[participant.check_in_id].indexOf(participant.user_id) === -1) {
+                        grouped[participant.check_in_id].push(participant.user_id);
+                      }
+                      if (!usernames[participant.user_id] &&
+                          missingParticipants.indexOf(participant.user_id) === -1) {
+                        missingParticipants.push(participant.user_id);
+                      }
+                    });
+                    participantsByCheckin = grouped;
+                    if (!missingParticipants.length) return null;
+                    return api("/rest/v1/profiles?id=in.(" + missingParticipants.join(",") + ")&select=id,username")
+                      .then(function (res) { return res.ok ? res.json() : []; })
+                      .then(function (profiles) {
+                        (profiles || []).forEach(function (p) { usernames[p.id] = p.username; });
+                      })
+                      .catch(function () { /* keep Freund:in fallback */ });
+                  })
+                  .catch(function () { /* participants stay as they are */ })
+              );
+              jobs.push(
                 api("/rest/v1/check_in_comments?check_in_id=in.(" + checkIds.join(",") + ")&order=created_at.asc")
                   .then(function (res) { return res.ok ? res.json() : null; })
                   .then(function (comments) {
@@ -2088,6 +2365,7 @@
               prostCounts = {};
               myProsts = {};
               commentsByCheckin = {};
+              participantsByCheckin = {};
             }
             return Promise.all(jobs);
           })
@@ -2208,12 +2486,26 @@
               "</div>";
           }
 
+          var participantNames = (participantsByCheckin[c.id] || [])
+            .filter(function (id, index, ids) {
+              return id !== c.user_id && ids.indexOf(id) === index;
+            })
+            .map(function (id) { return usernames[id] || "Freund:in"; })
+            .sort(function (a, b) { return a.localeCompare(b, "de"); });
+          var participantsHtml = participantNames.length
+            ? '<div class="participants-line">👥 mit ' +
+              participantNames.map(function (participantName) {
+                return "@" + esc(participantName);
+              }).join(", ") + "</div>"
+            : "";
+
           var main = document.createElement("div");
           main.className = "feed-main";
           main.innerHTML =
             '<div class="drink-emoji">' + d.emoji + "</div>" +
             '<div class="body">' +
               '<div class="line1"><b>' + esc(name) + "</b> trinkt " + esc(d.label) + "</div>" +
+              participantsHtml +
               '<div class="place-line">' + esc(placeLabel(c)) + "</div>" +
               '<div class="meta">' + esc(metaParts.join(" · ")) + "</div>" +
               (c.tagline ? '<div class="tagline">„' + esc(c.tagline) + '“</div>' : "") +
@@ -2777,6 +3069,9 @@
 
       function loadFriends() {
         if (!session || !profile) return Promise.resolve();
+        friendPickerLoading = true;
+        friendPickerError = false;
+        renderFriendPicker();
         var me = encodeURIComponent(session.user.id);
         return api("/rest/v1/friendships?or=(user_id.eq." + me + ",friend_id.eq." + me + ")&select=*")
           .then(function (res) {
@@ -2800,9 +3095,18 @@
           })
           .then(function () {
             friendsLoaded = true;
+            friendPickerLoading = false;
+            friendPickerError = false;
+            Object.keys(friendProfiles).forEach(function (id) {
+              if (friendProfiles[id].username) usernames[id] = friendProfiles[id].username;
+            });
             renderFriends();
+            renderFriendPicker();
           })
           .catch(function () {
+            friendPickerLoading = false;
+            friendPickerError = true;
+            renderFriendPicker();
             $("friendRequests").innerHTML = "";
             $("friendRequests").appendChild(emptyNote("Freunde konnten nicht geladen werden. Prüfe deine Verbindung."));
             $("friendList").innerHTML = "";
