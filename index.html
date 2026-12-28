@@ -643,16 +643,35 @@
         border: 1px solid var(--border); background: var(--surface);
         font-weight: 600; font-size: 14px; color: var(--gold-strong);
       }
-      .feed { display: flex; flex-direction: column; gap: 12px; }
+      .feed { display: flex; flex-direction: column; gap: 10px; }
       .feed-card {
         background: var(--surface); border: 1px solid var(--border);
-        border-radius: var(--radius); padding: 16px;
+        border-radius: var(--radius); padding: 13px 14px 9px;
         display: flex; flex-direction: column;
       }
-      .feed-main { display: flex; gap: 14px; align-items: flex-start; width: 100%; }
+      .feed-main { display: flex; gap: 11px; align-items: flex-start; width: 100%; }
+      .feed-meta-line {
+        color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .feed-meta-line .place-line { display: inline; margin-top: 0; font-size: 13px; }
+      .feed-active-dot {
+        display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--gold); margin-right: 6px; vertical-align: 1px;
+      }
+      .feed-expand-toggle {
+        display: flex; align-items: center; gap: 7px; width: 100%;
+        min-height: 40px; margin-top: 6px; padding: 6px 2px 2px;
+        border: 0; border-top: 1px solid var(--border); background: transparent;
+        text-align: left; font-weight: 700; font-size: 13.5px; color: var(--gold-strong);
+      }
+      .feed-expand-toggle .feed-expand-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .feed-expand-toggle .ico { width: 17px; height: 17px; vertical-align: 0; flex: none; }
+      .feed-expand-toggle .chev { display: grid; place-items: center; transition: transform 0.15s ease; }
+      .feed-expand-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+      .feed-details { padding-bottom: 5px; }
       .comments {
-        margin-top: 14px; padding-top: 12px; width: 100%;
-        border-top: 1px solid var(--border);
+        margin-top: 8px; padding-top: 4px; width: 100%;
       }
       .comments-head { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
       .comments-empty { color: var(--muted); font-size: 14px; margin: 2px 0 4px; }
@@ -690,7 +709,8 @@
         background: var(--surface-2); color: var(--muted);
       }
       .feed-state.active { background: var(--gold); color: var(--on-gold); }
-      .thread { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+      .thread { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+      .thread-head { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
       .thread-toggle {
         display: flex; align-items: center; gap: 7px; width: 100%; min-height: 42px;
         padding: 6px 2px; border: 0; background: transparent; text-align: left;
@@ -721,20 +741,21 @@
       .history-title { font-weight: 750; overflow-wrap: anywhere; }
       .history-meta { color: var(--muted); font-size: 13px; margin-top: 1px; overflow-wrap: anywhere; }
       .feed-card .drink-emoji {
-        width: 54px; height: 54px; flex: none; border-radius: 16px;
-        background: var(--surface-2); display: grid; place-items: center; font-size: 30px;
+        width: 46px; height: 46px; flex: none; border-radius: 14px;
+        background: var(--surface-2); display: grid; place-items: center; font-size: 26px;
       }
       .feed-card .body { flex: 1; min-width: 0; }
-      .feed-card .line1 { font-size: 16px; line-height: 1.35; }
+      .feed-card .line1 { font-size: 15.5px; line-height: 1.35; }
       .feed-card .line1 b { font-weight: 750; }
       .feed-card .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
       .feed-card .participants-line {
-        color: var(--gold-strong); font-size: 14.5px; font-weight: 750;
-        line-height: 1.4; margin-top: 5px; overflow-wrap: anywhere;
+        color: var(--gold-strong); font-size: 13.5px; font-weight: 700;
+        line-height: 1.4; margin-top: 3px; overflow-wrap: anywhere;
       }
-      .feed-card .tagline { margin-top: 7px; font-size: 15px; font-style: italic; overflow-wrap: anywhere; }
+      .feed-card .participants-line .ico { width: 15px; height: 15px; vertical-align: -2px; }
+      .feed-card .tagline { margin-top: 5px; font-size: 14.5px; font-style: italic; overflow-wrap: anywhere; }
       .prost-btn {
-        flex: none; min-height: 46px; min-width: 76px; padding: 6px 12px;
+        flex: none; min-height: 44px; min-width: 72px; padding: 5px 10px;
         border-radius: 14px; border: 1px solid var(--border);
         background: var(--surface-2); font-weight: 700; font-size: 15px;
         display: flex; flex-direction: column; align-items: center; gap: 0;
@@ -744,7 +765,7 @@
       .prost-btn.done { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
       .prost-btn.done .count { color: var(--on-gold); opacity: 0.75; }
       .prost-static {
-        flex: none; min-height: 46px; min-width: 76px; padding: 6px 12px;
+        flex: none; min-height: 44px; min-width: 72px; padding: 5px 10px;
         border-radius: 14px; background: var(--surface-2);
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--muted);
@@ -787,10 +808,10 @@
         border-radius: 50%; cursor: pointer; display: block;
       }
       .prost-control {
-        flex: none; display: flex; flex-direction: column; gap: 6px;
-        align-items: stretch; min-width: 84px;
+        flex: none; display: flex; flex-direction: column; gap: 5px;
+        align-items: stretch; min-width: 72px;
       }
-      .prost-control .prost-btn, .prost-control .prost-static { min-width: 84px; }
+      .prost-control .prost-btn, .prost-control .prost-static { min-width: 72px; }
       .prost-count-btn {
         min-height: 38px; padding: 4px 8px; border-radius: 999px;
         border: 1px solid var(--border); background: var(--surface);
@@ -869,14 +890,14 @@
       .empty .big { font-size: 38px; display: block; margin-bottom: 8px; }
       .feed-status { text-align: center; color: var(--muted); font-size: 13px; margin: 14px 0 0; min-height: 18px; }
 
-      .feed-photos { position: relative; margin-top: 12px; }
+      .feed-photos { position: relative; margin-top: 9px; }
       .feed-photos .main-photo {
-        display: block; width: 100%; height: 230px;
+        display: block; width: 100%; height: 152px;
         object-fit: cover; border-radius: 14px; background: var(--surface-2);
       }
       .feed-photos .selfie-overlay {
         position: absolute; right: 10px; bottom: 10px;
-        width: 76px; height: 76px; object-fit: cover;
+        width: 54px; height: 54px; object-fit: cover;
         border-radius: 50%; border: 3px solid var(--surface);
         box-shadow: 0 6px 18px rgba(0,0,0,0.35); background: var(--surface-2);
       }
@@ -884,7 +905,7 @@
       /* ---------- Karte ---------- */
       /* Strava-style map: clean light tiles in both themes, orange pins */
       #map {
-        height: 430px; border-radius: 16px;
+        height: 380px; border-radius: 16px;
         border: 1px solid #e3e3e8; box-shadow: 0 2px 10px rgba(36, 36, 40, 0.10);
         z-index: 0; background: #f2f2f2; color: #242428;
         overflow: hidden;
@@ -1009,23 +1030,78 @@
       .leaflet-control-attribution a { color: #6d6d78 !important; }
       /* Fallback tiles only: mute detailed OSM to a minimal grey look */
       .leaflet-tile.map-tiles-muted { filter: grayscale(1) brightness(1.06) contrast(0.82); }
-      .map-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .map-filter {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 999px; padding: 4px; margin-bottom: 12px;
+      }
+      .map-filter button {
+        min-height: 44px; border: 0; border-radius: 999px; padding: 0 8px;
+        background: transparent; font-weight: 700; font-size: 15px; color: var(--muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .map-filter button.active { background: var(--gold); color: var(--on-gold); }
+      .map-list-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+        margin: 16px 2px 10px;
+      }
+      .map-list-head h3 { margin: 0; font-size: 18px; }
+      .map-list-count { color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
+      .map-list { display: flex; flex-direction: column; gap: 9px; }
       .map-list-item {
-        display: flex; align-items: center; gap: 12px; text-align: left;
+        display: flex; align-items: stretch; gap: 4px; text-align: left;
         background: #ffffff; color: #242428; border: 1px solid #e6e6eb;
-        border-radius: 14px; padding: 12px 14px; width: 100%;
+        border-radius: 16px; padding: 10px 8px 10px 12px; width: 100%;
         box-shadow: 0 1px 4px rgba(36, 36, 40, 0.06);
       }
-      .map-list-item:active { background: #f7f7fa; }
-      .map-list-item .drink-emoji {
-        width: 46px; height: 46px; flex: none; border-radius: 50%;
-        background: #fff0e8; color: #FC4C02; display: grid; place-items: center;
+      .map-list-item.selected { border-color: #FC4C02; box-shadow: 0 0 0 1px #FC4C02 inset, 0 4px 14px rgba(252, 76, 2, 0.16); }
+      .map-list-main {
+        flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
+        border: 0; background: transparent; padding: 2px 0; text-align: left; color: inherit;
       }
+      .map-list-main:active { opacity: 0.75; }
+      .map-avatar-wrap { position: relative; flex: none; width: 50px; height: 50px; }
+      .map-avatar {
+        width: 50px; height: 50px; border-radius: 50%; overflow: hidden;
+        background: #fff0e8; color: #d63d00; display: grid; place-items: center;
+        font-weight: 850; font-size: 19px;
+      }
+      .map-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .map-list-item.mine .map-avatar { background: #242428; color: #ffffff; box-shadow: 0 0 0 3px rgba(252, 76, 2, 0.85); }
+      .map-drink-badge {
+        position: absolute; right: -3px; bottom: -3px; width: 24px; height: 24px;
+        border-radius: 50%; overflow: hidden; background: #ffffff;
+        border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(36, 36, 40, 0.28);
+        display: grid; place-items: center; color: #FC4C02; font-size: 13px;
+      }
+      .map-drink-badge .drink-img { width: 100%; height: 100%; }
+      .map-drink-badge .ico { width: 15px; height: 15px; vertical-align: 0; }
       .map-list-item .body { flex: 1; min-width: 0; }
-      .map-list-item .meta { color: #6d6d78; font-size: 13px; margin-top: 2px; }
-      .map-list-item .map-chevron { color: #b9b9c2; display: grid; place-items: center; }
+      .map-list-title { font-size: 15.5px; line-height: 1.35; overflow-wrap: anywhere; }
+      .map-list-title .map-drink-name { color: #6d6d78; font-weight: 600; }
+      .map-you-badge {
+        display: inline-block; padding: 1px 8px; border-radius: 999px; margin-left: 6px;
+        background: #242428; color: #ffffff; font-size: 11.5px; font-weight: 800;
+        vertical-align: 2px; white-space: nowrap;
+      }
+      .map-list-item .place-line { font-size: 14px; margin-top: 2px; overflow-wrap: anywhere; }
+      .map-list-item .meta { color: #6d6d78; font-size: 13px; margin-top: 2px; line-height: 1.4; overflow-wrap: anywhere; }
+      .map-group-badge {
+        display: inline-block; padding: 1px 8px; border-radius: 999px;
+        background: #fff0e8; color: #d63d00; font-size: 12px; font-weight: 800;
+        white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: -3px;
+      }
+      .map-list-route {
+        flex: none; align-self: center; width: 46px; height: 46px; border-radius: 50%;
+        border: 0; background: #FC4C02; color: #ffffff;
+        display: grid; place-items: center;
+        box-shadow: 0 3px 10px rgba(252, 76, 2, 0.32);
+      }
+      .map-list-route:active { background: #d63d00; }
+      .map-list-route .ico { width: 20px; height: 20px; vertical-align: 0; }
       .map-list .empty { background: #ffffff; color: #6d6d78; border-color: #e3e3e8; }
-      .map-empty { margin-top: 16px; }
+      .map-empty { margin-top: 2px; }
+      .map-empty .map-show-all { margin-top: 14px; }
 
 
       /* ---------- Einladungen (Link + QR) ---------- */
@@ -1380,7 +1456,15 @@
           <div class="section-head">
             <h2 data-i18n="map">Karte</h2>
           </div>
+          <div class="map-filter" role="group" aria-label="Karte filtern" data-i18n-aria="mapFilterAria">
+            <button id="mapFilterFriends" type="button" class="active" aria-pressed="true" data-i18n="mapFriends">Freunde</button>
+            <button id="mapFilterAll" type="button" aria-pressed="false" data-i18n="mapAll">Alle</button>
+          </div>
           <div id="map" aria-label="Karte mit aktiven Check-ins" data-i18n-aria="mapAria"></div>
+          <div class="map-list-head">
+            <h3 data-i18n="mapWhoNow">Wer trinkt gerade?</h3>
+            <span id="mapListCount" class="map-list-count"></span>
+          </div>
           <div id="mapList" class="map-list"></div>
         </div>
 
@@ -1919,6 +2003,14 @@
           mapAria: "Karte mit aktiven Check-ins",
           mapEmpty: "Gerade ist niemand eingecheckt.<br />Check auf „Start“ ein Getränk ein, dann tauchst du hier auf der Karte auf.",
           mapLoadFailed: "Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.",
+          mapFilterAria: "Karte filtern", mapFriends: "Freunde", mapAll: "Alle",
+          mapWhoNow: "Wer trinkt gerade?",
+          mapActiveOne: "1 aktiv", mapActiveMany: "{count} aktiv",
+          mapEmptyFriends: "Gerade ist niemand aus deinen Freunden oder Gruppen eingecheckt.",
+          mapShowAll: "Alle anzeigen",
+          feedCommentAction: "Kommentieren",
+          feedCommentsOne: "1 Kommentar", feedCommentsMany: "{count} Kommentare",
+          feedEarlierShortOne: "1 früheres Getränk", feedEarlierShortMany: "{count} frühere Getränke",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>-Mitwirkende",
           mapAttribution: "Kacheln &copy; <a href=\"https://www.esri.com/\">Esri</a>",
           routeBtn: "Route öffnen",
@@ -2298,6 +2390,14 @@
           mapAria: "Map with active check-ins",
           mapEmpty: "Nobody's checked in right now.<br />Check in a drink on the Home tab and you'll show up here on the map.",
           mapLoadFailed: "The map couldn't be loaded.<br />The list below shows all active check-ins.",
+          mapFilterAria: "Filter map", mapFriends: "Friends", mapAll: "Everyone",
+          mapWhoNow: "Who's drinking now?",
+          mapActiveOne: "1 active", mapActiveMany: "{count} active",
+          mapEmptyFriends: "Nobody from your friends or groups is checked in right now.",
+          mapShowAll: "Show everyone",
+          feedCommentAction: "Comment",
+          feedCommentsOne: "1 comment", feedCommentsMany: "{count} comments",
+          feedEarlierShortOne: "1 earlier drink", feedEarlierShortMany: "{count} earlier drinks",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
           mapAttribution: "Tiles &copy; <a href=\"https://www.esri.com/\">Esri</a>",
           routeBtn: "Open directions",
@@ -2897,7 +2997,7 @@
       var notifKnown = null; // null until first poll (baseline, no popups for old items)
       var notifTimer = null;
       var notifLoading = false;
-      var expandedThreads = {}; // main check_in_id -> true
+      var expandedFeedCards = {}; // check_in_id -> true/false (comments + thread open)
       var ownHistory = null;    // own check_ins rows, newest first
       var ownHistoryProsts = {};
       var ownHistoryLoading = false;
@@ -2917,6 +3017,11 @@
       var mapLabels = null;            // Esri sparse labels layer above the base
       var mapMarkers = null;           // Leaflet layer group
       var markerByCheckin = {};        // check_in_id -> marker
+      var mapFilter = "friends";       // friends (friends + my groups) | all
+      var selectedMapCheckinId = null; // highlighted row/pin on the map
+      var groupMemberIdsByUser = {};   // user_id -> [group_id] for my groups
+      var mapGroupMembersKey = "";     // group ids the member map was loaded for
+      var mapGroupMembersLoading = false;
       var lastMapSignature = null;     // avoid re-centering the map on every refresh
       var currentPos = null;           // live device location {latitude, longitude, accuracy}
       var currentPosAt = 0;            // when currentPos was measured
@@ -3188,7 +3293,11 @@
           profileCache = {};
           closeProstList();
           closePublicProfile();
-          expandedThreads = {};
+          expandedFeedCards = {};
+          mapFilter = "friends";
+          selectedMapCheckinId = null;
+          groupMemberIdsByUser = {};
+          mapGroupMembersKey = "";
           notifSeen = {};
           notifKnown = null;
           stopNotificationPolling();
@@ -3791,6 +3900,8 @@
           });
         }
         if (view === "karte") {
+          loadFriends();
+          loadGroups();
           initMap();
           // Always re-center on entering the map (incl. own pin), even
           // if the same check-ins were already rendered before; the
@@ -4184,22 +4295,23 @@
         return Number(c.latitude).toFixed(3) + "," + Number(c.longitude).toFixed(3);
       }
       function distanceLabel(c) {
-        if (!ownPos || !validCoords(c)) return "";
+        var origin = ownPos || currentPos;
+        if (!origin || !validCoords(c)) return "";
         var mine = myCheckin();
         if (mine && c.id === mine.id) return "";
         var R = 6371000;
-        var dLat = (c.latitude - ownPos.latitude) * Math.PI / 180;
-        var dLon = (c.longitude - ownPos.longitude) * Math.PI / 180;
+        var dLat = (c.latitude - origin.latitude) * Math.PI / 180;
+        var dLon = (c.longitude - origin.longitude) * Math.PI / 180;
         var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos(ownPos.latitude * Math.PI / 180) * Math.cos(c.latitude * Math.PI / 180) *
+          Math.cos(origin.latitude * Math.PI / 180) * Math.cos(c.latitude * Math.PI / 180) *
           Math.sin(dLon / 2) * Math.sin(dLon / 2);
         var meters = 2 * R * Math.asin(Math.sqrt(a));
         if (meters < 950) return t("distanceM", { n: Math.round(meters / 10) * 10 });
         return t("distanceKm", { n: new Intl.NumberFormat(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(meters / 1000) });
       }
-      function placeLabel(c) {
+      function placeLabel(c, includeDistance) {
         var venue = c.venue_name || c.venue;
-        var dist = distanceLabel(c);
+        var dist = includeDistance === false ? "" : distanceLabel(c);
         if (venue) return venue + (dist ? " · " + dist : "");
         if (!validCoords(c)) return t("noLocation");
         var key = placeKey(c);
@@ -4518,7 +4630,11 @@
           var card = document.createElement("article");
           card.className = "feed-card" + (isMine ? " mine" : "") + (active ? " active" : " history");
 
-          var metaParts = [timeMeta(c, isMine)];
+          // One quiet meta line: place (incl. distance) + relative
+          // time (+ remaining time while active). Clock time, the
+          // Aktiv/Früher badge and "das bist du" are gone.
+          var metaParts = [timeAgo(c.created_at)];
+          if (active && c.expires_at) metaParts.push(remaining(c.expires_at));
 
           var photosHtml = "";
           if (c.drink_photo_url || c.selfie_url) {
@@ -4566,18 +4682,16 @@
               '<div class="line1">' + userAvatarButtonHtml(c.user_id, name, "feed-author-avatar") +
               t(active ? "isDrinking" : "wasDrinking", { name: userNameLinkHtml(c.user_id, name), drink: esc(drinkDisplayLabel(d)) }) + "</div>" +
               participantsHtml +
-              '<div class="place-line">' + placeHtml(c) + "</div>" +
-              '<div class="meta">' + esc(metaParts.join(" · ")) + "</div>" +
-              '<span class="feed-state' + (active ? " active" : "") + '">' + icon("clock") + esc(t(active ? "feedActive" : "feedEarlier")) + "</span>" +
+              '<div class="feed-meta-line">' +
+                (active ? '<span class="feed-active-dot" aria-hidden="true"></span>' : "") +
+                '<span class="place-line">' + placeHtml(c) + "</span>" +
+                " · " + esc(metaParts.filter(Boolean).join(" · ")) +
+              "</div>" +
               (c.tagline ? '<div class="tagline">„' + esc(c.tagline) + '“</div>' : "") +
               photosHtml +
             "</div>";
           if (isMine && active) {
             card.classList.add("editable");
-            var hint = document.createElement("div");
-            hint.className = "edit-hint";
-            hint.textContent = t("tapToEdit");
-            main.querySelector(".body").appendChild(hint);
             main.setAttribute("role", "button");
             main.setAttribute("tabindex", "0");
             main.setAttribute("aria-label", t("editCheckin"));
@@ -4600,9 +4714,45 @@
           });
 
           main.appendChild(prostControl(c, count, isMine, active, name));
-          card.appendChild(renderComments(c));
-          if (sessionThread.earlier.length) {
-            card.appendChild(renderThread(c, sessionThread.earlier));
+
+          // Comments and the earlier-drinks thread stay folded away
+          // behind one quiet toggle so cards read at a glance.
+          var commentCount = (commentsByCheckin[c.id] || []).length;
+          var earlierCount = sessionThread.earlier.length;
+          if (active || commentCount || earlierCount) {
+            var expanded = Object.prototype.hasOwnProperty.call(expandedFeedCards, c.id)
+              ? !!expandedFeedCards[c.id]
+              : !!(commentDrafts[c.id] || sendingComments[c.id]);
+            var labelParts = [];
+            if (commentCount) {
+              labelParts.push(t(commentCount === 1 ? "feedCommentsOne" : "feedCommentsMany",
+                { count: commentCount }));
+            } else if (active) {
+              labelParts.push(t("feedCommentAction"));
+            }
+            if (earlierCount) {
+              labelParts.push(t(earlierCount === 1 ? "feedEarlierShortOne" : "feedEarlierShortMany",
+                { count: earlierCount }));
+            }
+            var toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = "feed-expand-toggle";
+            toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+            toggle.innerHTML = icon("comment") +
+              '<span class="feed-expand-label">' + esc(labelParts.join(" · ")) + "</span>" +
+              '<span class="chev" aria-hidden="true">' + icon("chevron") + "</span>";
+            toggle.addEventListener("click", function () {
+              expandedFeedCards[c.id] = !expanded;
+              renderFeed();
+            });
+            card.appendChild(toggle);
+            if (expanded) {
+              var details = document.createElement("div");
+              details.className = "feed-details";
+              if (active || commentCount) details.appendChild(renderComments(c));
+              if (earlierCount) details.appendChild(renderThread(c, sessionThread.earlier));
+              card.appendChild(details);
+            }
           }
           feed.appendChild(card);
         });
@@ -4623,46 +4773,30 @@
       function renderThread(main, earlier) {
         var wrap = document.createElement("div");
         wrap.className = "thread";
-        var expanded = !!expandedThreads[main.id];
-        var summary = earlier.slice(0, 3).map(function (o) {
-          return clockTime(o.created_at) + " " + drinkDisplayLabel(drinkInfo(o.drink));
-        }).join(" · ");
-        var toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "thread-toggle";
-        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-        toggle.innerHTML = icon("clock") +
-          "<span>" + esc(t(earlier.length === 1 ? "threadEarlierOne" : "threadEarlier",
-            { count: earlier.length })) + "</span>" +
-          '<span class="thread-summary">' + esc(summary) + "</span>" +
-          '<span class="chev" aria-hidden="true">' + icon("chevron") + "</span>";
-        toggle.addEventListener("click", function () {
-          if (expandedThreads[main.id]) delete expandedThreads[main.id];
-          else expandedThreads[main.id] = true;
-          renderFeed();
+        var head = document.createElement("div");
+        head.className = "thread-head";
+        head.textContent = t(earlier.length === 1 ? "threadEarlierOne" : "threadEarlier",
+          { count: earlier.length });
+        wrap.appendChild(head);
+        var list = document.createElement("div");
+        list.className = "thread-list";
+        earlier.forEach(function (o) {
+          var count = prostCounts[o.id] || 0;
+          var row = document.createElement("div");
+          row.className = "thread-row";
+          row.innerHTML =
+            '<span class="thread-time">' + esc(clockTime(o.created_at)) + "</span>" +
+            '<span class="thread-drink">' + esc(drinkDisplayLabel(drinkInfo(o.drink))) +
+            (o.tagline ? ' <span class="thread-meta">„' + esc(o.tagline) + "“</span>" : "") +
+            "</span>";
+          if (count) {
+            var ownerName = main.user_id === session.user.id
+              ? profile.username : (usernames[main.user_id] || t("friendFallback"));
+            row.appendChild(prostCountButton(o, count, ownerName, "thread-prost-btn"));
+          }
+          list.appendChild(row);
         });
-        wrap.appendChild(toggle);
-        if (expanded) {
-          var list = document.createElement("div");
-          list.className = "thread-list";
-          earlier.forEach(function (o) {
-            var count = prostCounts[o.id] || 0;
-            var row = document.createElement("div");
-            row.className = "thread-row";
-            row.innerHTML =
-              '<span class="thread-time">' + esc(clockTime(o.created_at)) + "</span>" +
-              '<span class="thread-drink">' + esc(drinkDisplayLabel(drinkInfo(o.drink))) +
-              (o.tagline ? ' <span class="thread-meta">„' + esc(o.tagline) + "“</span>" : "") +
-              "</span>";
-            if (count) {
-              var ownerName = main.user_id === session.user.id
-                ? profile.username : (usernames[main.user_id] || t("friendFallback"));
-              row.appendChild(prostCountButton(o, count, ownerName, "thread-prost-btn"));
-            }
-            list.appendChild(row);
-          });
-          wrap.appendChild(list);
-        }
+        wrap.appendChild(list);
         return wrap;
       }
 
@@ -4781,11 +4915,6 @@
         var comments = commentsByCheckin[c.id] || [];
         var wrap = document.createElement("div");
         wrap.className = "comments";
-
-        var head = document.createElement("div");
-        head.className = "comments-head";
-        head.innerHTML = icon("comment") + " " + esc(t("comments")) + (comments.length ? " (" + comments.length + ")" : "");
-        wrap.appendChild(head);
 
         if (!comments.length) {
           var empty = document.createElement("p");
@@ -5055,14 +5184,10 @@
           btn.setAttribute("aria-pressed", done ? "true" : "false");
           btn.addEventListener("click", function () { toggleProst(checkin, btn); });
           wrap.appendChild(btn);
-        } else {
-          var stat = document.createElement("div");
-          stat.className = "prost-static";
-          stat.innerHTML = icon("cheers");
-          stat.setAttribute("aria-hidden", "true");
-          wrap.appendChild(stat);
         }
-        wrap.appendChild(prostCountButton(checkin, count, ownerName, "prost-count-btn"));
+        if (count) {
+          wrap.appendChild(prostCountButton(checkin, count, ownerName, "prost-count-btn"));
+        }
         return wrap;
       }
 
@@ -5963,13 +6088,115 @@
         );
       }
 
+      /* Map filter: "Freunde" = me + accepted friends + members of
+         my groups (author or participant); "Alle" = every active
+         check-in the feed can see. Group members load lazily. */
+      function ensureMapGroupMembers() {
+        if (!session || mapGroupMembersLoading) return;
+        var groups = (typeof myGroups !== "undefined" && myGroups) ? myGroups : [];
+        var ids = groups.map(function (g) { return g.id; }).sort();
+        var key = ids.join(",");
+        if (!key || key === mapGroupMembersKey) return;
+        mapGroupMembersLoading = true;
+        api("/rest/v1/group_members?group_id=in.(" + ids.join(",") +
+            ")&select=group_id,user_id")
+          .then(function (res) { return res.ok ? res.json() : []; })
+          .then(function (rows) {
+            var byUser = {};
+            (rows || []).forEach(function (r) {
+              if (!byUser[r.user_id]) byUser[r.user_id] = [];
+              if (byUser[r.user_id].indexOf(r.group_id) === -1) {
+                byUser[r.user_id].push(r.group_id);
+              }
+            });
+            groupMemberIdsByUser = byUser;
+          })
+          .catch(function () { /* friends-only filter still works */ })
+          .then(function () {
+            mapGroupMembersKey = key;
+            mapGroupMembersLoading = false;
+            if (currentView === "karte") renderMap();
+          });
+      }
+      function friendOrGroupIds() {
+        var ids = {};
+        if (session) ids[session.user.id] = true;
+        acceptedFriends().forEach(function (person) { ids[person.id] = true; });
+        Object.keys(groupMemberIdsByUser).forEach(function (id) { ids[id] = true; });
+        return ids;
+      }
+      function isFriendOrGroupCheckin(c, ids) {
+        if (ids[c.user_id]) return true;
+        var parts = participantsByCheckin[c.id] || [];
+        return parts.some(function (id) { return !!ids[id]; });
+      }
+      function groupsForUser(userId) {
+        var groups = (typeof myGroups !== "undefined" && myGroups) ? myGroups : [];
+        return (groupMemberIdsByUser[userId] || [])
+          .map(function (gid) {
+            return groups.filter(function (g) { return g.id === gid; })[0];
+          })
+          .filter(Boolean);
+      }
+      function paintMapFilter(friendCount, totalCount) {
+        var friendsBtn = $("mapFilterFriends");
+        var allBtn = $("mapFilterAll");
+        if (!friendsBtn || !allBtn) return;
+        friendsBtn.textContent = t("mapFriends") + " · " + friendCount;
+        allBtn.textContent = t("mapAll") + " · " + totalCount;
+        friendsBtn.classList.toggle("active", mapFilter === "friends");
+        allBtn.classList.toggle("active", mapFilter === "all");
+        friendsBtn.setAttribute("aria-pressed", mapFilter === "friends" ? "true" : "false");
+        allBtn.setAttribute("aria-pressed", mapFilter === "all" ? "true" : "false");
+      }
+      function setMapFilter(filter) {
+        if (filter !== "friends" && filter !== "all") return;
+        mapFilter = filter;
+        selectedMapCheckinId = null;
+        renderMap(true);
+      }
+      $("mapFilterFriends").addEventListener("click", function () { setMapFilter("friends"); });
+      $("mapFilterAll").addEventListener("click", function () { setMapFilter("all"); });
+
       function renderMap(forceCenter) {
+        ensureMapGroupMembers();
         var list = $("mapList");
-        var activeItems = feedItems.filter(isActiveCheckin);
+        var allActive = feedItems.filter(isActiveCheckin);
         // The own active check-in is always on the map, even if a
         // feed refresh momentarily dropped it from the list.
         var mine = session ? myCheckin() : null;
-        if (mine && activeItems.indexOf(mine) === -1) activeItems.unshift(mine);
+        if (mine && allActive.indexOf(mine) === -1) allActive.unshift(mine);
+        var circleIds = friendOrGroupIds();
+        var friendItems = allActive.filter(function (c) {
+          return isFriendOrGroupCheckin(c, circleIds);
+        });
+        var activeItems = mapFilter === "all" ? allActive : friendItems;
+        paintMapFilter(friendItems.length, allActive.length);
+        var countEl = $("mapListCount");
+        if (countEl) {
+          countEl.textContent = activeItems.length
+            ? t(activeItems.length === 1 ? "mapActiveOne" : "mapActiveMany",
+                { count: activeItems.length })
+            : "";
+        }
+
+        // Nearest first (own check-in on top), newest breaks ties.
+        var mineCoords = mine ? pinCoords(mine, true) : null;
+        var origin = currentPos || ownPos ||
+          (mineCoords ? { latitude: mineCoords[0], longitude: mineCoords[1] } : null);
+        function metersTo(c) {
+          if (!origin || !validCoords(c)) return Infinity;
+          return haversineMeters(origin, c);
+        }
+        activeItems = activeItems.slice().sort(function (a, b) {
+          var aMine = session && a.user_id === session.user.id ? 0 : 1;
+          var bMine = session && b.user_id === session.user.id ? 0 : 1;
+          if (aMine !== bMine) return aMine - bMine;
+          var dm = metersTo(a) - metersTo(b);
+          if (dm && isFinite(dm)) return dm;
+          return new Date(b.created_at) - new Date(a.created_at);
+        });
+
         var pinItems = [];
         activeItems.forEach(function (c) {
           var coords = pinCoords(c, isMyPin(c));
@@ -5977,35 +6204,108 @@
         });
 
         if (!activeItems.length) {
-          list.innerHTML =
-            '<div class="empty map-empty"><span class="big">' + icon("map") + '</span>' + t("mapEmpty") + "</div>";
+          list.innerHTML = "";
+          var empty = document.createElement("div");
+          empty.className = "empty map-empty";
+          if (allActive.length && mapFilter === "friends") {
+            empty.innerHTML = '<span class="big">' + icon("users") + "</span>" +
+              esc(t("mapEmptyFriends"));
+            var showAll = document.createElement("button");
+            showAll.type = "button";
+            showAll.className = "btn-gold map-show-all";
+            showAll.textContent = t("mapShowAll") + " · " + allActive.length;
+            showAll.addEventListener("click", function () { setMapFilter("all"); });
+            empty.appendChild(document.createElement("br"));
+            empty.appendChild(showAll);
+          } else {
+            empty.innerHTML = '<span class="big">' + icon("map") + "</span>" + t("mapEmpty");
+          }
+          list.appendChild(empty);
         } else {
           list.innerHTML = "";
           activeItems.forEach(function (c) {
             var d = drinkInfo(c.drink);
             var isMine = c.user_id === session.user.id;
             var name = isMine ? profile.username : (usernames[c.user_id] || t("friendFallback"));
-            var item = document.createElement("button");
-            item.type = "button";
-            item.className = "map-list-item";
+            var person = knownProfile(c.user_id, { username: name });
             ensurePlace(c);
-            item.innerHTML =
-              '<span class="drink-emoji">' + drinkIcon(d) + "</span>" +
-              '<span class="body">' + t("isDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) +
-              '<span class="place-line">' + placeHtml(c) + "</span>" +
-              '<span class="meta" style="display:block">' +
-                esc(timeMeta(c, isMine)) +
-                (c.tagline ? " · „" + esc(c.tagline) + "“" : "") +
-              '</span></span><span class="map-chevron" aria-hidden="true">' + icon("chevron") + "</span>";
-            item.addEventListener("click", function () {
+            var participantNames = (participantsByCheckin[c.id] || [])
+              .filter(function (id, index, ids) {
+                return id !== c.user_id && ids.indexOf(id) === index;
+              })
+              .map(function (id) { return "@" + (usernames[id] || t("friendFallback")); });
+            var metaParts = [timeAgo(c.created_at)];
+            if (c.expires_at) metaParts.push(remaining(c.expires_at));
+            var dist = distanceLabel(c);
+            if (dist) metaParts.push(dist);
+            if (participantNames.length) {
+              metaParts.push(t("withParticipants", { names: participantNames.join(", ") }));
+            }
+            var groupBadges = groupsForUser(c.user_id).slice(0, 2).map(function (g) {
+              return '<span class="map-group-badge">' + esc(g.emoji || "🍺") + " " +
+                esc(g.name || t("groupFallback")) + "</span>";
+            }).join(" ");
+
+            var item = document.createElement("div");
+            item.className = "map-list-item" + (isMine ? " mine" : "") +
+              (selectedMapCheckinId === c.id ? " selected" : "");
+            item.dataset.checkinId = c.id;
+            var mainBtn = document.createElement("button");
+            mainBtn.type = "button";
+            mainBtn.className = "map-list-main";
+            mainBtn.setAttribute("aria-label",
+              t("isDrinking", { name: name, drink: drinkDisplayLabel(d) }));
+            mainBtn.innerHTML =
+              '<span class="map-avatar-wrap">' +
+                '<span class="map-avatar">' + avatarInnerHtml(person) + "</span>" +
+                '<span class="map-drink-badge">' + drinkIcon(d) + "</span>" +
+              "</span>" +
+              '<span class="body">' +
+                '<span class="map-list-title"><b>' + esc(name) + "</b>" +
+                  (isMine ? '<span class="map-you-badge">' + esc(t("youLabel")) + "</span>" : "") +
+                  ' <span class="map-drink-name">· ' + esc(drinkDisplayLabel(d)) + "</span></span>" +
+                '<span class="place-line" style="display:block">' + icon("pin") + " " +
+                  esc(placeLabel(c, false)) + "</span>" +
+                '<span class="meta" style="display:block">' +
+                  esc(metaParts.filter(Boolean).join(" · ")) +
+                  (groupBadges ? " " + groupBadges : "") +
+                "</span>" +
+              "</span>";
+            var avatarImg = mainBtn.querySelector(".map-avatar img");
+            if (avatarImg) avatarImg.addEventListener("error", function () {
+              avatarImg.parentNode.textContent = name.charAt(0).toUpperCase();
+            });
+            mainBtn.addEventListener("click", function () {
+              selectedMapCheckinId = c.id;
+              list.querySelectorAll(".map-list-item").forEach(function (el) {
+                el.classList.toggle("selected", el.dataset.checkinId === String(c.id));
+              });
               var coords = pinCoords(c, isMyPin(c));
-              if (map && coords) {
+              if (!coords) { toast(t("noLocation")); return; }
+              if (map) {
                 map.flyTo(coords, Math.max(map.getZoom(), 14));
                 var marker = markerByCheckin[c.id];
                 if (marker) setTimeout(function () { marker.openPopup(); }, 450);
                 $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+              } else {
+                openRouteChoice(coords[0], coords[1]);
               }
             });
+            item.appendChild(mainBtn);
+
+            var rowCoords = pinCoords(c, isMyPin(c));
+            if (rowCoords) {
+              var routeBtn = document.createElement("button");
+              routeBtn.type = "button";
+              routeBtn.className = "map-list-route";
+              routeBtn.innerHTML = icon("nav");
+              routeBtn.setAttribute("aria-label", t("routeBtn") + " – " + name);
+              routeBtn.title = t("routeBtn");
+              routeBtn.addEventListener("click", function () {
+                openRouteChoice(rowCoords[0], rowCoords[1]);
+              });
+              item.appendChild(routeBtn);
+            }
             list.appendChild(item);
           });
         }
@@ -6068,7 +6368,8 @@
             .bindPopup(
               t("isDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) +
               '<div class="place-line">' + placeHtml(c) + "</div>" +
-              esc(timeMeta(c, pin.mine)) +
+              esc([timeAgo(c.created_at),
+                c.expires_at ? remaining(c.expires_at) : ""].filter(Boolean).join(" · ")) +
               (c.tagline ? "<br />„" + esc(c.tagline) + "“" : "") +
               '<button type="button" class="map-route-btn" data-lat="' + pin.coords[0] +
               '" data-lng="' + pin.coords[1] + '">' + icon("nav") + esc(t("routeBtn")) + "</button>",
@@ -6076,12 +6377,18 @@
             )
             .addTo(mapMarkers);
           markerByCheckin[c.id] = marker;
+          marker.on("click", function () {
+            selectedMapCheckinId = c.id;
+            list.querySelectorAll(".map-list-item").forEach(function (el) {
+              el.classList.toggle("selected", el.dataset.checkinId === String(c.id));
+            });
+          });
           if (pin.mine) marker.bringToFront();
         });
 
         // Center on all pins (own pin included) when entering the map
         // or when the set of pins changes; not on every refresh.
-        var signature = pinItems.map(function (pin) {
+        var signature = mapFilter + "|" + pinItems.map(function (pin) {
           return pin.checkin.id + "@" + pin.coords[0].toFixed(5) + "," + pin.coords[1].toFixed(5);
         }).join("|");
         if (!forceCenter && signature === lastMapSignature) return;
@@ -6664,6 +6971,7 @@
             });
             renderFriends();
             renderFriendPicker();
+            if (currentView === "karte") renderMap();
           })
           .catch(function () {
             friendPickerLoading = false;
@@ -7175,7 +7483,10 @@
               })
               .catch(function () { groupCounts = {}; });
           })
-          .then(function () { renderGroups(); })
+          .then(function () {
+            renderGroups();
+            if (currentView === "karte") renderMap();
+          })
           .catch(function () {
             $("myGroupList").innerHTML = "";
             $("myGroupList").appendChild(emptyNote(t("groupsLoadFailed")));
