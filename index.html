@@ -292,6 +292,11 @@
         background: var(--bg); cursor: pointer;
       }
       .friend-picker-option.selected { border-color: var(--gold); background: var(--gold-soft); }
+      .friend-picker-option.disabled { opacity: 0.55; cursor: not-allowed; background: var(--surface-2); }
+      .friend-picker-option.disabled .friend-picker-avatar { filter: saturate(0.35); }
+      .friend-picker-body { flex: 1; min-width: 0; }
+      .friend-picker-meta { color: var(--muted); font-size: 12.5px; font-weight: 600; margin-top: 1px; line-height: 1.35; }
+      .friend-picker-meta.near { color: var(--gold-strong); font-weight: 800; }
       .friend-picker-option input {
         width: 22px; height: 22px; flex: none; margin: 0;
         accent-color: var(--gold-strong);
@@ -302,7 +307,7 @@
         color: var(--gold-strong); font-weight: 850;
       }
       .friend-picker-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .friend-picker-name { flex: 1; min-width: 0; font-weight: 750; overflow-wrap: anywhere; }
+      .friend-picker-name { font-weight: 750; overflow-wrap: anywhere; }
       .friend-picker-empty-action { width: 100%; margin-top: 2px; }
       .carousel-wrap { position: relative; margin-bottom: 6px; }
       .drink-carousel {
@@ -531,6 +536,22 @@
       .profile-head h2 { margin: 0; font-size: 24px; overflow-wrap: anywhere; }
       .profile-head .mail { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
       .fav-grid { display: grid; gap: 10px; }
+      .custom-drink-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; }
+      @media (max-width: 480px) { .custom-drink-form { grid-template-columns: 1fr; } }
+      .custom-drink-add { width: 100%; margin-top: 10px; }
+      .custom-drink-list { margin-top: 6px; }
+      .custom-drink-row {
+        display: flex; align-items: center; gap: 11px;
+        padding: 10px 2px; border-top: 1px solid var(--border);
+      }
+      .custom-drink-emoji {
+        width: 42px; height: 42px; flex: none; border-radius: 13px;
+        background: var(--surface-2); display: grid; place-items: center; font-size: 22px;
+      }
+      .custom-drink-body { flex: 1; min-width: 0; }
+      .custom-drink-name { font-weight: 750; overflow-wrap: anywhere; }
+      .custom-drink-cat { color: var(--muted); font-size: 13px; margin-top: 1px; }
+      .custom-drink-delete { flex: none; color: var(--danger); }
       .dual-btn { width: 100%; margin-top: 14px; min-height: 52px; font-size: 16px; }
 
       /* ---------- Dual camera ---------- */
@@ -1108,7 +1129,7 @@
               <strong data-i18n="whosWithYou">Wer ist dabei?</strong>
               <span id="friendPickerCount" class="friend-picker-count"></span>
             </div>
-            <p id="friendPickerNote" class="friend-picker-note" role="status" data-i18n="pickerNote">Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.</p>
+            <p id="friendPickerNote" class="friend-picker-note" role="status" data-i18n="pickerNote">Nur Freund:innen mit aktivem Check-in in 100 m Umkreis kannst du auswählen – dann wie gewohnt ein Getränk einchecken.</p>
             <div id="friendPickerList" class="friend-picker-list"></div>
           </div>
           <div class="slot-machine" aria-label="Getränke-Auswahl" data-i18n-aria="drinkSelectionAria">
@@ -1296,6 +1317,23 @@
             <button id="profileSaveBtn" class="primary" type="submit" style="margin-top:16px" data-i18n="saveProfile">Profil speichern</button>
             <p id="profileMsg" class="form-msg" role="status"></p>
           </form>
+          <form id="customDrinkForm" class="panel">
+            <h3 data-i18n="customDrinks">Eigene Getränke</h3>
+            <p class="panel-note" data-i18n="customDrinksNote">Leg eigene Sorten an – sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.</p>
+            <div class="custom-drink-form">
+              <label class="field" style="margin:0">
+                <span data-i18n="customDrinkCategory">Kategorie</span>
+                <select id="customDrinkCategory" class="text-input"></select>
+              </label>
+              <label class="field" style="margin:0">
+                <span data-i18n="customDrinkName">Name</span>
+                <input id="customDrinkName" class="text-input" type="text" maxlength="40" placeholder="z. B. Kellerbier" data-i18n-placeholder="customDrinkPlaceholder" autocomplete="off" />
+              </label>
+            </div>
+            <button id="customDrinkAddBtn" class="btn-gold custom-drink-add" type="submit" data-i18n="customDrinkAdd">Getränk hinzufügen</button>
+            <p id="customDrinkMsg" class="form-msg" role="status"></p>
+            <div id="customDrinkList" class="custom-drink-list"></div>
+          </form>
           <div class="panel">
             <h3 class="settings-head"><svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg><span data-i18n="settings">Einstellungen</span></h3>
             <label class="field">
@@ -1338,7 +1376,7 @@
             </div>
             <div id="statsBody"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
-          <div class="panel wrapped-teaser">
+          <div class="panel wrapped-teaser hidden" id="wrappedTeaser">
             <h3 id="wrappedTeaserTitle">Dein Wrapped</h3>
             <p class="panel-note" data-i18n="wrappedTeaserNote">Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle Prosts – als Karten zum Durchwischen.</p>
             <button id="wrappedOpenBtn" class="primary btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-trophy"></use></svg><span data-i18n="wrappedOpen">Wrapped ansehen</span></button>
@@ -1512,7 +1550,17 @@
           modeAlone: "Alleine", modeFriends: "Mit Freunden", checkinTypeAria: "Check-in-Art",
           friendPickerAria: "Freunde für den Check-in auswählen", whosWithYou: "Wer ist dabei?",
           selectedCount: "{count} ausgewählt",
-          pickerNote: "Wähl deine Freund:innen aus und check dann wie gewohnt ein Getränk ein.",
+          pickerNote: "Nur Freund:innen mit aktivem Check-in in 100 m Umkreis kannst du auswählen – dann wie gewohnt ein Getränk einchecken.",
+          pickerLocating: "Dein Standort wird ermittelt, damit wir den 100-m-Umkreis prüfen können …",
+          pickerNoLocation: "Ohne deinen Standort können wir den 100-m-Umkreis nicht prüfen. Erlaube den Standortzugriff – oder check alleine ein, das geht immer.",
+          pickerRetryLocation: "Standort erneut versuchen",
+          pickerNoneNearby: "Gerade ist niemand aus deiner Freundesliste aktiv in 100 m Umkreis eingecheckt. Sobald jemand in der Nähe eincheckt, kannst du sie oder ihn hier auswählen – oder check alleine ein.",
+          friendNearby: "Aktiv eingecheckt · {dist}",
+          friendTooFar: "Zu weit weg · {dist} (max. 100 m)",
+          friendNotCheckedIn: "Gerade nicht eingecheckt",
+          friendNoLocation: "Aktiv eingecheckt, aber ohne Standort",
+          friendDistanceUnknown: "Aktiv eingecheckt · Entfernung unbekannt",
+          needLocationToast: "Dafür brauchen wir deinen Standort (100-m-Umkreis). Alleine geht immer.",
           pickerLoading: "Deine Freunde werden geladen …",
           pickerError: "Deine Freunde konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
           reloadFriends: "Freunde erneut laden",
@@ -1530,8 +1578,8 @@
           pickerStillLoading: "Deine Freunde werden noch geladen – gleich kannst du auswählen, wer dabei ist.",
           pickerStillLoadingToast: "Einen Moment: Deine Freunde werden noch geladen.",
           needFriendsToast: "Für einen Gruppen-Check-in brauchst du zuerst bestätigte Freunde.",
-          pickAtLeastOne: "Wähl mindestens eine:n Freund:in aus, damit ihr gemeinsam eingecheckt seid.",
-          pickWhosWithYou: "Wähl noch aus, wer mit dir dabei ist.",
+          pickAtLeastOne: "Wähl mindestens eine:n Freund:in in 100 m Umkreis aus, damit ihr gemeinsam eingecheckt seid.",
+          pickWhosWithYou: "Wähl noch aus, wer in deiner Nähe dabei ist.",
           checkingInToast: "{drink} wird eingecheckt …",
           participantsFailed: "Dein Check-in ist drin, aber deine Freunde konnten nicht hinzugefügt werden. Check für eine neue Runde noch einmal mit ihnen ein.",
           checkedInWith: "Prost! Du bist mit {names} eingecheckt.",
@@ -1668,6 +1716,18 @@
           favoriteDrink1: "Lieblingsgetränk 1", favoriteDrink2: "Lieblingsgetränk 2",
           favoriteDrink3: "Lieblingsgetränk 3", saveProfile: "Profil speichern",
           profileSaved: "Profil gespeichert", settings: "Einstellungen", language: "Sprache",
+          customDrinks: "Eigene Getränke",
+          customDrinksNote: "Leg eigene Sorten an – sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.",
+          customDrinkCategory: "Kategorie", customDrinkName: "Name",
+          customDrinkPlaceholder: "z. B. Kellerbier",
+          customDrinkAdd: "Getränk hinzufügen",
+          customDrinksEmpty: "Noch keine eigenen Getränke. Leg oben deine erste Sorte an!",
+          customDrinkAdded: "„{name}“ ist jetzt unter {category} im Getränke-Rad.",
+          customDrinkDeleted: "„{name}“ gelöscht.",
+          customDrinkDeleteAria: "Eigenes Getränk {name} löschen",
+          customDrinkInvalid: "Gib einen Namen mit 2 bis 40 Zeichen ein (ohne „·“).",
+          customDrinkDuplicate: "„{name}“ gibt es unter {category} schon.",
+          customDrinkLimit: "Mehr als 50 eigene Getränke gehen nicht – lösch zuerst eins.",
           drinkPaceNote: "Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.",
           drinkPace: "Trinktempo – Dauer pro Getränk",
           pace15: "15 Minuten",
@@ -1835,7 +1895,17 @@
           modeAlone: "On my own", modeFriends: "With friends", checkinTypeAria: "Check-in type",
           friendPickerAria: "Choose friends for this check-in", whosWithYou: "Who's with you?",
           selectedCount: "{count} selected",
-          pickerNote: "Pick your friends, then check in a drink as usual.",
+          pickerNote: "You can only pick friends with an active check-in within 100 m of you – then check in a drink as usual.",
+          pickerLocating: "Getting your location so we can check the 100 m radius …",
+          pickerNoLocation: "Without your location we can't check the 100 m radius. Allow location access – or check in on your own, that always works.",
+          pickerRetryLocation: "Try location again",
+          pickerNoneNearby: "None of your friends has an active check-in within 100 m right now. As soon as someone nearby checks in, you can pick them here – or check in on your own.",
+          friendNearby: "Checked in now · {dist}",
+          friendTooFar: "Too far away · {dist} (max. 100 m)",
+          friendNotCheckedIn: "Not checked in right now",
+          friendNoLocation: "Checked in now, but without a location",
+          friendDistanceUnknown: "Checked in now · distance unknown",
+          needLocationToast: "We need your location for this (100 m radius). Checking in on your own always works.",
           pickerLoading: "Loading your friends …",
           pickerError: "Your friends couldn't be loaded. Check your connection and try again.",
           reloadFriends: "Reload friends",
@@ -1853,8 +1923,8 @@
           pickerStillLoading: "Your friends are still loading – you'll be able to pick who's joining in a moment.",
           pickerStillLoadingToast: "One moment: your friends are still loading.",
           needFriendsToast: "For a group check-in you first need confirmed friends.",
-          pickAtLeastOne: "Pick at least one friend so you're checked in together.",
-          pickWhosWithYou: "Pick who's joining you first.",
+          pickAtLeastOne: "Pick at least one friend within 100 m so you're checked in together.",
+          pickWhosWithYou: "Pick who's nearby and joining you first.",
           checkingInToast: "Checking in with {drink} …",
           participantsFailed: "Your check-in is in, but your friends couldn't be added. Check in again with them for a new round.",
           checkedInWith: "Cheers! You're checked in with {names}.",
@@ -1991,6 +2061,18 @@
           favoriteDrink1: "Favorite drink 1", favoriteDrink2: "Favorite drink 2",
           favoriteDrink3: "Favorite drink 3", saveProfile: "Save profile",
           profileSaved: "Profile saved", settings: "Settings", language: "Language",
+          customDrinks: "Your own drinks",
+          customDrinksNote: "Add your own drinks – they show up in the drink wheel under their category and can be deleted here.",
+          customDrinkCategory: "Category", customDrinkName: "Name",
+          customDrinkPlaceholder: "e.g. Kellerbier",
+          customDrinkAdd: "Add drink",
+          customDrinksEmpty: "No drinks of your own yet. Add your first one above!",
+          customDrinkAdded: "“{name}” is now in the drink wheel under {category}.",
+          customDrinkDeleted: "“{name}” deleted.",
+          customDrinkDeleteAria: "Delete your drink {name}",
+          customDrinkInvalid: "Enter a name with 2 to 40 characters (no “·”).",
+          customDrinkDuplicate: "“{name}” already exists under {category}.",
+          customDrinkLimit: "50 of your own drinks is the limit – delete one first.",
           drinkPaceNote: "How fast do you drink? Your check-in stays active that long – this applies to new check-ins; a running one keeps its remaining time.",
           drinkPace: "Drinking pace – time per drink",
           pace15: "15 minutes",
@@ -2236,6 +2318,83 @@
         return { key: s, label: label, emoji: "🍺" };
       }
 
+      /* ================= Eigene Getränke ================= */
+      // Stored per user in localStorage; if the profile row carries a
+      // custom_drinks column, it is merged in and kept in sync too.
+      function customDrinksKey() {
+        return "another-round-custom-drinks:" + (session && session.user ? session.user.id : "anon");
+      }
+      function sanitizeCustomDrinks(list) {
+        var out = [], seen = {};
+        (Array.isArray(list) ? list : []).forEach(function (entry) {
+          if (!entry || typeof entry.name !== "string") return;
+          var cat = null;
+          CATEGORIES.forEach(function (c) { if (c.label === entry.category) cat = c; });
+          var name = entry.name.replace(/\s+/g, " ").trim();
+          if (!cat || name.length < 2 || name.length > 40 || name.indexOf("·") !== -1) return;
+          var dupKey = cat.label + "|" + name.toLowerCase();
+          if (seen[dupKey]) return;
+          if (cat.variants.some(function (v) { return v.label.toLowerCase() === name.toLowerCase(); })) return;
+          seen[dupKey] = true;
+          out.push({ category: cat.label, name: name });
+        });
+        return out.slice(0, 50);
+      }
+      function loadCustomDrinks() {
+        var local = [];
+        try { local = JSON.parse(localStorage.getItem(customDrinksKey()) || "[]"); } catch (e) { /* ignore */ }
+        var merged = sanitizeCustomDrinks(local);
+        if (profile && Array.isArray(profile.custom_drinks)) {
+          merged = sanitizeCustomDrinks(merged.concat(profile.custom_drinks));
+          if (JSON.stringify(merged) !== JSON.stringify(sanitizeCustomDrinks(profile.custom_drinks))) {
+            syncCustomDrinksToProfile(merged);
+          }
+        }
+        customDrinks = merged;
+        saveCustomDrinksLocal();
+      }
+      function saveCustomDrinksLocal() {
+        try { localStorage.setItem(customDrinksKey(), JSON.stringify(customDrinks)); } catch (e) { /* ignore */ }
+      }
+      function syncCustomDrinksToProfile(list) {
+        if (!session || !profile || !Array.isArray(profile.custom_drinks)) return;
+        var payload = (list || customDrinks).slice();
+        profile.custom_drinks = payload;
+        api("/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id), {
+          method: "PATCH",
+          prefer: "return=minimal",
+          body: { custom_drinks: payload }
+        }).catch(function () { /* localStorage copy stays authoritative */ });
+      }
+      function persistCustomDrinks() {
+        saveCustomDrinksLocal();
+        syncCustomDrinksToProfile();
+      }
+      function variantsForCategory(cat) {
+        var own = customDrinks
+          .filter(function (d) { return d.category === cat.label; })
+          .map(function (d) {
+            return { label: d.name, emoji: cat.emoji, category: cat.label, key: cat.label + " · " + d.name, custom: true };
+          });
+        return cat.variants.concat(own);
+      }
+      function refreshVariantWheel() {
+        var variants = variantsForCategory(currentCategory());
+        varIndex = Math.max(0, Math.min(varIndex, variants.length - 1));
+        variantMemory[currentCategory().label] = varIndex;
+        if (slotBuilt) {
+          buildWheelTiles($("varWheel"), variants, true);
+          updateSlotClasses();
+          requestAnimationFrame(function () { scrollWheelTo($("varWheel"), varIndex, false); });
+        }
+        var favValues = [$("favDrink1").value, $("favDrink2").value, $("favDrink3").value];
+        favSelectsBuilt = false;
+        buildFavSelects();
+        if (favValues[0]) $("favDrink1").value = favValues[0];
+        if (favValues[1]) $("favDrink2").value = favValues[1];
+        if (favValues[2]) $("favDrink3").value = favValues[2];
+      }
+
       /* ================= State ================= */
       var session = null;      // {access_token, refresh_token, expires_at, user:{id,email}}
       var profile = null;      // {id, username, favorite_drinks}
@@ -2248,6 +2407,12 @@
       var selectedFriendIds = {};     // user_id -> true, Auswahl für Gruppen-Check-in
       var friendPickerLoading = false;
       var friendPickerError = false;
+      var FRIEND_RADIUS_M = 100;       // "Mit Freunden" only within this radius
+      var pickerPos = null;            // fresh own location for the 100 m check
+      var pickerPosState = "idle";     // idle | loading | ok | unavailable
+      var pickerPosAt = 0;
+      var lastPickerSig = null;        // eligibility signature of last picker render
+      var customDrinks = [];           // [{category, name}] own drinks, per user
       var commentDrafts = {};     // check_in_id -> unsent comment text
       var sendingComments = {};   // check_in_id -> true while posting
       var DRINK_MINUTE_OPTIONS = [15, 30, 45, 60];
@@ -2517,6 +2682,12 @@
           selectedFriendIds = {};
           friendPickerLoading = false;
           friendPickerError = false;
+          pickerPos = null;
+          pickerPosState = "idle";
+          pickerPosAt = 0;
+          lastPickerSig = null;
+          customDrinks = [];
+          favSelectsBuilt = false;
           friendRows = [];
           friendProfiles = {};
           friendsLoaded = false;
@@ -2676,6 +2847,8 @@
         catIndex = 0;
         varIndex = 0;
         variantMemory = {};
+        loadCustomDrinks();
+        favSelectsBuilt = false;
         setView("runde");
         setCheckinMode("alone");
         renderDrinkGrid();
@@ -2726,7 +2899,10 @@
 
       /* ================= Slot machine ================= */
       function currentCategory() { return CATEGORIES[catIndex]; }
-      function currentVariant() { return currentCategory().variants[varIndex]; }
+      function currentVariant() {
+        var variants = variantsForCategory(currentCategory());
+        return variants[Math.max(0, Math.min(varIndex, variants.length - 1))];
+      }
       function currentDrink() {
         var v = currentVariant();
         return { key: v.key, label: v.key, variantLabel: v.label, category: v.category, emoji: v.emoji };
@@ -2757,7 +2933,7 @@
 
       function buildSlotMachine() {
         buildWheelTiles($("catWheel"), CATEGORIES, false);
-        buildWheelTiles($("varWheel"), currentCategory().variants, true);
+        buildWheelTiles($("varWheel"), variantsForCategory(currentCategory()), true);
         slotBuilt = true;
         updateSlotClasses();
         requestAnimationFrame(function () {
@@ -2793,7 +2969,7 @@
         for (var j = 0; j < varWheel.children.length; j++) {
           var tile = varWheel.children[j];
           tile.classList.toggle("center", j === varIndex);
-          var v = currentCategory().variants[j];
+          var v = variantsForCategory(currentCategory())[j];
           tile.classList.toggle("selected", !!(mine && v && mine.drink === v.key));
         }
         var drink = currentDrink();
@@ -2816,8 +2992,8 @@
         if (newIndex === catIndex) return;
         variantMemory[currentCategory().label] = varIndex;
         catIndex = newIndex;
-        varIndex = Math.min(variantMemory[currentCategory().label] || 0, currentCategory().variants.length - 1);
-        buildWheelTiles($("varWheel"), currentCategory().variants, true);
+        varIndex = Math.min(variantMemory[currentCategory().label] || 0, variantsForCategory(currentCategory()).length - 1);
+        buildWheelTiles($("varWheel"), variantsForCategory(currentCategory()), true);
         updateSlotClasses();
         requestAnimationFrame(function () { scrollWheelTo($("varWheel"), varIndex, false); });
       }
@@ -2876,9 +3052,68 @@
           });
       }
 
+      function haversineMeters(a, b) {
+        var R = 6371000;
+        var dLat = (b.latitude - a.latitude) * Math.PI / 180;
+        var dLon = (b.longitude - a.longitude) * Math.PI / 180;
+        var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(a.latitude * Math.PI / 180) * Math.cos(b.latitude * Math.PI / 180) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+      }
+
+      function activeCheckinFor(userId) {
+        for (var i = 0; i < feedItems.length; i++) {
+          if (feedItems[i].user_id === userId && isActiveCheckin(feedItems[i])) return feedItems[i];
+        }
+        return null;
+      }
+
+      // "Mit Freunden" rule: selectable only with an active check-in
+      // within FRIEND_RADIUS_M of my current location.
+      function friendEligibility(person) {
+        var checkin = activeCheckinFor(person.id);
+        if (!checkin) return { status: "inactive" };
+        if (!validCoords(checkin)) return { status: "noloc", checkin: checkin };
+        if (pickerPosState !== "ok" || !pickerPos) return { status: "unknown", checkin: checkin };
+        var meters = haversineMeters(pickerPos, checkin);
+        return { status: meters <= FRIEND_RADIUS_M ? "near" : "far", meters: meters, checkin: checkin };
+      }
+
+      function pickerSignature() {
+        var parts = [pickerPosState, friendPickerLoading ? "L" : "", friendPickerError ? "E" : ""];
+        acceptedFriends().forEach(function (person) {
+          var e = friendEligibility(person);
+          parts.push(person.id + ":" + e.status + ":" +
+            (typeof e.meters === "number" ? Math.round(e.meters / 10) : ""));
+        });
+        return parts.join("|");
+      }
+
+      function ensurePickerPosition(force) {
+        if (pickerPosState === "loading") return;
+        if (!force && pickerPosState === "ok" && Date.now() - pickerPosAt < 60000) return;
+        pickerPosState = "loading";
+        renderFriendPicker();
+        getPosition().then(function (result) {
+          if (result.fallback) {
+            pickerPos = null;
+            pickerPosState = "unavailable";
+          } else {
+            pickerPos = result.pos;
+            pickerPosState = "ok";
+            pickerPosAt = Date.now();
+            ownPos = result.pos;
+          }
+          renderFriendPicker();
+        });
+      }
+
       function selectedAcceptedFriendIds() {
         return acceptedFriends()
-          .filter(function (person) { return !!selectedFriendIds[person.id]; })
+          .filter(function (person) {
+            return !!selectedFriendIds[person.id] && friendEligibility(person).status === "near";
+          })
           .map(function (person) { return person.id; });
       }
 
@@ -2896,6 +3131,16 @@
             if (!acceptedIds[id]) delete selectedFriendIds[id];
           });
         }
+        var eligibility = {};
+        friends.forEach(function (person) { eligibility[person.id] = friendEligibility(person); });
+        if (pickerPosState === "ok" || pickerPosState === "unavailable") {
+          // Selections that are no longer within 100 m (or unverifiable)
+          // drop out instead of silently checking someone in from afar.
+          Object.keys(selectedFriendIds).forEach(function (id) {
+            if (!eligibility[id] || eligibility[id].status !== "near") delete selectedFriendIds[id];
+          });
+        }
+        lastPickerSig = pickerSignature();
         var selectedCount = selectedAcceptedFriendIds().length;
         $("friendPickerCount").textContent = t("selectedCount", { count: selectedCount });
 
@@ -2930,23 +3175,48 @@
           return;
         }
 
+        var anyNear = friends.some(function (person) { return eligibility[person.id].status === "near"; });
         if (friendPickerError) {
           note.textContent = t("pickerStale");
           note.classList.add("error");
         } else if (friendPickerLoading) {
           note.textContent = t("pickerUpdating");
+        } else if (pickerPosState === "loading" || pickerPosState === "idle") {
+          note.textContent = t("pickerLocating");
+        } else if (pickerPosState === "unavailable") {
+          note.textContent = t("pickerNoLocation");
+          note.classList.add("error");
+          var retryLoc = document.createElement("button");
+          retryLoc.type = "button";
+          retryLoc.className = "btn-gold friend-picker-empty-action";
+          retryLoc.textContent = t("pickerRetryLocation");
+          retryLoc.addEventListener("click", function () { ensurePickerPosition(true); });
+          list.appendChild(retryLoc);
+        } else if (!anyNear) {
+          note.textContent = t("pickerNoneNearby");
         } else {
           note.textContent = t("pickerNote");
         }
 
-        friends.forEach(function (person) {
+        var rank = { near: 0, far: 1, noloc: 2, unknown: 3, inactive: 4 };
+        friends.slice().sort(function (a, b) {
+          var ea = eligibility[a.id], eb = eligibility[b.id];
+          if (rank[ea.status] !== rank[eb.status]) return rank[ea.status] - rank[eb.status];
+          if (typeof ea.meters === "number" && typeof eb.meters === "number") return ea.meters - eb.meters;
+          return String(a.username || "").localeCompare(String(b.username || ""), locale());
+        }).forEach(function (person) {
           var name = person.username || t("friendFallback");
+          var elig = eligibility[person.id];
+          var selectable = elig.status === "near";
           var label = document.createElement("label");
-          label.className = "friend-picker-option" + (selectedFriendIds[person.id] ? " selected" : "");
+          label.className = "friend-picker-option" +
+            (selectable && selectedFriendIds[person.id] ? " selected" : "") +
+            (selectable ? "" : " disabled");
 
           var checkbox = document.createElement("input");
           checkbox.type = "checkbox";
-          checkbox.checked = !!selectedFriendIds[person.id];
+          checkbox.checked = selectable && !!selectedFriendIds[person.id];
+          checkbox.disabled = !selectable;
           checkbox.setAttribute("aria-label", t("isWithAria", { name: name }));
           checkbox.addEventListener("change", function () {
             if (checkbox.checked) selectedFriendIds[person.id] = true;
@@ -2966,13 +3236,34 @@
             avatar.appendChild(img);
           }
 
+          var body = document.createElement("span");
+          body.className = "friend-picker-body";
           var nameEl = document.createElement("span");
           nameEl.className = "friend-picker-name";
           nameEl.textContent = "@" + name;
+          var meta = document.createElement("span");
+          meta.className = "friend-picker-meta" + (selectable ? " near" : "");
+          meta.style.display = "block";
+          if (elig.status === "near") {
+            meta.textContent = t("friendNearby", { dist: t("distanceM", { n: Math.round(elig.meters) }) });
+          } else if (elig.status === "far") {
+            var dist = elig.meters < 950
+              ? t("distanceM", { n: Math.round(elig.meters / 10) * 10 })
+              : t("distanceKm", { n: new Intl.NumberFormat(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(elig.meters / 1000) });
+            meta.textContent = t("friendTooFar", { dist: dist });
+          } else if (elig.status === "noloc") {
+            meta.textContent = t("friendNoLocation");
+          } else if (elig.status === "unknown") {
+            meta.textContent = t("friendDistanceUnknown");
+          } else {
+            meta.textContent = t("friendNotCheckedIn");
+          }
+          body.appendChild(nameEl);
+          body.appendChild(meta);
 
           label.appendChild(checkbox);
           label.appendChild(avatar);
-          label.appendChild(nameEl);
+          label.appendChild(body);
           list.appendChild(label);
         });
       }
@@ -2984,7 +3275,11 @@
         $("modeAlone").setAttribute("aria-pressed", mode === "alone" ? "true" : "false");
         $("modeFriends").setAttribute("aria-pressed", mode === "friends" ? "true" : "false");
         renderFriendPicker();
-        if (mode === "friends" && !friendPickerLoading) loadFriends();
+        if (mode === "friends") {
+          if (!friendPickerLoading) loadFriends();
+          ensurePickerPosition(false);
+          refreshFeed(false);
+        }
       }
       $("modeAlone").addEventListener("click", function () { setCheckinMode("alone"); });
       $("modeFriends").addEventListener("click", function () { setCheckinMode("friends"); });
@@ -3016,6 +3311,7 @@
           loadGroups();
         } else if (view === "profil") {
           renderProfile();
+          if (typeof renderWrappedTeaser === "function") renderWrappedTeaser();
           loadOwnHistory(false);
         }
       }
@@ -3096,6 +3392,18 @@
             toast(t("pickerStillLoadingToast"));
           } else if (!acceptedFriends().length) {
             toast(t("needFriendsToast"));
+          } else if (pickerPosState === "loading" || pickerPosState === "idle") {
+            note.textContent = t("pickerLocating");
+            toast(t("pickerLocating"));
+            ensurePickerPosition(false);
+          } else if (pickerPosState === "unavailable") {
+            note.textContent = t("pickerNoLocation");
+            note.classList.add("error");
+            toast(t("needLocationToast"));
+          } else if (!acceptedFriends().some(function (p) { return friendEligibility(p).status === "near"; })) {
+            note.textContent = t("pickerNoneNearby");
+            note.classList.add("error");
+            toast(t("pickerNoneNearby"));
           } else {
             note.textContent = t("pickAtLeastOne");
             note.classList.add("error");
@@ -3595,6 +3903,7 @@
         renderDrinkGrid();
         renderStatus();
         renderFeed();
+        if (checkinMode === "friends" && pickerSignature() !== lastPickerSig) renderFriendPicker();
         if (currentView === "karte") renderMap();
         if (currentView === "profil") renderOwnHistory();
       }
@@ -4569,7 +4878,7 @@
           CATEGORIES.forEach(function (cat) {
             var group = document.createElement("optgroup");
             group.label = categoryLabel(cat.label);
-            cat.variants.forEach(function (v) {
+            variantsForCategory(cat).forEach(function (v) {
               var opt = document.createElement("option");
               opt.value = v.key;
               opt.textContent = v.label;
@@ -4585,9 +4894,118 @@
         if (LEGACY_DRINKS[raw] && LEGACY_DRINKS[raw][0].indexOf(" · ") !== -1) return LEGACY_DRINKS[raw][0];
         return raw;
       }
+      function renderCustomDrinks() {
+        var select = $("customDrinkCategory");
+        if (!select) return;
+        var previous = select.value;
+        select.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          var opt = document.createElement("option");
+          opt.value = cat.label;
+          opt.textContent = cat.emoji + " " + categoryLabel(cat.label);
+          select.appendChild(opt);
+        });
+        if (previous) select.value = previous;
+        if (!select.value) select.value = CATEGORIES[0].label;
+
+        var list = $("customDrinkList");
+        list.innerHTML = "";
+        if (!customDrinks.length) {
+          var empty = document.createElement("p");
+          empty.className = "panel-note";
+          empty.style.margin = "10px 0 2px";
+          empty.textContent = t("customDrinksEmpty");
+          list.appendChild(empty);
+          return;
+        }
+        customDrinks.slice().sort(function (a, b) {
+          var byCat = CATEGORIES.findIndex(function (c) { return c.label === a.category; }) -
+            CATEGORIES.findIndex(function (c) { return c.label === b.category; });
+          return byCat || a.name.localeCompare(b.name, locale());
+        }).forEach(function (drink) {
+          var cat = CATEGORIES.filter(function (c) { return c.label === drink.category; })[0];
+          var row = document.createElement("div");
+          row.className = "custom-drink-row";
+          var emoji = document.createElement("span");
+          emoji.className = "custom-drink-emoji";
+          emoji.textContent = cat ? cat.emoji : "🍺";
+          var body = document.createElement("span");
+          body.className = "custom-drink-body";
+          var nameEl = document.createElement("span");
+          nameEl.className = "custom-drink-name";
+          nameEl.textContent = drink.name;
+          var catEl = document.createElement("span");
+          catEl.className = "custom-drink-cat";
+          catEl.style.display = "block";
+          catEl.textContent = categoryLabel(drink.category);
+          body.appendChild(nameEl);
+          body.appendChild(catEl);
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn-ghost btn-small custom-drink-delete";
+          del.textContent = t("delete");
+          del.setAttribute("aria-label", t("customDrinkDeleteAria", { name: drink.name }));
+          del.addEventListener("click", function () {
+            customDrinks = customDrinks.filter(function (d) {
+              return !(d.category === drink.category && d.name === drink.name);
+            });
+            persistCustomDrinks();
+            refreshVariantWheel();
+            renderCustomDrinks();
+            var msg = $("customDrinkMsg");
+            msg.className = "form-msg ok";
+            msg.textContent = t("customDrinkDeleted", { name: drink.name });
+            toast(t("customDrinkDeleted", { name: drink.name }));
+          });
+          row.appendChild(emoji);
+          row.appendChild(body);
+          row.appendChild(del);
+          list.appendChild(row);
+        });
+      }
+
+      $("customDrinkForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var msg = $("customDrinkMsg");
+        var category = $("customDrinkCategory").value;
+        var name = $("customDrinkName").value.replace(/\s+/g, " ").trim();
+        msg.className = "form-msg";
+        if (name.length < 2 || name.length > 40 || name.indexOf("·") !== -1) {
+          msg.textContent = t("customDrinkInvalid");
+          msg.classList.add("error");
+          return;
+        }
+        var cat = CATEGORIES.filter(function (c) { return c.label === category; })[0] || CATEGORIES[0];
+        var duplicate = variantsForCategory(cat).some(function (v) {
+          return v.label.toLowerCase() === name.toLowerCase();
+        });
+        if (duplicate) {
+          msg.textContent = t("customDrinkDuplicate", { name: name, category: categoryLabel(cat.label) });
+          msg.classList.add("error");
+          return;
+        }
+        if (customDrinks.length >= 50) {
+          msg.textContent = t("customDrinkLimit");
+          msg.classList.add("error");
+          return;
+        }
+        customDrinks.push({ category: cat.label, name: name });
+        persistCustomDrinks();
+        // Center the new drink in its category wheel for next time.
+        variantMemory[cat.label] = variantsForCategory(cat).length - 1;
+        if (currentCategory().label === cat.label) varIndex = variantMemory[cat.label];
+        refreshVariantWheel();
+        $("customDrinkName").value = "";
+        renderCustomDrinks();
+        msg.className = "form-msg ok";
+        msg.textContent = t("customDrinkAdded", { name: name, category: categoryLabel(cat.label) });
+        toast(t("customDrinkAdded", { name: name, category: categoryLabel(cat.label) }));
+      });
+
       function renderProfile() {
         if (!profile) return;
         buildFavSelects();
+        renderCustomDrinks();
         paintAvatar();
         $("profileUsername").textContent = profile.username;
         $("settingsMail").textContent = session.user.email || "";
@@ -6673,7 +7091,17 @@
         if (hasCurrent || !ownHistory || !ownHistory.length) return current;
         return wrappedYears()[0];
       }
+      /* Wrapped gibt es nur vom 1. bis 26. Dezember (Ortszeit) –
+         außerhalb dieses Zeitraums bleibt er komplett versteckt. */
+      function wrappedAvailable(now) {
+        var d = now || new Date();
+        return d.getMonth() === 11 && d.getDate() >= 1 && d.getDate() <= 26;
+      }
       function renderWrappedTeaser() {
+        var available = wrappedAvailable();
+        var teaser = $("wrappedTeaser");
+        if (teaser) teaser.classList.toggle("hidden", !available);
+        if (!available) closeWrapped();
         var el = $("wrappedTeaserTitle");
         if (el) el.textContent = t("wrappedTeaserTitle", { year: defaultWrappedYear() });
       }
@@ -6884,6 +7312,7 @@
         if (idx > 0) { wrappedYear = years[idx - 1]; renderWrapped(); }
       });
       function openWrapped() {
+        if (!wrappedAvailable()) { renderWrappedTeaser(); return; }
         $("wrappedOverlay").classList.remove("hidden");
         renderWrapped();
         loadOwnHistory(false).then(function () {
@@ -6898,6 +7327,8 @@
       $("wrappedOverlay").addEventListener("click", function (ev) {
         if (ev.target === this) closeWrapped();
       });
+      /* Zeitraum-Grenzen auch ohne Neuladen einhalten (1. / 27. Dezember). */
+      setInterval(renderWrappedTeaser, 60000);
 
       /* ================= Sprache anwenden ================= */
       var lastFeedUpdate = null;
@@ -6936,7 +7367,7 @@
         renderWrappedTeaser();
         if (!$("wrappedOverlay").classList.contains("hidden")) renderWrapped();
         // Transient messages are re-created in the new language on demand.
-        ["profileMsg", "settingsMsg", "usernameMsg"].forEach(function (id) {
+        ["profileMsg", "settingsMsg", "usernameMsg", "customDrinkMsg"].forEach(function (id) {
           var el = $(id); if (el) { el.textContent = ""; el.className = "form-msg"; }
         });
         var searchBox = $("friendSearchResults");
