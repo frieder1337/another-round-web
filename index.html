@@ -429,7 +429,26 @@
         text-align: center; border: 1.5px dashed var(--gold); border-radius: 16px;
         background: var(--gold-soft); padding: 16px; margin-top: 14px;
       }
-      .code-box .code { font-size: 34px; font-weight: 900; letter-spacing: 0.28em; margin: 4px 0; }
+      .code-box .code { font-size: 34px; font-weight: 900; letter-spacing: 0.28em; margin: 4px 0; user-select: all; -webkit-user-select: all; }
+      .group-code-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+      .group-code-label { font-weight: 700; font-size: 15px; }
+      .group-code-value { font-size: 19px; font-weight: 900; letter-spacing: 0.2em; color: var(--gold-strong); user-select: all; -webkit-user-select: all; }
+      .group-code-note { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 5px; }
+      .group-row.clickable { cursor: pointer; border-radius: 14px; padding-left: 10px; padding-right: 10px; margin-left: -10px; margin-right: -10px; }
+      .group-row.clickable:active { background: var(--surface-2); }
+      .group-row.clickable:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .group-chevron { flex: none; font-size: 28px; line-height: 1; color: var(--muted); font-weight: 300; padding-left: 2px; }
+      .detail-head { display: flex; align-items: center; gap: 16px; }
+      .detail-emoji {
+        width: 76px; height: 76px; flex: none; border-radius: 22px;
+        background: var(--surface-2); display: grid; place-items: center; font-size: 42px;
+      }
+      .detail-head h2 { margin: 0; font-size: 25px; overflow-wrap: anywhere; }
+      .detail-meta { color: var(--muted); font-size: 14px; margin-top: 4px; line-height: 1.5; }
+      .detail-about { font-size: 15px; line-height: 1.55; margin: 14px 0 0; overflow-wrap: anywhere; }
+      .back-btn { margin-bottom: 14px; }
+      .code-box .code-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+      .btn-danger { color: var(--danger); border-color: var(--danger); }
       .code-input { text-align: center; font-size: 24px !important; font-weight: 800; letter-spacing: 0.3em; }
       .profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
       .profile-avatar {
@@ -825,6 +844,8 @@
         </div>
 
         <div id="viewGruppen" class="hidden">
+          <div id="groupDetail" class="hidden"></div>
+          <div id="groupsMain">
           <div class="section-head">
             <h2>Gruppen</h2>
             <div class="note">Gemeinsam trinken,<br />auch über Distanz.</div>
@@ -865,7 +886,8 @@
             <div id="groupCodeBox" class="code-box hidden">
               <div>Dein Einladungscode – teil ihn mit deinen Freund:innen:</div>
               <div class="code" id="groupCodeValue">000000</div>
-              <div>Den Code siehst du nur jetzt, also am besten gleich weitergeben.</div>
+              <button id="groupCodeCopy" class="btn-gold btn-small" type="button">Code kopieren</button>
+              <div style="margin-top:10px">Den Code findest du jederzeit unter „Deine Gruppen“ – dort kannst du ihn sehen und teilen.</div>
             </div>
           </div>
           <div class="panel">
@@ -878,11 +900,13 @@
           </div>
           <div class="panel">
             <h3>Deine Gruppen</h3>
+            <p class="panel-note">Tippe auf eine Gruppe für Details, Mitglieder und Einladungscode.</p>
             <div id="myGroupList"><p class="panel-note">Wird geladen …</p></div>
           </div>
           <div class="panel">
             <h3>Öffentliche Gruppen entdecken</h3>
             <div id="publicGroupList"><p class="panel-note">Wird geladen …</p></div>
+          </div>
           </div>
         </div>
 
@@ -2937,6 +2961,16 @@
       var myGroupRoles = {};
       var groupCounts = {};
       var groupVisibility = "public";
+      var groupCodes = {};       // group_id -> "123456" oder null (kein Code gespeichert)
+      var groupCodeErrors = {};  // group_id -> true, wenn der Code nicht geladen werden konnte
+      var groupCodeLoading = {}; // group_id -> true, solange die Abfrage läuft
+      var detailGroup = null;    // Gruppe in der Detailansicht (oder null)
+      var detailMembers = null;  // [{user_id, role, username, avatar_url}] oder null = lädt
+      var detailMembersError = false;
+      var detailConfirmLeave = false;
+      // Bewusst ohne join_code/join_code_hash: der Code kommt nur über die
+      // Admin-geprüfte RPC get_my_group_code, nie mit den Gruppenzeilen.
+      var GROUP_COLUMNS = "id,name,emoji,about,visibility,admin_id,created_at";
 
       function setGroupVisibility(v) {
         groupVisibility = v;
@@ -2944,7 +2978,7 @@
         $("groupVisPrivate").classList.toggle("active", v === "private");
         $("groupVisNote").textContent = v === "public"
           ? "Öffentliche Gruppen findet jede:r und kann direkt beitreten."
-          : "Private Gruppen sind nur per 6-stelligem Einladungscode zugänglich. Den Code bekommst du beim Gründen.";
+          : "Private Gruppen sind nur per 6-stelligem Einladungscode zugänglich. Den Code siehst du nach dem Gründen jederzeit unter „Deine Gruppen“.";
       }
       $("groupVisPublic").addEventListener("click", function () { setGroupVisibility("public"); });
       $("groupVisPrivate").addEventListener("click", function () { setGroupVisibility("private"); });
@@ -2958,6 +2992,209 @@
         });
       }
 
+      function generateGroupCode() {
+        // Kryptografisch sicherer Zufall, gleichverteilt auf 100000–999999
+        var limit = Math.floor(4294967296 / 900000) * 900000;
+        var buf = new Uint32Array(1);
+        do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+        return String(100000 + (buf[0] % 900000));
+      }
+
+      function validGroupCode(code) {
+        return typeof code === "string" && /^\d{6}$/.test(code) ? code : null;
+      }
+
+      function copyGroupCode(code, btn, valueEl) {
+        function copied() {
+          toast("Code kopiert: " + code);
+          if (btn) {
+            var old = btn.textContent;
+            btn.textContent = "Kopiert ✓";
+            setTimeout(function () { btn.textContent = old; }, 1600);
+          }
+        }
+        function fallbackSelect() {
+          if (valueEl) {
+            try {
+              var range = document.createRange();
+              range.selectNodeContents(valueEl);
+              var sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+              if (document.execCommand && document.execCommand("copy")) { copied(); return; }
+            } catch (e) { /* Auswahl bleibt sichtbar */ }
+          }
+          toast("Code ist markiert – bitte jetzt kopieren: " + code);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(copied).catch(fallbackSelect);
+        } else {
+          fallbackSelect();
+        }
+      }
+
+      $("groupCodeCopy").addEventListener("click", function () {
+        var code = validGroupCode($("groupCodeValue").textContent.trim());
+        if (code) copyGroupCode(code, this, $("groupCodeValue"));
+      });
+
+      // Code einer eigenen privaten Gruppe laden (falls er nicht in der Zeile steht)
+      function fetchGroupCode(group) {
+        if (groupCodeLoading[group.id]) return;
+        groupCodeLoading[group.id] = true;
+        api("/rest/v1/rpc/get_my_group_code", {
+          method: "POST",
+          body: { gid: group.id }
+        }).then(function (res) {
+          if (!res.ok) throw new Error("group-code");
+          return res.json().catch(function () { return null; });
+        }).then(function (result) {
+          var code = null;
+          if (typeof result === "string" || typeof result === "number") code = validGroupCode(String(result));
+          else if (result && typeof result === "object") {
+            var row = Array.isArray(result) ? result[0] : result;
+            if (row) code = validGroupCode(row.join_code || row.code || row.get_my_group_code);
+          }
+          groupCodes[group.id] = code; // null = für diese Gruppe ist kein Code gespeichert
+          delete groupCodeErrors[group.id];
+        }).catch(function () {
+          groupCodeErrors[group.id] = true;
+        }).then(function () {
+          delete groupCodeLoading[group.id];
+          renderGroups();
+        });
+      }
+
+      function regenerateGroupCode(group, btn) {
+        var code = generateGroupCode();
+        btn.disabled = true;
+        btn.textContent = "Erzeuge …";
+        sha256Hex(code).then(function (hash) {
+          return api("/rest/v1/groups?id=eq." + encodeURIComponent(group.id), {
+            method: "PATCH",
+            prefer: "return=minimal",
+            body: { join_code: code, join_code_hash: hash }
+          });
+        }).then(function (res) {
+          if (!res.ok) throw new Error("regen-code");
+          groupCodes[group.id] = code;
+          delete groupCodeErrors[group.id];
+          toast("Neuer Code erzeugt: " + code + " 🎉");
+          renderGroups();
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Neuen Code erzeugen";
+          toast("Neuer Code konnte nicht erzeugt werden. Versuch es noch einmal.");
+        });
+      }
+
+      function regenButton(group, hasCode, primary) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-small " + (primary ? "btn-gold" : "btn-ghost");
+        btn.textContent = "Neuen Code erzeugen";
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (hasCode && !btn.dataset.confirm) {
+            btn.dataset.confirm = "1";
+            btn.textContent = "Alter Code wird ungültig – wirklich erzeugen?";
+            btn.classList.add("btn-danger");
+            return;
+          }
+          regenerateGroupCode(group, btn);
+        });
+        return btn;
+      }
+
+      // Dauerhafte Code-Anzeige für eigene private Gruppen (Liste + Detail).
+      // Der Code stammt nur aus dem Cache (RPC get_my_group_code / Erstellen /
+      // Neuerzeugen), nie aus der Gruppenzeile.
+      function groupCodeArea(group, prominent) {
+        var box = document.createElement("div");
+        var code = Object.prototype.hasOwnProperty.call(groupCodes, group.id)
+          ? groupCodes[group.id] : undefined;
+
+        if (code) {
+          if (prominent) {
+            box.className = "code-box";
+            var head = document.createElement("div");
+            head.textContent = "Einladungscode – teil ihn mit deinen Freund:innen:";
+            var big = document.createElement("div");
+            big.className = "code";
+            big.textContent = code;
+            var actions = document.createElement("div");
+            actions.className = "code-actions";
+            var copyBtn2 = document.createElement("button");
+            copyBtn2.type = "button";
+            copyBtn2.className = "btn-small btn-gold";
+            copyBtn2.textContent = "Code kopieren";
+            copyBtn2.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              copyGroupCode(code, copyBtn2, big);
+            });
+            actions.appendChild(copyBtn2);
+            actions.appendChild(regenButton(group, true, false));
+            var note2 = document.createElement("div");
+            note2.className = "group-code-note";
+            note2.textContent = "Code kannst du jederzeit hier sehen und teilen.";
+            box.appendChild(head);
+            box.appendChild(big);
+            box.appendChild(actions);
+            box.appendChild(note2);
+            return box;
+          }
+          var line = document.createElement("div");
+          line.className = "group-code-line";
+          var label = document.createElement("span");
+          label.className = "group-code-label";
+          label.textContent = "Code:";
+          var value = document.createElement("span");
+          value.className = "group-code-value";
+          value.textContent = code;
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-small btn-gold";
+          copyBtn.textContent = "Kopieren";
+          copyBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            copyGroupCode(code, copyBtn, value);
+          });
+          line.appendChild(label);
+          line.appendChild(value);
+          line.appendChild(copyBtn);
+          box.appendChild(line);
+          var note = document.createElement("div");
+          note.className = "group-code-note";
+          note.textContent = "Code kannst du jederzeit hier sehen und teilen.";
+          box.appendChild(note);
+          return box;
+        }
+
+        if (code === null || groupCodeErrors[group.id]) {
+          if (prominent) box.className = "code-box";
+          var msg = document.createElement("div");
+          msg.className = prominent ? "" : "group-code-note";
+          msg.textContent = code === null
+            ? "Code wird beim nächsten Erstellen gespeichert"
+            : "Code konnte nicht geladen werden.";
+          box.appendChild(msg);
+          var regen = regenButton(group, false, true);
+          regen.style.marginTop = "10px";
+          box.appendChild(regen);
+          var warn = document.createElement("div");
+          warn.className = "group-code-note";
+          warn.textContent = "Ein früher geteilter Code gilt danach nicht mehr – der neue steht dann dauerhaft hier.";
+          box.appendChild(warn);
+          return box;
+        }
+
+        var loading = document.createElement("div");
+        loading.className = prominent ? "code-box" : "group-code-note";
+        loading.textContent = "Code wird geladen …";
+        box.appendChild(loading);
+        fetchGroupCode(group);
+        return box;
+      }
       function loadGroups() {
         if (!session || !profile) return Promise.resolve();
         var me = encodeURIComponent(session.user.id);
@@ -2974,14 +3211,14 @@
               if (ids.indexOf(m.group_id) === -1) ids.push(m.group_id);
             });
             var jobs = [
-              api("/rest/v1/groups?visibility=eq.public&select=*&order=created_at.desc")
+              api("/rest/v1/groups?visibility=eq.public&select=" + GROUP_COLUMNS + "&order=created_at.desc")
                 .then(function (res) { return res.ok ? res.json() : []; })
                 .then(function (rows) { publicGroups = rows || []; })
                 .catch(function () { publicGroups = []; })
             ];
             if (ids.length) {
               jobs.push(
-                api("/rest/v1/groups?id=in.(" + ids.join(",") + ")&select=*")
+                api("/rest/v1/groups?id=in.(" + ids.join(",") + ")&select=" + GROUP_COLUMNS)
                   .then(function (res) { return res.ok ? res.json() : []; })
                   .then(function (rows) { myGroups = rows || []; })
                   .catch(function () { myGroups = []; })
@@ -3015,9 +3252,10 @@
           });
       }
 
-      function groupRow(group, actions) {
+      function groupRow(group, actions, opts) {
+        opts = opts || {};
         var row = document.createElement("div");
-        row.className = "group-row";
+        row.className = "group-row" + (opts.clickable ? " clickable" : "");
         var count = groupCounts[group.id];
         var metaParts = [];
         metaParts.push(group.visibility === "private" ? "🔒 Privat" : "🌍 Öffentlich");
@@ -3030,6 +3268,7 @@
           '<div class="row-body"><div class="row-title">' + esc(group.name || "Gruppe") + "</div>" +
           '<div class="row-meta">' + esc(metaParts.join(" · ")) +
           (group.about ? "<br />" + esc(group.about) : "") + "</div></div>";
+        if (opts.showCode) row.querySelector(".row-body").appendChild(groupCodeArea(group, false));
         if (actions && actions.length) {
           var wrap = document.createElement("div");
           wrap.className = "row-actions";
@@ -3039,10 +3278,27 @@
             b.className = "btn-small " + (a.primary ? "btn-gold" : "btn-ghost");
             b.textContent = a.label;
             if (a.disabled) b.disabled = true;
-            b.addEventListener("click", function () { a.onClick(b); });
+            b.addEventListener("click", function (ev) { ev.stopPropagation(); a.onClick(b); });
             wrap.appendChild(b);
           });
           row.appendChild(wrap);
+        }
+        if (opts.clickable) {
+          var chevron = document.createElement("span");
+          chevron.className = "group-chevron";
+          chevron.setAttribute("aria-hidden", "true");
+          chevron.textContent = "›";
+          row.appendChild(chevron);
+          row.setAttribute("role", "button");
+          row.setAttribute("tabindex", "0");
+          row.setAttribute("aria-label", "Gruppe " + (group.name || "") + " öffnen");
+          row.addEventListener("click", function () { openGroupDetail(group); });
+          row.addEventListener("keydown", function (ev) {
+            if (ev.target === row && (ev.key === "Enter" || ev.key === " ")) {
+              ev.preventDefault();
+              openGroupDetail(group);
+            }
+          });
         }
         return row;
       }
@@ -3053,7 +3309,10 @@
         if (!myGroups.length) {
           mineBox.appendChild(emptyNote("Du bist noch in keiner Gruppe. Gründe oben deine erste Runde oder tritt einer öffentlichen bei! 🎉"));
         }
-        myGroups.forEach(function (g) { mineBox.appendChild(groupRow(g, [])); });
+        myGroups.forEach(function (g) {
+          var isMyPrivate = g.visibility === "private" && session && g.admin_id === session.user.id;
+          mineBox.appendChild(groupRow(g, [], { showCode: isMyPrivate, clickable: true }));
+        });
 
         var pubBox = $("publicGroupList");
         pubBox.innerHTML = "";
@@ -3068,8 +3327,209 @@
             { label: "Beitreten", primary: true, onClick: function (b) { joinPublicGroup(g, b); } }
           ]));
         });
+
+        if (detailGroup) {
+          var fresh = myGroups.filter(function (g) { return g.id === detailGroup.id; })[0];
+          if (fresh) detailGroup = fresh;
+          renderGroupDetail();
+        }
       }
 
+      /* ---------- Gruppen-Detailansicht ---------- */
+      function openGroupDetail(group) {
+        detailGroup = group;
+        detailMembers = null;
+        detailMembersError = false;
+        detailConfirmLeave = false;
+        $("groupsMain").classList.add("hidden");
+        $("groupDetail").classList.remove("hidden");
+        window.scrollTo({ top: 0 });
+        renderGroupDetail();
+        loadDetailMembers(group);
+      }
+
+      function closeGroupDetail() {
+        detailGroup = null;
+        detailMembers = null;
+        detailConfirmLeave = false;
+        $("groupDetail").classList.add("hidden");
+        $("groupDetail").innerHTML = "";
+        $("groupsMain").classList.remove("hidden");
+        window.scrollTo({ top: 0 });
+        loadGroups();
+      }
+
+      function loadDetailMembers(group) {
+        api("/rest/v1/group_members?group_id=eq." + encodeURIComponent(group.id) + "&select=user_id,role")
+          .then(function (res) {
+            if (!res.ok) throw new Error("members");
+            return res.json();
+          })
+          .then(function (members) {
+            members = members || [];
+            var ids = members.map(function (m) { return m.user_id; });
+            if (!ids.length) return { members: members, profiles: {} };
+            return api("/rest/v1/profiles?id=in.(" + ids.join(",") + ")&select=id,username,avatar_url")
+              .then(function (res) { return res.ok ? res.json() : []; })
+              .then(function (profiles) {
+                var byId = {};
+                (profiles || []).forEach(function (p) { byId[p.id] = p; });
+                return { members: members, profiles: byId };
+              })
+              .catch(function () { return { members: members, profiles: {} }; });
+          })
+          .then(function (data) {
+            if (!detailGroup || detailGroup.id !== group.id) return;
+            detailMembers = data.members.map(function (m) {
+              var p = data.profiles[m.user_id] || {};
+              var isMe = session && m.user_id === session.user.id;
+              return {
+                user_id: m.user_id,
+                role: (m.role === "admin" || group.admin_id === m.user_id) ? "admin" : "member",
+                username: p.username || (isMe && profile ? profile.username : "Mitglied"),
+                avatar_url: p.avatar_url || null,
+                isMe: !!isMe
+              };
+            }).sort(function (a, b) {
+              if (a.role !== b.role) return a.role === "admin" ? -1 : 1;
+              return a.username.localeCompare(b.username);
+            });
+            detailMembersError = false;
+            renderGroupDetail();
+          })
+          .catch(function () {
+            if (!detailGroup || detailGroup.id !== group.id) return;
+            detailMembers = [];
+            detailMembersError = true;
+            renderGroupDetail();
+          });
+      }
+
+      function leaveGroup(group, btn) {
+        btn.disabled = true;
+        btn.textContent = "Verlasse …";
+        api("/rest/v1/group_members?group_id=eq." + encodeURIComponent(group.id) +
+            "&user_id=eq." + encodeURIComponent(session.user.id), { method: "DELETE" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("leave");
+            toast("Du hast „" + (group.name || "Gruppe") + "“ verlassen.");
+            closeGroupDetail();
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = "Ja, Gruppe verlassen";
+            toast("Verlassen hat nicht geklappt. Versuch es noch einmal.");
+          });
+      }
+
+      function renderGroupDetail() {
+        if (!detailGroup) return;
+        var group = detailGroup;
+        var box = $("groupDetail");
+        box.innerHTML = "";
+        var isAdmin = session && group.admin_id === session.user.id;
+        var count = detailMembers ? detailMembers.length : groupCounts[group.id];
+
+        var back = document.createElement("button");
+        back.type = "button";
+        back.className = "btn-ghost back-btn";
+        back.textContent = "← Zurück zu Gruppen";
+        back.addEventListener("click", closeGroupDetail);
+        box.appendChild(back);
+
+        var panel = document.createElement("div");
+        panel.className = "panel";
+        var metaParts = [group.visibility === "private" ? "🔒 Privat" : "🌍 Öffentlich"];
+        if (typeof count === "number" && count > 0) {
+          metaParts.push(count === 1 ? "1 Mitglied" : count + " Mitglieder");
+        }
+        if (isAdmin) metaParts.push("du bist Admin 👑");
+        panel.innerHTML =
+          '<div class="detail-head"><div class="detail-emoji">' + esc(group.emoji || "🍺") + "</div>" +
+          "<div><h2>" + esc(group.name || "Gruppe") + "</h2>" +
+          '<div class="detail-meta">' + esc(metaParts.join(" · ")) + "</div></div></div>" +
+          (group.about ? '<p class="detail-about">' + esc(group.about) + "</p>" : "");
+        if (isAdmin && group.visibility === "private") {
+          panel.appendChild(groupCodeArea(group, true));
+        } else if (group.visibility === "private") {
+          var privNote = document.createElement("p");
+          privNote.className = "group-code-note";
+          privNote.style.marginTop = "14px";
+          privNote.textContent = "Private Gruppe – neue Mitglieder kommen nur mit dem Einladungscode des Admins dazu.";
+          panel.appendChild(privNote);
+        }
+        box.appendChild(panel);
+
+        var membersPanel = document.createElement("div");
+        membersPanel.className = "panel";
+        var mh = document.createElement("h3");
+        mh.textContent = "Mitglieder";
+        membersPanel.appendChild(mh);
+        if (!detailMembers) {
+          membersPanel.appendChild(emptyNote("Mitglieder werden geladen …"));
+        } else if (detailMembersError) {
+          membersPanel.appendChild(emptyNote("Mitglieder konnten nicht geladen werden. Prüfe deine Verbindung."));
+        } else if (!detailMembers.length) {
+          membersPanel.appendChild(emptyNote("Noch keine Mitglieder hier."));
+        } else {
+          detailMembers.forEach(function (m) {
+            var row = document.createElement("div");
+            row.className = "person-row";
+            var initial = (m.username || "?").charAt(0).toUpperCase();
+            row.innerHTML =
+              '<div class="person-avatar">' +
+              (m.avatar_url ? '<img src="' + esc(m.avatar_url) + '" alt="" />' : esc(initial)) + "</div>" +
+              '<div class="row-body"><div class="row-title">' + esc(m.username) + (m.isMe ? " (du)" : "") + "</div>" +
+              '<div class="row-meta">' + (m.role === "admin" ? "Admin 👑" : "Mitglied") + "</div></div>";
+            membersPanel.appendChild(row);
+          });
+        }
+        box.appendChild(membersPanel);
+
+        if (!isAdmin) {
+          var leavePanel = document.createElement("div");
+          leavePanel.className = "panel";
+          if (!detailConfirmLeave) {
+            var leaveBtn = document.createElement("button");
+            leaveBtn.type = "button";
+            leaveBtn.className = "btn-ghost btn-danger";
+            leaveBtn.style.width = "100%";
+            leaveBtn.textContent = "Gruppe verlassen";
+            leaveBtn.addEventListener("click", function () {
+              detailConfirmLeave = true;
+              renderGroupDetail();
+            });
+            leavePanel.appendChild(leaveBtn);
+          } else {
+            var q = document.createElement("p");
+            q.className = "panel-note";
+            q.textContent = "Wirklich „" + (group.name || "Gruppe") + "“ verlassen? Du siehst die Gruppe danach nicht mehr.";
+            leavePanel.appendChild(q);
+            var rowBtns = document.createElement("div");
+            rowBtns.style.display = "flex";
+            rowBtns.style.gap = "8px";
+            var yes = document.createElement("button");
+            yes.type = "button";
+            yes.className = "btn-ghost btn-danger";
+            yes.style.flex = "1";
+            yes.textContent = "Ja, Gruppe verlassen";
+            yes.addEventListener("click", function () { leaveGroup(group, yes); });
+            var no = document.createElement("button");
+            no.type = "button";
+            no.className = "btn-gold";
+            no.style.flex = "1";
+            no.textContent = "Abbrechen";
+            no.addEventListener("click", function () {
+              detailConfirmLeave = false;
+              renderGroupDetail();
+            });
+            rowBtns.appendChild(yes);
+            rowBtns.appendChild(no);
+            leavePanel.appendChild(rowBtns);
+          }
+          box.appendChild(leavePanel);
+        }
+      }
       function joinPublicGroup(group, btn) {
         btn.disabled = true;
         btn.textContent = "Trete bei …";
@@ -3102,7 +3562,7 @@
         var code = null;
         var hashPromise = Promise.resolve(null);
         if (groupVisibility === "private") {
-          code = String(Math.floor(100000 + Math.random() * 900000));
+          code = generateGroupCode();
           hashPromise = sha256Hex(code);
         }
         hashPromise.then(function (hash) {
@@ -3114,6 +3574,7 @@
               emoji: $("groupEmoji").value,
               about: $("groupAbout").value.trim() || null,
               visibility: groupVisibility,
+              join_code: code,
               join_code_hash: hash,
               admin_id: session.user.id
             }
@@ -3134,6 +3595,7 @@
         }).then(function (group) {
           toast("Gruppe „" + group.name + "“ gegründet! 🎉");
           if (code) {
+            groupCodes[group.id] = code;
             $("groupCodeValue").textContent = code;
             $("groupCodeBox").classList.remove("hidden");
           }
