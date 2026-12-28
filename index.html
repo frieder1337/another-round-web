@@ -143,7 +143,45 @@
       }
       .topbar .who { flex: 1; min-width: 0; }
       .topbar .who .name { font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .topbar .who .mail { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .bell-btn { position: relative; padding: 0; display: grid; place-items: center; flex: none; }
+      .bell-btn .ico { width: 22px; height: 22px; vertical-align: 0; }
+      .bell-badge {
+        position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px;
+        padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff;
+        font-size: 12px; font-weight: 800; line-height: 20px; text-align: center;
+        border: 2px solid var(--bg);
+      }
+      .notif-overlay {
+        position: fixed; inset: 0; z-index: 55; background: rgba(20, 12, 2, 0.45);
+        display: flex; align-items: flex-start; justify-content: center;
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 16px;
+      }
+      .notif-panel {
+        width: min(100%, 528px); max-height: calc(100dvh - 40px); overflow-y: auto;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 18px;
+      }
+      .notif-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+      .notif-head h2 { flex: 1; margin: 0; font-size: 21px; }
+      .notif-note { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 4px 0 12px; }
+      .notif-enable { width: 100%; margin-bottom: 12px; }
+      .notif-list { display: grid; gap: 8px; }
+      .notif-item {
+        display: flex; gap: 11px; align-items: flex-start; width: 100%; text-align: left;
+        padding: 12px; border: 1px solid var(--border); border-radius: 14px;
+        background: var(--bg); font-size: 15px; line-height: 1.45;
+      }
+      .notif-item.unread { border-color: var(--gold); background: var(--gold-soft); }
+      .notif-ico {
+        width: 38px; height: 38px; flex: none; border-radius: 50%;
+        background: var(--surface-2); color: var(--gold-strong);
+        display: grid; place-items: center;
+      }
+      .notif-ico .ico { width: 21px; height: 21px; vertical-align: 0; }
+      .notif-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      .notif-time { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+      .settings-mail { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 14px 0 0; overflow-wrap: anywhere; }
+      @media (max-width: 480px) { #logoutBtn { display: none; } }
       .icon-btn {
         min-width: 44px; min-height: 44px; padding: 0 12px;
         border: 1px solid var(--border); border-radius: 12px;
@@ -593,6 +631,48 @@
       .comment-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
       .comment-form button { flex: none; }
       .feed-card.mine { border-color: var(--gold); }
+      .feed-card.active { border-color: var(--gold); box-shadow: 0 10px 26px rgba(122, 79, 10, 0.16), 0 0 0 1px var(--gold) inset; }
+      .feed-card.history { opacity: 0.62; }
+      .feed-card.editable .feed-main { cursor: pointer; }
+      .edit-hint { color: var(--gold-strong); font-size: 13px; font-weight: 750; margin-top: 6px; }
+      #editOverlay .status-card { margin-bottom: 2px; }
+      .feed-card.history .feed-photos img { filter: saturate(0.55); }
+      .feed-state {
+        display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+        padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
+        background: var(--surface-2); color: var(--muted);
+      }
+      .feed-state.active { background: var(--gold); color: var(--on-gold); }
+      .thread { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+      .thread-toggle {
+        display: flex; align-items: center; gap: 7px; width: 100%; min-height: 42px;
+        padding: 6px 2px; border: 0; background: transparent; text-align: left;
+        font-weight: 750; font-size: 14px; color: var(--gold-strong);
+      }
+      .thread-toggle .thread-summary { flex: 1; min-width: 0; color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .thread-toggle .chev { transition: transform 0.15s ease; display: grid; place-items: center; }
+      .thread-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+      .thread-list { position: relative; margin: 2px 0 4px 9px; padding-left: 20px; }
+      .thread-list::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; border-left: 2px solid var(--border); }
+      .thread-row { position: relative; display: flex; gap: 9px; align-items: baseline; padding: 6px 0; font-size: 14.5px; }
+      .thread-row::before {
+        content: ""; position: absolute; left: -25px; top: 12px; width: 8px; height: 8px;
+        border-radius: 50%; background: var(--surface); border: 2px solid var(--gold);
+      }
+      .thread-time { flex: none; font-weight: 800; color: var(--gold-strong); font-variant-numeric: tabular-nums; }
+      .thread-drink { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      .thread-meta { color: var(--muted); font-size: 13px; }
+      .history-day { font-weight: 800; font-size: 13px; color: var(--muted); margin: 16px 0 4px; text-transform: capitalize; }
+      .history-day:first-child { margin-top: 2px; }
+      .history-row { display: flex; gap: 11px; align-items: center; padding: 9px 2px; border-top: 1px solid var(--border); }
+      .history-row .drink-emoji {
+        width: 42px; height: 42px; flex: none; border-radius: 13px;
+        background: var(--surface-2); display: grid; place-items: center; color: var(--gold-strong);
+      }
+      .history-row .drink-emoji .ico { width: 24px; height: 24px; vertical-align: 0; }
+      .history-body { flex: 1; min-width: 0; }
+      .history-title { font-weight: 750; overflow-wrap: anywhere; }
+      .history-meta { color: var(--muted); font-size: 13px; margin-top: 1px; overflow-wrap: anywhere; }
       .feed-card .drink-emoji {
         width: 54px; height: 54px; flex: none; border-radius: 16px;
         background: var(--surface-2); display: grid; place-items: center; font-size: 30px;
@@ -785,6 +865,7 @@
         <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
         <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M10.5 6 4.5 12l6 6"/></symbol>
         <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.6 3.2H4.4z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
         <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 7c3-1.5 6-2 9-2s6 .5 9 2c0 6-3.5 10-9 10S3 13 3 7z"/><circle cx="8.5" cy="10.5" r="1.3"/><circle cx="15.5" cy="10.5" r="1.3"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/></symbol>
       </defs>
     </svg>
@@ -845,42 +926,16 @@
           <div class="avatar" id="avatarInitial">?</div>
           <div class="who">
             <div class="name" id="whoName">…</div>
-            <div class="mail" id="whoMail"></div>
           </div>
+          <button id="bellBtn" class="icon-btn bell-btn" type="button" aria-label="Benachrichtigungen" data-i18n-aria="notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg><span id="bellBadge" class="bell-badge hidden">0</span></button>
           <button id="themeBtn" class="icon-btn btn-ico" type="button" aria-label="Design wechseln" data-i18n-aria="themeToggle"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></button>
           <button id="logoutBtn" class="icon-btn" type="button" data-i18n="logOut">Abmelden</button>
         </header>
 
         <div id="viewRunde">
-          <div id="statusCard" class="status-card hidden">
-            <div class="row">
-              <div class="big-drink" id="statusEmoji"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></div>
-              <div>
-                <h2 id="statusTitle" data-i18n="statusDrinkingShort">Du trinkst gerade …</h2>
-                <div class="place-line" id="statusPlace"></div>
-                <div class="meta" id="statusMeta"></div>
-              </div>
-            </div>
-            <div class="tagline-row">
-              <input id="taglineInput" type="text" maxlength="120" placeholder="Tagline dazu? (optional)" data-i18n-placeholder="taglinePlaceholder" autocomplete="off" />
-              <button id="taglineSave" class="btn-gold" type="button" data-i18n="save">Speichern</button>
-            </div>
-            <button id="dualPhotoBtn" class="primary dual-btn btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span data-i18n="dualPhoto">Dual-Foto – Drink + Selfie</span></button>
-            <p class="photo-head"><span data-i18n="orAddIndividually">Oder einzeln hinzufügen</span> <span class="opt" data-i18n="optional">(optional)</span></p>
-            <div class="photo-row">
-              <button id="drinkPhotoSlot" class="photo-slot" type="button"></button>
-              <button id="selfieSlot" class="photo-slot" type="button"></button>
-            </div>
-            <input id="drinkPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
-            <input id="selfieInput" type="file" accept="image/*" capture="user" class="hidden" />
-            <div class="end-row">
-              <button id="endCheckin" class="btn-ghost" type="button" data-i18n="endCheckin">Check-in beenden</button>
-            </div>
-          </div>
-
           <div class="section-head">
             <h2 id="checkinTitle" data-i18n="whatDrinking">Was trinkst du?</h2>
-            <div class="note"><span data-i18n-html="checkinNoteSwipe">Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken.</span> <span id="checkinNote">Gilt 3 Stunden.</span></div>
+            <div class="note"><span data-i18n-html="checkinNoteSwipe">Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken.</span> <span id="checkinNote">Gilt 45 Minuten.</span></div>
           </div>
           <div class="mode-toggle" role="group" aria-label="Check-in-Art" data-i18n-aria="checkinTypeAria">
             <button id="modeAlone" type="button" class="active btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span data-i18n="modeAlone">Alleine</span></button>
@@ -911,7 +966,7 @@
           </div>
 
           <div class="section-head">
-            <h2 data-i18n="drinkingNow">Gerade am Trinken</h2>
+            <h2 data-i18n="drinkingNow">Heute in der Runde</h2>
             <button id="refreshBtn" class="refresh-btn btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg><span data-i18n="refresh">Aktualisieren</span></button>
           </div>
           <div id="feed" class="feed"></div>
@@ -1028,7 +1083,6 @@
               <div class="profile-avatar" id="profileAvatar">?</div>
               <div>
                 <h2 id="profileUsername">…</h2>
-                <div class="mail" id="profileMail"></div>
               </div>
             </div>
             <button id="avatarBtn" class="btn-ghost btn-ico" type="button" style="width:100%"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span data-i18n="changeProfilePicture">Profilbild ändern</span></button>
@@ -1063,15 +1117,19 @@
             <label class="field" style="margin:0">
               <span data-i18n="drinkPace">Trinktempo – Dauer pro Getränk</span>
               <select id="drinkMinutesSelect" class="text-input">
+                <option value="15" data-i18n="pace15">15 Minuten</option>
                 <option value="30" data-i18n="pace30">30 Minuten</option>
-                <option value="45" data-i18n="pace45">45 Minuten</option>
+                <option value="45" selected data-i18n="pace45">45 Minuten</option>
                 <option value="60" data-i18n="pace60">60 Minuten (1 Stunde)</option>
-                <option value="90" data-i18n="pace90">90 Minuten (1,5 Stunden)</option>
-                <option value="120" data-i18n="pace120">120 Minuten (2 Stunden)</option>
-                <option value="180" selected data-i18n="pace180">180 Minuten (3 Stunden)</option>
               </select>
             </label>
             <p id="settingsMsg" class="form-msg" role="status"></p>
+            <p class="settings-mail"><span data-i18n="registeredEmail">Registrierte E-Mail</span>: <span id="settingsMail"></span></p>
+          </div>
+          <div class="panel">
+            <h3 data-i18n="ownHistory">Deine Check-in-Historie</h3>
+            <p class="panel-note" data-i18n="ownHistoryNote">Alle deine Runden – die neuesten zuerst.</p>
+            <div id="ownHistoryList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
           <div class="panel">
             <button id="profileLogoutBtn" class="btn-ghost" type="button" style="width:100%;color:var(--danger)" data-i18n="logOut">Abmelden</button>
@@ -1087,6 +1145,53 @@
         </nav>
       </section>
     </main>
+
+    <div id="editOverlay" class="notif-overlay hidden" role="dialog" aria-modal="true" aria-label="Dein Check-in bearbeiten" data-i18n-aria="editCheckin">
+      <div class="notif-panel">
+        <div class="notif-head">
+          <h2 data-i18n="editCheckin">Dein Check-in</h2>
+          <button id="editClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
+        </div>
+          <div id="statusCard" class="status-card">
+            <div class="row">
+              <div class="big-drink" id="statusEmoji"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></div>
+              <div>
+                <h2 id="statusTitle" data-i18n="statusDrinkingShort">Du trinkst gerade …</h2>
+                <div class="place-line" id="statusPlace"></div>
+                <div class="meta" id="statusMeta"></div>
+              </div>
+            </div>
+            <div class="tagline-row">
+              <input id="taglineInput" type="text" maxlength="120" placeholder="Tagline dazu? (optional)" data-i18n-placeholder="taglinePlaceholder" autocomplete="off" />
+              <button id="taglineSave" class="btn-gold" type="button" data-i18n="save">Speichern</button>
+            </div>
+            <button id="dualPhotoBtn" class="primary dual-btn btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span data-i18n="dualPhoto">Dual-Foto – Drink + Selfie</span></button>
+            <p class="photo-head"><span data-i18n="orAddIndividually">Oder einzeln hinzufügen</span> <span class="opt" data-i18n="optional">(optional)</span></p>
+            <div class="photo-row">
+              <button id="drinkPhotoSlot" class="photo-slot" type="button"></button>
+              <button id="selfieSlot" class="photo-slot" type="button"></button>
+            </div>
+            <input id="drinkPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <input id="selfieInput" type="file" accept="image/*" capture="user" class="hidden" />
+            <div class="end-row">
+              <button id="endCheckin" class="btn-ghost" type="button" data-i18n="endCheckin">Check-in beenden</button>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div id="notifOverlay" class="notif-overlay hidden" role="dialog" aria-modal="true" aria-label="Benachrichtigungen" data-i18n-aria="notifications">
+      <div class="notif-panel">
+        <div class="notif-head">
+          <h2 data-i18n="notifications">Benachrichtigungen</h2>
+          <button id="notifClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
+        </div>
+        <p class="notif-note" data-i18n="notifNote">Prosts, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.</p>
+        <button id="notifEnableBtn" class="btn-gold notif-enable btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg><span data-i18n="notifEnable">Browser-Benachrichtigungen aktivieren</span></button>
+        <p id="notifPermNote" class="notif-note"></p>
+        <div id="notifList" class="notif-list"></div>
+      </div>
+    </div>
 
     <div id="dualOverlay" class="dual-overlay hidden" role="dialog" aria-label="Dual-Foto aufnehmen" data-i18n-aria="dualAria">
       <div class="dual-head">
@@ -1198,12 +1303,13 @@
           checkedInFallback: "Eingecheckt! Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.",
           checkedInToast: "Prost! Du bist mit {drink} eingecheckt.",
           checkinFailed: "Check-in hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
-          drinkingNow: "Gerade am Trinken", refresh: "Aktualisieren",
+          drinkingNow: "Heute in der Runde", refresh: "Aktualisieren",
           feedLoading: "Feed wird geladen …",
           feedError: "Der Feed konnte nicht geladen werden.<br />Prüfe deine Verbindung und tippe auf „Aktualisieren“.",
           feedUpdated: "Zuletzt aktualisiert um {time} Uhr · aktualisiert sich automatisch",
           feedRefreshFailed: "Aktualisieren hat nicht geklappt – bist du online?",
-          feedEmpty: "Gerade trinkt niemand.<br />Sei die erste Person und check oben ein Getränk ein!",
+          feedEmpty: "Heute hat noch niemand eingecheckt.<br />Sei die erste Person und check oben ein Getränk ein!",
+          feedActive: "Aktiv", feedEarlier: "Früher heute", feedAtTime: "um {time} Uhr", wasDrinking: "{name} hat {drink} getrunken",
           thatsYou: "das bist du", withParticipants: "mit {names}",
           prostOne: "{count} Prost", prostMany: "{count} Prosts", prostBtn: "Prost",
           isDrinking: "{name} trinkt {drink}",
@@ -1287,7 +1393,7 @@
           copy: "Kopieren", codeLabel: "Code:",
           inviteCodeShareShort: "Einladungscode – teil ihn mit deinen Freund:innen:",
           codeAnytime: "Code kannst du jederzeit hier sehen und teilen.",
-          codeNotSaved: "Code wird beim nächsten Erstellen gespeichert",
+          codeNotSaved: "Der Code ist auf diesem Gerät nicht gespeichert. Erzeuge einen neuen, um ihn zu teilen.",
           codeLoadFailed: "Code konnte nicht geladen werden.",
           generateNewCode: "Neuen Code erzeugen", generating: "Erzeuge …",
           newCodeGenerated: "Neuer Code erzeugt: {code}",
@@ -1328,9 +1434,31 @@
           profileSaved: "Profil gespeichert", settings: "Einstellungen", language: "Sprache",
           drinkPaceNote: "Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.",
           drinkPace: "Trinktempo – Dauer pro Getränk",
+          pace15: "15 Minuten",
           pace30: "30 Minuten", pace45: "45 Minuten", pace60: "60 Minuten (1 Stunde)",
-          pace90: "90 Minuten (1,5 Stunden)", pace120: "120 Minuten (2 Stunden)",
-          pace180: "180 Minuten (3 Stunden)",
+          registeredEmail: "Registrierte E-Mail", close: "Schließen",
+          notifications: "Benachrichtigungen", notificationsUnread: "Benachrichtigungen, {count} ungelesen",
+          notifNote: "Prosts, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.",
+          notifEnable: "Browser-Benachrichtigungen aktivieren",
+          notifEnabled: "Browser-Benachrichtigungen sind aktiv, solange Another Round geöffnet ist.",
+          notifDenied: "Browser-Benachrichtigungen sind im Browser blockiert. Die Glocke zeigt dir trotzdem alles Neue.",
+          notifUnsupported: "Dieser Browser unterstützt keine Benachrichtigungen. Die Glocke zeigt dir trotzdem alles Neue.",
+          notifOpenNote: "Ein neues Prost meldet sich dann auch als Browser-Benachrichtigung, solange die App geöffnet ist.",
+          notifEmpty: "Noch nichts Neues. Sobald dir jemand zuprostet, landet es hier.",
+          notifLoading: "Benachrichtigungen werden geladen …",
+          notifProst: "{name} hat dir zugeprostet",
+          notifProstDrink: "{name} hat deinem {drink} zugeprostet",
+          notifComment: "{name} hat kommentiert: „{text}“",
+          notifFriendRequest: "{name} möchte dein:e Freund:in sein",
+          notifGroupJoin: "{name} ist „{group}“ beigetreten",
+          threadEarlier: "Verlauf · {count} weitere Getränke",
+          threadEarlierOne: "Verlauf · 1 weiteres Getränk",
+          ownHistory: "Deine Check-in-Historie",
+          ownHistoryNote: "Alle deine Runden – die neuesten zuerst.",
+          ownHistoryEmpty: "Noch keine Check-ins. Deine erste Runde wartet oben in der „Runde“!",
+          ownHistoryFailed: "Historie konnte nicht geladen werden. Prüfe deine Verbindung.",
+          today: "Heute", yesterday: "Gestern",
+          editCheckin: "Dein Check-in", tapToEdit: "Tippen, um Tagline & Fotos zu bearbeiten",
           paceSaved: "Trinktempo gespeichert: {duration} pro Getränk – gilt für neue Check-ins",
           paceSavedToast: "Trinktempo gespeichert",
           durationMinutes: "{n} Minuten", durationHourOne: "1 Stunde",
@@ -1441,12 +1569,13 @@
           checkedInFallback: "Checked in! Location wasn't available – we used Berlin Kreuzberg.",
           checkedInToast: "Cheers! You're checked in with {drink}.",
           checkinFailed: "Check-in didn't work. Check your connection and try again.",
-          drinkingNow: "Drinking now", refresh: "Refresh",
+          drinkingNow: "Today's round", refresh: "Refresh",
           feedLoading: "Loading feed …",
           feedError: "The feed couldn't be loaded.<br />Check your connection and tap “Refresh”.",
           feedUpdated: "Last updated at {time} · refreshes automatically",
           feedRefreshFailed: "Refreshing didn't work – are you online?",
-          feedEmpty: "Nobody's drinking right now.<br />Be the first and check in a drink above!",
+          feedEmpty: "Nobody has checked in today yet.<br />Be the first and check in a drink above!",
+          feedActive: "Active", feedEarlier: "Earlier today", feedAtTime: "at {time}", wasDrinking: "{name} was drinking {drink}",
           thatsYou: "that's you", withParticipants: "with {names}",
           prostOne: "{count} cheers", prostMany: "{count} cheers", prostBtn: "Cheers",
           isDrinking: "{name} is drinking {drink}",
@@ -1530,7 +1659,7 @@
           copy: "Copy", codeLabel: "Code:",
           inviteCodeShareShort: "Invite code – share it with your friends:",
           codeAnytime: "You can view and share the code here any time.",
-          codeNotSaved: "The code will be saved when you generate one",
+          codeNotSaved: "The code isn't stored on this device. Generate a new one to share it.",
           codeLoadFailed: "The code couldn't be loaded.",
           generateNewCode: "Generate a new code", generating: "Generating …",
           newCodeGenerated: "New code generated: {code}",
@@ -1571,9 +1700,31 @@
           profileSaved: "Profile saved", settings: "Settings", language: "Language",
           drinkPaceNote: "How fast do you drink? Your check-in stays active that long – this applies to new check-ins; a running one keeps its remaining time.",
           drinkPace: "Drinking pace – time per drink",
+          pace15: "15 minutes",
           pace30: "30 minutes", pace45: "45 minutes", pace60: "60 minutes (1 hour)",
-          pace90: "90 minutes (1.5 hours)", pace120: "120 minutes (2 hours)",
-          pace180: "180 minutes (3 hours)",
+          registeredEmail: "Registered email", close: "Close",
+          notifications: "Notifications", notificationsUnread: "Notifications, {count} unread",
+          notifNote: "Cheers, comments, friend requests and new group members – everything in one place.",
+          notifEnable: "Enable browser notifications",
+          notifEnabled: "Browser notifications are on while Another Round is open.",
+          notifDenied: "Browser notifications are blocked in your browser. The bell still shows everything new.",
+          notifUnsupported: "This browser doesn't support notifications. The bell still shows everything new.",
+          notifOpenNote: "A new cheers will then also pop up as a browser notification while the app is open.",
+          notifEmpty: "Nothing new yet. As soon as someone cheers you, it lands here.",
+          notifLoading: "Loading notifications …",
+          notifProst: "{name} cheered you",
+          notifProstDrink: "{name} cheered your {drink}",
+          notifComment: "{name} commented: “{text}”",
+          notifFriendRequest: "{name} wants to be your friend",
+          notifGroupJoin: "{name} joined “{group}”",
+          threadEarlier: "Thread · {count} earlier drinks",
+          threadEarlierOne: "Thread · 1 earlier drink",
+          ownHistory: "Your check-in history",
+          ownHistoryNote: "All your rounds – newest first.",
+          ownHistoryEmpty: "No check-ins yet. Your first round is waiting in the “Round” tab!",
+          ownHistoryFailed: "History couldn't be loaded. Check your connection.",
+          today: "Today", yesterday: "Yesterday",
+          editCheckin: "Your check-in", tapToEdit: "Tap to edit tagline & photos",
           paceSaved: "Drinking pace saved: {duration} per drink – applies to new check-ins",
           paceSavedToast: "Drinking pace saved",
           durationMinutes: "{n} minutes", durationHourOne: "1 hour",
@@ -1747,7 +1898,17 @@
       var friendPickerError = false;
       var commentDrafts = {};     // check_in_id -> unsent comment text
       var sendingComments = {};   // check_in_id -> true while posting
-      var DRINK_MINUTE_OPTIONS = [30, 45, 60, 90, 120, 180];
+      var DRINK_MINUTE_OPTIONS = [15, 30, 45, 60];
+      var notifications = [];
+      var notifSeen = {};
+      var notifKnown = null; // null until first poll (baseline, no popups for old items)
+      var notifTimer = null;
+      var notifLoading = false;
+      var expandedThreads = {}; // main check_in_id -> true
+      var ownHistory = null;    // own check_ins rows, newest first
+      var ownHistoryProsts = {};
+      var ownHistoryLoading = false;
+      var ownHistoryLoadedAt = 0;
       var authMode = "login";  // login | register
       var checkingIn = false;
       var refreshTimer = null;
@@ -2005,6 +2166,15 @@
           friendsLoaded = false;
           commentDrafts = {};
           sendingComments = {};
+          notifications = [];
+          ownHistory = null;
+          ownHistoryProsts = {};
+          expandedThreads = {};
+          notifSeen = {};
+          notifKnown = null;
+          stopNotificationPolling();
+          closeNotifications();
+          paintBell();
           setCheckinMode("alone");
           stopAutoRefresh();
           show("authView");
@@ -2057,6 +2227,7 @@
           body: {
             id: session.user.id,
             username: name,
+            drink_minutes: 45,
             favorite_drinks: ["helles", "alkoholfrei", "kaffee"]
           }
         }).then(function (res) {
@@ -2101,15 +2272,13 @@
       /* ================= Trinktempo (Einstellungen) ================= */
       function drinkMinutes() {
         var value = profile ? parseInt(profile.drink_minutes, 10) : NaN;
-        return DRINK_MINUTE_OPTIONS.indexOf(value) !== -1 ? value : 180;
+        // Only 15–60 minutes now; a stored longer pace (e.g. the old
+        // 3 hours) falls back to the 45-minute default.
+        return DRINK_MINUTE_OPTIONS.indexOf(value) !== -1 ? value : 45;
       }
       function drinkDurationLabel(mins) {
         if (mins === 60) return t("durationHourOne");
-        if (mins >= 90) {
-          var hours = new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 })
-            .format(mins / 60);
-          return t("durationHours", { n: hours });
-        }
+        if (mins > 60) return t("durationMinutes", { n: 45 });
         return t("durationMinutes", { n: mins });
       }
       function updateCheckinNote() {
@@ -2143,7 +2312,6 @@
 
       function startApp() {
         $("whoName").textContent = profile.username;
-        $("whoMail").textContent = session.user.email || "";
         usernames[session.user.id] = profile.username;
         updateCheckinNote();
         paintAvatar();
@@ -2158,6 +2326,10 @@
         show("appView");
         refreshFeed(true);
         startAutoRefresh();
+        loadNotifSeen();
+        paintBell();
+        pollNotifications();
+        startNotificationPolling();
       }
 
       function startAutoRefresh() {
@@ -2171,11 +2343,26 @@
       }
 
       /* ================= Drink grid / check-in ================= */
+      function isActiveCheckin(c) {
+        if (!c) return false;
+        if (!c.expires_at) return true;
+        var until = new Date(c.expires_at).getTime();
+        return isNaN(until) || until > Date.now();
+      }
       function myCheckin() {
+        // Latest still-active own check-in; earlier ones today stay in
+        // the feed as history but no longer drive status/photos/tagline.
         for (var i = 0; i < feedItems.length; i++) {
-          if (feedItems[i].user_id === session.user.id) return feedItems[i];
+          if (feedItems[i].user_id === session.user.id && isActiveCheckin(feedItems[i])) {
+            return feedItems[i];
+          }
         }
         return null;
+      }
+      function clockTime(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return new Intl.DateTimeFormat(locale(), { hour: "numeric", minute: "2-digit" }).format(d);
       }
 
       /* ================= Slot machine ================= */
@@ -2470,6 +2657,7 @@
           loadGroups();
         } else if (view === "profil") {
           renderProfile();
+          loadOwnHistory(false);
         }
       }
       $("tabRunde").addEventListener("click", function () { setView("runde"); });
@@ -2563,10 +2751,18 @@
         toast(t("checkingInToast", { drink: drink.variantLabel || drink.label }));
 
         getPosition().then(function (result) {
-          // Replace any previous check-in of mine first.
-          return api("/rest/v1/check_ins?user_id=eq." + encodeURIComponent(session.user.id), {
-            method: "DELETE"
-          }).then(function () {
+          // Supersede any previous active check-in of mine by expiring
+          // it now – it stays visible in today's history, not deleted.
+          var previous = myCheckin();
+          var supersede = previous
+            ? api("/rest/v1/check_ins?id=eq." + encodeURIComponent(previous.id), {
+                method: "PATCH",
+                prefer: "return=minimal",
+                body: { expires_at: new Date().toISOString() }
+              }).catch(function () { return null; })
+            : Promise.resolve(null);
+          return supersede.then(function () {
+            if (previous) previous.expires_at = new Date().toISOString();
             return api("/rest/v1/check_ins", {
               method: "POST",
               prefer: "return=representation",
@@ -2588,7 +2784,7 @@
                 .then(function (participantsOk) {
                   if (!result.fallback) ownPos = result.pos;
                   if (checkinRow) {
-                    feedItems = feedItems.filter(function (c) { return c.user_id !== session.user.id; });
+                    feedItems = feedItems.filter(function (c) { return c.id !== checkinRow.id; });
                     feedItems.unshift(checkinRow);
                     usernames[session.user.id] = profile.username;
                     participantsByCheckin[checkinId] = participantsOk ? participantIds.slice() : [];
@@ -2632,10 +2828,15 @@
         var btn = $("endCheckin");
         btn.disabled = true;
         btn.textContent = t("ending");
-        api("/rest/v1/check_ins?id=eq." + encodeURIComponent(mine.id), { method: "DELETE" })
+        api("/rest/v1/check_ins?id=eq." + encodeURIComponent(mine.id), {
+          method: "PATCH",
+          prefer: "return=minimal",
+          body: { expires_at: new Date().toISOString() }
+        })
           .then(function (res) {
             if (!res.ok) throw new Error("end");
-            feedItems = feedItems.filter(function (c) { return c.id !== mine.id; });
+            mine.expires_at = new Date().toISOString();
+            closeEditSheet();
             renderAll();
             toast(t("checkinEnded"));
             return refreshFeed(false);
@@ -2887,8 +3088,11 @@
           });
       }
       function timeMeta(c, isMine) {
-        var parts = [timeAgo(c.created_at)];
-        if (c.expires_at) parts.push(remaining(c.expires_at));
+        var parts = [];
+        var clock = clockTime(c.created_at);
+        if (clock) parts.push(t("feedAtTime", { time: clock }));
+        parts.push(timeAgo(c.created_at));
+        if (isActiveCheckin(c) && c.expires_at) parts.push(remaining(c.expires_at));
         if (isMine) parts.push(t("thatsYou"));
         return parts.filter(Boolean).join(" · ");
       }
@@ -2900,8 +3104,14 @@
           $("feed").innerHTML = '<div class="empty"><span class="big">' + icon("beer") + "</span>" + esc(t("feedLoading")) + "</div>";
         }
         btn.disabled = true;
+        var startToday = new Date();
+        startToday.setHours(0, 0, 0, 0);
+        var todayIso = encodeURIComponent(startToday.toISOString());
         var nowIso = encodeURIComponent(new Date().toISOString());
-        return api("/rest/v1/check_ins?select=*&expires_at=gt." + nowIso + "&order=created_at.desc")
+        // Today's history (active + earlier) plus anything still active
+        // from before midnight.
+        return api("/rest/v1/check_ins?select=*&or=(created_at.gte." + todayIso +
+          ",expires_at.gt." + nowIso + ")&order=created_at.desc")
           .then(function (res) {
             if (!res.ok) throw new Error("feed");
             return res.json();
@@ -3026,12 +3236,13 @@
         renderStatus();
         renderFeed();
         if (currentView === "karte") renderMap();
+        if (currentView === "profil") renderOwnHistory();
       }
 
       function renderStatus() {
         var mine = myCheckin();
         var card = $("statusCard");
-        if (!mine) { card.classList.add("hidden"); return; }
+        if (!mine) { closeEditSheet(); return; }
         var d = drinkInfo(mine.drink);
         $("statusEmoji").innerHTML = drinkIcon(d);
         $("statusTitle").textContent = t("statusDrinking", { drink: drinkDisplayLabel(d) });
@@ -3048,8 +3259,20 @@
         dualBtn.disabled = uploadingPhoto === "dual";
         dualBtn.innerHTML = icon(uploadingPhoto === "dual" ? "refresh" : "camera") +
           "<span>" + esc(t(uploadingPhoto === "dual" ? "dualUploading" : "dualPhoto")) + "</span>";
-        card.classList.remove("hidden");
       }
+      function openEditSheet() {
+        if (!myCheckin()) return;
+        renderStatus();
+        $("editOverlay").classList.remove("hidden");
+      }
+      function closeEditSheet() {
+        var el = $("editOverlay");
+        if (el) el.classList.add("hidden");
+      }
+      $("editClose").addEventListener("click", closeEditSheet);
+      $("editOverlay").addEventListener("click", function (ev) {
+        if (ev.target === this) closeEditSheet();
+      });
 
       function renderPhotoSlot(slot, url, label, kind) {
         slot.disabled = uploadingPhoto === kind;
@@ -3081,15 +3304,36 @@
         var focusStart = focusCheckinId && typeof active.selectionStart === "number"
           ? active.selectionStart : null;
         feed.innerHTML = "";
+        // Session threads: per user, drinks within 3 hours before their
+        // latest check-in collapse into a timeline under that main card
+        // instead of separate full cards. Older sessions (gap > 3h)
+        // become their own main card further down.
+        var sessions = [];
+        var claimed = {};
         feedItems.forEach(function (c) {
+          if (claimed[c.id]) return;
+          var latestTime = new Date(c.created_at).getTime();
+          var earlier = feedItems.filter(function (o) {
+            if (o.id === c.id || claimed[o.id] || o.user_id !== c.user_id) return false;
+            var ot = new Date(o.created_at).getTime();
+            return !isNaN(latestTime) && !isNaN(ot) &&
+              ot <= latestTime && latestTime - ot <= 3 * 60 * 60000;
+          });
+          claimed[c.id] = true;
+          earlier.forEach(function (o) { claimed[o.id] = true; });
+          sessions.push({ main: c, earlier: earlier });
+        });
+        sessions.forEach(function (sessionThread) {
+          var c = sessionThread.main;
           var d = drinkInfo(c.drink);
           var isMine = c.user_id === session.user.id;
+          var active = isActiveCheckin(c);
           var name = isMine ? profile.username : (usernames[c.user_id] || t("friendFallback"));
           ensurePlace(c);
           var count = prostCounts[c.id] || 0;
 
           var card = document.createElement("article");
-          card.className = "feed-card" + (isMine ? " mine" : "");
+          card.className = "feed-card" + (isMine ? " mine" : "") + (active ? " active" : " history");
 
           var metaParts = [timeMeta(c, isMine)];
 
@@ -3133,13 +3377,28 @@
           main.innerHTML =
             '<div class="drink-emoji">' + drinkIcon(d) + "</div>" +
             '<div class="body">' +
-              '<div class="line1">' + t("isDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) + "</div>" +
+              '<div class="line1">' + t(active ? "isDrinking" : "wasDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) + "</div>" +
               participantsHtml +
               '<div class="place-line">' + placeHtml(c) + "</div>" +
               '<div class="meta">' + esc(metaParts.join(" · ")) + "</div>" +
+              '<span class="feed-state' + (active ? " active" : "") + '">' + icon("clock") + esc(t(active ? "feedActive" : "feedEarlier")) + "</span>" +
               (c.tagline ? '<div class="tagline">„' + esc(c.tagline) + '“</div>' : "") +
               photosHtml +
             "</div>";
+          if (isMine && active) {
+            card.classList.add("editable");
+            var hint = document.createElement("div");
+            hint.className = "edit-hint";
+            hint.textContent = t("tapToEdit");
+            main.querySelector(".body").appendChild(hint);
+            main.setAttribute("role", "button");
+            main.setAttribute("tabindex", "0");
+            main.setAttribute("aria-label", t("editCheckin"));
+            main.addEventListener("click", openEditSheet);
+            main.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openEditSheet(); }
+            });
+          }
           card.appendChild(main);
           var mainPhoto = card.querySelector(".main-photo");
           if (mainPhoto) mainPhoto.addEventListener("error", function () {
@@ -3151,7 +3410,7 @@
             selfiePhoto.style.display = "none";
           });
 
-          if (isMine) {
+          if (isMine || !active) {
             var stat = document.createElement("div");
             stat.className = "prost-static";
             stat.innerHTML = icon("cheers") + '<span class="count">' + esc(t(count === 1 ? "prostOne" : "prostMany", { count: count })) + "</span>";
@@ -3167,6 +3426,9 @@
             main.appendChild(btn);
           }
           card.appendChild(renderComments(c));
+          if (sessionThread.earlier.length) {
+            card.appendChild(renderThread(c, sessionThread.earlier));
+          }
           feed.appendChild(card);
         });
         if (focusCheckinId) {
@@ -3181,6 +3443,142 @@
             }
           }
         }
+      }
+
+      function renderThread(main, earlier) {
+        var wrap = document.createElement("div");
+        wrap.className = "thread";
+        var expanded = !!expandedThreads[main.id];
+        var summary = earlier.slice(0, 3).map(function (o) {
+          return clockTime(o.created_at) + " " + drinkDisplayLabel(drinkInfo(o.drink));
+        }).join(" · ");
+        var toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "thread-toggle";
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        toggle.innerHTML = icon("clock") +
+          "<span>" + esc(t(earlier.length === 1 ? "threadEarlierOne" : "threadEarlier",
+            { count: earlier.length })) + "</span>" +
+          '<span class="thread-summary">' + esc(summary) + "</span>" +
+          '<span class="chev" aria-hidden="true">' + icon("chevron") + "</span>";
+        toggle.addEventListener("click", function () {
+          if (expandedThreads[main.id]) delete expandedThreads[main.id];
+          else expandedThreads[main.id] = true;
+          renderFeed();
+        });
+        wrap.appendChild(toggle);
+        if (expanded) {
+          var list = document.createElement("div");
+          list.className = "thread-list";
+          earlier.forEach(function (o) {
+            var count = prostCounts[o.id] || 0;
+            var row = document.createElement("div");
+            row.className = "thread-row";
+            row.innerHTML =
+              '<span class="thread-time">' + esc(clockTime(o.created_at)) + "</span>" +
+              '<span class="thread-drink">' + esc(drinkDisplayLabel(drinkInfo(o.drink))) +
+              (o.tagline ? ' <span class="thread-meta">„' + esc(o.tagline) + "“</span>" : "") +
+              (count ? ' <span class="thread-meta">· ' +
+                esc(t(count === 1 ? "prostOne" : "prostMany", { count: count })) + "</span>" : "") +
+              "</span>";
+            list.appendChild(row);
+          });
+          wrap.appendChild(list);
+        }
+        return wrap;
+      }
+
+      /* ================= Eigene Historie (Profil) ================= */
+      function loadOwnHistory(force) {
+        if (!session || !profile || ownHistoryLoading) return Promise.resolve();
+        if (!force && ownHistory && Date.now() - ownHistoryLoadedAt < 30000) {
+          renderOwnHistory();
+          return Promise.resolve();
+        }
+        ownHistoryLoading = true;
+        return api("/rest/v1/check_ins?user_id=eq." + encodeURIComponent(session.user.id) +
+            "&select=*&order=created_at.desc&limit=100")
+          .then(function (res) {
+            if (!res.ok) throw new Error("history");
+            return res.json();
+          })
+          .then(function (rows) {
+            ownHistory = rows || [];
+            ownHistoryLoadedAt = Date.now();
+            var ids = ownHistory.map(function (c) { return c.id; });
+            if (!ids.length) { ownHistoryProsts = {}; return null; }
+            return api("/rest/v1/prosts?check_in_id=in.(" + ids.join(",") + ")&select=check_in_id")
+              .then(function (res) { return res.ok ? res.json() : []; })
+              .then(function (prosts) {
+                ownHistoryProsts = {};
+                (prosts || []).forEach(function (pr) {
+                  ownHistoryProsts[pr.check_in_id] = (ownHistoryProsts[pr.check_in_id] || 0) + 1;
+                });
+              })
+              .catch(function () { /* counts optional */ });
+          })
+          .then(function () { renderOwnHistory(); })
+          .catch(function () {
+            var el = $("ownHistoryList");
+            if (el && !ownHistory) {
+              el.innerHTML = '<p class="panel-note">' + esc(t("ownHistoryFailed")) + "</p>";
+            }
+          })
+          .then(function () { ownHistoryLoading = false; });
+      }
+      function historyDayLabel(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var day = new Date(d); day.setHours(0, 0, 0, 0);
+        var diffDays = Math.round((today - day) / 86400000);
+        if (diffDays === 0) return t("today");
+        if (diffDays === 1) return t("yesterday");
+        return new Intl.DateTimeFormat(locale(),
+          { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+      }
+      function renderOwnHistory() {
+        var el = $("ownHistoryList");
+        if (!el) return;
+        if (!ownHistory) {
+          el.innerHTML = '<p class="panel-note">' + esc(t("loading")) + "</p>";
+          return;
+        }
+        if (!ownHistory.length) {
+          el.innerHTML = '<p class="panel-note">' + esc(t("ownHistoryEmpty")) + "</p>";
+          return;
+        }
+        el.innerHTML = "";
+        var lastDay = null;
+        ownHistory.forEach(function (c) {
+          var day = historyDayLabel(c.created_at);
+          if (day !== lastDay) {
+            lastDay = day;
+            var head = document.createElement("div");
+            head.className = "history-day";
+            head.textContent = day;
+            el.appendChild(head);
+          }
+          var d = drinkInfo(c.drink);
+          var count = ownHistoryProsts[c.id] || 0;
+          ensurePlace(c);
+          var meta = [clockTime(c.created_at)];
+          if (isActiveCheckin(c)) meta.push(t("feedActive"));
+          if (count) meta.push(t(count === 1 ? "prostOne" : "prostMany", { count: count }));
+          var row = document.createElement("div");
+          row.className = "history-row";
+          row.innerHTML =
+            '<span class="drink-emoji">' + drinkIcon(d) + "</span>" +
+            '<span class="history-body">' +
+              '<span class="history-title">' + esc(drinkDisplayLabel(d)) + "</span>" +
+              '<span class="history-meta" style="display:block">' +
+                esc(meta.filter(Boolean).join(" · ")) +
+                (c.tagline ? " · „" + esc(c.tagline) + "“" : "") +
+              "</span>" +
+              '<span class="place-line" style="display:block">' + placeHtml(c) + "</span>" +
+            "</span>";
+          el.appendChild(row);
+        });
       }
 
       /* ================= Kommentare ================= */
@@ -3249,7 +3647,7 @@
           ev.preventDefault();
           postComment(c);
         });
-        wrap.appendChild(form);
+        if (isActiveCheckin(c)) wrap.appendChild(form);
         return wrap;
       }
 
@@ -3349,6 +3747,300 @@
         });
       }
 
+      /* ================= Benachrichtigungen (Glocke) ================= */
+      function notifSeenKey() {
+        return "another-round-notifications-seen-" + (session && session.user ? session.user.id : "anon");
+      }
+      function loadNotifSeen() {
+        notifSeen = {};
+        try {
+          var raw = localStorage.getItem(notifSeenKey());
+          (JSON.parse(raw || "[]") || []).forEach(function (id) { notifSeen[id] = true; });
+        } catch (e) { /* ignore */ }
+      }
+      function saveNotifSeen() {
+        try {
+          localStorage.setItem(notifSeenKey(), JSON.stringify(Object.keys(notifSeen).slice(-300)));
+        } catch (e) { /* ignore */ }
+      }
+      function unreadNotifCount() {
+        return notifications.filter(function (n) { return !notifSeen[n.id]; }).length;
+      }
+      function paintBell() {
+        var badge = $("bellBadge");
+        if (!badge) return;
+        var count = unreadNotifCount();
+        badge.textContent = count > 9 ? "9+" : String(count);
+        badge.classList.toggle("hidden", count === 0);
+        $("bellBtn").setAttribute("aria-label",
+          count ? t("notificationsUnread", { count: count }) : t("notifications"));
+      }
+      function notifText(n) {
+        var name = usernames[n.actorId] || t("friendFallback");
+        if (n.type === "prost") {
+          return n.drink
+            ? t("notifProstDrink", { name: name, drink: drinkDisplayLabel(drinkInfo(n.drink)) })
+            : t("notifProst", { name: name });
+        }
+        if (n.type === "comment") {
+          var text = String(n.text || "");
+          if (text.length > 90) text = text.slice(0, 90) + "…";
+          return t("notifComment", { name: name, text: text });
+        }
+        if (n.type === "friend") return t("notifFriendRequest", { name: name });
+        if (n.type === "group") {
+          return t("notifGroupJoin", { name: name, group: n.groupName || t("groupFallback") });
+        }
+        return name;
+      }
+      function notifIcon(type) {
+        return icon(type === "prost" ? "cheers" : type === "comment" ? "comment"
+          : type === "friend" ? "users" : "flag");
+      }
+      function renderNotifications() {
+        var list = $("notifList");
+        if (!list) return;
+        paintNotifPermission();
+        list.innerHTML = "";
+        if (!notifications.length) {
+          list.innerHTML = '<p class="notif-note">' +
+            esc(t(notifLoading ? "notifLoading" : "notifEmpty")) + "</p>";
+          return;
+        }
+        notifications.forEach(function (n) {
+          var item = document.createElement("button");
+          item.type = "button";
+          item.className = "notif-item" + (notifSeen[n.id] ? "" : " unread");
+          item.innerHTML =
+            '<span class="notif-ico">' + notifIcon(n.type) + "</span>" +
+            '<span class="notif-body">' + esc(notifText(n)) +
+            (n.time ? '<span class="notif-time" style="display:block">' +
+              esc(clockTime(n.time) + " · " + timeAgo(n.time)) + "</span>" : "") +
+            "</span>";
+          item.addEventListener("click", function () {
+            closeNotifications();
+            setView(n.view || "runde");
+            if ((n.view || "runde") === "runde") {
+              setTimeout(function () {
+                $("feed").scrollIntoView({ behavior: "smooth", block: "start" });
+              }, 60);
+            }
+          });
+          list.appendChild(item);
+        });
+      }
+      function paintNotifPermission() {
+        var btn = $("notifEnableBtn");
+        var note = $("notifPermNote");
+        if (!btn || !note) return;
+        if (!("Notification" in window)) {
+          btn.classList.add("hidden");
+          note.textContent = t("notifUnsupported");
+        } else if (Notification.permission === "granted") {
+          btn.classList.add("hidden");
+          note.textContent = t("notifEnabled");
+        } else if (Notification.permission === "denied") {
+          btn.classList.add("hidden");
+          note.textContent = t("notifDenied");
+        } else {
+          btn.classList.remove("hidden");
+          note.textContent = t("notifOpenNote");
+        }
+      }
+      function openNotifications() {
+        $("notifOverlay").classList.remove("hidden");
+        renderNotifications();
+        // Opening the bell marks everything currently listed as seen;
+        // the unread highlight above was already painted for this view.
+        notifications.forEach(function (n) { notifSeen[n.id] = true; });
+        saveNotifSeen();
+        paintBell();
+        pollNotifications();
+      }
+      function closeNotifications() {
+        var el = $("notifOverlay");
+        if (el) el.classList.add("hidden");
+      }
+      $("bellBtn").addEventListener("click", openNotifications);
+      $("notifClose").addEventListener("click", closeNotifications);
+      $("notifOverlay").addEventListener("click", function (ev) {
+        if (ev.target === this) closeNotifications();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Escape") return;
+        closeNotifications();
+        if (typeof closeEditSheet === "function") closeEditSheet();
+      });
+      $("notifEnableBtn").addEventListener("click", function () {
+        if (!("Notification" in window)) { paintNotifPermission(); return; }
+        var done = function () { paintNotifPermission(); };
+        try {
+          var result = Notification.requestPermission(done);
+          if (result && result.then) result.then(done).catch(done);
+        } catch (e) { done(); }
+      });
+      function browserNotify(n) {
+        var text = notifText(n);
+        toast(text);
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        try {
+          var notification = new Notification("Another Round", { body: text, tag: n.id });
+          notification.onclick = function () {
+            try { window.focus(); } catch (e) { /* ignore */ }
+            notification.close();
+            openNotifications();
+          };
+        } catch (e) { /* iOS Safari needs a service worker; toast + bell still show it */ }
+      }
+      function startNotificationPolling() {
+        stopNotificationPolling();
+        notifTimer = setInterval(function () {
+          if (!document.hidden && profile) pollNotifications();
+        }, 25000);
+      }
+      function stopNotificationPolling() {
+        if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
+      }
+      function notifJson(path) {
+        return api(path)
+          .then(function (res) { return res.ok ? res.json() : []; })
+          .catch(function () { return []; });
+      }
+      function pollNotifications() {
+        if (!session || !profile || notifLoading) return Promise.resolve();
+        notifLoading = true;
+        var me = session.user.id;
+        var meEnc = encodeURIComponent(me);
+        var weekAgo = Date.now() - 7 * 86400000;
+        function recent(iso) {
+          if (!iso) return true;
+          var tms = new Date(iso).getTime();
+          return isNaN(tms) || tms >= weekAgo;
+        }
+        var items = [];
+
+        var mineJob = notifJson("/rest/v1/check_ins?user_id=eq." + meEnc +
+            "&select=id,drink,created_at&order=created_at.desc&limit=50")
+          .then(function (rows) {
+            var drinkById = {};
+            (rows || []).forEach(function (c) { drinkById[c.id] = c.drink; });
+            var ids = Object.keys(drinkById);
+            if (!ids.length) return null;
+            return Promise.all([
+              notifJson("/rest/v1/prosts?check_in_id=in.(" + ids.join(",") + ")&select=*"),
+              notifJson("/rest/v1/check_in_comments?check_in_id=in.(" + ids.join(",") +
+                ")&select=*&order=created_at.desc")
+            ]).then(function (results) {
+              (results[0] || []).forEach(function (pr) {
+                if (pr.user_id === me || !recent(pr.created_at)) return;
+                items.push({
+                  id: "prost:" + (pr.id || (pr.check_in_id + ":" + pr.user_id)),
+                  type: "prost", actorId: pr.user_id, time: pr.created_at || null,
+                  drink: drinkById[pr.check_in_id], view: "runde"
+                });
+              });
+              (results[1] || []).forEach(function (cm) {
+                if (cm.user_id === me || !recent(cm.created_at)) return;
+                items.push({
+                  id: "comment:" + cm.id, type: "comment", actorId: cm.user_id,
+                  time: cm.created_at || null, text: cm.body, view: "runde"
+                });
+              });
+            });
+          });
+
+        var friendJob = notifJson("/rest/v1/friendships?friend_id=eq." + meEnc +
+            "&status=eq.pending&select=*")
+          .then(function (rows) {
+            (rows || []).forEach(function (r) {
+              items.push({
+                id: "friend:" + r.user_id + ":" + (r.created_at || ""),
+                type: "friend", actorId: r.user_id, time: r.created_at || null,
+                view: "freunde"
+              });
+            });
+          });
+
+        var groupJob = notifJson("/rest/v1/group_members?user_id=eq." + meEnc + "&select=*")
+          .then(function (memberships) {
+            var myJoined = {};
+            var groupIds = [];
+            (memberships || []).forEach(function (m) {
+              myJoined[m.group_id] = m.created_at || m.joined_at || null;
+              if (groupIds.indexOf(m.group_id) === -1) groupIds.push(m.group_id);
+            });
+            if (!groupIds.length) return null;
+            return Promise.all([
+              notifJson("/rest/v1/group_members?group_id=in.(" + groupIds.join(",") + ")&select=*"),
+              notifJson("/rest/v1/groups?id=in.(" + groupIds.join(",") + ")&select=id,name")
+            ]).then(function (results) {
+              var groupNames = {};
+              (results[1] || []).forEach(function (g) { groupNames[g.id] = g.name; });
+              (results[0] || []).forEach(function (m) {
+                if (m.user_id === me) return;
+                var joined = m.created_at || m.joined_at || null;
+                if (!recent(joined)) return;
+                // Only people who joined after me count as "new".
+                var mine = myJoined[m.group_id];
+                if (joined && mine && new Date(joined) <= new Date(mine)) return;
+                if (!joined && mine) return;
+                items.push({
+                  id: "group:" + m.group_id + ":" + m.user_id + ":" + (joined || ""),
+                  type: "group", actorId: m.user_id, time: joined,
+                  groupName: groupNames[m.group_id], view: "gruppen"
+                });
+              });
+            });
+          });
+
+        return Promise.all([mineJob, friendJob, groupJob])
+          .then(function () {
+            var missing = [];
+            items.forEach(function (n) {
+              if (!usernames[n.actorId] && missing.indexOf(n.actorId) === -1) {
+                missing.push(n.actorId);
+              }
+            });
+            if (!missing.length) return null;
+            return notifJson("/rest/v1/profiles?id=in.(" + missing.join(",") +
+                ")&select=id,username")
+              .then(function (rows) {
+                (rows || []).forEach(function (pr) { usernames[pr.id] = pr.username; });
+              });
+          })
+          .then(function () {
+            var seenIds = {};
+            notifications = items.filter(function (n) {
+              if (seenIds[n.id]) return false;
+              seenIds[n.id] = true;
+              return true;
+            }).sort(function (a, b) {
+              return new Date(b.time || 0) - new Date(a.time || 0);
+            }).slice(0, 60);
+
+            if (notifKnown === null) {
+              // First poll after login is the baseline: badge shows
+              // unread items, but no popups for things from before.
+              notifKnown = {};
+              notifications.forEach(function (n) { notifKnown[n.id] = true; });
+            } else {
+              var fresh = notifications.filter(function (n) { return !notifKnown[n.id]; });
+              notifications.forEach(function (n) { notifKnown[n.id] = true; });
+              fresh.filter(function (n) { return n.type === "prost"; })
+                .forEach(browserNotify);
+            }
+            paintBell();
+            if (!$("notifOverlay").classList.contains("hidden")) {
+              renderNotifications();
+              notifications.forEach(function (n) { notifSeen[n.id] = true; });
+              saveNotifSeen();
+              paintBell();
+            }
+          })
+          .catch(function () { /* bell keeps its last state */ })
+          .then(function () { notifLoading = false; });
+      }
+
       /* ================= Karte ================= */
       var BERLIN = [52.52, 13.405];
 
@@ -3392,14 +4084,15 @@
 
       function renderMap() {
         var list = $("mapList");
-        var withCoords = feedItems.filter(validCoords);
+        var activeItems = feedItems.filter(isActiveCheckin);
+        var withCoords = activeItems.filter(validCoords);
 
-        if (!feedItems.length) {
+        if (!activeItems.length) {
           list.innerHTML =
             '<div class="empty map-empty"><span class="big">' + icon("map") + '</span>' + t("mapEmpty") + "</div>";
         } else {
           list.innerHTML = "";
-          feedItems.forEach(function (c) {
+          activeItems.forEach(function (c) {
             var d = drinkInfo(c.drink);
             var isMine = c.user_id === session.user.id;
             var name = isMine ? profile.username : (usernames[c.user_id] || t("friendFallback"));
@@ -3520,7 +4213,7 @@
         buildFavSelects();
         paintAvatar();
         $("profileUsername").textContent = profile.username;
-        $("profileMail").textContent = session.user.email || "";
+        $("settingsMail").textContent = session.user.email || "";
         if (document.activeElement !== $("profileTagline")) {
           $("profileTagline").value = profile.tagline || "";
         }
@@ -3536,6 +4229,7 @@
           $("drinkMinutesSelect").value = String(drinkMinutes());
         }
         updateCheckinNote();
+        renderOwnHistory();
       }
 
       $("drinkMinutesSelect").addEventListener("change", function () {
@@ -3966,8 +4660,52 @@
         if (code) copyGroupCode(code, this, $("groupCodeValue"));
       });
 
-      // Code einer eigenen privaten Gruppe laden (falls er nicht in der Zeile steht)
+      // Invite codes are never stored in plaintext on the server: only
+      // the SHA-256 hash goes to Supabase (joining checks the hash via
+      // RPC). The admin's own device keeps the code in localStorage so
+      // it can be shown/shared again; on another device the admin
+      // generates a fresh code.
+      function groupCodeStoreKey() {
+        return "another-round-group-codes-" + (session && session.user ? session.user.id : "anon");
+      }
+      function storedGroupCode(groupId) {
+        try {
+          var all = JSON.parse(localStorage.getItem(groupCodeStoreKey()) || "{}");
+          return validGroupCode(all[groupId]);
+        } catch (e) { return null; }
+      }
+      function rememberGroupCode(groupId, code) {
+        if (!validGroupCode(code)) return;
+        try {
+          var all = JSON.parse(localStorage.getItem(groupCodeStoreKey()) || "{}");
+          all[groupId] = code;
+          localStorage.setItem(groupCodeStoreKey(), JSON.stringify(all));
+        } catch (e) { /* ignore */ }
+      }
+      var scrubbedGroupCodes = {};
+      function scrubPlaintextGroupCode(groupId) {
+        // Remove any legacy plaintext join_code from the server row.
+        if (scrubbedGroupCodes[groupId]) return;
+        scrubbedGroupCodes[groupId] = true;
+        api("/rest/v1/groups?id=eq." + encodeURIComponent(groupId), {
+          method: "PATCH",
+          prefer: "return=minimal",
+          body: { join_code: null }
+        }).catch(function () { /* hash-only from now on regardless */ });
+      }
+
+      // Code einer eigenen privaten Gruppe laden: zuerst lokal, sonst
+      // einmalig über die Admin-RPC (Altbestand) und dann serverseitig
+      // den Klartext entfernen.
       function fetchGroupCode(group) {
+        var local = storedGroupCode(group.id);
+        if (local) {
+          groupCodes[group.id] = local;
+          delete groupCodeErrors[group.id];
+          scrubPlaintextGroupCode(group.id);
+          setTimeout(renderGroups, 0);
+          return;
+        }
         if (groupCodeLoading[group.id]) return;
         groupCodeLoading[group.id] = true;
         api("/rest/v1/rpc/get_my_group_code", {
@@ -3983,7 +4721,11 @@
             var row = Array.isArray(result) ? result[0] : result;
             if (row) code = validGroupCode(row.join_code || row.code || row.get_my_group_code);
           }
-          groupCodes[group.id] = code; // null = für diese Gruppe ist kein Code gespeichert
+          groupCodes[group.id] = code; // null = auf diesem Gerät kein Code gespeichert
+          if (code) {
+            rememberGroupCode(group.id, code);
+            scrubPlaintextGroupCode(group.id);
+          }
           delete groupCodeErrors[group.id];
         }).catch(function () {
           groupCodeErrors[group.id] = true;
@@ -4001,11 +4743,12 @@
           return api("/rest/v1/groups?id=eq." + encodeURIComponent(group.id), {
             method: "PATCH",
             prefer: "return=minimal",
-            body: { join_code: code, join_code_hash: hash }
+            body: { join_code_hash: hash }
           });
         }).then(function (res) {
           if (!res.ok) throw new Error("regen-code");
           groupCodes[group.id] = code;
+          rememberGroupCode(group.id, code);
           delete groupCodeErrors[group.id];
           toast(t("newCodeGenerated", { code: code }));
           renderGroups();
@@ -4507,7 +5250,6 @@
               emoji: $("groupEmoji").value,
               about: $("groupAbout").value.trim() || null,
               visibility: groupVisibility,
-              join_code: code,
               join_code_hash: hash,
               admin_id: session.user.id
             }
@@ -4529,6 +5271,7 @@
           toast(t("groupCreated", { name: group.name }));
           if (code) {
             groupCodes[group.id] = code;
+            rememberGroupCode(group.id, code);
             $("groupCodeValue").textContent = code;
             $("groupCodeBox").classList.remove("hidden");
           }
@@ -4971,6 +5714,9 @@
         var sel = $("languageSelect");
         if (sel) sel.value = langPref;
         paintThemeBtn();
+        if (typeof paintBell === "function") paintBell();
+        if (typeof renderNotifications === "function" &&
+            !$("notifOverlay").classList.contains("hidden")) renderNotifications();
         setAuthMode(authMode);
         updateCheckinNote();
         setGroupVisibility(groupVisibility);
