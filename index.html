@@ -1,0 +1,3571 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <title>Another Round</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        /* Schaum & Gold (light) */
+        --bg: #fff6e3;
+        --bg-grad: radial-gradient(120% 60% at 50% -10%, #ffe9bd 0%, #fff6e3 55%);
+        --surface: #fffdf7;
+        --surface-2: #fdf0d5;
+        --text: #33200d;
+        --muted: #8a6a45;
+        --border: #ecd9b8;
+        --gold: #d98a06;
+        --gold-strong: #b96f00;
+        --gold-soft: #fbe3ae;
+        --on-gold: #2b1a05;
+        --danger: #b3261e;
+        --shadow: 0 10px 30px rgba(122, 79, 10, 0.14);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          /* Stout & Gold (dark) */
+          --bg: #17100a;
+          --bg-grad: radial-gradient(120% 60% at 50% -10%, #3a2410 0%, #17100a 55%);
+          --surface: #241609;
+          --surface-2: #2e1d0d;
+          --text: #f7ead2;
+          --muted: #c9a876;
+          --border: #45301a;
+          --gold: #f2b33d;
+          --gold-strong: #ffc95e;
+          --gold-soft: #4a3312;
+          --on-gold: #2b1a05;
+          --danger: #ff8a80;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #17100a;
+        --bg-grad: radial-gradient(120% 60% at 50% -10%, #3a2410 0%, #17100a 55%);
+        --surface: #241609;
+        --surface-2: #2e1d0d;
+        --text: #f7ead2;
+        --muted: #c9a876;
+        --border: #45301a;
+        --gold: #f2b33d;
+        --gold-strong: #ffc95e;
+        --gold-soft: #4a3312;
+        --on-gold: #2b1a05;
+        --danger: #ff8a80;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-grad), var(--bg);
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100dvh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      button:disabled { cursor: default; opacity: 0.55; }
+
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 20px 16px 118px;
+      }
+      .hidden { display: none !important; }
+
+      h1, h2, h3 {
+        font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        letter-spacing: -0.01em;
+      }
+
+      /* ---------- Auth / Username ---------- */
+      .auth-card {
+        margin-top: 8vh;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 28px 22px 24px;
+      }
+      .auth-card .beer { font-size: 52px; line-height: 1; text-align: center; }
+      .auth-card h1 { text-align: center; margin: 10px 0 4px; font-size: 30px; }
+      .auth-card .sub { text-align: center; color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+      .tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 14px; padding: 4px; margin-bottom: 18px;
+      }
+      .tabs button {
+        min-height: 44px; border: 0; border-radius: 10px;
+        background: transparent; font-weight: 600; color: var(--muted);
+      }
+      .tabs button.active { background: var(--gold); color: var(--on-gold); }
+      label.field { display: block; margin-bottom: 14px; }
+      label.field span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+      label.field input {
+        width: 100%; min-height: 50px; padding: 12px 14px;
+        border: 1px solid var(--border); border-radius: 14px;
+        background: var(--bg); font-size: 16px; outline: none;
+      }
+      label.field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+      .primary {
+        width: 100%; min-height: 52px; border: 0; border-radius: 14px;
+        background: linear-gradient(180deg, var(--gold-strong), var(--gold));
+        color: var(--on-gold); font-size: 17px; font-weight: 700;
+        box-shadow: var(--shadow);
+      }
+      .primary:active { transform: scale(0.99); }
+      .form-msg { min-height: 22px; margin: 12px 2px 0; font-size: 14px; text-align: center; }
+      .form-msg.error { color: var(--danger); }
+      .form-msg.ok { color: var(--gold-strong); font-weight: 600; }
+      .hint { color: var(--muted); font-size: 13px; text-align: center; margin: 14px 0 0; line-height: 1.45; }
+
+      /* ---------- App header ---------- */
+      .topbar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 6px 2px 16px;
+      }
+      .avatar {
+        width: 42px; height: 42px; border-radius: 50%; flex: none;
+        display: grid; place-items: center;
+        background: linear-gradient(180deg, var(--gold-strong), var(--gold));
+        color: var(--on-gold); font-weight: 800; font-size: 18px;
+      }
+      .topbar .who { flex: 1; min-width: 0; }
+      .topbar .who .name { font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .topbar .who .mail { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .icon-btn {
+        min-width: 44px; min-height: 44px; padding: 0 12px;
+        border: 1px solid var(--border); border-radius: 12px;
+        background: var(--surface); font-size: 15px; font-weight: 600;
+      }
+
+      /* ---------- Own status ---------- */
+      .status-card {
+        background: linear-gradient(160deg, var(--gold-soft), var(--surface));
+        border: 1px solid var(--border); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px; margin-bottom: 22px;
+      }
+      .status-card .row { display: flex; align-items: center; gap: 14px; }
+      .status-card .big-drink { font-size: 44px; line-height: 1; }
+      .status-card h2 { margin: 0; font-size: 20px; }
+      .status-card .meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
+      .status-card .tagline-row { display: flex; gap: 8px; margin-top: 14px; }
+      .status-card .tagline-row input {
+        flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px;
+        border: 1px solid var(--border); border-radius: 12px;
+        background: var(--surface); font-size: 16px; outline: none;
+      }
+      .status-card .tagline-row input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+      .btn-gold {
+        min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px;
+        background: var(--gold); color: var(--on-gold); font-weight: 700;
+      }
+      .btn-ghost {
+        min-height: 46px; padding: 0 16px; border-radius: 12px;
+        border: 1px solid var(--border); background: var(--surface); font-weight: 600;
+      }
+      .status-card .end-row { margin-top: 10px; display: flex; justify-content: flex-end; }
+      .status-card .end-row button { color: var(--danger); }
+
+      /* ---------- View tabs (Runde / Karte) ---------- */
+      .view-tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 14px; padding: 4px; margin-bottom: 18px;
+      }
+      .view-tabs button {
+        min-height: 46px; border: 0; border-radius: 10px;
+        background: transparent; font-weight: 700; font-size: 16px; color: var(--muted);
+      }
+      .view-tabs button.active { background: var(--gold); color: var(--on-gold); }
+
+      /* ---------- Photo slots ---------- */
+      .photo-head { margin: 16px 0 8px; font-size: 14px; font-weight: 700; }
+      .photo-head .opt { color: var(--muted); font-weight: 600; }
+      .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .photo-slot {
+        position: relative; min-height: 104px; padding: 12px 8px;
+        border: 1.5px dashed var(--gold); border-radius: 14px;
+        background: var(--surface); overflow: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+        font-weight: 700; font-size: 15px; text-align: center;
+      }
+      .photo-slot .cam { font-size: 28px; line-height: 1; }
+      .photo-slot .sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+      .photo-slot img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover;
+      }
+      .photo-slot .change {
+        position: absolute; right: 8px; bottom: 8px; z-index: 1;
+        padding: 4px 10px; border-radius: 999px;
+        background: rgba(20, 12, 2, 0.72); color: #fff6e3;
+        font-size: 12px; font-weight: 700;
+      }
+      .photo-slot .slot-label-on-photo {
+        position: absolute; left: 8px; bottom: 8px; z-index: 1;
+        padding: 4px 10px; border-radius: 999px;
+        background: rgba(20, 12, 2, 0.72); color: #fff6e3;
+        font-size: 12px; font-weight: 700;
+      }
+
+      /* ---------- Drink carousel ---------- */
+      .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 2px 12px; }
+      .section-head h2 { margin: 0; font-size: 21px; }
+      .section-head .note { color: var(--muted); font-size: 13px; text-align: right; }
+      .mode-toggle {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 999px; padding: 4px; margin-bottom: 8px;
+      }
+      .mode-toggle button {
+        min-height: 44px; border: 0; border-radius: 999px;
+        background: transparent; font-weight: 700; font-size: 15px; color: var(--muted);
+      }
+      .mode-toggle button.active { background: var(--gold); color: var(--on-gold); }
+      .mode-note { color: var(--muted); font-size: 13px; text-align: center; margin: 0 8px 10px; line-height: 1.45; }
+      .carousel-wrap { position: relative; margin-bottom: 6px; }
+      .drink-carousel {
+        position: relative;
+        display: flex; gap: 12px; align-items: stretch;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 14px calc(50% - 72px) 18px;
+        margin: 0 -16px;
+      }
+      .drink-carousel::-webkit-scrollbar { display: none; }
+      .drink-tile {
+        flex: 0 0 144px; scroll-snap-align: center; scroll-snap-stop: always;
+        min-height: 172px; padding: 20px 8px 14px;
+        border: 1px solid var(--border); border-radius: 24px;
+        background: var(--surface); box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        font-weight: 700; font-size: 16px; text-align: center;
+        opacity: 0.55; transform: scale(0.84);
+        transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      }
+      .drink-tile .emoji { font-size: 58px; line-height: 1.1; }
+      .drink-tile .tap-hint { font-size: 12px; font-weight: 600; color: var(--muted); visibility: hidden; }
+      .drink-tile.center {
+        opacity: 1; transform: scale(1);
+        border-color: var(--gold); background: var(--gold-soft);
+        box-shadow: 0 12px 28px rgba(122, 79, 10, 0.20), 0 0 0 2px var(--gold) inset;
+      }
+      .drink-tile.center .tap-hint { visibility: visible; color: var(--gold-strong); }
+      .drink-tile.center:active { transform: scale(0.96); }
+      .drink-tile.selected .drink-name::after { content: " ✓"; color: var(--gold-strong); }
+      .drink-tile.busy .emoji { animation: clink 0.6s ease-in-out infinite alternate; }
+      .carousel-nav {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid var(--border); background: var(--surface);
+        font-size: 20px; font-weight: 700; color: var(--gold-strong);
+        box-shadow: var(--shadow); display: grid; place-items: center;
+      }
+      .carousel-nav.prev { left: -6px; }
+      .carousel-nav.next { right: -6px; }
+      .carousel-dots { display: flex; justify-content: center; gap: 6px; margin: 0 0 26px; }
+      .carousel-dots span {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--border); transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .carousel-dots span.on { background: var(--gold); transform: scale(1.35); }
+      @media (prefers-reduced-motion: reduce) {
+        .drink-tile { transition: none; }
+      }
+      @keyframes clink { from { transform: rotate(-8deg); } to { transform: rotate(8deg) translateY(-2px); } }
+      @media (prefers-reduced-motion: reduce) { .drink-tile.busy .emoji { animation: none; } }
+
+      /* ---------- Slot machine ---------- */
+      .slot-machine {
+        background: linear-gradient(170deg, var(--surface), var(--surface-2));
+        border: 1px solid var(--border); border-radius: 26px;
+        box-shadow: var(--shadow); padding: 16px 0 18px; margin-bottom: 26px;
+        overflow: hidden;
+      }
+      .slot-label {
+        text-align: center; font-size: 12px; font-weight: 800;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+        margin: 2px 0 2px;
+      }
+      .slot-wheel-wrap { position: relative; }
+      .slot-wheel-wrap::before, .slot-wheel-wrap::after {
+        content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 3; pointer-events: none;
+      }
+      .slot-wheel-wrap::before { left: 0; background: linear-gradient(90deg, var(--surface) 10%, transparent); }
+      .slot-wheel-wrap::after { right: 0; background: linear-gradient(-90deg, var(--surface) 10%, transparent); }
+      .slot-center-frame {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 140px; height: calc(100% - 14px); border-radius: 20px; z-index: 1;
+        border: 2px solid var(--gold); background: var(--gold-soft);
+        box-shadow: 0 8px 22px rgba(122,79,10,0.18), inset 0 0 0 1px var(--surface);
+        pointer-events: none;
+      }
+      .slot-wheel {
+        position: relative; z-index: 2;
+        display: flex; gap: 10px; align-items: stretch;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding: 12px calc(50% - 65px);
+      }
+      .slot-wheel::-webkit-scrollbar { display: none; }
+      .slot-tile {
+        flex: 0 0 130px; scroll-snap-align: center; scroll-snap-stop: always;
+        border: 0; background: transparent; border-radius: 18px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        font-weight: 700; text-align: center; padding: 10px 4px;
+        opacity: 0.42; transform: scale(0.8);
+        transition: transform 0.18s ease, opacity 0.18s ease;
+      }
+      .slot-tile .emoji { line-height: 1.1; }
+      .slot-tile.center { opacity: 1; transform: scale(1); }
+      .slot-tile.center:active { transform: scale(0.95); }
+      .slot-tile.selected .slot-name::after { content: " ✓"; color: var(--gold-strong); }
+      .slot-tile.busy .emoji { animation: clink 0.6s ease-in-out infinite alternate; }
+      .cat-wheel .slot-tile { min-height: 96px; font-size: 16px; }
+      .cat-wheel .slot-tile .emoji { font-size: 40px; }
+      .var-wheel .slot-tile { min-height: 128px; font-size: 17px; }
+      .var-wheel .slot-tile .emoji { font-size: 56px; }
+      .slot-tile .tap-hint { font-size: 11px; font-weight: 700; color: var(--gold-strong); visibility: hidden; }
+      .var-wheel .slot-tile.center .tap-hint { visibility: visible; }
+      .slot-divider {
+        display: flex; align-items: center; gap: 10px; margin: 4px 22px;
+        color: var(--gold); font-size: 14px;
+      }
+      .slot-divider::before, .slot-divider::after {
+        content: ""; flex: 1; border-top: 1.5px dashed var(--border);
+      }
+      .slot-selection {
+        text-align: center; font-size: 19px; font-weight: 800; margin: 8px 16px 12px;
+      }
+      .slot-selection .sel-cat { color: var(--muted); font-weight: 700; }
+      .slot-checkin-btn { width: calc(100% - 36px); margin: 0 18px; }
+      @media (prefers-reduced-motion: reduce) {
+        .slot-tile { transition: none; }
+        .slot-tile.busy .emoji { animation: none; }
+      }
+
+      /* ---------- Bottom nav ---------- */
+      .bottom-nav {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: 0; z-index: 40; width: min(100%, 560px);
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        background: var(--surface); border-top: 1px solid var(--border);
+        box-shadow: 0 -8px 28px rgba(0,0,0,0.10);
+        padding: 6px 6px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .bottom-nav button {
+        border: 0; background: transparent; border-radius: 14px;
+        min-height: 56px; padding: 6px 2px 4px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        font-size: 12px; font-weight: 700; color: var(--muted);
+      }
+      .bottom-nav button .nav-ico { font-size: 22px; line-height: 1; }
+      .bottom-nav button.active { background: var(--gold-soft); color: var(--gold-strong); }
+      .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+
+      /* ---------- Cards / lists (Freunde, Gruppen, Profil) ---------- */
+      .panel {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 18px; margin-bottom: 18px;
+      }
+      .panel h3 { margin: 0 0 6px; font-size: 18px; }
+      .panel .panel-note { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+      .inline-form { display: flex; gap: 8px; }
+      .inline-form input, .inline-form select { flex: 1; min-width: 0; }
+      .text-input, select.text-input, textarea.text-input {
+        width: 100%; min-height: 50px; padding: 12px 14px;
+        border: 1px solid var(--border); border-radius: 14px;
+        background: var(--bg); font-size: 16px; outline: none; color: inherit; font-family: inherit;
+      }
+      textarea.text-input { min-height: 76px; resize: vertical; }
+      .text-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+      .person-row, .group-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 2px; border-top: 1px solid var(--border);
+      }
+      .person-row:first-child, .group-row:first-child { border-top: 0; }
+      .person-avatar, .group-emoji {
+        width: 46px; height: 46px; flex: none; border-radius: 50%;
+        background: var(--surface-2); display: grid; place-items: center;
+        font-size: 22px; font-weight: 800; color: var(--gold-strong); overflow: hidden;
+      }
+      .group-emoji { border-radius: 15px; font-size: 24px; }
+      .person-avatar img { width: 100%; height: 100%; object-fit: cover; }
+      .row-body { flex: 1; min-width: 0; }
+      .row-body .row-title { font-weight: 750; font-size: 16px; overflow-wrap: anywhere; }
+      .row-body .row-meta { color: var(--muted); font-size: 13px; margin-top: 2px; line-height: 1.45; overflow-wrap: anywhere; }
+      .row-actions { display: flex; gap: 6px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+      .btn-small { min-height: 42px; padding: 0 14px; font-size: 14px; border-radius: 11px; }
+      .badge {
+        display: inline-block; padding: 2px 9px; border-radius: 999px;
+        background: var(--gold-soft); color: var(--gold-strong);
+        font-size: 12px; font-weight: 800; vertical-align: 1px;
+      }
+      .seg-toggle {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 999px; padding: 4px; margin-bottom: 8px;
+      }
+      .seg-toggle button {
+        min-height: 44px; border: 0; border-radius: 999px;
+        background: transparent; font-weight: 700; font-size: 15px; color: var(--muted);
+      }
+      .seg-toggle button.active { background: var(--gold); color: var(--on-gold); }
+      .code-box {
+        text-align: center; border: 1.5px dashed var(--gold); border-radius: 16px;
+        background: var(--gold-soft); padding: 16px; margin-top: 14px;
+      }
+      .code-box .code { font-size: 34px; font-weight: 900; letter-spacing: 0.28em; margin: 4px 0; }
+      .code-input { text-align: center; font-size: 24px !important; font-weight: 800; letter-spacing: 0.3em; }
+      .profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+      .profile-avatar {
+        width: 84px; height: 84px; flex: none; border-radius: 50%; overflow: hidden;
+        background: linear-gradient(180deg, var(--gold-strong), var(--gold));
+        color: var(--on-gold); display: grid; place-items: center;
+        font-size: 36px; font-weight: 900; border: 3px solid var(--gold-soft);
+      }
+      .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .profile-head h2 { margin: 0; font-size: 24px; overflow-wrap: anywhere; }
+      .profile-head .mail { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+      .fav-grid { display: grid; gap: 10px; }
+      .dual-btn { width: 100%; margin-top: 14px; min-height: 52px; font-size: 16px; }
+
+      /* ---------- Dual camera ---------- */
+      .dual-overlay {
+        position: fixed; inset: 0; z-index: 60; background: #120a04; color: #fff6e3;
+        display: flex; flex-direction: column;
+        padding: max(env(safe-area-inset-top, 0px), 12px) 16px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .dual-head { display: flex; align-items: center; gap: 10px; padding: 6px 0 12px; }
+      .dual-head h2 { flex: 1; margin: 0; font-size: 20px; text-align: center; }
+      .dual-close {
+        width: 44px; height: 44px; border-radius: 50%; flex: none;
+        border: 1px solid rgba(255,246,227,0.35); background: rgba(255,246,227,0.12);
+        color: #fff6e3; font-size: 19px; font-weight: 700;
+      }
+      .dual-stage {
+        position: relative; flex: 1; min-height: 0; width: 100%;
+        max-width: 520px; margin: 0 auto; border-radius: 24px; overflow: hidden;
+        background: #241609; box-shadow: 0 18px 44px rgba(0,0,0,0.5);
+      }
+      .dual-main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .dual-pip-wrap {
+        position: absolute; left: 14px; top: 14px; width: 30%; aspect-ratio: 3 / 4;
+        border-radius: 16px; overflow: hidden; border: 3px solid #fff6e3;
+        box-shadow: 0 10px 26px rgba(0,0,0,0.45); padding: 0; background: #241609; z-index: 2;
+      }
+      .dual-pip { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .dual-mirror { transform: scaleX(-1); }
+      .dual-hint {
+        position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2;
+        background: rgba(20,12,2,0.72); color: #fff6e3; border-radius: 999px;
+        padding: 7px 14px; font-size: 13px; font-weight: 700; white-space: nowrap;
+        max-width: 92%; overflow: hidden; text-overflow: ellipsis;
+      }
+      .dual-msg { text-align: center; font-size: 15px; line-height: 1.5; margin: 14px auto 4px; max-width: 480px; min-height: 22px; }
+      .dual-capture {
+        width: 76px; height: 76px; border-radius: 50%; margin: 10px auto 2px; flex: none;
+        border: 5px solid #fff6e3; background: var(--gold); color: var(--on-gold);
+        font-size: 30px; display: grid; place-items: center;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      }
+      .dual-capture:active { transform: scale(0.94); }
+      .dual-capture-label { text-align: center; font-weight: 700; font-size: 14px; color: #e8d5ae; }
+      .dual-actions { display: flex; gap: 10px; width: 100%; max-width: 520px; margin: 12px auto 2px; }
+      .dual-actions .primary { flex: 1; }
+      .dual-actions .dual-redo {
+        flex: 1; min-height: 52px; border-radius: 14px; font-weight: 700; font-size: 16px;
+        border: 1px solid rgba(255,246,227,0.4); background: rgba(255,246,227,0.12); color: #fff6e3;
+      }
+      .dual-file-btn {
+        margin: 10px auto 0; min-height: 44px; padding: 0 16px; border-radius: 999px;
+        border: 1px solid rgba(255,246,227,0.35); background: transparent;
+        color: #e8d5ae; font-weight: 600; font-size: 14px;
+      }
+      .place-line { font-weight: 800; color: var(--gold-strong); font-size: 15px; margin-top: 4px; overflow-wrap: anywhere; }
+      .status-card .place-line { font-size: 16px; }
+      .map-list-item .place-line { display: block; margin-top: 2px; }
+      .leaflet-popup-content .place-line { margin-top: 2px; }
+      #map .leaflet-tile-pane { filter: saturate(0.85) sepia(0.18); }
+      #map.map-dark .leaflet-tile-pane { filter: invert(92%) hue-rotate(185deg) brightness(0.88) contrast(0.92) saturate(0.65); }
+
+      /* ---------- Feed ---------- */
+      .refresh-btn {
+        min-height: 40px; padding: 0 14px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface);
+        font-weight: 600; font-size: 14px; color: var(--gold-strong);
+      }
+      .feed { display: flex; flex-direction: column; gap: 12px; }
+      .feed-card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 16px;
+        display: flex; flex-direction: column;
+      }
+      .feed-main { display: flex; gap: 14px; align-items: flex-start; width: 100%; }
+      .comments {
+        margin-top: 14px; padding-top: 12px; width: 100%;
+        border-top: 1px solid var(--border);
+      }
+      .comments-head { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+      .comments-empty { color: var(--muted); font-size: 14px; margin: 2px 0 4px; }
+      .comment {
+        display: flex; gap: 8px; align-items: flex-start;
+        background: var(--surface-2); border-radius: 12px;
+        padding: 8px 11px; margin-bottom: 6px;
+      }
+      .comment-body { flex: 1; min-width: 0; }
+      .comment-author { font-weight: 750; font-size: 14px; }
+      .comment-time { color: var(--muted); font-size: 12px; }
+      .comment-text { font-size: 15px; line-height: 1.45; margin-top: 1px; overflow-wrap: anywhere; }
+      .comment-delete {
+        flex: none; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px;
+        background: transparent; color: var(--danger); font-size: 13px; font-weight: 700;
+      }
+      .comment-form { display: flex; gap: 8px; margin-top: 10px; }
+      .comment-form input {
+        flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px;
+        border: 1px solid var(--border); border-radius: 12px;
+        background: var(--bg); font-size: 16px; outline: none;
+      }
+      .comment-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+      .comment-form button { flex: none; }
+      .feed-card.mine { border-color: var(--gold); }
+      .feed-card .drink-emoji {
+        width: 54px; height: 54px; flex: none; border-radius: 16px;
+        background: var(--surface-2); display: grid; place-items: center; font-size: 30px;
+      }
+      .feed-card .body { flex: 1; min-width: 0; }
+      .feed-card .line1 { font-size: 16px; line-height: 1.35; }
+      .feed-card .line1 b { font-weight: 750; }
+      .feed-card .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
+      .feed-card .tagline { margin-top: 7px; font-size: 15px; font-style: italic; overflow-wrap: anywhere; }
+      .prost-btn {
+        flex: none; min-height: 46px; min-width: 76px; padding: 6px 12px;
+        border-radius: 14px; border: 1px solid var(--border);
+        background: var(--surface-2); font-weight: 700; font-size: 15px;
+        display: flex; flex-direction: column; align-items: center; gap: 0;
+        line-height: 1.25;
+      }
+      .prost-btn .count { font-size: 12px; color: var(--muted); font-weight: 600; }
+      .prost-btn.done { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+      .prost-btn.done .count { color: var(--on-gold); opacity: 0.75; }
+      .prost-static {
+        flex: none; min-height: 46px; min-width: 76px; padding: 6px 12px;
+        border-radius: 14px; background: var(--surface-2);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--muted);
+      }
+      .prost-static .count { font-size: 12px; font-weight: 600; }
+      .empty {
+        text-align: center; color: var(--muted); padding: 34px 18px;
+        border: 1px dashed var(--border); border-radius: var(--radius);
+        background: var(--surface); line-height: 1.5;
+      }
+      .empty .big { font-size: 38px; display: block; margin-bottom: 8px; }
+      .feed-status { text-align: center; color: var(--muted); font-size: 13px; margin: 14px 0 0; min-height: 18px; }
+
+      .feed-photos { position: relative; margin-top: 12px; }
+      .feed-photos .main-photo {
+        display: block; width: 100%; height: 230px;
+        object-fit: cover; border-radius: 14px; background: var(--surface-2);
+      }
+      .feed-photos .selfie-overlay {
+        position: absolute; right: 10px; bottom: 10px;
+        width: 76px; height: 76px; object-fit: cover;
+        border-radius: 50%; border: 3px solid var(--surface);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.35); background: var(--surface-2);
+      }
+
+      /* ---------- Karte ---------- */
+      #map {
+        height: 430px; border-radius: 24px;
+        border: 1px solid var(--border); box-shadow: var(--shadow);
+        z-index: 0; background: var(--surface-2);
+        overflow: hidden;
+      }
+      .map-pin {
+        position: relative;
+        width: 44px; height: 44px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, var(--gold-strong), var(--gold));
+        border: 3px solid #fff6e3;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.38);
+        display: grid; place-items: center;
+      }
+      .map-pin::after {
+        content: ""; position: absolute; left: 50%; bottom: -7px;
+        width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
+        background: var(--gold); border-right: 3px solid #fff6e3; border-bottom: 3px solid #fff6e3;
+        border-bottom-right-radius: 4px; z-index: -1;
+      }
+      .map-pin span { font-size: 22px; line-height: 1; }
+      .map-pin.mine {
+        width: 52px; height: 52px;
+        background: radial-gradient(circle at 35% 30%, #ffc95e, var(--gold-strong));
+        outline: 4px solid var(--gold-soft);
+        box-shadow: 0 10px 26px rgba(0,0,0,0.45), 0 0 0 7px rgba(242,179,61,0.28);
+      }
+      .map-pin.mine span { font-size: 26px; }
+      .leaflet-popup-content-wrapper {
+        background: var(--surface); color: var(--text);
+        border: 1px solid var(--border); border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      .leaflet-popup-tip { background: var(--surface); }
+      .leaflet-popup-content { font-family: inherit; font-size: 14px; line-height: 1.5; margin: 13px 16px; }
+      .leaflet-popup-close-button { color: var(--muted) !important; }
+      .leaflet-bar a {
+        background: var(--surface); color: var(--gold-strong);
+        border-color: var(--border);
+      }
+      .leaflet-control-attribution {
+        background: var(--surface) !important; color: var(--muted) !important;
+        font-size: 10px !important; opacity: 0.92;
+      }
+      .leaflet-control-attribution a { color: var(--muted) !important; }
+      .map-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .map-list-item {
+        display: flex; align-items: center; gap: 12px; text-align: left;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 12px 14px; width: 100%;
+      }
+      .map-list-item .drink-emoji {
+        width: 46px; height: 46px; flex: none; border-radius: 14px;
+        background: var(--surface-2); display: grid; place-items: center; font-size: 25px;
+      }
+      .map-list-item .body { flex: 1; min-width: 0; }
+      .map-list-item .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .map-empty { margin-top: 16px; }
+
+      /* ---------- Toast ---------- */
+      #toast {
+        position: fixed; left: 50%; bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 20px); z-index: 50;
+        max-width: min(92vw, 480px); padding: 13px 18px; border-radius: 14px;
+        background: var(--text); color: var(--bg); font-size: 15px; font-weight: 600;
+        text-align: center; opacity: 0; pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+      }
+      #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      .boot { text-align: center; padding: 22vh 20px; color: var(--muted); }
+      .boot .beer { font-size: 54px; display: block; margin-bottom: 14px; animation: clink 0.7s ease-in-out infinite alternate; }
+      @media (prefers-reduced-motion: reduce) { .boot .beer { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Boot / loading -->
+      <section id="bootView" class="boot">
+        <span class="beer">🍺</span>
+        <p>Zapfhahn wird geöffnet …</p>
+      </section>
+
+      <!-- Auth -->
+      <section id="authView" class="hidden">
+        <div class="auth-card">
+          <div class="beer">🍻</div>
+          <h1>Another Round</h1>
+          <p class="sub">Zeig deinen Freund:innen, was du gerade trinkst – egal, wo auf der Welt.</p>
+          <div class="tabs" role="tablist">
+            <button id="tabLogin" type="button" class="active">Anmelden</button>
+            <button id="tabRegister" type="button">Registrieren</button>
+          </div>
+          <form id="authForm" novalidate>
+            <label class="field">
+              <span>E-Mail</span>
+              <input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="du@beispiel.de" required />
+            </label>
+            <label class="field">
+              <span>Passwort</span>
+              <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen" required />
+            </label>
+            <button id="authSubmit" class="primary" type="submit">Anmelden</button>
+            <p id="authMsg" class="form-msg" role="status"></p>
+          </form>
+          <p class="hint">Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.</p>
+        </div>
+      </section>
+
+      <!-- Username -->
+      <section id="usernameView" class="hidden">
+        <div class="auth-card">
+          <div class="beer">🎭</div>
+          <h1>Wie heißt du hier?</h1>
+          <p class="sub">Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.</p>
+          <form id="usernameForm" novalidate>
+            <label class="field">
+              <span>Username</span>
+              <input id="usernameInput" type="text" autocomplete="off" autocapitalize="none" maxlength="30" placeholder="z. B. FrieDURSTI" required />
+            </label>
+            <button id="usernameSubmit" class="primary" type="submit">Los geht’s 🍺</button>
+            <p id="usernameMsg" class="form-msg" role="status"></p>
+          </form>
+          <p class="hint"><button id="usernameLogout" type="button" class="btn-ghost" style="min-height:40px;">Doch abmelden</button></p>
+        </div>
+      </section>
+
+      <!-- App -->
+      <section id="appView" class="hidden">
+        <header class="topbar">
+          <div class="avatar" id="avatarInitial">?</div>
+          <div class="who">
+            <div class="name" id="whoName">…</div>
+            <div class="mail" id="whoMail"></div>
+          </div>
+          <button id="themeBtn" class="icon-btn" type="button" aria-label="Design wechseln">🌙</button>
+          <button id="logoutBtn" class="icon-btn" type="button">Abmelden</button>
+        </header>
+
+        <div id="viewRunde">
+          <div id="statusCard" class="status-card hidden">
+            <div class="row">
+              <div class="big-drink" id="statusEmoji">🍺</div>
+              <div>
+                <h2 id="statusTitle">Du trinkst gerade …</h2>
+                <div class="place-line" id="statusPlace"></div>
+                <div class="meta" id="statusMeta"></div>
+              </div>
+            </div>
+            <div class="tagline-row">
+              <input id="taglineInput" type="text" maxlength="120" placeholder="Tagline dazu? (optional)" autocomplete="off" />
+              <button id="taglineSave" class="btn-gold" type="button">Speichern</button>
+            </div>
+            <button id="dualPhotoBtn" class="primary dual-btn" type="button">📸 Dual-Foto – Drink + Selfie</button>
+            <p class="photo-head">Oder einzeln hinzufügen <span class="opt">(optional)</span></p>
+            <div class="photo-row">
+              <button id="drinkPhotoSlot" class="photo-slot" type="button"></button>
+              <button id="selfieSlot" class="photo-slot" type="button"></button>
+            </div>
+            <input id="drinkPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <input id="selfieInput" type="file" accept="image/*" capture="user" class="hidden" />
+            <div class="end-row">
+              <button id="endCheckin" class="btn-ghost" type="button">Check-in beenden</button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2 id="checkinTitle">Was trinkst du?</h2>
+            <div class="note">Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken. <span id="checkinNote">Gilt 3 Stunden.</span></div>
+          </div>
+          <div class="mode-toggle" role="group" aria-label="Check-in-Art">
+            <button id="modeAlone" type="button" class="active">🧍 Alleine</button>
+            <button id="modeFriends" type="button">👥 Mit Freunden</button>
+          </div>
+          <p id="modeNote" class="mode-note hidden">Gruppen-Check-in kommt bald – du checkst erstmal alleine ein, deine Freund:innen sehen dich im Feed und auf der Karte.</p>
+          <div class="slot-machine" aria-label="Getränke-Auswahl">
+            <div class="slot-label">Kategorie</div>
+            <div class="slot-wheel-wrap">
+              <div class="slot-center-frame" aria-hidden="true"></div>
+              <div id="catWheel" class="slot-wheel cat-wheel" aria-label="Kategorie wählen"></div>
+            </div>
+            <div class="slot-divider" aria-hidden="true">🍻</div>
+            <div class="slot-label">Sorte</div>
+            <div class="slot-wheel-wrap">
+              <div class="slot-center-frame" aria-hidden="true"></div>
+              <div id="varWheel" class="slot-wheel var-wheel" aria-label="Sorte wählen"></div>
+            </div>
+            <div id="slotSelection" class="slot-selection" aria-live="polite"></div>
+            <button id="slotCheckinBtn" class="primary slot-checkin-btn" type="button">🍺 Prost! Einchecken</button>
+          </div>
+
+          <div class="section-head">
+            <h2>Gerade am Trinken</h2>
+            <button id="refreshBtn" class="refresh-btn" type="button">↻ Aktualisieren</button>
+          </div>
+          <div id="feed" class="feed"></div>
+          <p id="feedStatus" class="feed-status"></p>
+        </div>
+
+        <div id="viewKarte" class="hidden">
+          <div class="section-head">
+            <h2>Karte</h2>
+            <div class="note">Alle aktiven Check-ins<br />auf einen Blick.</div>
+          </div>
+          <div id="map" aria-label="Karte mit aktiven Check-ins"></div>
+          <div id="mapList" class="map-list"></div>
+        </div>
+
+        <div id="viewFreunde" class="hidden">
+          <div class="section-head">
+            <h2>Freunde</h2>
+            <div class="note">Check-ins deiner Freunde<br />siehst du in Runde &amp; Karte.</div>
+          </div>
+          <div class="panel">
+            <h3>Freund:in finden</h3>
+            <p class="panel-note">Such nach dem anonymen Username und schick eine Anfrage.</p>
+            <form id="friendSearchForm" class="inline-form">
+              <input id="friendSearchInput" class="text-input" type="text" autocomplete="off" autocapitalize="none" placeholder="Username, z. B. FrieDURSTI" />
+              <button id="friendSearchBtn" class="btn-gold" type="submit">Suchen</button>
+            </form>
+            <div id="friendSearchResults"></div>
+          </div>
+          <div class="panel">
+            <h3>Anfragen an dich</h3>
+            <div id="friendRequests"><p class="panel-note">Wird geladen …</p></div>
+          </div>
+          <div class="panel">
+            <h3>Deine Freunde</h3>
+            <div id="friendList"><p class="panel-note">Wird geladen …</p></div>
+          </div>
+        </div>
+
+        <div id="viewGruppen" class="hidden">
+          <div class="section-head">
+            <h2>Gruppen</h2>
+            <div class="note">Gemeinsam trinken,<br />auch über Distanz.</div>
+          </div>
+          <div class="panel">
+            <h3>Neue Gruppe gründen</h3>
+            <form id="groupCreateForm">
+              <label class="field">
+                <span>Name</span>
+                <input id="groupName" class="text-input" type="text" maxlength="60" placeholder="z. B. Stammtisch Kreuzberg" required />
+              </label>
+              <label class="field">
+                <span>Emoji</span>
+                <select id="groupEmoji" class="text-input">
+                  <option value="🍺">🍺 Bier</option>
+                  <option value="🍻">🍻 Anstoßen</option>
+                  <option value="🥂">🥂 Sekt</option>
+                  <option value="🍷">🍷 Wein</option>
+                  <option value="🍹">🍹 Cocktails</option>
+                  <option value="🎉">🎉 Party</option>
+                  <option value="🏖️">🏖️ Urlaub</option>
+                  <option value="⚽">⚽ Sport</option>
+                  <option value="🎸">🎸 Musik</option>
+                  <option value="☕">☕ Kaffee</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Worum geht’s? (optional)</span>
+                <textarea id="groupAbout" class="text-input" maxlength="240" placeholder="Kurze Beschreibung für deine Runde …"></textarea>
+              </label>
+              <div class="seg-toggle" role="group" aria-label="Sichtbarkeit">
+                <button id="groupVisPublic" type="button" class="active">🌍 Öffentlich</button>
+                <button id="groupVisPrivate" type="button">🔒 Privat</button>
+              </div>
+              <p id="groupVisNote" class="mode-note">Öffentliche Gruppen findet jede:r und kann direkt beitreten.</p>
+              <button id="groupCreateBtn" class="primary" type="submit">Gruppe gründen</button>
+            </form>
+            <div id="groupCodeBox" class="code-box hidden">
+              <div>Dein Einladungscode – teil ihn mit deinen Freund:innen:</div>
+              <div class="code" id="groupCodeValue">000000</div>
+              <div>Den Code siehst du nur jetzt, also am besten gleich weitergeben.</div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Privater Gruppe beitreten</h3>
+            <p class="panel-note">Gib den 6-stelligen Code ein, den du bekommen hast.</p>
+            <form id="groupJoinForm" class="inline-form">
+              <input id="groupJoinCode" class="text-input code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
+              <button id="groupJoinBtn" class="btn-gold" type="submit">Beitreten</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Deine Gruppen</h3>
+            <div id="myGroupList"><p class="panel-note">Wird geladen …</p></div>
+          </div>
+          <div class="panel">
+            <h3>Öffentliche Gruppen entdecken</h3>
+            <div id="publicGroupList"><p class="panel-note">Wird geladen …</p></div>
+          </div>
+        </div>
+
+        <div id="viewProfil" class="hidden">
+          <div class="section-head">
+            <h2>Profil</h2>
+            <div class="note">So sehen dich<br />deine Freund:innen.</div>
+          </div>
+          <div class="panel">
+            <div class="profile-head">
+              <div class="profile-avatar" id="profileAvatar">?</div>
+              <div>
+                <h2 id="profileUsername">…</h2>
+                <div class="mail" id="profileMail"></div>
+              </div>
+            </div>
+            <button id="avatarBtn" class="btn-ghost" type="button" style="width:100%">📷 Profilbild ändern</button>
+            <input id="avatarInput" type="file" accept="image/*" class="hidden" />
+          </div>
+          <form id="profileForm" class="panel">
+            <h3>Tagline &amp; Lieblingsgetränke</h3>
+            <p class="panel-note">Deine Tagline und deine drei Favoriten stehen in deinem Profil.</p>
+            <label class="field">
+              <span>Tagline</span>
+              <input id="profileTagline" class="text-input" type="text" maxlength="120" placeholder="z. B. Immer für ein Helles zu haben 🍺" autocomplete="off" />
+            </label>
+            <div class="fav-grid">
+              <label class="field" style="margin:0"><span>Lieblingsgetränk 1</span><select id="favDrink1" class="text-input"></select></label>
+              <label class="field" style="margin:0"><span>Lieblingsgetränk 2</span><select id="favDrink2" class="text-input"></select></label>
+              <label class="field" style="margin:0"><span>Lieblingsgetränk 3</span><select id="favDrink3" class="text-input"></select></label>
+            </div>
+            <button id="profileSaveBtn" class="primary" type="submit" style="margin-top:16px">Profil speichern</button>
+            <p id="profileMsg" class="form-msg" role="status"></p>
+          </form>
+          <div class="panel">
+            <h3>Einstellungen</h3>
+            <p class="panel-note">Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.</p>
+            <label class="field" style="margin:0">
+              <span>Trinktempo – Dauer pro Getränk</span>
+              <select id="drinkMinutesSelect" class="text-input">
+                <option value="30">30 Minuten</option>
+                <option value="45">45 Minuten</option>
+                <option value="60">60 Minuten (1 Stunde)</option>
+                <option value="90">90 Minuten (1,5 Stunden)</option>
+                <option value="120">120 Minuten (2 Stunden)</option>
+                <option value="180" selected>180 Minuten (3 Stunden)</option>
+              </select>
+            </label>
+            <p id="settingsMsg" class="form-msg" role="status"></p>
+          </div>
+          <div class="panel">
+            <button id="profileLogoutBtn" class="btn-ghost" type="button" style="width:100%;color:var(--danger)">Abmelden</button>
+          </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Hauptnavigation">
+          <button id="tabRunde" type="button" class="active"><span class="nav-ico">🍺</span>Runde</button>
+          <button id="tabKarte" type="button"><span class="nav-ico">🗺️</span>Karte</button>
+          <button id="tabFreunde" type="button"><span class="nav-ico">👥</span>Freunde</button>
+          <button id="tabGruppen" type="button"><span class="nav-ico">🎉</span>Gruppen</button>
+          <button id="tabProfil" type="button"><span class="nav-ico">🎭</span>Profil</button>
+        </nav>
+      </section>
+    </main>
+
+    <div id="dualOverlay" class="dual-overlay hidden" role="dialog" aria-label="Dual-Foto aufnehmen">
+      <div class="dual-head">
+        <span style="width:44px"></span>
+        <h2 id="dualTitle">📸 Dual-Foto</h2>
+        <button id="dualClose" class="dual-close" type="button" aria-label="Kamera schließen">✕</button>
+      </div>
+      <div class="dual-stage">
+        <img id="dualBgImg" class="dual-main hidden" alt="Dein Drink-Foto" />
+        <video id="dualMainVideo" class="dual-main" autoplay muted playsinline></video>
+        <div id="dualPipWrap" class="dual-pip-wrap hidden" aria-label="Selfie-Vorschau">
+          <video id="dualPipVideo" class="dual-pip dual-mirror" autoplay muted playsinline></video>
+        </div>
+        <img id="dualPreviewImg" class="dual-main hidden" alt="Vorschau deines Dual-Fotos" />
+        <div id="dualHint" class="dual-hint">Schritt 1/2 · Drink-Foto 🍺</div>
+      </div>
+      <p id="dualMsg" class="dual-msg">Kamera wird gestartet …</p>
+      <button id="dualCapture" class="dual-capture" type="button" aria-label="Foto aufnehmen">📸</button>
+      <div class="dual-capture-label" id="dualCaptureLabel">Drink-Foto aufnehmen</div>
+      <div id="dualActions" class="dual-actions hidden">
+        <button id="dualRedo" class="dual-redo" type="button">↩ Nochmal</button>
+        <button id="dualUpload" class="primary" type="button">Hochladen 🍻</button>
+      </div>
+      <button id="dualFileBtn" class="dual-file-btn" type="button">Stattdessen Foto aus Dateien wählen</button>
+    </div>
+
+    <div id="toast" role="status"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      "use strict";
+
+      /* ================= Config ================= */
+      var SUPABASE_URL = "https://rqonijayqtyiozbiozvo.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_43nWLaH-9HMoK0wO4pU02w_b6Hk4Lhl";
+      var SESSION_KEY = "another-round-session";
+      var THEME_KEY = "another-round-theme";
+      var FALLBACK_POS = { latitude: 52.4996, longitude: 13.4230 }; // Berlin Kreuzberg
+
+      var CATEGORIES = [
+        { label: "Bier", emoji: "🍺", variants: [
+          ["Helles", "🍺"], ["Pils", "🍻"], ["Weißbier", "🌾"], ["Dunkles", "🍺"],
+          ["IPA", "🌿"], ["Radler", "🍋"], ["Kölsch", "🍺"], ["Alt", "🍺"],
+          ["Bock", "🐐"], ["Stout", "🖤"]
+        ]},
+        { label: "Wein & Sekt", emoji: "🍾", variants: [
+          ["Rotwein", "🍷"], ["Weißwein", "🥂"], ["Rosé", "🌸"], ["Champagner", "🍾"],
+          ["Crémant", "🥂"], ["Sekt", "🍾"], ["Prosecco", "🥂"], ["Weinschorle", "🍷"]
+        ]},
+        { label: "Cocktail", emoji: "🍸", variants: [
+          ["Aperol Spritz", "🧡"], ["Hugo", "🌿"], ["Gin Tonic", "🍸"], ["Mojito", "🍃"],
+          ["Margarita", "🍋"], ["Negroni", "🥃"], ["Caipirinha", "🍈"], ["Cuba Libre", "🥤"]
+        ]},
+        { label: "Longdrink", emoji: "🍹", variants: [
+          ["Rum Cola", "🥤"], ["Vodka Soda", "🫧"], ["Whisky Cola", "🥃"],
+          ["Moscow Mule", "🫚"], ["Paloma", "🍊"]
+        ]},
+        { label: "Alkoholfrei", emoji: "🥤", variants: [
+          ["0,0% Bier", "🫧"], ["Softdrink", "🥤"], ["Saft", "🧃"],
+          ["Wasser", "💧"], ["Eistee", "🧊"], ["Virgin Cocktail", "🍹"]
+        ]},
+        { label: "Kaffee & Tee", emoji: "☕", variants: [
+          ["Espresso", "☕"], ["Cappuccino", "☕"], ["Flat White", "🥛"],
+          ["Filterkaffee", "☕"], ["Tee", "🍵"], ["Kakao", "🍫"]
+        ]},
+        { label: "Shot", emoji: "🥃", variants: [
+          ["Kurzer", "🥃"], ["Tequila", "🌵"], ["Jägermeister", "🦌"], ["Obstler", "🍐"]
+        ]}
+      ];
+      CATEGORIES.forEach(function (cat) {
+        cat.variants = cat.variants.map(function (v) {
+          return { label: v[0], emoji: v[1], category: cat.label, key: cat.label + " · " + v[0] };
+        });
+      });
+      var LEGACY_DRINKS = {
+        helles: ["Bier · Helles", "🍺"], pils: ["Bier · Pils", "🍻"],
+        weissbier: ["Bier · Weißbier", "🌾"], ipa: ["Bier · IPA", "🌿"],
+        wein: ["Wein & Sekt · Rotwein", "🍷"], cocktail: ["Cocktail", "🍸"],
+        alkoholfrei: ["Alkoholfrei · 0,0% Bier", "🫧"], softdrink: ["Alkoholfrei · Softdrink", "🥤"],
+        kaffee: ["Kaffee & Tee · Filterkaffee", "☕"], tee: ["Kaffee & Tee · Tee", "🍵"],
+        wasser: ["Alkoholfrei · Wasser", "💧"], sonstiges: ["Etwas Leckeres", "✨"]
+      };
+
+      function drinkInfo(key) {
+        if (!key) return { key: key, label: "Etwas Leckeres", emoji: "🍺" };
+        var s = String(key);
+        if (LEGACY_DRINKS[s]) return { key: s, label: LEGACY_DRINKS[s][0], emoji: LEGACY_DRINKS[s][1] };
+        var parts = s.split(" · ");
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          var cat = CATEGORIES[i];
+          if (parts.length > 1 && cat.label === parts[0]) {
+            for (var j = 0; j < cat.variants.length; j++) {
+              if (cat.variants[j].label === parts.slice(1).join(" · ")) {
+                return { key: s, label: s, emoji: cat.variants[j].emoji, category: cat.label, variant: cat.variants[j].label };
+              }
+            }
+            return { key: s, label: s, emoji: cat.emoji, category: cat.label, variant: parts.slice(1).join(" · ") };
+          }
+        }
+        var label = s.replace(/[_-]+/g, " ");
+        label = label.charAt(0).toUpperCase() + label.slice(1);
+        return { key: s, label: label, emoji: "🍺" };
+      }
+
+      /* ================= State ================= */
+      var session = null;      // {access_token, refresh_token, expires_at, user:{id,email}}
+      var profile = null;      // {id, username, favorite_drinks}
+      var feedItems = [];      // check_ins rows
+      var usernames = {};      // user_id -> username
+      var prostCounts = {};    // check_in_id -> count
+      var myProsts = {};       // check_in_id -> true
+      var commentsByCheckin = {}; // check_in_id -> [check_in_comments rows]
+      var commentDrafts = {};     // check_in_id -> unsent comment text
+      var sendingComments = {};   // check_in_id -> true while posting
+      var DRINK_MINUTE_OPTIONS = [30, 45, 60, 90, 120, 180];
+      var authMode = "login";  // login | register
+      var checkingIn = false;
+      var refreshTimer = null;
+      var currentView = "runde";       // runde | karte | freunde | gruppen | profil
+      var checkinMode = "alone";       // alone | friends (friends visual-only for now)
+      var catIndex = 0;                // centered category (Bier)
+      var varIndex = 0;                // centered variant (Helles)
+      var variantMemory = {};          // category label -> last variant index
+      var slotBuilt = false;
+      var uploadingPhoto = null;       // "drink" | "selfie" | "dual" | null
+      var map = null;                  // Leaflet map instance
+      var mapTiles = null;             // OpenStreetMap tile layer (key-free)
+      var mapMarkers = null;           // Leaflet layer group
+      var markerByCheckin = {};        // check_in_id -> marker
+      var lastMapSignature = null;     // avoid re-centering the map on every refresh
+      var placeCache = {};             // rounded coords -> locality label
+      var placePending = {};           // rounded coords -> true while queued/fetching
+      var placeQueue = [];             // Nominatim queue (max ~1 request/sec)
+      var placeQueueBusy = false;
+      var ownPos = null;               // own location (from own check-in), for distances
+
+      /* ================= DOM helpers ================= */
+      function $(id) { return document.getElementById(id); }
+      function show(viewId) {
+        ["bootView", "authView", "usernameView", "appView"].forEach(function (id) {
+          $(id).classList.toggle("hidden", id !== viewId);
+        });
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3400);
+      }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      /* ================= Theme ================= */
+      function effectiveTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        if (t) return t;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function paintThemeBtn() {
+        $("themeBtn").textContent = effectiveTheme() === "dark" ? "☀️" : "🌙";
+      }
+      (function initTheme() {
+        try {
+          var saved = localStorage.getItem(THEME_KEY);
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) { /* ignore */ }
+      })();
+      $("themeBtn").addEventListener("click", function () {
+        var next = effectiveTheme() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+        paintThemeBtn();
+        if (typeof updateMapTiles === "function") updateMapTiles();
+      });
+
+      /* ================= Session storage ================= */
+      function saveSession(s) {
+        session = s;
+        try {
+          if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+          else localStorage.removeItem(SESSION_KEY);
+        } catch (e) { /* ignore */ }
+      }
+      function loadSession() {
+        try {
+          var raw = localStorage.getItem(SESSION_KEY);
+          if (raw) session = JSON.parse(raw);
+        } catch (e) { session = null; }
+        return session;
+      }
+      function sessionFromAuth(data) {
+        if (!data || !data.access_token || !data.user) return null;
+        var expiresAt = data.expires_at ||
+          Math.floor(Date.now() / 1000) + (data.expires_in || 3600);
+        return {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || null,
+          expires_at: expiresAt,
+          user: { id: data.user.id, email: data.user.email || "" }
+        };
+      }
+
+      /* ================= API ================= */
+      function headers(withJson) {
+        var h = {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + (session && session.access_token ? session.access_token : SUPABASE_KEY)
+        };
+        if (withJson) h["Content-Type"] = "application/json";
+        return h;
+      }
+
+      function refreshSession() {
+        if (!session || !session.refresh_token) return Promise.resolve(false);
+        return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ refresh_token: session.refresh_token })
+        }).then(function (res) {
+          if (!res.ok) return false;
+          return res.json().then(function (data) {
+            var s = sessionFromAuth(data);
+            if (!s) return false;
+            if (!s.refresh_token) s.refresh_token = session.refresh_token;
+            saveSession(s);
+            return true;
+          });
+        }).catch(function () { return false; });
+      }
+
+      // REST/Auth fetch with one automatic token-refresh retry on 401.
+      function api(path, options, retried) {
+        options = options || {};
+        var opts = {
+          method: options.method || "GET",
+          headers: headers(!!options.body)
+        };
+        if (options.prefer) opts.headers["Prefer"] = options.prefer;
+        if (options.body) opts.body = JSON.stringify(options.body);
+        return fetch(SUPABASE_URL + path, opts).then(function (res) {
+          if (res.status === 401 && !retried && session && session.refresh_token) {
+            return refreshSession().then(function (ok) {
+              if (ok) return api(path, options, true);
+              return res;
+            });
+          }
+          return res;
+        });
+      }
+
+      function readError(res) {
+        return res.text().then(function (txt) {
+          var data = null;
+          try { data = JSON.parse(txt); } catch (e) { /* not json */ }
+          var msg = (data && (data.msg || data.message || data.error_description || data.error)) || "";
+          return { status: res.status, msg: String(msg), data: data };
+        }).catch(function () {
+          return { status: res.status, msg: "", data: null };
+        });
+      }
+
+      function germanAuthError(err) {
+        var m = (err.msg || "").toLowerCase();
+        if (m.indexOf("invalid login credentials") !== -1)
+          return "E-Mail oder Passwort stimmt nicht. Versuch’s noch einmal.";
+        if (m.indexOf("email not confirmed") !== -1)
+          return "Bitte bestätige zuerst deine E-Mail – schau in dein Postfach (auch im Spam).";
+        if (m.indexOf("already registered") !== -1 || m.indexOf("already been registered") !== -1)
+          return "Diese E-Mail ist schon registriert. Meld dich einfach an.";
+        if (m.indexOf("password should be at least") !== -1)
+          return "Das Passwort braucht mindestens 6 Zeichen.";
+        if (m.indexOf("unable to validate email") !== -1 || m.indexOf("invalid email") !== -1)
+          return "Diese E-Mail-Adresse sieht nicht gültig aus.";
+        if (m.indexOf("rate limit") !== -1 || err.status === 429)
+          return "Zu viele Versuche in kurzer Zeit. Warte kurz und probier es dann wieder.";
+        return "Das hat leider nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.";
+      }
+
+      /* ================= Auth UI ================= */
+      function setAuthMode(mode) {
+        authMode = mode;
+        $("tabLogin").classList.toggle("active", mode === "login");
+        $("tabRegister").classList.toggle("active", mode === "register");
+        $("authSubmit").textContent = mode === "login" ? "Anmelden" : "Konto erstellen";
+        $("authPassword").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+        setAuthMsg("", "");
+      }
+      function setAuthMsg(text, kind) {
+        var el = $("authMsg");
+        el.textContent = text;
+        el.className = "form-msg" + (kind ? " " + kind : "");
+      }
+      $("tabLogin").addEventListener("click", function () { setAuthMode("login"); });
+      $("tabRegister").addEventListener("click", function () { setAuthMode("register"); });
+
+      $("authForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var email = $("authEmail").value.trim();
+        var password = $("authPassword").value;
+        if (!email || email.indexOf("@") === -1) { setAuthMsg("Bitte gib eine gültige E-Mail ein.", "error"); return; }
+        if (!password || password.length < 6) { setAuthMsg("Das Passwort braucht mindestens 6 Zeichen.", "error"); return; }
+
+        var btn = $("authSubmit");
+        btn.disabled = true;
+        btn.textContent = authMode === "login" ? "Anmelden …" : "Konto wird erstellt …";
+        setAuthMsg("", "");
+
+        var path = authMode === "login"
+          ? "/auth/v1/token?grant_type=password"
+          : "/auth/v1/signup";
+
+        fetch(SUPABASE_URL + path, {
+          method: "POST",
+          headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password: password })
+        }).then(function (res) {
+          if (!res.ok) {
+            return readError(res).then(function (err) {
+              setAuthMsg(germanAuthError(err), "error");
+            });
+          }
+          return res.json().then(function (data) {
+            var s = sessionFromAuth(data);
+            if (s) {
+              saveSession(s);
+              return enterApp();
+            }
+            // Signup without a session: email confirmation required
+            // (or the address is already registered with confirmation on).
+            if (authMode === "register") {
+              var identities = data && data.user && data.user.identities;
+              if (identities && identities.length === 0) {
+                setAuthMode("login");
+                setAuthMsg("Diese E-Mail ist schon registriert. Meld dich einfach an.", "error");
+              } else {
+                setAuthMode("login");
+                setAuthMsg("Fast geschafft! 📬 Wir haben dir eine Bestätigungs-Mail geschickt. Klick auf den Link darin und meld dich dann hier an.", "ok");
+              }
+            } else {
+              setAuthMsg("Anmeldung hat nicht geklappt. Versuch es noch einmal.", "error");
+            }
+          });
+        }).catch(function () {
+          setAuthMsg("Keine Verbindung zum Server. Bist du online?", "error");
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = authMode === "login" ? "Anmelden" : "Konto erstellen";
+        });
+      });
+
+      function signOut() {
+        var done = function () {
+          saveSession(null);
+          profile = null;
+          feedItems = [];
+          commentsByCheckin = {};
+          commentDrafts = {};
+          sendingComments = {};
+          stopAutoRefresh();
+          show("authView");
+          setAuthMode("login");
+          setAuthMsg("Du bist abgemeldet. Bis zur nächsten Runde! 👋", "ok");
+        };
+        if (session && session.access_token) {
+          fetch(SUPABASE_URL + "/auth/v1/logout", {
+            method: "POST",
+            headers: headers(false)
+          }).then(done).catch(done);
+        } else {
+          done();
+        }
+      }
+      $("logoutBtn").addEventListener("click", signOut);
+      $("usernameLogout").addEventListener("click", signOut);
+
+      /* ================= Profile ================= */
+      function fetchProfile() {
+        return api("/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id) + "&select=*")
+          .then(function (res) {
+            if (!res.ok) throw new Error("profile");
+            return res.json();
+          })
+          .then(function (rows) {
+            profile = rows && rows.length ? rows[0] : null;
+            return profile;
+          });
+      }
+
+      $("usernameForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var name = $("usernameInput").value.trim();
+        var msg = $("usernameMsg");
+        msg.className = "form-msg";
+        if (name.length < 3 || name.length > 30) {
+          msg.textContent = "Der Username braucht 3 bis 30 Zeichen.";
+          msg.classList.add("error");
+          return;
+        }
+        var btn = $("usernameSubmit");
+        btn.disabled = true;
+        btn.textContent = "Wird gespeichert …";
+        msg.textContent = "";
+
+        api("/rest/v1/profiles", {
+          method: "POST",
+          prefer: "return=representation",
+          body: {
+            id: session.user.id,
+            username: name,
+            favorite_drinks: ["helles", "alkoholfrei", "kaffee"]
+          }
+        }).then(function (res) {
+          if (res.status === 409) {
+            msg.textContent = "Dieser Username ist schon vergeben. Such dir einen anderen aus.";
+            msg.classList.add("error");
+            return null;
+          }
+          if (!res.ok) {
+            return readError(res).then(function (err) {
+              var m = (err.msg || "").toLowerCase();
+              if (err.status === 409 || m.indexOf("duplicate") !== -1 || m.indexOf("unique") !== -1) {
+                msg.textContent = "Dieser Username ist schon vergeben. Such dir einen anderen aus.";
+              } else {
+                msg.textContent = "Speichern hat nicht geklappt. Versuch es noch einmal.";
+              }
+              msg.classList.add("error");
+              return null;
+            });
+          }
+          return res.json();
+        }).then(function (rows) {
+          if (rows && rows.length) {
+            profile = rows[0];
+            toast("Willkommen, " + profile.username + "! 🍻");
+            startApp();
+          } else if (rows) {
+            // Created but no representation returned: fetch it.
+            return fetchProfile().then(function (p) {
+              if (p) { toast("Willkommen, " + p.username + "! 🍻"); startApp(); }
+            });
+          }
+        }).catch(function () {
+          msg.textContent = "Keine Verbindung zum Server. Bist du online?";
+          msg.classList.add("error");
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Los geht’s 🍺";
+        });
+      });
+
+      /* ================= Trinktempo (Einstellungen) ================= */
+      function drinkMinutes() {
+        var value = profile ? parseInt(profile.drink_minutes, 10) : NaN;
+        return DRINK_MINUTE_OPTIONS.indexOf(value) !== -1 ? value : 180;
+      }
+      function drinkDurationLabel(mins) {
+        if (mins === 60) return "1 Stunde";
+        if (mins === 90) return "1,5 Stunden";
+        if (mins === 120) return "2 Stunden";
+        if (mins === 180) return "3 Stunden";
+        return mins + " Minuten";
+      }
+      function updateCheckinNote() {
+        var el = $("checkinNote");
+        if (el) el.textContent = "Gilt " + drinkDurationLabel(drinkMinutes()) + ".";
+      }
+
+      /* ================= App entry ================= */
+      function enterApp() {
+        show("bootView");
+        return fetchProfile().then(function (p) {
+          if (!p) {
+            show("usernameView");
+            setTimeout(function () { $("usernameInput").focus(); }, 50);
+          } else {
+            startApp();
+          }
+        }).catch(function () {
+          // Session may be stale; try one refresh, else back to login.
+          return refreshSession().then(function (ok) {
+            if (!ok) { saveSession(null); show("authView"); setAuthMode("login"); return; }
+            return fetchProfile().then(function (p) {
+              if (!p) show("usernameView"); else startApp();
+            }).catch(function () {
+              show("authView");
+              setAuthMsg("Etwas ist schiefgelaufen. Meld dich bitte noch einmal an.", "error");
+            });
+          });
+        });
+      }
+
+      function startApp() {
+        $("whoName").textContent = profile.username;
+        $("whoMail").textContent = session.user.email || "";
+        usernames[session.user.id] = profile.username;
+        updateCheckinNote();
+        paintAvatar();
+        paintThemeBtn();
+        slotBuilt = false;
+        catIndex = 0;
+        varIndex = 0;
+        variantMemory = {};
+        setView("runde");
+        setCheckinMode("alone");
+        renderDrinkGrid();
+        show("appView");
+        refreshFeed(true);
+        startAutoRefresh();
+      }
+
+      function startAutoRefresh() {
+        stopAutoRefresh();
+        refreshTimer = setInterval(function () {
+          if (!document.hidden && profile) refreshFeed(false);
+        }, 30000);
+      }
+      function stopAutoRefresh() {
+        if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+      }
+
+      /* ================= Drink grid / check-in ================= */
+      function myCheckin() {
+        for (var i = 0; i < feedItems.length; i++) {
+          if (feedItems[i].user_id === session.user.id) return feedItems[i];
+        }
+        return null;
+      }
+
+      /* ================= Slot machine ================= */
+      function currentCategory() { return CATEGORIES[catIndex]; }
+      function currentVariant() { return currentCategory().variants[varIndex]; }
+      function currentDrink() {
+        var v = currentVariant();
+        return { key: v.key, label: v.key, variantLabel: v.label, category: v.category, emoji: v.emoji };
+      }
+
+      function buildWheelTiles(wheel, items, isVariant) {
+        wheel.innerHTML = "";
+        items.forEach(function (item, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-tile";
+          btn.setAttribute("aria-label", isVariant ? item.label + " einchecken" : "Kategorie " + item.label);
+          btn.innerHTML =
+            '<span class="emoji">' + item.emoji + "</span>" +
+            '<span class="slot-name">' + esc(item.label) + "</span>" +
+            (isVariant ? '<span class="tap-hint">Antippen = einchecken</span>' : "");
+          btn.addEventListener("click", function () {
+            if (isVariant) {
+              if (i === varIndex) checkIn(currentDrink(), btn);
+              else scrollWheelTo(wheel, i, true);
+            } else if (i !== catIndex) {
+              scrollWheelTo(wheel, i, true);
+            }
+          });
+          wheel.appendChild(btn);
+        });
+      }
+
+      function buildSlotMachine() {
+        buildWheelTiles($("catWheel"), CATEGORIES, false);
+        buildWheelTiles($("varWheel"), currentCategory().variants, true);
+        slotBuilt = true;
+        updateSlotClasses();
+        requestAnimationFrame(function () {
+          scrollWheelTo($("catWheel"), catIndex, false);
+          scrollWheelTo($("varWheel"), varIndex, false);
+        });
+      }
+
+      function scrollWheelTo(wheel, index, smooth) {
+        var tile = wheel.children[index];
+        if (!tile) return;
+        var left = tile.offsetLeft - (wheel.clientWidth - tile.offsetWidth) / 2;
+        wheel.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
+      }
+
+      function wheelCenterIndex(wheel) {
+        var center = wheel.scrollLeft + wheel.clientWidth / 2;
+        var best = 0, bestDist = Infinity;
+        for (var i = 0; i < wheel.children.length; i++) {
+          var tile = wheel.children[i];
+          var dist = Math.abs(tile.offsetLeft + tile.offsetWidth / 2 - center);
+          if (dist < bestDist) { bestDist = dist; best = i; }
+        }
+        return best;
+      }
+
+      function updateSlotClasses() {
+        var catWheel = $("catWheel"), varWheel = $("varWheel");
+        var mine = session && profile ? myCheckin() : null;
+        for (var i = 0; i < catWheel.children.length; i++) {
+          catWheel.children[i].classList.toggle("center", i === catIndex);
+        }
+        for (var j = 0; j < varWheel.children.length; j++) {
+          var tile = varWheel.children[j];
+          tile.classList.toggle("center", j === varIndex);
+          var v = currentCategory().variants[j];
+          tile.classList.toggle("selected", !!(mine && v && mine.drink === v.key));
+        }
+        var drink = currentDrink();
+        $("slotSelection").innerHTML =
+          '<span class="sel-cat">' + esc(drink.category) + " ·</span> " + drink.emoji + " " + esc(drink.variantLabel);
+        var btn = $("slotCheckinBtn");
+        if (checkingIn) {
+          btn.disabled = true;
+          btn.textContent = drink.emoji + " Wird eingecheckt …";
+        } else if (mine && mine.drink === drink.key) {
+          btn.disabled = false;
+          btn.textContent = "✓ " + drink.variantLabel + " – du bist eingecheckt";
+        } else {
+          btn.disabled = false;
+          btn.textContent = drink.emoji + " Prost! " + drink.variantLabel + " einchecken";
+        }
+      }
+
+      function onCategoryChanged(newIndex) {
+        if (newIndex === catIndex) return;
+        variantMemory[currentCategory().label] = varIndex;
+        catIndex = newIndex;
+        varIndex = Math.min(variantMemory[currentCategory().label] || 0, currentCategory().variants.length - 1);
+        buildWheelTiles($("varWheel"), currentCategory().variants, true);
+        updateSlotClasses();
+        requestAnimationFrame(function () { scrollWheelTo($("varWheel"), varIndex, false); });
+      }
+
+      var catScrollRaf = null, varScrollRaf = null;
+      $("catWheel").addEventListener("scroll", function () {
+        if (catScrollRaf) return;
+        catScrollRaf = requestAnimationFrame(function () {
+          catScrollRaf = null;
+          if (slotBuilt) onCategoryChanged(wheelCenterIndex($("catWheel")));
+        });
+      }, { passive: true });
+      $("varWheel").addEventListener("scroll", function () {
+        if (varScrollRaf) return;
+        varScrollRaf = requestAnimationFrame(function () {
+          varScrollRaf = null;
+          if (!slotBuilt) return;
+          var best = wheelCenterIndex($("varWheel"));
+          if (best !== varIndex) {
+            varIndex = best;
+            variantMemory[currentCategory().label] = varIndex;
+            updateSlotClasses();
+          }
+        });
+      }, { passive: true });
+
+      $("slotCheckinBtn").addEventListener("click", function () {
+        var centerTile = $("varWheel").children[varIndex];
+        checkIn(currentDrink(), centerTile);
+      });
+
+      function renderDrinkGrid() {
+        if (!slotBuilt) buildSlotMachine();
+        updateSlotClasses();
+        $("checkinTitle").textContent = myCheckin() ? "Noch eine Runde?" : "Was trinkst du?";
+      }
+
+      /* Alleine / Mit Freunden toggle (group check-in backend comes later) */
+      function setCheckinMode(mode) {
+        checkinMode = mode;
+        $("modeAlone").classList.toggle("active", mode === "alone");
+        $("modeFriends").classList.toggle("active", mode === "friends");
+        $("modeNote").classList.toggle("hidden", mode !== "friends");
+      }
+      $("modeAlone").addEventListener("click", function () { setCheckinMode("alone"); });
+      $("modeFriends").addEventListener("click", function () { setCheckinMode("friends"); });
+
+      /* Bottom nav: Runde / Karte / Freunde / Gruppen / Profil */
+      function setView(view) {
+        currentView = view;
+        var tabs = { runde: "tabRunde", karte: "tabKarte", freunde: "tabFreunde", gruppen: "tabGruppen", profil: "tabProfil" };
+        var views = { runde: "viewRunde", karte: "viewKarte", freunde: "viewFreunde", gruppen: "viewGruppen", profil: "viewProfil" };
+        Object.keys(tabs).forEach(function (key) {
+          $(tabs[key]).classList.toggle("active", key === view);
+          $(views[key]).classList.toggle("hidden", key !== view);
+        });
+        window.scrollTo({ top: 0 });
+        if (view === "karte") {
+          initMap();
+          renderMap();
+          if (map) setTimeout(function () { map.invalidateSize(); renderMap(); }, 80);
+        } else if (view === "freunde") {
+          loadFriends();
+        } else if (view === "gruppen") {
+          loadGroups();
+        } else if (view === "profil") {
+          renderProfile();
+        }
+      }
+      $("tabRunde").addEventListener("click", function () { setView("runde"); });
+      $("tabKarte").addEventListener("click", function () { setView("karte"); });
+      $("tabFreunde").addEventListener("click", function () { setView("freunde"); });
+      $("tabGruppen").addEventListener("click", function () { setView("gruppen"); });
+      $("tabProfil").addEventListener("click", function () { setView("profil"); });
+
+      function getPosition() {
+        return new Promise(function (resolve) {
+          if (!navigator.geolocation) {
+            resolve({ pos: FALLBACK_POS, fallback: true });
+            return;
+          }
+          var settled = false;
+          var timer = setTimeout(function () {
+            if (!settled) { settled = true; resolve({ pos: FALLBACK_POS, fallback: true }); }
+          }, 9000);
+          navigator.geolocation.getCurrentPosition(
+            function (p) {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              resolve({ pos: { latitude: p.coords.latitude, longitude: p.coords.longitude }, fallback: false });
+            },
+            function () {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              resolve({ pos: FALLBACK_POS, fallback: true });
+            },
+            { timeout: 8000, maximumAge: 120000 }
+          );
+        });
+      }
+
+      function checkIn(drink, tile) {
+        if (checkingIn) return;
+        checkingIn = true;
+        if (tile) tile.classList.add("busy");
+        updateSlotClasses();
+        toast(drink.emoji + " " + (drink.variantLabel || drink.label) + " wird eingecheckt …");
+
+        getPosition().then(function (result) {
+          // Replace any previous check-in of mine first.
+          return api("/rest/v1/check_ins?user_id=eq." + encodeURIComponent(session.user.id), {
+            method: "DELETE"
+          }).then(function () {
+            return api("/rest/v1/check_ins", {
+              method: "POST",
+              prefer: "return=representation",
+              body: {
+                user_id: session.user.id,
+                drink: drink.key,
+                latitude: result.pos.latitude,
+                longitude: result.pos.longitude,
+                expires_at: new Date(Date.now() + drinkMinutes() * 60000).toISOString()
+              }
+            });
+          }).then(function (res) {
+            if (!res.ok) throw new Error("checkin");
+            return res.json().catch(function () { return []; });
+          }).then(function (rows) {
+            if (!result.fallback) ownPos = result.pos;
+            if (result.fallback) {
+              toast("Eingecheckt! 📍 Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.");
+            } else {
+              toast("Prost! " + drink.emoji + " Du bist mit " + (drink.variantLabel || drink.label) + " eingecheckt.");
+            }
+            if (rows && rows.length) {
+              feedItems = feedItems.filter(function (c) { return c.user_id !== session.user.id; });
+              feedItems.unshift(rows[0]);
+              usernames[session.user.id] = profile.username;
+              renderAll();
+            }
+            return refreshFeed(false);
+          });
+        }).catch(function () {
+          toast("Check-in hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.");
+        }).then(function () {
+          checkingIn = false;
+          if (tile) tile.classList.remove("busy");
+          updateSlotClasses();
+        });
+      }
+
+      $("endCheckin").addEventListener("click", function () {
+        var mine = myCheckin();
+        if (!mine) return;
+        var btn = $("endCheckin");
+        btn.disabled = true;
+        btn.textContent = "Wird beendet …";
+        api("/rest/v1/check_ins?id=eq." + encodeURIComponent(mine.id), { method: "DELETE" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("end");
+            feedItems = feedItems.filter(function (c) { return c.id !== mine.id; });
+            renderAll();
+            toast("Check-in beendet. Bis zur nächsten Runde! 👋");
+            return refreshFeed(false);
+          })
+          .catch(function () { toast("Beenden hat nicht geklappt. Versuch es noch einmal."); })
+          .then(function () {
+            btn.disabled = false;
+            btn.textContent = "Check-in beenden";
+          });
+      });
+
+      $("taglineSave").addEventListener("click", function () {
+        var mine = myCheckin();
+        if (!mine) return;
+        var value = $("taglineInput").value.trim();
+        var btn = $("taglineSave");
+        btn.disabled = true;
+        btn.textContent = "…";
+        api("/rest/v1/check_ins?id=eq." + encodeURIComponent(mine.id), {
+          method: "PATCH",
+          prefer: "return=representation",
+          body: { tagline: value || null }
+        }).then(function (res) {
+          if (!res.ok) throw new Error("tagline");
+          return res.json().catch(function () { return []; });
+        }).then(function (rows) {
+          if (rows && rows.length) {
+            feedItems = feedItems.map(function (c) { return c.id === mine.id ? rows[0] : c; });
+          } else {
+            mine.tagline = value || null;
+          }
+          renderAll();
+          toast(value ? "Tagline gespeichert ✍️" : "Tagline entfernt.");
+        }).catch(function () {
+          toast("Tagline konnte nicht gespeichert werden.");
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Speichern";
+        });
+      });
+
+      /* ================= Photos ================= */
+      $("drinkPhotoSlot").addEventListener("click", function () { $("drinkPhotoInput").click(); });
+      $("selfieSlot").addEventListener("click", function () { $("selfieInput").click(); });
+      $("drinkPhotoInput").addEventListener("change", function () {
+        if (this.files && this.files[0]) uploadPhoto("drink", this.files[0]);
+        this.value = "";
+      });
+      $("selfieInput").addEventListener("change", function () {
+        if (this.files && this.files[0]) uploadPhoto("selfie", this.files[0]);
+        this.value = "";
+      });
+
+      // Resize to max 1280px and re-encode as JPEG; fall back to the
+      // original file if the browser cannot decode it (e.g. HEIC).
+      function compressImage(file) {
+        return new Promise(function (resolve) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+              var w = Math.max(1, Math.round(img.naturalWidth * scale));
+              var h = Math.max(1, Math.round(img.naturalHeight * scale));
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              URL.revokeObjectURL(url);
+              if (canvas.toBlob) {
+                canvas.toBlob(function (blob) { resolve(blob || file); }, "image/jpeg", 0.85);
+              } else {
+                resolve(file);
+              }
+            } catch (e) {
+              URL.revokeObjectURL(url);
+              resolve(file);
+            }
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            resolve(file);
+          };
+          img.src = url;
+        });
+      }
+
+      function storageUpload(path, blob, retried) {
+        return fetch(SUPABASE_URL + "/storage/v1/object/checkin-photos/" + path, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + (session && session.access_token ? session.access_token : SUPABASE_KEY),
+            "Content-Type": blob.type || "image/jpeg",
+            "x-upsert": "true"
+          },
+          body: blob
+        }).then(function (res) {
+          if (res.status === 401 && !retried && session && session.refresh_token) {
+            return refreshSession().then(function (ok) {
+              if (ok) return storageUpload(path, blob, true);
+              return res;
+            });
+          }
+          return res;
+        });
+      }
+
+      function uploadPhoto(kind, file) {
+        var mine = myCheckin();
+        if (!mine || uploadingPhoto) return;
+        uploadingPhoto = kind;
+        renderStatus();
+        var label = kind === "drink" ? "Drink-Foto" : "Selfie";
+        // "-only" marks a separately uploaded photo. A dual composite
+        // ("-dual", selfie already inset) and legacy "-drink"/"-selfie"
+        // pairs must not get an extra selfie overlay in the feed.
+        var path = session.user.id + "/" + mine.id + "-" + kind + "-only.jpg";
+        compressImage(file).then(function (blob) {
+          return storageUpload(path, blob, false);
+        }).then(function (res) {
+          if (!res.ok) throw new Error("upload");
+          var publicUrl = SUPABASE_URL + "/storage/v1/object/public/checkin-photos/" + path +
+            "?v=" + Date.now();
+          var patch = {};
+          patch[kind === "drink" ? "drink_photo_url" : "selfie_url"] = publicUrl;
+          return api("/rest/v1/check_ins?id=eq." + encodeURIComponent(mine.id), {
+            method: "PATCH",
+            prefer: "return=representation",
+            body: patch
+          }).then(function (patchRes) {
+            if (!patchRes.ok) throw new Error("patch");
+            return patchRes.json().catch(function () { return []; });
+          }).then(function (rows) {
+            if (rows && rows.length) {
+              feedItems = feedItems.map(function (c) { return c.id === mine.id ? rows[0] : c; });
+            } else {
+              mine[kind === "drink" ? "drink_photo_url" : "selfie_url"] = publicUrl;
+            }
+          });
+        }).then(function () {
+          toast(label + " ist drin! 📸");
+          return refreshFeed(false);
+        }).catch(function () {
+          toast(label + " konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuch es noch einmal.");
+        }).then(function () {
+          uploadingPhoto = null;
+          renderAll();
+        });
+      }
+
+      /* ================= Feed ================= */
+      function timeAgo(iso) {
+        var then = new Date(iso).getTime();
+        if (isNaN(then)) return "";
+        var diff = Math.max(0, Date.now() - then);
+        var mins = Math.floor(diff / 60000);
+        if (mins < 1) return "gerade eben";
+        if (mins < 60) return "vor " + mins + " Min.";
+        var hours = Math.floor(mins / 60);
+        var rest = mins % 60;
+        if (rest === 0) return "vor " + hours + " Std.";
+        return "vor " + hours + " Std. " + rest + " Min.";
+      }
+      function remaining(iso) {
+        var until = new Date(iso).getTime();
+        if (isNaN(until)) return "";
+        var diff = until - Date.now();
+        if (diff <= 0) return "läuft gerade aus";
+        var mins = Math.round(diff / 60000);
+        if (mins < 60) return "noch " + mins + " Min. aktiv";
+        var hours = Math.floor(mins / 60);
+        var rest = mins % 60;
+        return "noch " + hours + " Std." + (rest ? " " + rest + " Min." : "") + " aktiv";
+      }
+
+      /* ================= Ort (Reverse-Geocoding) ================= */
+      function placeKey(c) {
+        return c.latitude.toFixed(3) + "," + c.longitude.toFixed(3);
+      }
+      function distanceLabel(c) {
+        if (!ownPos || !validCoords(c)) return "";
+        var mine = myCheckin();
+        if (mine && c.id === mine.id) return "";
+        var R = 6371000;
+        var dLat = (c.latitude - ownPos.latitude) * Math.PI / 180;
+        var dLon = (c.longitude - ownPos.longitude) * Math.PI / 180;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(ownPos.latitude * Math.PI / 180) * Math.cos(c.latitude * Math.PI / 180) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        var meters = 2 * R * Math.asin(Math.sqrt(a));
+        if (meters < 950) return Math.round(meters / 10) * 10 + " m von dir";
+        return (meters / 1000).toFixed(1).replace(".", ",") + " km von dir";
+      }
+      function placeLabel(c) {
+        var venue = c.venue_name || c.venue;
+        var dist = distanceLabel(c);
+        if (venue) return "📍 " + venue + (dist ? " · " + dist : "");
+        if (!validCoords(c)) return "📍 Ohne Standort";
+        var cached = placeCache[placeKey(c)];
+        if (cached) return "📍 " + cached + (dist ? " · " + dist : "");
+        return "📍 Standort" + (dist ? " · " + dist : "") + " …";
+      }
+      function ensurePlace(c) {
+        if (!c || c.venue_name || c.venue || !validCoords(c)) return;
+        var key = placeKey(c);
+        if (placeCache[key] || placePending[key]) return;
+        placePending[key] = true;
+        placeQueue.push({ key: key, lat: c.latitude, lon: c.longitude });
+        pumpPlaceQueue();
+      }
+      function pumpPlaceQueue() {
+        if (placeQueueBusy || !placeQueue.length) return;
+        placeQueueBusy = true;
+        var job = placeQueue.shift();
+        var url = "https://nominatim.openstreetmap.org/reverse?format=json&lat=" +
+          encodeURIComponent(job.lat) + "&lon=" + encodeURIComponent(job.lon) +
+          "&zoom=14&addressdetails=1&accept-language=de";
+        fetch(url, { headers: { "Accept-Language": "de" } })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            var label = "Standort";
+            if (data && data.address) {
+              var a = data.address;
+              var local = a.neighbourhood || a.suburb || a.quarter || a.city_district ||
+                a.village || a.town || a.hamlet || "";
+              var city = a.city || a.town || a.municipality || a.county || "";
+              if (local && city && local !== city) label = local + ", " + city;
+              else label = local || city || label;
+            } else if (data && data.display_name) {
+              label = data.display_name.split(",").slice(0, 2).join(",").trim() || label;
+            }
+            placeCache[job.key] = label;
+          })
+          .catch(function () { placeCache[job.key] = "Standort"; })
+          .then(function () {
+            delete placePending[job.key];
+            renderAll();
+            // Nominatim fair use: at most one request per second.
+            setTimeout(function () { placeQueueBusy = false; pumpPlaceQueue(); }, 1100);
+          });
+      }
+      function timeMeta(c, isMine) {
+        var parts = [timeAgo(c.created_at)];
+        if (c.expires_at) parts.push(remaining(c.expires_at));
+        if (isMine) parts.push("das bist du");
+        return parts.filter(Boolean).join(" · ");
+      }
+
+      function refreshFeed(showLoading) {
+        if (!session || !profile) return Promise.resolve();
+        var btn = $("refreshBtn");
+        if (showLoading) {
+          $("feed").innerHTML = '<div class="empty"><span class="big">🍺</span>Feed wird geladen …</div>';
+        }
+        btn.disabled = true;
+        var nowIso = encodeURIComponent(new Date().toISOString());
+        return api("/rest/v1/check_ins?select=*&expires_at=gt." + nowIso + "&order=created_at.desc")
+          .then(function (res) {
+            if (!res.ok) throw new Error("feed");
+            return res.json();
+          })
+          .then(function (rows) {
+            feedItems = rows || [];
+            var userIds = [];
+            var checkIds = [];
+            feedItems.forEach(function (c) {
+              if (userIds.indexOf(c.user_id) === -1) userIds.push(c.user_id);
+              checkIds.push(c.id);
+            });
+            var jobs = [];
+            if (userIds.length) {
+              jobs.push(
+                api("/rest/v1/profiles?id=in.(" + userIds.join(",") + ")&select=id,username")
+                  .then(function (res) { return res.ok ? res.json() : []; })
+                  .then(function (profiles) {
+                    (profiles || []).forEach(function (p) { usernames[p.id] = p.username; });
+                  })
+                  .catch(function () { /* keep Freund:in fallback */ })
+              );
+            }
+            if (checkIds.length) {
+              jobs.push(
+                api("/rest/v1/prosts?check_in_id=in.(" + checkIds.join(",") + ")&select=*")
+                  .then(function (res) { return res.ok ? res.json() : []; })
+                  .then(function (prosts) {
+                    prostCounts = {};
+                    myProsts = {};
+                    (prosts || []).forEach(function (p) {
+                      prostCounts[p.check_in_id] = (prostCounts[p.check_in_id] || 0) + 1;
+                      if (p.user_id === session.user.id) myProsts[p.check_in_id] = true;
+                    });
+                  })
+                  .catch(function () { /* counts stay as they are */ })
+              );
+              jobs.push(
+                api("/rest/v1/check_in_comments?check_in_id=in.(" + checkIds.join(",") + ")&order=created_at.asc")
+                  .then(function (res) { return res.ok ? res.json() : null; })
+                  .then(function (comments) {
+                    if (!comments) return null;
+                    var grouped = {};
+                    var missingAuthors = [];
+                    comments.forEach(function (comment) {
+                      if (!grouped[comment.check_in_id]) grouped[comment.check_in_id] = [];
+                      grouped[comment.check_in_id].push(comment);
+                      if (!usernames[comment.user_id] &&
+                          missingAuthors.indexOf(comment.user_id) === -1) {
+                        missingAuthors.push(comment.user_id);
+                      }
+                    });
+                    commentsByCheckin = grouped;
+                    if (!missingAuthors.length) return null;
+                    return api("/rest/v1/profiles?id=in.(" + missingAuthors.join(",") + ")&select=id,username")
+                      .then(function (res) { return res.ok ? res.json() : []; })
+                      .then(function (profiles) {
+                        (profiles || []).forEach(function (p) { usernames[p.id] = p.username; });
+                      })
+                      .catch(function () { /* keep Freund:in fallback */ });
+                  })
+                  .catch(function () { /* comments stay as they are */ })
+              );
+            } else {
+              prostCounts = {};
+              myProsts = {};
+              commentsByCheckin = {};
+            }
+            return Promise.all(jobs);
+          })
+          .then(function () {
+            renderAll();
+            var t = new Date();
+            var hh = String(t.getHours()).padStart(2, "0");
+            var mm = String(t.getMinutes()).padStart(2, "0");
+            $("feedStatus").textContent = "Zuletzt aktualisiert um " + hh + ":" + mm + " Uhr · aktualisiert sich automatisch";
+          })
+          .catch(function () {
+            if (showLoading) {
+              $("feed").innerHTML =
+                '<div class="empty"><span class="big">😕</span>Der Feed konnte nicht geladen werden.<br />Prüfe deine Verbindung und tippe auf „Aktualisieren“.</div>';
+            }
+            $("feedStatus").textContent = "Aktualisieren hat nicht geklappt – bist du online?";
+          })
+          .then(function () { btn.disabled = false; });
+      }
+      $("refreshBtn").addEventListener("click", function () { refreshFeed(false); });
+
+      function renderAll() {
+        var mineNow = session ? myCheckin() : null;
+        if (mineNow && validCoords(mineNow)) {
+          ownPos = { latitude: mineNow.latitude, longitude: mineNow.longitude };
+        }
+        renderDrinkGrid();
+        renderStatus();
+        renderFeed();
+        if (currentView === "karte") renderMap();
+      }
+
+      function renderStatus() {
+        var mine = myCheckin();
+        var card = $("statusCard");
+        if (!mine) { card.classList.add("hidden"); return; }
+        var d = drinkInfo(mine.drink);
+        $("statusEmoji").textContent = d.emoji;
+        $("statusTitle").textContent = "Du trinkst gerade " + d.label;
+        ensurePlace(mine);
+        $("statusPlace").textContent = placeLabel(mine);
+        var meta = "Eingecheckt " + timeAgo(mine.created_at);
+        if (mine.expires_at) meta += " · " + remaining(mine.expires_at);
+        $("statusMeta").textContent = meta;
+        var input = $("taglineInput");
+        if (document.activeElement !== input) input.value = mine.tagline || "";
+        renderPhotoSlot($("drinkPhotoSlot"), mine.drink_photo_url, "Drink-Foto", "drink");
+        renderPhotoSlot($("selfieSlot"), mine.selfie_url, "Selfie", "selfie");
+        var dualBtn = $("dualPhotoBtn");
+        dualBtn.disabled = uploadingPhoto === "dual";
+        dualBtn.textContent = uploadingPhoto === "dual"
+          ? "⏳ Dual-Foto wird hochgeladen …"
+          : "📸 Dual-Foto – Drink + Selfie";
+        card.classList.remove("hidden");
+      }
+
+      function renderPhotoSlot(slot, url, label, kind) {
+        slot.disabled = uploadingPhoto === kind;
+        if (uploadingPhoto === kind) {
+          slot.innerHTML = '<span class="cam">⏳</span><span>' + esc(label) + '</span><span class="sub">Wird hochgeladen …</span>';
+        } else if (url) {
+          slot.innerHTML =
+            '<img src="' + esc(url) + '" alt="' + esc(label) + '" />' +
+            '<span class="slot-label-on-photo">' + esc(label) + "</span>" +
+            '<span class="change">Ändern</span>';
+        } else {
+          slot.innerHTML =
+            '<span class="cam">📷</span><span>' + esc(label) + '</span>' +
+            '<span class="sub">Foto hinzufügen</span>';
+        }
+      }
+
+      function renderFeed() {
+        var feed = $("feed");
+        if (!feedItems.length) {
+          feed.innerHTML =
+            '<div class="empty"><span class="big">🌵</span>Gerade trinkt niemand.<br />Sei die erste Person und check oben ein Getränk ein!</div>';
+          return;
+        }
+        // Keep focus + cursor in a comment field across re-renders
+        // (auto-refresh, Prost, place lookup), drafts live in commentDrafts.
+        var active = document.activeElement;
+        var focusCheckinId = active && active.dataset ? active.dataset.commentFor : null;
+        var focusStart = focusCheckinId && typeof active.selectionStart === "number"
+          ? active.selectionStart : null;
+        feed.innerHTML = "";
+        feedItems.forEach(function (c) {
+          var d = drinkInfo(c.drink);
+          var isMine = c.user_id === session.user.id;
+          var name = isMine ? profile.username : (usernames[c.user_id] || "Freund:in");
+          ensurePlace(c);
+          var count = prostCounts[c.id] || 0;
+
+          var card = document.createElement("article");
+          card.className = "feed-card" + (isMine ? " mine" : "");
+
+          var metaParts = [timeMeta(c, isMine)];
+
+          var photosHtml = "";
+          if (c.drink_photo_url || c.selfie_url) {
+            var mainUrl = c.drink_photo_url || c.selfie_url;
+            var isDual = !!(c.drink_photo_url && c.drink_photo_url.indexOf("-dual") !== -1);
+            var mainAlt = isDual
+              ? "Dual-Foto von " + name
+              : (c.drink_photo_url ? "Drink-Foto von " + name : "Selfie von " + name);
+            // Selfie overlay only for separately uploaded photos
+            // ("-drink-only" is definitely not a composite). A dual
+            // composite already contains the selfie inset, and legacy
+            // check-ins with both URLs are old duals — showing the
+            // overlay there put the selfie in the picture twice.
+            var showSelfieOverlay = !!(c.drink_photo_url && c.selfie_url &&
+              c.drink_photo_url.indexOf("-drink-only") !== -1);
+            photosHtml = '<div class="feed-photos">' +
+              '<img class="main-photo" loading="lazy" src="' + esc(mainUrl) + '" alt="' + esc(mainAlt) + '" />' +
+              (showSelfieOverlay
+                ? '<img class="selfie-overlay" loading="lazy" src="' + esc(c.selfie_url) + '" alt="Selfie von ' + esc(name) + '" />'
+                : "") +
+              "</div>";
+          }
+
+          var main = document.createElement("div");
+          main.className = "feed-main";
+          main.innerHTML =
+            '<div class="drink-emoji">' + d.emoji + "</div>" +
+            '<div class="body">' +
+              '<div class="line1"><b>' + esc(name) + "</b> trinkt " + esc(d.label) + "</div>" +
+              '<div class="place-line">' + esc(placeLabel(c)) + "</div>" +
+              '<div class="meta">' + esc(metaParts.join(" · ")) + "</div>" +
+              (c.tagline ? '<div class="tagline">„' + esc(c.tagline) + '“</div>' : "") +
+              photosHtml +
+            "</div>";
+          card.appendChild(main);
+          var mainPhoto = card.querySelector(".main-photo");
+          if (mainPhoto) mainPhoto.addEventListener("error", function () {
+            var wrap = card.querySelector(".feed-photos");
+            if (wrap) wrap.style.display = "none";
+          });
+          var selfiePhoto = card.querySelector(".selfie-overlay");
+          if (selfiePhoto) selfiePhoto.addEventListener("error", function () {
+            selfiePhoto.style.display = "none";
+          });
+
+          if (isMine) {
+            var stat = document.createElement("div");
+            stat.className = "prost-static";
+            stat.innerHTML = "🍻<span class=\"count\">" + count + (count === 1 ? " Prost" : " Prosts") + "</span>";
+            main.appendChild(stat);
+          } else {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            var done = !!myProsts[c.id];
+            btn.className = "prost-btn" + (done ? " done" : "");
+            btn.innerHTML = "🍻 Prost<span class=\"count\">" + count + (count === 1 ? " Prost" : " Prosts") + "</span>";
+            btn.setAttribute("aria-pressed", done ? "true" : "false");
+            btn.addEventListener("click", function () { toggleProst(c, btn); });
+            main.appendChild(btn);
+          }
+          card.appendChild(renderComments(c));
+          feed.appendChild(card);
+        });
+        if (focusCheckinId) {
+          var inputs = feed.querySelectorAll("input[data-comment-for]");
+          for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].dataset.commentFor === focusCheckinId) {
+              try { inputs[i].focus({ preventScroll: true }); } catch (e) { inputs[i].focus(); }
+              if (focusStart !== null) {
+                try { inputs[i].setSelectionRange(focusStart, focusStart); } catch (e) { /* ignore */ }
+              }
+              break;
+            }
+          }
+        }
+      }
+
+      /* ================= Kommentare ================= */
+      function renderComments(c) {
+        var comments = commentsByCheckin[c.id] || [];
+        var wrap = document.createElement("div");
+        wrap.className = "comments";
+
+        var head = document.createElement("div");
+        head.className = "comments-head";
+        head.textContent = "💬 Kommentare" + (comments.length ? " (" + comments.length + ")" : "");
+        wrap.appendChild(head);
+
+        if (!comments.length) {
+          var empty = document.createElement("p");
+          empty.className = "comments-empty";
+          empty.textContent = "Noch keine Kommentare – sag was dazu!";
+          wrap.appendChild(empty);
+        }
+        comments.forEach(function (comment) {
+          var isOwn = comment.user_id === session.user.id;
+          var author = isOwn ? profile.username : (usernames[comment.user_id] || "Freund:in");
+          var row = document.createElement("div");
+          row.className = "comment";
+          var body = document.createElement("div");
+          body.className = "comment-body";
+          body.innerHTML =
+            '<span class="comment-author">' + esc(author) + "</span> " +
+            '<span class="comment-time">· ' + esc(timeAgo(comment.created_at)) + "</span>" +
+            '<div class="comment-text">' + esc(comment.body) + "</div>";
+          row.appendChild(body);
+          if (isOwn) {
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "comment-delete";
+            del.textContent = "Löschen";
+            del.setAttribute("aria-label", "Eigenen Kommentar löschen");
+            del.addEventListener("click", function () { deleteComment(c, comment); });
+            row.appendChild(del);
+          }
+          wrap.appendChild(row);
+        });
+
+        var form = document.createElement("form");
+        form.className = "comment-form";
+        var input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 500;
+        input.autocomplete = "off";
+        input.placeholder = "Kommentar schreiben …";
+        input.setAttribute("aria-label", "Kommentar schreiben");
+        input.dataset.commentFor = c.id;
+        input.value = commentDrafts[c.id] || "";
+        input.disabled = !!sendingComments[c.id];
+        input.addEventListener("input", function () {
+          commentDrafts[c.id] = input.value;
+        });
+        var send = document.createElement("button");
+        send.type = "submit";
+        send.className = "btn-gold";
+        send.textContent = sendingComments[c.id] ? "Senden …" : "Senden";
+        send.disabled = !!sendingComments[c.id];
+        form.appendChild(input);
+        form.appendChild(send);
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          postComment(c);
+        });
+        wrap.appendChild(form);
+        return wrap;
+      }
+
+      function postComment(c) {
+        var body = (commentDrafts[c.id] || "").trim();
+        if (!body || sendingComments[c.id]) return;
+        sendingComments[c.id] = true;
+        renderFeed();
+        api("/rest/v1/check_in_comments", {
+          method: "POST",
+          prefer: "return=representation",
+          body: { check_in_id: c.id, user_id: session.user.id, body: body }
+        }).then(function (res) {
+          if (!res.ok) throw new Error("comment");
+          return res.json().catch(function () { return []; });
+        }).then(function (rows) {
+          if (!commentsByCheckin[c.id]) commentsByCheckin[c.id] = [];
+          if (rows && rows.length) {
+            commentsByCheckin[c.id].push(rows[0]);
+          } else {
+            commentsByCheckin[c.id].push({
+              id: "tmp-" + Date.now(),
+              check_in_id: c.id,
+              user_id: session.user.id,
+              body: body,
+              created_at: new Date().toISOString()
+            });
+            refreshFeed(false);
+          }
+          usernames[session.user.id] = profile.username;
+          delete commentDrafts[c.id];
+          toast("Kommentar gesendet 💬");
+        }).catch(function () {
+          toast("Kommentar konnte nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal.");
+        }).then(function () {
+          delete sendingComments[c.id];
+          renderFeed();
+        });
+      }
+
+      function deleteComment(c, comment) {
+        var list = commentsByCheckin[c.id] || [];
+        commentsByCheckin[c.id] = list.filter(function (item) { return item.id !== comment.id; });
+        renderFeed();
+        if (String(comment.id).indexOf("tmp-") === 0) return;
+        api("/rest/v1/check_in_comments?id=eq." + encodeURIComponent(comment.id), {
+          method: "DELETE"
+        }).then(function (res) {
+          if (!res.ok) throw new Error("comment-delete");
+          toast("Kommentar gelöscht.");
+        }).catch(function () {
+          if (!commentsByCheckin[c.id]) commentsByCheckin[c.id] = [];
+          commentsByCheckin[c.id].push(comment);
+          commentsByCheckin[c.id].sort(function (a, b) {
+            return new Date(a.created_at) - new Date(b.created_at);
+          });
+          renderFeed();
+          toast("Löschen hat nicht geklappt. Versuch es noch einmal.");
+        });
+      }
+
+      function toggleProst(checkin, btn) {
+        var id = checkin.id;
+        var wasDone = !!myProsts[id];
+        // Optimistic update
+        if (wasDone) {
+          delete myProsts[id];
+          prostCounts[id] = Math.max(0, (prostCounts[id] || 1) - 1);
+        } else {
+          myProsts[id] = true;
+          prostCounts[id] = (prostCounts[id] || 0) + 1;
+        }
+        renderFeed();
+
+        var req = wasDone
+          ? api("/rest/v1/prosts?check_in_id=eq." + encodeURIComponent(id) +
+                "&user_id=eq." + encodeURIComponent(session.user.id), { method: "DELETE" })
+          : api("/rest/v1/prosts", {
+              method: "POST",
+              body: { check_in_id: id, user_id: session.user.id }
+            });
+
+        req.then(function (res) {
+          if (!res.ok && res.status !== 409) throw new Error("prost");
+          if (!wasDone) toast("Prost! 🍻");
+        }).catch(function () {
+          // Roll back
+          if (wasDone) {
+            myProsts[id] = true;
+            prostCounts[id] = (prostCounts[id] || 0) + 1;
+          } else {
+            delete myProsts[id];
+            prostCounts[id] = Math.max(0, (prostCounts[id] || 1) - 1);
+          }
+          renderFeed();
+          toast("Prost hat nicht geklappt. Versuch es noch einmal.");
+        });
+      }
+
+      /* ================= Karte ================= */
+      var BERLIN = [52.52, 13.405];
+
+      var OSM_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+      var OSM_FALLBACK_TILES = "https://tile.openstreetmap.de/{z}/{x}/{y}.png";
+      var tileErrors = 0;
+      var usingFallbackTiles = false;
+      function makeTileLayer(url) {
+        var layer = L.tileLayer(url, {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
+        });
+        layer.on("tileerror", function () {
+          tileErrors++;
+          if (!usingFallbackTiles && tileErrors >= 4 && map) {
+            usingFallbackTiles = true;
+            if (mapTiles) map.removeLayer(mapTiles);
+            mapTiles = makeTileLayer(OSM_FALLBACK_TILES).addTo(map);
+            if (mapMarkers) mapMarkers.bringToFront();
+          }
+        });
+        return layer;
+      }
+      function updateMapTiles() {
+        // Same key-free OSM tiles in both themes; dark styling is a CSS filter.
+        $("map").classList.toggle("map-dark", effectiveTheme() === "dark");
+      }
+      function initMap() {
+        if (map || typeof L === "undefined") return;
+        map = L.map("map", { scrollWheelZoom: true, zoomControl: false }).setView(BERLIN, 12);
+        L.control.zoom({ position: "bottomright" }).addTo(map);
+        mapTiles = makeTileLayer(OSM_TILES).addTo(map);
+        mapMarkers = L.layerGroup().addTo(map);
+        updateMapTiles();
+      }
+
+      function validCoords(c) {
+        return typeof c.latitude === "number" && typeof c.longitude === "number" &&
+          isFinite(c.latitude) && isFinite(c.longitude) &&
+          Math.abs(c.latitude) <= 90 && Math.abs(c.longitude) <= 180;
+      }
+
+      function renderMap() {
+        var list = $("mapList");
+        var withCoords = feedItems.filter(validCoords);
+
+        if (!feedItems.length) {
+          list.innerHTML =
+            '<div class="empty map-empty"><span class="big">🗺️</span>Gerade ist niemand eingecheckt.<br />Check in der Runde ein Getränk ein, dann tauchst du hier auf der Karte auf.</div>';
+        } else {
+          list.innerHTML = "";
+          feedItems.forEach(function (c) {
+            var d = drinkInfo(c.drink);
+            var isMine = c.user_id === session.user.id;
+            var name = isMine ? profile.username : (usernames[c.user_id] || "Freund:in");
+            var item = document.createElement("button");
+            item.type = "button";
+            item.className = "map-list-item";
+            ensurePlace(c);
+            item.innerHTML =
+              '<span class="drink-emoji">' + d.emoji + "</span>" +
+              '<span class="body"><b>' + esc(name) + "</b> trinkt " + esc(d.label) +
+              '<span class="place-line">' + esc(placeLabel(c)) + "</span>" +
+              '<span class="meta" style="display:block">' +
+                esc(timeMeta(c, isMine)) +
+                (c.tagline ? " · „" + esc(c.tagline) + "“" : "") +
+              "</span></span>" +
+              '<span aria-hidden="true">📍</span>';
+            item.addEventListener("click", function () {
+              if (map && validCoords(c)) {
+                map.flyTo([c.latitude, c.longitude], Math.max(map.getZoom(), 14));
+                var marker = markerByCheckin[c.id];
+                if (marker) setTimeout(function () { marker.openPopup(); }, 450);
+                $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            });
+            list.appendChild(item);
+          });
+        }
+
+        if (typeof L === "undefined") {
+          $("map").innerHTML =
+            '<div class="empty" style="height:100%;display:grid;place-content:center">Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.</div>';
+          return;
+        }
+        initMap();
+        if (!map || !mapMarkers) return;
+        mapMarkers.clearLayers();
+        markerByCheckin = {};
+
+        withCoords.forEach(function (c) {
+          var d = drinkInfo(c.drink);
+          var isMine = c.user_id === session.user.id;
+          var name = isMine ? profile.username : (usernames[c.user_id] || "Freund:in");
+          var pinSize = isMine ? 52 : 44;
+          var icon = L.divIcon({
+            className: "",
+            html: '<div class="map-pin' + (isMine ? " mine" : "") + '"><span>' + d.emoji + "</span></div>",
+            iconSize: [pinSize, pinSize],
+            iconAnchor: [pinSize / 2, pinSize + 6],
+            popupAnchor: [0, -(pinSize + 4)]
+          });
+          var marker = L.marker([c.latitude, c.longitude], { icon: icon })
+            .bindPopup(
+              "<b>" + esc(name) + "</b> trinkt " + esc(d.label) + " " + d.emoji +
+              '<div class="place-line">' + esc(placeLabel(c)) + "</div>" +
+              esc(timeMeta(c, isMine)) +
+              (c.tagline ? "<br />„" + esc(c.tagline) + "“" : "")
+            )
+            .addTo(mapMarkers);
+          markerByCheckin[c.id] = marker;
+        });
+
+        var signature = withCoords.map(function (c) { return c.id; }).join(",");
+        if (signature === lastMapSignature) return;
+        lastMapSignature = signature;
+
+        if (withCoords.length > 1) {
+          map.fitBounds(
+            withCoords.map(function (c) { return [c.latitude, c.longitude]; }),
+            { padding: [48, 48], maxZoom: 14, animate: true }
+          );
+        } else if (withCoords.length === 1) {
+          map.flyTo([withCoords[0].latitude, withCoords[0].longitude], 13, { animate: true });
+        } else {
+          map.setView(BERLIN, 12);
+        }
+      }
+
+      /* ================= Profil ================= */
+      function paintAvatar() {
+        var initial = profile && profile.username ? profile.username.charAt(0).toUpperCase() : "?";
+        var url = profile && profile.avatar_url;
+        var top = $("avatarInitial");
+        if (url) top.innerHTML = '<img src="' + esc(url) + '" alt="Profilbild" />';
+        else top.textContent = initial;
+        var big = $("profileAvatar");
+        if (big) {
+          if (url) big.innerHTML = '<img src="' + esc(url) + '" alt="Profilbild" />';
+          else big.textContent = initial;
+        }
+      }
+
+      var favSelectsBuilt = false;
+      function buildFavSelects() {
+        if (favSelectsBuilt) return;
+        ["favDrink1", "favDrink2", "favDrink3"].forEach(function (id) {
+          var sel = $(id);
+          sel.innerHTML = "";
+          CATEGORIES.forEach(function (cat) {
+            var group = document.createElement("optgroup");
+            group.label = cat.emoji + " " + cat.label;
+            cat.variants.forEach(function (v) {
+              var opt = document.createElement("option");
+              opt.value = v.key;
+              opt.textContent = v.emoji + " " + v.label;
+              group.appendChild(opt);
+            });
+            sel.appendChild(group);
+          });
+        });
+        favSelectsBuilt = true;
+      }
+      function favValue(raw, fallback) {
+        if (!raw) return fallback;
+        if (LEGACY_DRINKS[raw] && LEGACY_DRINKS[raw][0].indexOf(" · ") !== -1) return LEGACY_DRINKS[raw][0];
+        return raw;
+      }
+      function renderProfile() {
+        if (!profile) return;
+        buildFavSelects();
+        paintAvatar();
+        $("profileUsername").textContent = profile.username;
+        $("profileMail").textContent = session.user.email || "";
+        if (document.activeElement !== $("profileTagline")) {
+          $("profileTagline").value = profile.tagline || "";
+        }
+        var defaults = ["Bier · Helles", "Alkoholfrei · 0,0% Bier", "Kaffee & Tee · Filterkaffee"];
+        var favs = profile.favorite_drinks || [];
+        $("favDrink1").value = favValue(favs[0], defaults[0]);
+        $("favDrink2").value = favValue(favs[1], defaults[1]);
+        $("favDrink3").value = favValue(favs[2], defaults[2]);
+        if (!$("favDrink1").value) $("favDrink1").value = defaults[0];
+        if (!$("favDrink2").value) $("favDrink2").value = defaults[1];
+        if (!$("favDrink3").value) $("favDrink3").value = defaults[2];
+        if (document.activeElement !== $("drinkMinutesSelect")) {
+          $("drinkMinutesSelect").value = String(drinkMinutes());
+        }
+        updateCheckinNote();
+      }
+
+      $("drinkMinutesSelect").addEventListener("change", function () {
+        var select = $("drinkMinutesSelect");
+        var msg = $("settingsMsg");
+        var previous = drinkMinutes();
+        var value = parseInt(select.value, 10);
+        if (DRINK_MINUTE_OPTIONS.indexOf(value) === -1) {
+          select.value = String(previous);
+          return;
+        }
+        select.disabled = true;
+        msg.className = "form-msg";
+        msg.textContent = "Wird gespeichert …";
+        api("/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id), {
+          method: "PATCH",
+          prefer: "return=representation",
+          body: { drink_minutes: value }
+        }).then(function (res) {
+          if (!res.ok) throw new Error("drink-minutes");
+          return res.json().catch(function () { return []; });
+        }).then(function (rows) {
+          if (rows && rows.length) profile = rows[0];
+          else profile.drink_minutes = value;
+          select.value = String(drinkMinutes());
+          updateCheckinNote();
+          msg.textContent = "Trinktempo gespeichert: " + drinkDurationLabel(drinkMinutes()) +
+            " pro Getränk – gilt für neue Check-ins 🍺";
+          msg.classList.add("ok");
+          toast("Trinktempo gespeichert ⏱️");
+        }).catch(function () {
+          select.value = String(previous);
+          msg.textContent = "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.";
+          msg.classList.add("error");
+        }).then(function () {
+          select.disabled = false;
+        });
+      });
+
+      $("profileForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var btn = $("profileSaveBtn");
+        var msg = $("profileMsg");
+        btn.disabled = true;
+        btn.textContent = "Wird gespeichert …";
+        msg.className = "form-msg";
+        msg.textContent = "";
+        var patch = {
+          tagline: $("profileTagline").value.trim() || null,
+          favorite_drinks: [$("favDrink1").value, $("favDrink2").value, $("favDrink3").value]
+        };
+        api("/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id), {
+          method: "PATCH",
+          prefer: "return=representation",
+          body: patch
+        }).then(function (res) {
+          if (!res.ok) throw new Error("profile-save");
+          return res.json().catch(function () { return []; });
+        }).then(function (rows) {
+          if (rows && rows.length) profile = rows[0];
+          else { profile.tagline = patch.tagline; profile.favorite_drinks = patch.favorite_drinks; }
+          renderProfile();
+          msg.textContent = "Profil gespeichert 🍻";
+          msg.classList.add("ok");
+          toast("Profil gespeichert 🍻");
+        }).catch(function () {
+          msg.textContent = "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.";
+          msg.classList.add("error");
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Profil speichern";
+        });
+      });
+
+      $("avatarBtn").addEventListener("click", function () { $("avatarInput").click(); });
+      $("avatarInput").addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        this.value = "";
+        if (!file) return;
+        var btn = $("avatarBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳ Profilbild wird hochgeladen …";
+        var path = session.user.id + "/avatar.jpg";
+        compressImage(file).then(function (blob) {
+          return storageUpload(path, blob, false);
+        }).then(function (res) {
+          if (!res.ok) throw new Error("avatar-upload");
+          var publicUrl = SUPABASE_URL + "/storage/v1/object/public/checkin-photos/" + path + "?v=" + Date.now();
+          return api("/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id), {
+            method: "PATCH",
+            prefer: "return=representation",
+            body: { avatar_url: publicUrl }
+          }).then(function (patchRes) {
+            if (!patchRes.ok) throw new Error("avatar-patch");
+            return patchRes.json().catch(function () { return []; });
+          }).then(function (rows) {
+            if (rows && rows.length) profile = rows[0];
+            else profile.avatar_url = publicUrl;
+          });
+        }).then(function () {
+          paintAvatar();
+          toast("Profilbild ist drin! 📸");
+        }).catch(function () {
+          toast("Profilbild konnte nicht hochgeladen werden. Versuch es noch einmal.");
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = "📷 Profilbild ändern";
+        });
+      });
+      $("profileLogoutBtn").addEventListener("click", signOut);
+
+      /* ================= Freunde ================= */
+      var friendRows = [];
+      var friendProfiles = {};
+      var friendsLoaded = false;
+
+      function otherId(row) { return row.user_id === session.user.id ? row.friend_id : row.user_id; }
+      function friendshipWith(userId) {
+        for (var i = 0; i < friendRows.length; i++) {
+          if (otherId(friendRows[i]) === userId) return friendRows[i];
+        }
+        return null;
+      }
+      function personRow(person, meta, actions) {
+        var row = document.createElement("div");
+        row.className = "person-row";
+        var name = person.username || "Freund:in";
+        var avatarHtml = person.avatar_url
+          ? '<img src="' + esc(person.avatar_url) + '" alt="" />'
+          : esc(name.charAt(0).toUpperCase());
+        row.innerHTML =
+          '<div class="person-avatar">' + avatarHtml + "</div>" +
+          '<div class="row-body"><div class="row-title">' + esc(name) + "</div>" +
+          (meta ? '<div class="row-meta">' + esc(meta) + "</div>" : "") + "</div>";
+        if (actions && actions.length) {
+          var wrap = document.createElement("div");
+          wrap.className = "row-actions";
+          actions.forEach(function (a) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn-small " + (a.primary ? "btn-gold" : "btn-ghost");
+            b.textContent = a.label;
+            if (a.disabled) b.disabled = true;
+            b.addEventListener("click", function () { a.onClick(b); });
+            wrap.appendChild(b);
+          });
+          row.appendChild(wrap);
+        }
+        return row;
+      }
+      function emptyNote(text) {
+        var p = document.createElement("p");
+        p.className = "panel-note";
+        p.style.margin = "4px 0";
+        p.textContent = text;
+        return p;
+      }
+
+      function loadFriends() {
+        if (!session || !profile) return Promise.resolve();
+        var me = encodeURIComponent(session.user.id);
+        return api("/rest/v1/friendships?or=(user_id.eq." + me + ",friend_id.eq." + me + ")&select=*")
+          .then(function (res) {
+            if (!res.ok) throw new Error("friends");
+            return res.json();
+          })
+          .then(function (rows) {
+            friendRows = rows || [];
+            var ids = [];
+            friendRows.forEach(function (r) {
+              var oid = otherId(r);
+              if (ids.indexOf(oid) === -1) ids.push(oid);
+            });
+            if (!ids.length) { friendProfiles = {}; return null; }
+            return api("/rest/v1/profiles?id=in.(" + ids.join(",") + ")&select=id,username,avatar_url,tagline")
+              .then(function (res) { return res.ok ? res.json() : []; })
+              .then(function (profiles) {
+                friendProfiles = {};
+                (profiles || []).forEach(function (p) { friendProfiles[p.id] = p; });
+              });
+          })
+          .then(function () {
+            friendsLoaded = true;
+            renderFriends();
+          })
+          .catch(function () {
+            $("friendRequests").innerHTML = "";
+            $("friendRequests").appendChild(emptyNote("Freunde konnten nicht geladen werden. Prüfe deine Verbindung."));
+            $("friendList").innerHTML = "";
+          });
+      }
+
+      function renderFriends() {
+        var incoming = friendRows.filter(function (r) { return r.status === "pending" && r.friend_id === session.user.id; });
+        var outgoing = friendRows.filter(function (r) { return r.status === "pending" && r.user_id === session.user.id; });
+        var accepted = friendRows.filter(function (r) { return r.status === "accepted"; });
+
+        var reqBox = $("friendRequests");
+        reqBox.innerHTML = "";
+        if (!incoming.length && !outgoing.length) {
+          reqBox.appendChild(emptyNote("Keine offenen Anfragen. Such oben nach einem Username! 🔍"));
+        }
+        incoming.forEach(function (r) {
+          var person = friendProfiles[r.user_id] || { id: r.user_id, username: "Freund:in" };
+          reqBox.appendChild(personRow(person, person.tagline || "möchte dein:e Freund:in sein", [
+            { label: "Annehmen", primary: true, onClick: function (b) { respondFriendRequest(r, true, b); } },
+            { label: "Ablehnen", onClick: function (b) { respondFriendRequest(r, false, b); } }
+          ]));
+        });
+        outgoing.forEach(function (r) {
+          var person = friendProfiles[r.friend_id] || { id: r.friend_id, username: "Freund:in" };
+          reqBox.appendChild(personRow(person, "Anfrage gesendet – wartet auf Antwort ⏳", [
+            { label: "Zurückziehen", onClick: function (b) { deleteFriendship(r, b, "Anfrage zurückgezogen."); } }
+          ]));
+        });
+
+        var listBox = $("friendList");
+        listBox.innerHTML = "";
+        if (!accepted.length) {
+          listBox.appendChild(emptyNote("Noch keine Freunde hier. Lad deine Runde ein und trinkt zusammen, egal wo ihr seid! 🍻"));
+        }
+        accepted.forEach(function (r) {
+          var oid = otherId(r);
+          var person = friendProfiles[oid] || { id: oid, username: "Freund:in" };
+          listBox.appendChild(personRow(person, person.tagline || "Ihr seht gegenseitig eure Check-ins", [
+            { label: "Entfernen", onClick: function (b) { deleteFriendship(r, b, "Freund:in entfernt."); } }
+          ]));
+        });
+      }
+
+      function respondFriendRequest(row, accept, btn) {
+        btn.disabled = true;
+        var path = "/rest/v1/friendships?user_id=eq." + encodeURIComponent(row.user_id) +
+          "&friend_id=eq." + encodeURIComponent(session.user.id);
+        var req = accept
+          ? api(path, { method: "PATCH", body: { status: "accepted" } })
+          : api(path, { method: "DELETE" });
+        req.then(function (res) {
+          if (!res.ok) throw new Error("respond");
+          toast(accept ? "Freundschaft angenommen! 🍻" : "Anfrage abgelehnt.");
+          return loadFriends().then(function () { return refreshFeed(false); });
+        }).catch(function () {
+          btn.disabled = false;
+          toast("Das hat nicht geklappt. Versuch es noch einmal.");
+        });
+      }
+      function deleteFriendship(row, btn, doneMsg) {
+        btn.disabled = true;
+        api("/rest/v1/friendships?user_id=eq." + encodeURIComponent(row.user_id) +
+            "&friend_id=eq." + encodeURIComponent(row.friend_id), { method: "DELETE" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("delete-friend");
+            toast(doneMsg);
+            return loadFriends().then(function () { return refreshFeed(false); });
+          })
+          .catch(function () {
+            btn.disabled = false;
+            toast("Das hat nicht geklappt. Versuch es noch einmal.");
+          });
+      }
+      function sendFriendRequest(person, btn) {
+        btn.disabled = true;
+        btn.textContent = "Wird gesendet …";
+        api("/rest/v1/friendships", {
+          method: "POST",
+          body: { user_id: session.user.id, friend_id: person.id, status: "pending" }
+        }).then(function (res) {
+          if (res.status === 409) {
+            toast("Ihr seid schon verbunden oder die Anfrage läuft schon.");
+            return loadFriends();
+          }
+          if (!res.ok) throw new Error("send-request");
+          toast("Anfrage an " + (person.username || "Freund:in") + " gesendet! 📬");
+          btn.textContent = "Anfrage gesendet ✓";
+          return loadFriends();
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Anfragen";
+          toast("Anfrage konnte nicht gesendet werden. Versuch es noch einmal.");
+        });
+      }
+
+      $("friendSearchForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var q = $("friendSearchInput").value.trim();
+        var box = $("friendSearchResults");
+        if (q.length < 2) {
+          box.innerHTML = "";
+          box.appendChild(emptyNote("Gib mindestens 2 Zeichen ein."));
+          return;
+        }
+        var btn = $("friendSearchBtn");
+        btn.disabled = true;
+        btn.textContent = "Suche …";
+        box.innerHTML = "";
+        box.appendChild(emptyNote("Suche läuft … 🔍"));
+        api("/rest/v1/rpc/search_profile_by_username", { method: "POST", body: { q: q } })
+          .then(function (res) {
+            if (!res.ok) throw new Error("search");
+            return res.json();
+          })
+          .then(function (data) {
+            var results = Array.isArray(data) ? data : (data ? [data] : []);
+            box.innerHTML = "";
+            if (!results.length) {
+              box.appendChild(emptyNote("Niemand mit diesem Username gefunden. Schreibweise geprüft? 🤔"));
+              return;
+            }
+            results.forEach(function (person) {
+              if (!person || !person.id) return;
+              if (person.id === session.user.id) {
+                box.appendChild(personRow(person, "Das bist du selbst 👋", []));
+                return;
+              }
+              var existing = friendshipWith(person.id);
+              var actions;
+              if (existing && existing.status === "accepted") {
+                actions = [{ label: "Schon Freunde ✓", disabled: true, onClick: function () {} }];
+              } else if (existing && existing.status === "pending" && existing.user_id === session.user.id) {
+                actions = [{ label: "Anfrage läuft ⏳", disabled: true, onClick: function () {} }];
+              } else if (existing && existing.status === "pending") {
+                actions = [{ label: "Annehmen", primary: true, onClick: function (b) { respondFriendRequest(existing, true, b); } }];
+              } else {
+                actions = [{ label: "Anfragen", primary: true, onClick: function (b) { sendFriendRequest(person, b); } }];
+              }
+              box.appendChild(personRow(person, person.tagline || "", actions));
+            });
+          })
+          .catch(function () {
+            box.innerHTML = "";
+            box.appendChild(emptyNote("Suche hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal."));
+          })
+          .then(function () {
+            btn.disabled = false;
+            btn.textContent = "Suchen";
+          });
+      });
+
+      /* ================= Gruppen ================= */
+      var myGroups = [];
+      var publicGroups = [];
+      var myGroupRoles = {};
+      var groupCounts = {};
+      var groupVisibility = "public";
+
+      function setGroupVisibility(v) {
+        groupVisibility = v;
+        $("groupVisPublic").classList.toggle("active", v === "public");
+        $("groupVisPrivate").classList.toggle("active", v === "private");
+        $("groupVisNote").textContent = v === "public"
+          ? "Öffentliche Gruppen findet jede:r und kann direkt beitreten."
+          : "Private Gruppen sind nur per 6-stelligem Einladungscode zugänglich. Den Code bekommst du beim Gründen.";
+      }
+      $("groupVisPublic").addEventListener("click", function () { setGroupVisibility("public"); });
+      $("groupVisPrivate").addEventListener("click", function () { setGroupVisibility("private"); });
+
+      function sha256Hex(text) {
+        var bytes = new TextEncoder().encode(text);
+        return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+            return b.toString(16).padStart(2, "0");
+          }).join("");
+        });
+      }
+
+      function loadGroups() {
+        if (!session || !profile) return Promise.resolve();
+        var me = encodeURIComponent(session.user.id);
+        return api("/rest/v1/group_members?user_id=eq." + me + "&select=*")
+          .then(function (res) {
+            if (!res.ok) throw new Error("my-memberships");
+            return res.json();
+          })
+          .then(function (memberships) {
+            myGroupRoles = {};
+            var ids = [];
+            (memberships || []).forEach(function (m) {
+              myGroupRoles[m.group_id] = m.role || "member";
+              if (ids.indexOf(m.group_id) === -1) ids.push(m.group_id);
+            });
+            var jobs = [
+              api("/rest/v1/groups?visibility=eq.public&select=*&order=created_at.desc")
+                .then(function (res) { return res.ok ? res.json() : []; })
+                .then(function (rows) { publicGroups = rows || []; })
+                .catch(function () { publicGroups = []; })
+            ];
+            if (ids.length) {
+              jobs.push(
+                api("/rest/v1/groups?id=in.(" + ids.join(",") + ")&select=*")
+                  .then(function (res) { return res.ok ? res.json() : []; })
+                  .then(function (rows) { myGroups = rows || []; })
+                  .catch(function () { myGroups = []; })
+              );
+            } else {
+              myGroups = [];
+            }
+            return Promise.all(jobs);
+          })
+          .then(function () {
+            var allIds = [];
+            myGroups.concat(publicGroups).forEach(function (g) {
+              if (allIds.indexOf(g.id) === -1) allIds.push(g.id);
+            });
+            if (!allIds.length) { groupCounts = {}; return null; }
+            return api("/rest/v1/group_members?group_id=in.(" + allIds.join(",") + ")&select=group_id")
+              .then(function (res) { return res.ok ? res.json() : []; })
+              .then(function (rows) {
+                groupCounts = {};
+                (rows || []).forEach(function (r) {
+                  groupCounts[r.group_id] = (groupCounts[r.group_id] || 0) + 1;
+                });
+              })
+              .catch(function () { groupCounts = {}; });
+          })
+          .then(function () { renderGroups(); })
+          .catch(function () {
+            $("myGroupList").innerHTML = "";
+            $("myGroupList").appendChild(emptyNote("Gruppen konnten nicht geladen werden. Prüfe deine Verbindung."));
+            $("publicGroupList").innerHTML = "";
+          });
+      }
+
+      function groupRow(group, actions) {
+        var row = document.createElement("div");
+        row.className = "group-row";
+        var count = groupCounts[group.id];
+        var metaParts = [];
+        metaParts.push(group.visibility === "private" ? "🔒 Privat" : "🌍 Öffentlich");
+        if (typeof count === "number" && count > 0) {
+          metaParts.push(count === 1 ? "1 Mitglied" : count + " Mitglieder");
+        }
+        if (myGroupRoles[group.id] === "admin") metaParts.push("du bist Admin 👑");
+        row.innerHTML =
+          '<div class="group-emoji">' + esc(group.emoji || "🍺") + "</div>" +
+          '<div class="row-body"><div class="row-title">' + esc(group.name || "Gruppe") + "</div>" +
+          '<div class="row-meta">' + esc(metaParts.join(" · ")) +
+          (group.about ? "<br />" + esc(group.about) : "") + "</div></div>";
+        if (actions && actions.length) {
+          var wrap = document.createElement("div");
+          wrap.className = "row-actions";
+          actions.forEach(function (a) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn-small " + (a.primary ? "btn-gold" : "btn-ghost");
+            b.textContent = a.label;
+            if (a.disabled) b.disabled = true;
+            b.addEventListener("click", function () { a.onClick(b); });
+            wrap.appendChild(b);
+          });
+          row.appendChild(wrap);
+        }
+        return row;
+      }
+
+      function renderGroups() {
+        var mineBox = $("myGroupList");
+        mineBox.innerHTML = "";
+        if (!myGroups.length) {
+          mineBox.appendChild(emptyNote("Du bist noch in keiner Gruppe. Gründe oben deine erste Runde oder tritt einer öffentlichen bei! 🎉"));
+        }
+        myGroups.forEach(function (g) { mineBox.appendChild(groupRow(g, [])); });
+
+        var pubBox = $("publicGroupList");
+        pubBox.innerHTML = "";
+        var discover = publicGroups.filter(function (g) { return !myGroupRoles[g.id]; });
+        if (!discover.length) {
+          pubBox.appendChild(emptyNote(publicGroups.length
+            ? "Du bist schon in allen öffentlichen Gruppen. Prost! 🍻"
+            : "Noch keine öffentlichen Gruppen da. Gründe die erste! 🍺"));
+        }
+        discover.forEach(function (g) {
+          pubBox.appendChild(groupRow(g, [
+            { label: "Beitreten", primary: true, onClick: function (b) { joinPublicGroup(g, b); } }
+          ]));
+        });
+      }
+
+      function joinPublicGroup(group, btn) {
+        btn.disabled = true;
+        btn.textContent = "Trete bei …";
+        api("/rest/v1/group_members", {
+          method: "POST",
+          body: { group_id: group.id, user_id: session.user.id, role: "member" }
+        }).then(function (res) {
+          if (res.status === 409) {
+            toast("Du bist schon in dieser Gruppe.");
+            return loadGroups();
+          }
+          if (!res.ok) throw new Error("join-public");
+          toast("Willkommen bei „" + (group.name || "Gruppe") + "“! 🎉");
+          return loadGroups();
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "Beitreten";
+          toast("Beitreten hat nicht geklappt. Versuch es noch einmal.");
+        });
+      }
+
+      $("groupCreateForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var name = $("groupName").value.trim();
+        if (!name) { toast("Gib deiner Gruppe einen Namen."); return; }
+        var btn = $("groupCreateBtn");
+        btn.disabled = true;
+        btn.textContent = "Gruppe wird gegründet …";
+        $("groupCodeBox").classList.add("hidden");
+        var code = null;
+        var hashPromise = Promise.resolve(null);
+        if (groupVisibility === "private") {
+          code = String(Math.floor(100000 + Math.random() * 900000));
+          hashPromise = sha256Hex(code);
+        }
+        hashPromise.then(function (hash) {
+          return api("/rest/v1/groups", {
+            method: "POST",
+            prefer: "return=representation",
+            body: {
+              name: name,
+              emoji: $("groupEmoji").value,
+              about: $("groupAbout").value.trim() || null,
+              visibility: groupVisibility,
+              join_code_hash: hash,
+              admin_id: session.user.id
+            }
+          });
+        }).then(function (res) {
+          if (!res.ok) throw new Error("create-group");
+          return res.json().catch(function () { return []; });
+        }).then(function (rows) {
+          if (!rows || !rows.length) throw new Error("create-group-empty");
+          var group = rows[0];
+          return api("/rest/v1/group_members", {
+            method: "POST",
+            body: { group_id: group.id, user_id: session.user.id, role: "admin" }
+          }).then(function (res) {
+            if (!res.ok && res.status !== 409) throw new Error("create-member");
+            return group;
+          });
+        }).then(function (group) {
+          toast("Gruppe „" + group.name + "“ gegründet! 🎉");
+          if (code) {
+            $("groupCodeValue").textContent = code;
+            $("groupCodeBox").classList.remove("hidden");
+          }
+          $("groupName").value = "";
+          $("groupAbout").value = "";
+          setGroupVisibility("public");
+          return loadGroups();
+        }).catch(function () {
+          toast("Gruppe konnte nicht gegründet werden. Prüfe deine Verbindung und versuch es noch einmal.");
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Gruppe gründen";
+        });
+      });
+
+      $("groupJoinForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var code = $("groupJoinCode").value.trim();
+        if (!/^\d{6}$/.test(code)) {
+          toast("Der Code besteht aus genau 6 Ziffern.");
+          return;
+        }
+        var btn = $("groupJoinBtn");
+        btn.disabled = true;
+        btn.textContent = "Prüfe …";
+        sha256Hex(code).then(function (hash) {
+          return api("/rest/v1/rpc/join_group_with_code", {
+            method: "POST",
+            body: { code_hash: hash }
+          });
+        }).then(function (res) {
+          if (!res.ok) throw new Error("join-code");
+          return res.json().catch(function () { return null; });
+        }).then(function (result) {
+          if (result === null || result === false) {
+            toast("Dieser Code stimmt nicht. Tippfehler? Frag am besten die Person, die dich eingeladen hat.");
+            return null;
+          }
+          toast("Du bist dabei! Willkommen in der Gruppe 🎉");
+          $("groupJoinCode").value = "";
+          return loadGroups();
+        }).catch(function () {
+          toast("Beitreten hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.");
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = "Beitreten";
+        });
+      });
+
+      /* ================= Dual-Foto (sequenziell, BeReal-Style) =================
+         iOS Safari kann keine zwei getUserMedia-Streams gleichzeitig: der zweite
+         macht den ersten schwarz und beide Aufnahmen zeigen dasselbe Bild.
+         Darum strikt nacheinander, immer nur EIN Stream:
+         1/2 Rückkamera (Drink), Tracks stoppen, 2/2 Frontkamera (Selfie als
+         PiP über dem Drink-Foto), dann Vorschau mit Hochladen / Nochmal. */
+      var dual = {
+        stream: null, step: 0, facing: "environment",
+        rearCanvas: null, frontCanvas: null, busy: false
+      };
+      function stopStream(stream) {
+        if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      }
+      function stopDualStream() {
+        stopStream(dual.stream);
+        dual.stream = null;
+        $("dualMainVideo").srcObject = null;
+        $("dualPipVideo").srcObject = null;
+      }
+      function dualMsg(text) { $("dualMsg").textContent = text; }
+      function getCamStream(facing) {
+        return navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facing }, width: { ideal: 1280 } },
+          audio: false
+        });
+      }
+      function waitVideoReady(video) {
+        return new Promise(function (resolve) {
+          var done = false;
+          function finish() {
+            if (done) return;
+            if (video.videoWidth > 0 && video.readyState >= 2) {
+              done = true;
+              // Small delay so the first real frame is on screen (not black).
+              setTimeout(resolve, 400);
+            }
+          }
+          video.addEventListener("loadeddata", finish);
+          video.addEventListener("canplay", finish);
+          var playPromise = video.play();
+          if (playPromise && playPromise.catch) playPromise.catch(function () {});
+          finish();
+          var tries = 0;
+          var poll = setInterval(function () {
+            tries++;
+            finish();
+            if (done || tries > 40) { clearInterval(poll); if (!done) { done = true; resolve(); } }
+          }, 150);
+        });
+      }
+      function isBlackCanvas(canvas) {
+        try {
+          var probe = document.createElement("canvas");
+          probe.width = 32; probe.height = 32;
+          var pctx = probe.getContext("2d");
+          pctx.drawImage(canvas, 0, 0, 32, 32);
+          var data = pctx.getImageData(0, 0, 32, 32).data;
+          var sum = 0, max = 0, n = 0;
+          for (var i = 0; i < data.length; i += 16) {
+            var lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            sum += lum; if (lum > max) max = lum; n++;
+          }
+          return n > 0 && sum / n < 8 && max < 24;
+        } catch (e) { return false; }
+      }
+      function captureVerified(video, mirror) {
+        // Retry a few times if the frame is still black.
+        var attempt = 0;
+        function tryOnce() {
+          attempt++;
+          if (!video.videoWidth) {
+            if (attempt >= 4) return Promise.resolve(null);
+            return new Promise(function (r) { setTimeout(r, 350); }).then(tryOnce);
+          }
+          var canvas = captureVideoCanvas(video, mirror);
+          if (!isBlackCanvas(canvas)) return Promise.resolve(canvas);
+          if (attempt >= 4) return Promise.resolve(null);
+          return new Promise(function (r) { setTimeout(r, 350); }).then(tryOnce);
+        }
+        return tryOnce();
+      }
+      function setDualStepUI(step) {
+        dual.step = step;
+        $("dualActions").classList.add("hidden");
+        $("dualPreviewImg").classList.add("hidden");
+        $("dualCapture").classList.remove("hidden");
+        $("dualCaptureLabel").classList.remove("hidden");
+        $("dualFileBtn").classList.remove("hidden");
+        if (step === 1) {
+          $("dualTitle").textContent = "📸 1/2 · Drink-Foto";
+          $("dualHint").textContent = "Schritt 1/2 · Drink-Foto 🍺";
+          $("dualCaptureLabel").textContent = "Drink-Foto aufnehmen";
+          $("dualBgImg").classList.add("hidden");
+          $("dualPipWrap").classList.add("hidden");
+          $("dualMainVideo").classList.remove("hidden");
+        } else if (step === 2) {
+          $("dualTitle").textContent = "🤳 2/2 · Selfie";
+          $("dualHint").textContent = "Schritt 2/2 · Jetzt dein Selfie 🤳";
+          $("dualCaptureLabel").textContent = "Selfie aufnehmen";
+          $("dualMainVideo").classList.add("hidden");
+          $("dualBgImg").classList.remove("hidden");
+          $("dualPipWrap").classList.remove("hidden");
+        }
+      }
+      function startDualStep(step) {
+        setDualStepUI(step);
+        $("dualCapture").disabled = true;
+        dual.busy = true;
+        var facing = step === 1 ? "environment" : "user";
+        dualMsg(step === 1 ? "Rückkamera wird gestartet …" : "Drink-Foto ist drin! 📸 Selfie-Kamera wird gestartet …");
+        // Give iOS a moment to fully release the previous camera.
+        return new Promise(function (r) { setTimeout(r, 200); })
+          .then(function () { return getCamStream(facing); })
+          .catch(function (err) {
+            if (err && err.name === "NotAllowedError") throw err;
+            if (step === 1) {
+              // No rear camera (e.g. laptop): drink photo with the front camera.
+              facing = "user";
+              return getCamStream("user");
+            }
+            throw err;
+          })
+          .then(function (stream) {
+            dual.stream = stream;
+            dual.facing = facing;
+            var video = step === 1 ? $("dualMainVideo") : $("dualPipVideo");
+            video.srcObject = stream;
+            video.classList.toggle("dual-mirror", facing === "user");
+            return waitVideoReady(video);
+          })
+          .then(function () {
+            dual.busy = false;
+            $("dualCapture").disabled = false;
+            dualMsg(step === 1
+              ? "Zeig dein Getränk! 🍺 Auslösen, wenn’s passt."
+              : "Und jetzt du! 🤳 Dein Drink ist schon im Hintergrund.");
+          })
+          .catch(function (err) {
+            dual.busy = false;
+            stopDualStream();
+            if (step === 2 && dual.rearCanvas) {
+              dualMsg("Selfie-Kamera ging nicht – wir nehmen nur das Drink-Foto.");
+              showDualPreview();
+              return;
+            }
+            if (err && err.name === "NotAllowedError") {
+              dualMsg("Kamera-Zugriff wurde abgelehnt. Erlaub die Kamera in den Browser-Einstellungen – oder wähl unten ein Foto aus deinen Dateien. 📷");
+            } else {
+              dualMsg("Kamera konnte nicht gestartet werden. Wähl unten ein Foto aus deinen Dateien. 📷");
+            }
+            $("dualHint").textContent = "Kamera nicht verfügbar";
+          });
+      }
+      function openDual() {
+        if (!myCheckin()) { toast("Check erst ein Getränk ein, dann kommt das Dual-Foto."); return; }
+        if (dual.busy) return;
+        dual.rearCanvas = null;
+        dual.frontCanvas = null;
+        $("dualOverlay").classList.remove("hidden");
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setDualStepUI(1);
+          $("dualCapture").disabled = true;
+          dualMsg("Dein Browser kann hier keine Kamera öffnen. Wähl unten ein Foto aus deinen Dateien – Drink-Foto und Selfie einzeln geht immer. 📷");
+          $("dualHint").textContent = "Kamera hier nicht verfügbar";
+          return;
+        }
+        startDualStep(1);
+      }
+      function closeDual() {
+        stopDualStream();
+        dual.step = 0;
+        dual.busy = false;
+        dual.rearCanvas = null;
+        dual.frontCanvas = null;
+        $("dualOverlay").classList.add("hidden");
+      }
+      function showDualPreview() {
+        stopDualStream();
+        dual.step = 3;
+        var composite = compositeDualCanvas(dual.rearCanvas, dual.frontCanvas);
+        $("dualPreviewImg").src = composite.toDataURL("image/jpeg", 0.85);
+        $("dualPreviewImg").classList.remove("hidden");
+        $("dualBgImg").classList.add("hidden");
+        $("dualMainVideo").classList.add("hidden");
+        $("dualPipWrap").classList.add("hidden");
+        $("dualCapture").classList.add("hidden");
+        $("dualCaptureLabel").classList.add("hidden");
+        $("dualFileBtn").classList.add("hidden");
+        $("dualActions").classList.remove("hidden");
+        $("dualUpload").disabled = false;
+        $("dualRedo").disabled = false;
+        $("dualTitle").textContent = "📸 Dual-Foto";
+        $("dualHint").textContent = "So sieht dein Dual-Foto aus 🍻";
+        dualMsg(dual.frontCanvas
+          ? "Drink groß, du klein oben links. Hochladen oder nochmal?"
+          : "Nur Drink-Foto. Hochladen oder nochmal?");
+      }
+      $("dualPhotoBtn").addEventListener("click", openDual);
+      $("dualClose").addEventListener("click", closeDual);
+      $("dualFileBtn").addEventListener("click", function () {
+        closeDual();
+        $("drinkPhotoInput").click();
+      });
+      $("dualRedo").addEventListener("click", function () {
+        dual.rearCanvas = null;
+        dual.frontCanvas = null;
+        startDualStep(1);
+      });
+      $("dualUpload").addEventListener("click", function () {
+        var rear = dual.rearCanvas;
+        var front = dual.frontCanvas;
+        if (!rear) return;
+        $("dualUpload").disabled = true;
+        $("dualRedo").disabled = true;
+        dualMsg("Wird hochgeladen … ⏳");
+        uploadDual(rear, front);
+      });
+      $("dualCapture").addEventListener("click", function () {
+        if (dual.busy || (dual.step !== 1 && dual.step !== 2)) return;
+        var step = dual.step;
+        var video = step === 1 ? $("dualMainVideo") : $("dualPipVideo");
+        var mirror = step === 2 || dual.facing === "user";
+        dual.busy = true;
+        $("dualCapture").disabled = true;
+        captureVerified(video, mirror).then(function (canvas) {
+          if (!canvas) {
+            dual.busy = false;
+            $("dualCapture").disabled = false;
+            dualMsg("Das Bild war noch schwarz 😅 Warte kurz und löse nochmal aus.");
+            return;
+          }
+          // Stop ALL tracks before the next camera opens (iOS requirement).
+          stopDualStream();
+          if (step === 1) {
+            dual.rearCanvas = canvas;
+            dual.frontCanvas = null;
+            $("dualBgImg").src = canvas.toDataURL("image/jpeg", 0.85);
+            dual.busy = false;
+            startDualStep(2);
+          } else {
+            dual.frontCanvas = canvas;
+            dual.busy = false;
+            showDualPreview();
+          }
+        });
+      });
+
+      function drawCover(ctx, source, sw, sh, x, y, w, h, mirror) {
+        var scale = Math.max(w / sw, h / sh);
+        var dw = sw * scale, dh = sh * scale;
+        var dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        if (mirror) {
+          ctx.translate(x + w, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(source, w - (dx - x) - dw, dy, dw, dh);
+        } else {
+          ctx.drawImage(source, dx, dy, dw, dh);
+        }
+        ctx.restore();
+      }
+      function captureVideoCanvas(video, mirror) {
+        var canvas = document.createElement("canvas");
+        canvas.width = 960;
+        canvas.height = 1280;
+        var ctx = canvas.getContext("2d");
+        drawCover(ctx, video, video.videoWidth || 960, video.videoHeight || 1280,
+          0, 0, canvas.width, canvas.height, mirror);
+        return canvas;
+      }
+      function roundedRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+      function compositeDualCanvas(rearCanvas, frontCanvas) {
+        var canvas = document.createElement("canvas");
+        canvas.width = 960;
+        canvas.height = 1280;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(rearCanvas, 0, 0, canvas.width, canvas.height);
+        if (frontCanvas) {
+          var ix = 36, iy = 36, iw = 272, ih = 363, r = 34;
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,0.45)";
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 8;
+          roundedRectPath(ctx, ix, iy, iw, ih, r);
+          ctx.fillStyle = "#fff6e3";
+          ctx.fill();
+          ctx.restore();
+          ctx.save();
+          roundedRectPath(ctx, ix, iy, iw, ih, r);
+          ctx.clip();
+          drawCover(ctx, frontCanvas, frontCanvas.width, frontCanvas.height, ix, iy, iw, ih, false);
+          ctx.restore();
+          roundedRectPath(ctx, ix, iy, iw, ih, r);
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = "#fff6e3";
+          ctx.stroke();
+        }
+        return canvas;
+      }
+      function canvasToBlob(canvas) {
+        return new Promise(function (resolve) {
+          if (canvas.toBlob) canvas.toBlob(function (b) { resolve(b); }, "image/jpeg", 0.85);
+          else resolve(null);
+        });
+      }
+      function uploadDual(rearCanvas, frontCanvas) {
+        var mine = myCheckin();
+        closeDual();
+        if (!mine) { toast("Dein Check-in ist nicht mehr aktiv."); return; }
+        uploadingPhoto = "dual";
+        renderStatus();
+        var composite = compositeDualCanvas(rearCanvas, frontCanvas);
+        // The selfie lives only inside the composite ("-dual"). It is
+        // not uploaded separately, and any earlier separate selfie is
+        // cleared, so the feed never shows it a second time.
+        var drinkPath = session.user.id + "/" + mine.id + "-dual.jpg";
+        canvasToBlob(composite).then(function (blob) {
+          if (!blob) throw new Error("composite");
+          return storageUpload(drinkPath, blob, false);
+        }).then(function (res) {
+          if (!res.ok) throw new Error("dual-upload");
+          var patch = {
+            drink_photo_url: SUPABASE_URL + "/storage/v1/object/public/checkin-photos/" + drinkPath + "?v=" + Date.now(),
+            selfie_url: null
+          };
+          return api("/rest/v1/check_ins?id=eq." + encodeURIComponent(mine.id), {
+            method: "PATCH",
+            prefer: "return=representation",
+            body: patch
+          }).then(function (res) {
+            if (!res.ok) throw new Error("dual-patch");
+            return res.json().catch(function () { return []; });
+          }).then(function (rows) {
+            if (rows && rows.length) {
+              feedItems = feedItems.map(function (c) { return c.id === mine.id ? rows[0] : c; });
+            } else {
+              mine.drink_photo_url = patch.drink_photo_url;
+              mine.selfie_url = null;
+            }
+          });
+        }).then(function () {
+          toast("Dual-Foto ist drin! 📸 Prost!");
+          return refreshFeed(false);
+        }).catch(function () {
+          toast("Dual-Foto konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuch es noch einmal.");
+        }).then(function () {
+          uploadingPhoto = null;
+          renderAll();
+        });
+      }
+
+      /* ================= Boot ================= */
+      paintThemeBtn();
+      loadSession();
+      if (session && session.access_token && session.user) {
+        var nowSec = Math.floor(Date.now() / 1000);
+        if (session.expires_at && session.expires_at < nowSec + 60) {
+          refreshSession().then(function (ok) {
+            if (ok) enterApp();
+            else { saveSession(null); show("authView"); setAuthMode("login"); }
+          });
+        } else {
+          enterApp();
+        }
+      } else {
+        show("authView");
+        setAuthMode("login");
+      }
+    </script>
+  </body>
+</html>
