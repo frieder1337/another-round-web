@@ -136,7 +136,8 @@
         padding: 6px 2px 16px;
       }
       .avatar {
-        width: 42px; height: 42px; border-radius: 50%; flex: none;
+        width: 42px; height: 42px; aspect-ratio: 1 / 1; border-radius: 50%;
+        flex: 0 0 42px; position: relative; overflow: hidden;
         display: grid; place-items: center;
         background: linear-gradient(180deg, var(--gold-strong), var(--gold));
         color: var(--on-gold); font-weight: 800; font-size: 18px;
@@ -216,7 +217,7 @@
       .status-card .end-row { margin-top: 10px; display: flex; justify-content: flex-end; }
       .status-card .end-row button { color: var(--danger); }
 
-      /* ---------- View tabs (Runde / Karte) ---------- */
+      /* ---------- View tabs (Start / Karte) ---------- */
       .view-tabs {
         display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
         background: var(--surface-2); border: 1px solid var(--border);
@@ -261,7 +262,6 @@
       /* ---------- Drink carousel ---------- */
       .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 2px 12px; }
       .section-head h2 { margin: 0; font-size: 21px; }
-      .section-head .note { color: var(--muted); font-size: 13px; text-align: right; }
       .mode-toggle {
         display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
         background: var(--surface-2); border: 1px solid var(--border);
@@ -444,7 +444,7 @@
       }
       .bottom-nav button .nav-ico { font-size: 22px; line-height: 1; }
       .bottom-nav button.active { background: var(--gold-soft); color: var(--gold-strong); }
-      .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+      .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
       /* ---------- Cards / lists (Freunde, Gruppen, Profil) ---------- */
       .panel {
@@ -928,14 +928,12 @@
             <div class="name" id="whoName">…</div>
           </div>
           <button id="bellBtn" class="icon-btn bell-btn" type="button" aria-label="Benachrichtigungen" data-i18n-aria="notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg><span id="bellBadge" class="bell-badge hidden">0</span></button>
-          <button id="themeBtn" class="icon-btn btn-ico" type="button" aria-label="Design wechseln" data-i18n-aria="themeToggle"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></button>
           <button id="logoutBtn" class="icon-btn" type="button" data-i18n="logOut">Abmelden</button>
         </header>
 
         <div id="viewRunde">
           <div class="section-head">
             <h2 id="checkinTitle" data-i18n="whatDrinking">Was trinkst du?</h2>
-            <div class="note"><span data-i18n-html="checkinNoteSwipe">Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken.</span> <span id="checkinNote">Gilt 45 Minuten.</span></div>
           </div>
           <div class="mode-toggle" role="group" aria-label="Check-in-Art" data-i18n-aria="checkinTypeAria">
             <button id="modeAlone" type="button" class="active btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span data-i18n="modeAlone">Alleine</span></button>
@@ -976,7 +974,6 @@
         <div id="viewKarte" class="hidden">
           <div class="section-head">
             <h2 data-i18n="map">Karte</h2>
-            <div class="note" data-i18n-html="mapNote">Alle aktiven Check-ins<br />auf einen Blick.</div>
           </div>
           <div id="map" aria-label="Karte mit aktiven Check-ins" data-i18n-aria="mapAria"></div>
           <div id="mapList" class="map-list"></div>
@@ -985,7 +982,6 @@
         <div id="viewFreunde" class="hidden">
           <div class="section-head">
             <h2 data-i18n="friends">Freunde</h2>
-            <div class="note" data-i18n-html="friendsNote">Check-ins deiner Freunde<br />siehst du in Runde &amp; Karte.</div>
           </div>
           <div class="panel">
             <h3 data-i18n="findFriend">Freund:in finden</h3>
@@ -1011,7 +1007,6 @@
           <div id="groupsMain">
           <div class="section-head">
             <h2 data-i18n="groups">Gruppen</h2>
-            <div class="note" data-i18n-html="groupsNote">Gemeinsam trinken,<br />auch über Distanz.</div>
           </div>
           <div class="panel">
             <h3 data-i18n="newGroup">Neue Gruppe gründen</h3>
@@ -1076,7 +1071,6 @@
         <div id="viewProfil" class="hidden">
           <div class="section-head">
             <h2 data-i18n="profile">Profil</h2>
-            <div class="note" data-i18n-html="profileNote">So sehen dich<br />deine Freund:innen.</div>
           </div>
           <div class="panel">
             <div class="profile-head">
@@ -1113,6 +1107,14 @@
                 <option value="en">English</option>
               </select>
             </label>
+            <label class="field">
+              <span data-i18n="appearance">Tag / Nacht</span>
+              <select id="themeSelect" class="text-input">
+                <option value="system" data-i18n="themeSystem">System</option>
+                <option value="light" data-i18n="themeLight">Tag</option>
+                <option value="dark" data-i18n="themeDark">Nacht</option>
+              </select>
+            </label>
             <p class="panel-note" data-i18n="drinkPaceNote">Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.</p>
             <label class="field" style="margin:0">
               <span data-i18n="drinkPace">Trinktempo – Dauer pro Getränk</span>
@@ -1137,7 +1139,7 @@
         </div>
 
         <nav class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="mainNav">
-          <button id="tabRunde" type="button" class="active"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></span><span data-i18n="navRound">Runde</span></button>
+          <button id="tabRunde" type="button" class="active"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></span><span data-i18n="navRound">Start</span></button>
           <button id="tabKarte" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg></span><span data-i18n="navMap">Karte</span></button>
           <button id="tabFreunde" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></span><span data-i18n="navFriends">Freunde</span></button>
           <button id="tabGruppen" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg></span><span data-i18n="navGroups">Gruppen</span></button>
@@ -1259,7 +1261,7 @@
           authConfirmSent: "Fast geschafft! Wir haben dir eine Bestätigungs-Mail geschickt. Klick auf den Link darin und meld dich dann hier an.",
           authFailedRetry: "Anmeldung hat nicht geklappt. Versuch es noch einmal.",
           somethingWrongLogin: "Etwas ist schiefgelaufen. Meld dich bitte noch einmal an.",
-          themeToggle: "Design wechseln", logOut: "Abmelden",
+          appearance: "Tag / Nacht", themeSystem: "System", themeLight: "Tag", themeDark: "Nacht", logOut: "Abmelden",
           statusDrinkingShort: "Du trinkst gerade …", statusDrinking: "Du trinkst gerade {drink}",
           checkedInAgo: "Eingecheckt {time}",
           taglinePlaceholder: "Tagline dazu? (optional)", save: "Speichern",
@@ -1271,8 +1273,6 @@
           taglineSaved: "Tagline gespeichert", taglineRemoved: "Tagline entfernt.",
           taglineSaveFailed: "Tagline konnte nicht gespeichert werden.",
           whatDrinking: "Was trinkst du?", anotherRoundQ: "Noch eine Runde?",
-          checkinNoteSwipe: "Oben Kategorie, unten Sorte wischen.<br />Mitte antippen = einchecken.",
-          validFor: "Gilt {duration}.",
           modeAlone: "Alleine", modeFriends: "Mit Freunden", checkinTypeAria: "Check-in-Art",
           friendPickerAria: "Freunde für den Check-in auswählen", whosWithYou: "Wer ist dabei?",
           selectedCount: "{count} ausgewählt",
@@ -1321,9 +1321,9 @@
           commentDeleted: "Kommentar gelöscht.",
           deleteFailed: "Löschen hat nicht geklappt. Versuch es noch einmal.",
           prostToast: "Prost!", prostFailed: "Prost hat nicht geklappt. Versuch es noch einmal.",
-          map: "Karte", mapNote: "Alle aktiven Check-ins<br />auf einen Blick.",
+          map: "Karte",
           mapAria: "Karte mit aktiven Check-ins",
-          mapEmpty: "Gerade ist niemand eingecheckt.<br />Check in der Runde ein Getränk ein, dann tauchst du hier auf der Karte auf.",
+          mapEmpty: "Gerade ist niemand eingecheckt.<br />Check auf „Start“ ein Getränk ein, dann tauchst du hier auf der Karte auf.",
           mapLoadFailed: "Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>-Mitwirkende",
           drinkPhoto: "Drink-Foto", selfie: "Selfie", uploading: "Wird hochgeladen …",
@@ -1336,7 +1336,7 @@
           distanceM: "{n} m von dir", distanceKm: "{n} km von dir",
           remainingMin: "noch {n} Min. aktiv", remainingH: "noch {h} Std. aktiv",
           remainingHM: "noch {h} Std. {m} Min. aktiv", expiring: "läuft gerade aus",
-          friends: "Freunde", friendsNote: "Check-ins deiner Freunde<br />siehst du in Runde &amp; Karte.",
+          friends: "Freunde",
           findFriend: "Freund:in finden",
           findFriendNote: "Such nach dem anonymen Username und schick eine Anfrage.",
           friendSearchPlaceholder: "Username, z. B. FrieDURSTI", search: "Suchen",
@@ -1360,7 +1360,7 @@
           thatsYouSelf: "Das bist du selbst", alreadyFriends: "Schon Freunde ✓",
           requestPending: "Anfrage läuft",
           searchFailed: "Suche hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
-          groups: "Gruppen", groupsNote: "Gemeinsam trinken,<br />auch über Distanz.",
+          groups: "Gruppen",
           newGroup: "Neue Gruppe gründen", name: "Name",
           groupNamePlaceholder: "z. B. Stammtisch Kreuzberg", emoji: "Emoji",
           emojiBeer: "🍺 Bier", emojiCheers: "🍻 Anstoßen", emojiSparkling: "🥂 Sekt",
@@ -1421,7 +1421,7 @@
           codeSixDigits: "Der Code besteht aus genau 6 Ziffern.", checking: "Prüfe …",
           codeWrong: "Dieser Code stimmt nicht. Tippfehler? Frag am besten die Person, die dich eingeladen hat.",
           joinedGroup: "Du bist dabei! Willkommen in der Gruppe",
-          profile: "Profil", profileNote: "So sehen dich<br />deine Freund:innen.",
+          profile: "Profil",
           changeProfilePicture: "Profilbild ändern",
           uploadingProfilePicture: "Profilbild wird hochgeladen …",
           profilePictureDone: "Profilbild ist drin!",
@@ -1455,7 +1455,7 @@
           threadEarlierOne: "Verlauf · 1 weiteres Getränk",
           ownHistory: "Deine Check-in-Historie",
           ownHistoryNote: "Alle deine Runden – die neuesten zuerst.",
-          ownHistoryEmpty: "Noch keine Check-ins. Deine erste Runde wartet oben in der „Runde“!",
+          ownHistoryEmpty: "Noch keine Check-ins. Deine erste Runde wartet auf „Start“!",
           ownHistoryFailed: "Historie konnte nicht geladen werden. Prüfe deine Verbindung.",
           today: "Heute", yesterday: "Gestern",
           editCheckin: "Dein Check-in", tapToEdit: "Tippen, um Tagline & Fotos zu bearbeiten",
@@ -1463,7 +1463,7 @@
           paceSavedToast: "Trinktempo gespeichert",
           durationMinutes: "{n} Minuten", durationHourOne: "1 Stunde",
           durationHours: "{n} Stunden",
-          navRound: "Runde", navMap: "Karte", navFriends: "Freunde",
+          navRound: "Start", navMap: "Karte", navFriends: "Freunde",
           navGroups: "Gruppen", navProfile: "Profil", mainNav: "Hauptnavigation",
           dualAria: "Dual-Foto aufnehmen", dualTitle: "Dual-Foto", dualClose: "Kamera schließen",
           dualDrinkAlt: "Dein Drink-Foto", dualPipAria: "Selfie-Vorschau",
@@ -1525,7 +1525,7 @@
           authConfirmSent: "Almost there! We've sent you a confirmation email. Tap the link in it, then log in here.",
           authFailedRetry: "Logging in didn't work. Please try again.",
           somethingWrongLogin: "Something went wrong. Please log in again.",
-          themeToggle: "Toggle theme", logOut: "Log out",
+          appearance: "Day / night", themeSystem: "System", themeLight: "Day", themeDark: "Night", logOut: "Log out",
           statusDrinkingShort: "You're drinking …", statusDrinking: "You're drinking {drink}",
           checkedInAgo: "Checked in {time}",
           taglinePlaceholder: "Add a tagline? (optional)", save: "Save",
@@ -1537,8 +1537,6 @@
           taglineSaved: "Tagline saved", taglineRemoved: "Tagline removed.",
           taglineSaveFailed: "Your tagline couldn't be saved.",
           whatDrinking: "What are you drinking?", anotherRoundQ: "Another round?",
-          checkinNoteSwipe: "Swipe the category on top, the drink below.<br />Tap the middle to check in.",
-          validFor: "Lasts {duration}.",
           modeAlone: "On my own", modeFriends: "With friends", checkinTypeAria: "Check-in type",
           friendPickerAria: "Choose friends for this check-in", whosWithYou: "Who's with you?",
           selectedCount: "{count} selected",
@@ -1587,9 +1585,9 @@
           commentDeleted: "Comment deleted.",
           deleteFailed: "Deleting didn't work. Please try again.",
           prostToast: "Cheers!", prostFailed: "That didn't work. Please try again.",
-          map: "Map", mapNote: "All active check-ins<br />at a glance.",
+          map: "Map",
           mapAria: "Map with active check-ins",
-          mapEmpty: "Nobody's checked in right now.<br />Check in a drink in the Round tab and you'll show up here on the map.",
+          mapEmpty: "Nobody's checked in right now.<br />Check in a drink on the Home tab and you'll show up here on the map.",
           mapLoadFailed: "The map couldn't be loaded.<br />The list below shows all active check-ins.",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
           drinkPhoto: "Drink photo", selfie: "Selfie", uploading: "Uploading …",
@@ -1602,7 +1600,7 @@
           distanceM: "{n} m from you", distanceKm: "{n} km from you",
           remainingMin: "{n} min left", remainingH: "{h}h left",
           remainingHM: "{h}h {m}m left", expiring: "expiring now",
-          friends: "Friends", friendsNote: "You'll see your friends' check-ins<br />in Round &amp; Map.",
+          friends: "Friends",
           findFriend: "Find a friend",
           findFriendNote: "Search by anonymous username and send a request.",
           friendSearchPlaceholder: "Username, e.g. FrieDURSTI", search: "Search",
@@ -1626,7 +1624,7 @@
           thatsYouSelf: "That's you", alreadyFriends: "Already friends ✓",
           requestPending: "Request pending",
           searchFailed: "Search didn't work. Check your connection and try again.",
-          groups: "Groups", groupsNote: "Drink together,<br />even from afar.",
+          groups: "Groups",
           newGroup: "Start a new group", name: "Name",
           groupNamePlaceholder: "e.g. Kreuzberg regulars", emoji: "Emoji",
           emojiBeer: "🍺 Beer", emojiCheers: "🍻 Cheers", emojiSparkling: "🥂 Sparkling",
@@ -1687,7 +1685,7 @@
           codeSixDigits: "The code is exactly 6 digits.", checking: "Checking …",
           codeWrong: "That code isn't right. Typo? Best ask the person who invited you.",
           joinedGroup: "You're in! Welcome to the group",
-          profile: "Profile", profileNote: "This is how your<br />friends see you.",
+          profile: "Profile",
           changeProfilePicture: "Change profile picture",
           uploadingProfilePicture: "Uploading profile picture …",
           profilePictureDone: "Profile picture is in!",
@@ -1721,7 +1719,7 @@
           threadEarlierOne: "Thread · 1 earlier drink",
           ownHistory: "Your check-in history",
           ownHistoryNote: "All your rounds – newest first.",
-          ownHistoryEmpty: "No check-ins yet. Your first round is waiting in the “Round” tab!",
+          ownHistoryEmpty: "No check-ins yet. Your first round is waiting on the “Home” tab!",
           ownHistoryFailed: "History couldn't be loaded. Check your connection.",
           today: "Today", yesterday: "Yesterday",
           editCheckin: "Your check-in", tapToEdit: "Tap to edit tagline & photos",
@@ -1729,7 +1727,7 @@
           paceSavedToast: "Drinking pace saved",
           durationMinutes: "{n} minutes", durationHourOne: "1 hour",
           durationHours: "{n} hours",
-          navRound: "Round", navMap: "Map", navFriends: "Friends",
+          navRound: "Home", navMap: "Map", navFriends: "Friends",
           navGroups: "Groups", navProfile: "Profile", mainNav: "Main navigation",
           dualAria: "Take a dual photo", dualTitle: "Dual photo", dualClose: "Close camera",
           dualDrinkAlt: "Your drink photo", dualPipAria: "Selfie preview",
@@ -1952,28 +1950,32 @@
       }
 
       /* ================= Theme ================= */
-      function effectiveTheme() {
-        var t = document.documentElement.getAttribute("data-theme");
-        if (t) return t;
-        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var themePref = "system"; // system | light | dark
+      function paintThemeSelect() {
+        var sel = $("themeSelect");
+        if (sel) sel.value = themePref;
       }
-      function paintThemeBtn() {
-        $("themeBtn").innerHTML = icon(effectiveTheme() === "dark" ? "sun" : "moon");
-        $("themeBtn").setAttribute("aria-label", t("themeToggle"));
+      function applyTheme(pref) {
+        themePref = (pref === "dark" || pref === "light") ? pref : "system";
+        if (themePref === "system") document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", themePref);
+        try {
+          if (themePref === "system") localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, themePref);
+        } catch (e) { /* ignore */ }
+        paintThemeSelect();
       }
       (function initTheme() {
-        try {
-          var saved = localStorage.getItem(THEME_KEY);
-          if (saved === "dark" || saved === "light") {
-            document.documentElement.setAttribute("data-theme", saved);
-          }
-        } catch (e) { /* ignore */ }
+        var saved = null;
+        try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+        themePref = (saved === "dark" || saved === "light") ? saved : "system";
+        if (themePref !== "system") {
+          document.documentElement.setAttribute("data-theme", themePref);
+        }
+        paintThemeSelect();
       })();
-      $("themeBtn").addEventListener("click", function () {
-        var next = effectiveTheme() === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
-        paintThemeBtn();
+      $("themeSelect").addEventListener("change", function () {
+        applyTheme($("themeSelect").value);
       });
 
       /* ================= Session storage ================= */
@@ -2281,11 +2283,6 @@
         if (mins > 60) return t("durationMinutes", { n: 45 });
         return t("durationMinutes", { n: mins });
       }
-      function updateCheckinNote() {
-        var el = $("checkinNote");
-        if (el) el.textContent = t("validFor", { duration: drinkDurationLabel(drinkMinutes()) });
-      }
-
       /* ================= App entry ================= */
       function enterApp() {
         show("bootView");
@@ -2313,9 +2310,8 @@
       function startApp() {
         $("whoName").textContent = profile.username;
         usernames[session.user.id] = profile.username;
-        updateCheckinNote();
         paintAvatar();
-        paintThemeBtn();
+        paintThemeSelect();
         slotBuilt = false;
         catIndex = 0;
         varIndex = 0;
@@ -2630,7 +2626,7 @@
       $("modeAlone").addEventListener("click", function () { setCheckinMode("alone"); });
       $("modeFriends").addEventListener("click", function () { setCheckinMode("friends"); });
 
-      /* Bottom nav: Runde / Karte / Freunde / Gruppen / Profil */
+      /* Bottom nav: Start / Karte / Freunde / Gruppen / Profil */
       function setView(view) {
         currentView = view;
         var tabs = { runde: "tabRunde", karte: "tabKarte", freunde: "tabFreunde", gruppen: "tabGruppen", profil: "tabProfil" };
@@ -4228,7 +4224,6 @@
         if (document.activeElement !== $("drinkMinutesSelect")) {
           $("drinkMinutesSelect").value = String(drinkMinutes());
         }
-        updateCheckinNote();
         renderOwnHistory();
       }
 
@@ -4255,7 +4250,6 @@
           if (rows && rows.length) profile = rows[0];
           else profile.drink_minutes = value;
           select.value = String(drinkMinutes());
-          updateCheckinNote();
           msg.textContent = t("paceSaved", { duration: drinkDurationLabel(drinkMinutes()) });
           msg.classList.add("ok");
           toast(t("paceSavedToast"));
@@ -5713,12 +5707,11 @@
         });
         var sel = $("languageSelect");
         if (sel) sel.value = langPref;
-        paintThemeBtn();
+        paintThemeSelect();
         if (typeof paintBell === "function") paintBell();
         if (typeof renderNotifications === "function" &&
             !$("notifOverlay").classList.contains("hidden")) renderNotifications();
         setAuthMode(authMode);
-        updateCheckinNote();
         setGroupVisibility(groupVisibility);
         // Transient messages are re-created in the new language on demand.
         ["profileMsg", "settingsMsg", "usernameMsg"].forEach(function (id) {
@@ -5767,7 +5760,7 @@
 
       /* ================= Boot ================= */
       applyI18n();
-      paintThemeBtn();
+      paintThemeSelect();
       loadSession();
       if (session && session.access_token && session.user) {
         var nowSec = Math.floor(Date.now() / 1000);
