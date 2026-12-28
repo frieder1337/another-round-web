@@ -788,6 +788,155 @@
       .map-list .empty { background: #ffffff; color: #6d6d78; border-color: #e3e3e8; }
       .map-empty { margin-top: 16px; }
 
+
+      /* ---------- Einladungen (Link + QR) ---------- */
+      .invite-banner {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: linear-gradient(150deg, var(--gold-soft), var(--surface));
+        border: 1.5px solid var(--gold); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 15px 16px; margin: 4px 0 18px;
+        font-size: 15px; line-height: 1.5;
+      }
+      .invite-banner .invite-banner-ico {
+        width: 42px; height: 42px; flex: none; border-radius: 50%;
+        background: var(--gold); color: var(--on-gold); display: grid; place-items: center;
+      }
+      .invite-banner .invite-banner-ico .ico { width: 23px; height: 23px; vertical-align: 0; }
+      .invite-banner-body { flex: 1; min-width: 0; }
+      .invite-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .invite-layout { display: flex; gap: 18px; align-items: center; }
+      .qr-card {
+        flex: none; width: 176px; height: 176px; padding: 12px;
+        background: #ffffff; border: 1px solid var(--border); border-radius: 18px;
+        box-shadow: 0 6px 18px rgba(122,79,10,0.12);
+        display: grid; place-items: center;
+      }
+      .qr-card svg { width: 100%; height: 100%; display: block; }
+      .qr-card .qr-fallback { color: #33200d; font-size: 13px; text-align: center; line-height: 1.45; padding: 8px; }
+      .invite-side { flex: 1; min-width: 0; }
+      .invite-link-row { display: flex; gap: 8px; margin-top: 10px; }
+      .invite-link-row input {
+        flex: 1; min-width: 0; min-height: 48px; padding: 10px 12px;
+        border: 1px solid var(--border); border-radius: 12px;
+        background: var(--bg); font-size: 14px; outline: none; color: var(--muted);
+      }
+      .invite-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .invite-actions .btn-gold, .invite-actions .btn-ghost { flex: 1; min-width: 132px; }
+      .group-invite { margin-top: 14px; text-align: left; }
+      .group-invite .qr-card { width: 168px; height: 168px; margin: 0 auto; }
+      .group-invite .invite-layout { flex-direction: column; align-items: stretch; text-align: center; }
+      .group-invite-title { font-weight: 800; font-size: 16px; text-align: center; margin-bottom: 4px; }
+      .group-invite-note { color: var(--muted); font-size: 13.5px; line-height: 1.5; text-align: center; margin: 0 0 12px; }
+      @media (max-width: 480px) {
+        .invite-layout { flex-direction: column; align-items: stretch; text-align: center; }
+        .invite-layout .qr-card { margin: 0 auto; }
+        .invite-link-row { flex-direction: column; }
+      }
+
+      /* ---------- Historie-Statistiken ---------- */
+      .stats-tabs {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 999px; padding: 4px; margin-bottom: 16px;
+      }
+      .stats-tabs button {
+        min-height: 44px; border: 0; border-radius: 999px; padding: 4px 2px;
+        background: transparent; font-weight: 700; font-size: 14px; color: var(--muted);
+      }
+      .stats-tabs button.active { background: var(--gold); color: var(--on-gold); }
+      .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 18px; }
+      @media (max-width: 480px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+      .stat-tile {
+        background: var(--surface-2); border: 1px solid var(--border);
+        border-radius: 16px; padding: 13px 8px 11px; text-align: center;
+      }
+      .stat-tile .stat-num {
+        font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+        font-size: 28px; font-weight: 900; line-height: 1.1; color: var(--gold-strong);
+        font-variant-numeric: tabular-nums;
+      }
+      .stat-tile .stat-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+      .stats-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 480px) { .stats-cols { grid-template-columns: 1fr; } }
+      .stats-cols h4, .chart-head { margin: 0 0 10px; font-size: 15px; }
+      .top-row { margin-bottom: 10px; }
+      .top-row-line { display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; }
+      .top-row-rank { flex: none; width: 20px; font-weight: 900; color: var(--gold-strong); }
+      .top-row-name { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+      .top-row-count { flex: none; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+      .top-bar { height: 7px; border-radius: 999px; background: var(--surface-2); margin: 5px 0 0 28px; overflow: hidden; }
+      .top-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--gold-strong)); }
+      .chart-wrap { margin-top: 20px; }
+      .chart {
+        display: flex; align-items: stretch; gap: 3px; height: 132px;
+        border-bottom: 2px solid var(--border); padding-top: 18px;
+      }
+      .chart-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; }
+      .chart-val { font-size: 11px; font-weight: 800; color: var(--gold-strong); font-variant-numeric: tabular-nums; line-height: 1; }
+      .chart-bar {
+        width: 100%; max-width: 30px; min-height: 3px; border-radius: 6px 6px 0 0;
+        background: linear-gradient(180deg, var(--gold-strong), var(--gold));
+      }
+      .chart-bar.zero { background: var(--border); }
+      .chart-labels { display: flex; gap: 3px; margin-top: 6px; }
+      .chart-labels span {
+        flex: 1; min-width: 0; text-align: center; font-size: 10.5px;
+        color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden;
+      }
+
+      /* ---------- Wrapped ---------- */
+      .wrapped-teaser {
+        background: linear-gradient(150deg, #2e1d0d, #17100a 70%);
+        border: 1px solid #45301a; color: #f7ead2;
+      }
+      .wrapped-teaser h3 { color: #ffc95e; font-size: 21px; }
+      .wrapped-teaser .panel-note { color: #c9a876; }
+      .wrapped-overlay {
+        position: fixed; inset: 0; z-index: 58; background: rgba(20, 12, 2, 0.62);
+        display: flex; align-items: center; justify-content: center;
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 12px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .wrapped-panel {
+        width: min(100%, 528px); max-height: 100%; overflow-y: auto;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 18px;
+      }
+      .wrapped-year-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+      .wrapped-year-nav h2 { flex: 1; margin: 0; text-align: center; font-size: 22px; }
+      .wrapped-track {
+        display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; border-radius: 22px;
+      }
+      .wrapped-track::-webkit-scrollbar { display: none; }
+      .wrapped-card {
+        flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always;
+        min-height: 380px; border-radius: 22px; padding: 30px 24px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; gap: 10px;
+      }
+      .wrapped-card .w-kicker { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+      .wrapped-card .w-big {
+        font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+        font-size: 76px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em;
+        overflow-wrap: anywhere; max-width: 100%;
+      }
+      .wrapped-card .w-big-text { font-size: 40px; }
+      .wrapped-card .w-sub { font-size: 17px; line-height: 1.5; opacity: 0.88; max-width: 360px; }
+      .wrapped-card .w-ico { display: grid; place-items: center; }
+      .wrapped-card .w-ico .ico { width: 64px; height: 64px; stroke-width: 1.4; vertical-align: 0; }
+      .wrapped-card.w-gold { background: linear-gradient(160deg, #ffc95e, #d98a06); color: #2b1a05; }
+      .wrapped-card.w-stout { background: linear-gradient(160deg, #3a2410, #17100a); color: #f7ead2; }
+      .wrapped-card.w-stout .w-big { color: #ffc95e; }
+      .wrapped-card.w-cream { background: linear-gradient(160deg, #fffdf7, #fbe3ae); color: #33200d; }
+      .wrapped-card.w-cream .w-big { color: #b96f00; }
+      .wrapped-card .w-actions { display: flex; flex-direction: column; gap: 9px; width: 100%; max-width: 320px; margin-top: 8px; }
+      .wrapped-card .w-actions button { min-height: 50px; border-radius: 13px; font-weight: 750; font-size: 15.5px; }
+      .wrapped-nav { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+      .wrapped-dots { flex: 1; display: flex; justify-content: center; gap: 6px; }
+      .wrapped-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background 0.15s ease, transform 0.15s ease; }
+      .wrapped-dots span.on { background: var(--gold); transform: scale(1.35); }
+
       /* ---------- Toast ---------- */
       #toast {
         position: fixed; left: 50%; bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -866,10 +1015,25 @@
         <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M10.5 6 4.5 12l6 6"/></symbol>
         <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
         <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.6 3.2H4.4z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17.5 17.5h3v3h-3z"/></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5v7A1.5 1.5 0 0 0 6.5 21h11A1.5 1.5 0 0 0 19 19.5v-7"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20.5h16.5"/><path d="M7 20.5v-6M12 20.5V8M17 20.5v-9.5"/></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5a2.5 2.5 0 0 0 2.6 4.4M17 5.5h2.5a2.5 2.5 0 0 1-2.6 4.4M12 14v3.5M8.5 20.5h7M10 17.5h4l.7 3H9.3z"/></symbol>
         <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 7c3-1.5 6-2 9-2s6 .5 9 2c0 6-3.5 10-9 10S3 13 3 7z"/><circle cx="8.5" cy="10.5" r="1.3"/><circle cx="15.5" cy="10.5" r="1.3"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/></symbol>
       </defs>
     </svg>
     <main class="wrap">
+      <div id="inviteBanner" class="invite-banner hidden" role="status">
+        <span class="invite-banner-ico"><svg class="ico" aria-hidden="true"><use href="#i-qr"></use></svg></span>
+        <div class="invite-banner-body">
+          <div id="inviteBannerText"></div>
+          <div class="invite-banner-actions">
+            <button id="inviteRetryBtn" class="btn-gold btn-small hidden" type="button" data-i18n="retry">Nochmal versuchen</button>
+            <button id="inviteDismissBtn" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
+          </div>
+        </div>
+      </div>
       <!-- Boot / loading -->
       <section id="bootView" class="boot">
         <span class="beer"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></span>
@@ -983,6 +1147,23 @@
           <div class="section-head">
             <h2 data-i18n="friends">Freunde</h2>
           </div>
+
+          <div class="panel">
+            <h3 data-i18n="inviteTitle">Freunde einladen</h3>
+            <p class="panel-note" data-i18n="inviteNote">Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
+            <div class="invite-layout">
+              <div class="qr-card" data-invite-qr role="img" aria-label="QR-Code zu deinem Einladungslink" data-i18n-aria="qrCodeAlt"></div>
+              <div class="invite-side">
+                <div class="invite-link-row">
+                  <input type="text" readonly data-invite-link aria-label="Dein Einladungslink" data-i18n-aria="inviteLinkLabel" />
+                </div>
+                <div class="invite-actions">
+                  <button class="btn-gold btn-ico invite-copy" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span data-i18n="copyLink">Einladung kopieren</span></button>
+                  <button class="btn-ghost btn-ico invite-share" type="button"><svg class="ico" aria-hidden="true"><use href="#i-share"></use></svg><span data-i18n="share">Teilen</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="panel">
             <h3 data-i18n="findFriend">Freund:in finden</h3>
             <p class="panel-note" data-i18n="findFriendNote">Such nach dem anonymen Username und schick eine Anfrage.</p>
@@ -1046,6 +1227,7 @@
               <div class="code" id="groupCodeValue">000000</div>
               <button id="groupCodeCopy" class="btn-gold btn-small btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span data-i18n="copyCode">Code kopieren</span></button>
               <div style="margin-top:10px" data-i18n="codeFindNote">Den Code findest du jederzeit unter „Deine Gruppen“ – dort kannst du ihn sehen und teilen.</div>
+              <div id="groupCodeInvite"></div>
             </div>
           </div>
           <div class="panel">
@@ -1081,6 +1263,23 @@
             </div>
             <button id="avatarBtn" class="btn-ghost btn-ico" type="button" style="width:100%"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span data-i18n="changeProfilePicture">Profilbild ändern</span></button>
             <input id="avatarInput" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="panel">
+            <h3 data-i18n="inviteTitle">Freunde einladen</h3>
+            <p class="panel-note" data-i18n="inviteNote">Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
+            <div class="invite-layout">
+              <div class="qr-card" data-invite-qr role="img" aria-label="QR-Code zu deinem Einladungslink" data-i18n-aria="qrCodeAlt"></div>
+              <div class="invite-side">
+                <div class="invite-link-row">
+                  <input type="text" readonly data-invite-link aria-label="Dein Einladungslink" data-i18n-aria="inviteLinkLabel" />
+                </div>
+                <div class="invite-actions">
+                  <button class="btn-gold btn-ico invite-copy" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span data-i18n="copyLink">Einladung kopieren</span></button>
+                  <button class="btn-ghost btn-ico invite-share" type="button"><svg class="ico" aria-hidden="true"><use href="#i-share"></use></svg><span data-i18n="share">Teilen</span></button>
+                </div>
+              </div>
+            </div>
           </div>
           <form id="profileForm" class="panel">
             <h3 data-i18n="taglineFavorites">Tagline &amp; Lieblingsgetränke</h3>
@@ -1128,9 +1327,25 @@
             <p id="settingsMsg" class="form-msg" role="status"></p>
             <p class="settings-mail"><span data-i18n="registeredEmail">Registrierte E-Mail</span>: <span id="settingsMail"></span></p>
           </div>
+
+          <div class="panel" id="statsPanel">
+            <h3 class="settings-head"><svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg><span data-i18n="statsTitle">Deine Historie in Zahlen</span></h3>
+            <p class="panel-note" data-i18n="statsNote">Letzter Monat und letztes Jahr zählen rückwirkend ab heute.</p>
+            <div class="stats-tabs" role="group" aria-label="Zeitraum" data-i18n-aria="statsPeriodAria">
+              <button type="button" data-stats-period="month" class="active" data-i18n="periodMonth">Letzter Monat</button>
+              <button type="button" data-stats-period="year" data-i18n="periodYear">Letztes Jahr</button>
+              <button type="button" data-stats-period="all" data-i18n="periodAll">Gesamt</button>
+            </div>
+            <div id="statsBody"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
+          </div>
+          <div class="panel wrapped-teaser">
+            <h3 id="wrappedTeaserTitle">Dein Wrapped</h3>
+            <p class="panel-note" data-i18n="wrappedTeaserNote">Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle Prosts – als Karten zum Durchwischen.</p>
+            <button id="wrappedOpenBtn" class="primary btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-trophy"></use></svg><span data-i18n="wrappedOpen">Wrapped ansehen</span></button>
+          </div>
           <div class="panel">
             <h3 data-i18n="ownHistory">Deine Check-in-Historie</h3>
-            <p class="panel-note" data-i18n="ownHistoryNote">Alle deine Runden – die neuesten zuerst.</p>
+            <p class="panel-note" data-i18n="ownHistoryNote">Deine neuesten 100 Runden – die Statistiken oben zählen alle.</p>
             <div id="ownHistoryList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
           <div class="panel">
@@ -1220,9 +1435,30 @@
       <button id="dualFileBtn" class="dual-file-btn" type="button" data-i18n="dualFileBtn">Stattdessen Foto aus Dateien wählen</button>
     </div>
 
+    <div id="wrappedOverlay" class="wrapped-overlay hidden" role="dialog" aria-modal="true" aria-label="Wrapped" data-i18n-aria="wrappedTitleAria">
+      <div class="wrapped-panel">
+        <div class="notif-head">
+          <h2 id="wrappedHeadTitle">Wrapped</h2>
+          <button id="wrappedClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
+        </div>
+        <div class="wrapped-year-nav">
+          <button id="wrappedPrevYear" class="btn-ghost btn-small" type="button" aria-label="Vorheriges Jahr" data-i18n-aria="wrappedPrevYear">←</button>
+          <h2 id="wrappedYearLabel">…</h2>
+          <button id="wrappedNextYear" class="btn-ghost btn-small" type="button" aria-label="Nächstes Jahr" data-i18n-aria="wrappedNextYear">→</button>
+        </div>
+        <div id="wrappedTrack" class="wrapped-track"></div>
+        <div class="wrapped-nav">
+          <button id="wrappedPrevCard" class="btn-ghost btn-small" type="button" data-i18n="back">Zurück</button>
+          <div id="wrappedDots" class="wrapped-dots" aria-hidden="true"></div>
+          <button id="wrappedNextCard" class="btn-gold btn-small" type="button" data-i18n="next">Weiter</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast" role="status"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <script>
       "use strict";
 
@@ -1454,7 +1690,7 @@
           threadEarlier: "Verlauf · {count} weitere Getränke",
           threadEarlierOne: "Verlauf · 1 weiteres Getränk",
           ownHistory: "Deine Check-in-Historie",
-          ownHistoryNote: "Alle deine Runden – die neuesten zuerst.",
+          ownHistoryNote: "Deine neuesten 100 Runden – die Statistiken oben zählen alle.",
           ownHistoryEmpty: "Noch keine Check-ins. Deine erste Runde wartet auf „Start“!",
           ownHistoryFailed: "Historie konnte nicht geladen werden. Prüfe deine Verbindung.",
           today: "Heute", yesterday: "Gestern",
@@ -1494,6 +1730,65 @@
           checkinNoLongerActive: "Dein Check-in ist nicht mehr aktiv.",
           capturePhoto: "Foto aufnehmen",
           somethingTasty: "Etwas Leckeres",
+          inviteTitle: "Freunde einladen",
+          inviteNote: "Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.",
+          inviteLinkLabel: "Dein Einladungslink", copyLink: "Einladung kopieren", share: "Teilen",
+          linkCopied: "Einladungslink kopiert",
+          linkSelectedCopy: "Link ist markiert – bitte jetzt kopieren",
+          shareFriendText: "Prost! Ich bin {name} bei Another Round. Öffne meinen Link, dann sind wir direkt verbunden:",
+          qrCodeAlt: "QR-Code zu deinem Einladungslink",
+          groupQrAlt: "QR-Code zum Gruppen-Einladungslink",
+          groupInviteTitle: "Per Link oder QR-Code einladen",
+          groupInviteNote: "Wer den Link öffnet, tritt nach dem Anmelden direkt dieser Gruppe bei.",
+          shareGroupText: "Prost! Tritt unserer Gruppe „{name}“ bei Another Round bei:",
+          inviteBannerFriend: "Einladung von {name}: Meld dich an oder registrier dich – danach schicken wir automatisch eine Freundschaftsanfrage an {name}.",
+          inviteBannerFriendLoggedIn: "Einladung von {name} wird verarbeitet …",
+          inviteBannerGroup: "Gruppen-Einladung: Meld dich an oder registrier dich – danach trittst du automatisch der Gruppe bei.",
+          inviteBannerGroupLoggedIn: "Gruppen-Einladung wird verarbeitet …",
+          inviteBannerBoth: "Einladung von {name} plus Gruppen-Einladung: Meld dich an oder registrier dich – danach verbinden wir dich automatisch.",
+          inviteBannerBothLoggedIn: "Einladung von {name} und Gruppen-Einladung werden verarbeitet …",
+          inviteNotFound: "Der Username „{name}“ aus der Einladung wurde nicht gefunden.",
+          inviteFailed: "Die Einladung konnte nicht verarbeitet werden. Versuch es noch einmal.",
+          retry: "Nochmal versuchen", back: "Zurück", next: "Weiter",
+          statsTitle: "Deine Historie in Zahlen",
+          statsNote: "Letzter Monat und letztes Jahr zählen rückwirkend ab heute.",
+          statsPeriodAria: "Zeitraum",
+          periodMonth: "Letzter Monat", periodYear: "Letztes Jahr", periodAll: "Gesamt",
+          statCheckins: "Check-ins", statActiveDays: "Aktive Tage",
+          statProstsReceived: "Prosts bekommen", statProstsGiven: "Prosts gegeben",
+          topDrinks: "Top-Getränke", topPlaces: "Top-Orte",
+          chartTitleDays: "Check-ins pro Tag (letzte 30 Tage)",
+          chartTitleMonths: "Check-ins pro Monat",
+          statsEmpty: "In diesem Zeitraum noch keine Check-ins.",
+          timesCount: "{count}×",
+          wrappedTeaserTitle: "Dein {year} Wrapped",
+          wrappedTeaserNote: "Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle Prosts – als Karten zum Durchwischen.",
+          wrappedOpen: "Wrapped ansehen",
+          wrappedTitle: "{year} Wrapped", wrappedTitleAria: "Wrapped",
+          wrappedPrevYear: "Vorheriges Jahr", wrappedNextYear: "Nächstes Jahr",
+          wrappedEmpty: "Für {year} gibt es noch keine Check-ins – dein Wrapped wartet auf die erste Runde.",
+          wrappedTotalKicker: "Check-ins {year}",
+          wrappedTotalSub: "an {days} aktiven Tagen",
+          wrappedTopDrink: "Dein Top-Drink",
+          wrappedTopDrinkSub: "{count}× eingecheckt · {share} % aller Check-ins",
+          wrappedTopPlace: "Dein Top-Ort",
+          wrappedTopPlaceSub: "{count}× dort eingecheckt",
+          wrappedBusiest: "Deine stärkste Zeit",
+          wrappedBusiestMonth: "Stärkster Monat: {month} ({count} Check-ins)",
+          wrappedBusiestDay: "Stärkster Tag: {day} ({count} Check-ins)",
+          wrappedProsts: "Prosts",
+          wrappedProstsSub: "{received} bekommen · {given} gegeben",
+          wrappedShareTitle: "Teil dein Wrapped",
+          wrappedShareNote: "Schick deine Jahresbilanz an deine Runde.",
+          copySummary: "Zusammenfassung kopieren",
+          shareSummary: "Zusammenfassung teilen",
+          summaryCopied: "Wrapped-Zusammenfassung kopiert",
+          wrappedSummaryHead: "Mein {year} Wrapped bei Another Round",
+          wrappedSummaryTotal: "{total} Check-ins an {days} aktiven Tagen",
+          wrappedSummaryDrink: "Top-Drink: {drink} ({count}×)",
+          wrappedSummaryPlace: "Top-Ort: {place} ({count}×)",
+          wrappedSummaryMonth: "Stärkster Monat: {month} ({count} Check-ins)",
+          wrappedSummaryProsts: "Prosts: {received} bekommen, {given} gegeben",
           catBeer: "Bier", catWine: "Wein & Sekt", catCocktail: "Cocktail",
           catLongdrink: "Longdrink", catNonAlcoholic: "Alkoholfrei",
           catCoffeeTea: "Kaffee & Tee", catShot: "Shot"
@@ -1718,7 +2013,7 @@
           threadEarlier: "Thread · {count} earlier drinks",
           threadEarlierOne: "Thread · 1 earlier drink",
           ownHistory: "Your check-in history",
-          ownHistoryNote: "All your rounds – newest first.",
+          ownHistoryNote: "Your latest 100 rounds – the stats above count them all.",
           ownHistoryEmpty: "No check-ins yet. Your first round is waiting on the “Home” tab!",
           ownHistoryFailed: "History couldn't be loaded. Check your connection.",
           today: "Today", yesterday: "Yesterday",
@@ -1758,6 +2053,65 @@
           checkinNoLongerActive: "Your check-in is no longer active.",
           capturePhoto: "Take photo",
           somethingTasty: "Something tasty",
+          inviteTitle: "Invite friends",
+          inviteNote: "Share your personal link or show the QR code – whoever opens it sends you a friend request right after logging in.",
+          inviteLinkLabel: "Your invite link", copyLink: "Copy invite", share: "Share",
+          linkCopied: "Invite link copied",
+          linkSelectedCopy: "Link is selected – please copy it now",
+          shareFriendText: "Cheers! I'm {name} on Another Round. Open my link and we'll be connected right away:",
+          qrCodeAlt: "QR code for your invite link",
+          groupQrAlt: "QR code for the group invite link",
+          groupInviteTitle: "Invite by link or QR code",
+          groupInviteNote: "Whoever opens the link joins this group right after logging in.",
+          shareGroupText: "Cheers! Join our group “{name}” on Another Round:",
+          inviteBannerFriend: "Invite from {name}: log in or sign up – then we'll automatically send a friend request to {name}.",
+          inviteBannerFriendLoggedIn: "Processing the invite from {name} …",
+          inviteBannerGroup: "Group invite: log in or sign up – then you'll join the group automatically.",
+          inviteBannerGroupLoggedIn: "Processing the group invite …",
+          inviteBannerBoth: "Invite from {name} plus a group invite: log in or sign up – then we'll connect you automatically.",
+          inviteBannerBothLoggedIn: "Processing the invite from {name} and the group invite …",
+          inviteNotFound: "The username “{name}” from the invite wasn't found.",
+          inviteFailed: "The invite couldn't be processed. Please try again.",
+          retry: "Try again", back: "Back", next: "Next",
+          statsTitle: "Your history in numbers",
+          statsNote: "Last month and last year count back from today.",
+          statsPeriodAria: "Time period",
+          periodMonth: "Last month", periodYear: "Last year", periodAll: "All time",
+          statCheckins: "Check-ins", statActiveDays: "Active days",
+          statProstsReceived: "Cheers received", statProstsGiven: "Cheers given",
+          topDrinks: "Top drinks", topPlaces: "Top places",
+          chartTitleDays: "Check-ins per day (last 30 days)",
+          chartTitleMonths: "Check-ins per month",
+          statsEmpty: "No check-ins in this period yet.",
+          timesCount: "{count}×",
+          wrappedTeaserTitle: "Your {year} Wrapped",
+          wrappedTeaserNote: "Your year in rounds: top drink, top place, busiest month and all the cheers – as swipeable cards.",
+          wrappedOpen: "View Wrapped",
+          wrappedTitle: "{year} Wrapped", wrappedTitleAria: "Wrapped",
+          wrappedPrevYear: "Previous year", wrappedNextYear: "Next year",
+          wrappedEmpty: "No check-ins for {year} yet – your Wrapped is waiting for the first round.",
+          wrappedTotalKicker: "Check-ins in {year}",
+          wrappedTotalSub: "on {days} active days",
+          wrappedTopDrink: "Your top drink",
+          wrappedTopDrinkSub: "checked in {count}× · {share}% of all check-ins",
+          wrappedTopPlace: "Your top place",
+          wrappedTopPlaceSub: "checked in there {count}×",
+          wrappedBusiest: "Your busiest time",
+          wrappedBusiestMonth: "Busiest month: {month} ({count} check-ins)",
+          wrappedBusiestDay: "Busiest day: {day} ({count} check-ins)",
+          wrappedProsts: "Cheers",
+          wrappedProstsSub: "{received} received · {given} given",
+          wrappedShareTitle: "Share your Wrapped",
+          wrappedShareNote: "Send your year in rounds to your friends.",
+          copySummary: "Copy summary",
+          shareSummary: "Share summary",
+          summaryCopied: "Wrapped summary copied",
+          wrappedSummaryHead: "My {year} Wrapped on Another Round",
+          wrappedSummaryTotal: "{total} check-ins on {days} active days",
+          wrappedSummaryDrink: "Top drink: {drink} ({count}×)",
+          wrappedSummaryPlace: "Top place: {place} ({count}×)",
+          wrappedSummaryMonth: "Busiest month: {month} ({count} check-ins)",
+          wrappedSummaryProsts: "Cheers: {received} received, {given} given",
           catBeer: "Beer", catWine: "Wine & sparkling", catCocktail: "Cocktail",
           catLongdrink: "Long drink", catNonAlcoholic: "Non-alcoholic",
           catCoffeeTea: "Coffee & tea", catShot: "Shot"
@@ -2171,6 +2525,11 @@
           notifications = [];
           ownHistory = null;
           ownHistoryProsts = {};
+          ownProstsReceived = [];
+          ownProstsGiven = [];
+          wrappedYear = null;
+          inviteProcessing = false;
+          closeWrapped();
           expandedThreads = {};
           notifSeen = {};
           notifKnown = null;
@@ -2179,6 +2538,7 @@
           paintBell();
           setCheckinMode("alone");
           stopAutoRefresh();
+          paintInviteBanner();
           show("authView");
           setAuthMode("login");
           setAuthMsg(t("signedOut"), "ok");
@@ -2320,6 +2680,9 @@
         setCheckinMode("alone");
         renderDrinkGrid();
         show("appView");
+        renderInvitePanels();
+        paintInviteBanner();
+        processPendingInvite();
         refreshFeed(true);
         startAutoRefresh();
         loadNotifSeen();
@@ -2805,6 +3168,7 @@
                   } else {
                     toast(t("checkedInToast", { drink: drink.variantLabel || drink.label }));
                   }
+                  ownHistoryLoadedAt = 0;
                   return refreshFeed(false);
                 });
             });
@@ -3493,7 +3857,7 @@
         }
         ownHistoryLoading = true;
         return api("/rest/v1/check_ins?user_id=eq." + encodeURIComponent(session.user.id) +
-            "&select=*&order=created_at.desc&limit=100")
+            "&select=*&order=created_at.desc&limit=1000")
           .then(function (res) {
             if (!res.ok) throw new Error("history");
             return res.json();
@@ -3502,16 +3866,30 @@
             ownHistory = rows || [];
             ownHistoryLoadedAt = Date.now();
             var ids = ownHistory.map(function (c) { return c.id; });
-            if (!ids.length) { ownHistoryProsts = {}; return null; }
-            return api("/rest/v1/prosts?check_in_id=in.(" + ids.join(",") + ")&select=check_in_id")
+            var jobs = [];
+            // Prosts on my check-ins (received), chunked to keep URLs short.
+            for (var i = 0; i < ids.length; i += 100) {
+              jobs.push(api("/rest/v1/prosts?check_in_id=in.(" +
+                  ids.slice(i, i + 100).join(",") + ")&select=check_in_id,created_at,user_id")
+                .then(function (res) { return res.ok ? res.json() : []; })
+                .catch(function () { return []; }));
+            }
+            // Prosts I gave.
+            jobs.push(api("/rest/v1/prosts?user_id=eq." + encodeURIComponent(session.user.id) +
+                "&select=check_in_id,created_at&limit=2000")
               .then(function (res) { return res.ok ? res.json() : []; })
-              .then(function (prosts) {
-                ownHistoryProsts = {};
-                (prosts || []).forEach(function (pr) {
-                  ownHistoryProsts[pr.check_in_id] = (ownHistoryProsts[pr.check_in_id] || 0) + 1;
-                });
-              })
-              .catch(function () { /* counts optional */ });
+              .then(function (given) { ownProstsGiven = given || []; return null; })
+              .catch(function () { return null; }));
+            return Promise.all(jobs).then(function (chunks) {
+              ownProstsReceived = [];
+              chunks.forEach(function (chunk) {
+                if (Array.isArray(chunk)) ownProstsReceived = ownProstsReceived.concat(chunk);
+              });
+              ownHistoryProsts = {};
+              ownProstsReceived.forEach(function (pr) {
+                ownHistoryProsts[pr.check_in_id] = (ownHistoryProsts[pr.check_in_id] || 0) + 1;
+              });
+            });
           })
           .then(function () { renderOwnHistory(); })
           .catch(function () {
@@ -3536,6 +3914,7 @@
       function renderOwnHistory() {
         var el = $("ownHistoryList");
         if (!el) return;
+        renderStats();
         if (!ownHistory) {
           el.innerHTML = '<p class="panel-note">' + esc(t("loading")) + "</p>";
           return;
@@ -3546,7 +3925,7 @@
         }
         el.innerHTML = "";
         var lastDay = null;
-        ownHistory.forEach(function (c) {
+        ownHistory.slice(0, 100).forEach(function (c) {
           var day = historyDayLabel(c.created_at);
           if (day !== lastDay) {
             lastDay = day;
@@ -3728,6 +4107,7 @@
 
         req.then(function (res) {
           if (!res.ok && res.status !== 409) throw new Error("prost");
+          ownHistoryLoadedAt = 0;
           if (!wasDone) toast(t("prostToast"));
         }).catch(function () {
           // Roll back
@@ -3866,6 +4246,7 @@
         if (ev.key !== "Escape") return;
         closeNotifications();
         if (typeof closeEditSheet === "function") closeEditSheet();
+        if (typeof closeWrapped === "function") closeWrapped();
       });
       $("notifEnableBtn").addEventListener("click", function () {
         if (!("Notification" in window)) { paintNotifPermission(); return; }
@@ -4224,6 +4605,7 @@
         if (document.activeElement !== $("drinkMinutesSelect")) {
           $("drinkMinutesSelect").value = String(drinkMinutes());
         }
+        renderInvitePanels();
         renderOwnHistory();
       }
 
@@ -4716,10 +5098,8 @@
             if (row) code = validGroupCode(row.join_code || row.code || row.get_my_group_code);
           }
           groupCodes[group.id] = code; // null = auf diesem Gerät kein Code gespeichert
-          if (code) {
-            rememberGroupCode(group.id, code);
-            scrubPlaintextGroupCode(group.id);
-          }
+          if (code) rememberGroupCode(group.id, code);
+          scrubPlaintextGroupCode(group.id);
           delete groupCodeErrors[group.id];
         }).catch(function () {
           groupCodeErrors[group.id] = true;
@@ -4737,7 +5117,7 @@
           return api("/rest/v1/groups?id=eq." + encodeURIComponent(group.id), {
             method: "PATCH",
             prefer: "return=minimal",
-            body: { join_code_hash: hash }
+            body: { join_code_hash: hash, join_code: null }
           });
         }).then(function (res) {
           if (!res.ok) throw new Error("regen-code");
@@ -4806,6 +5186,8 @@
             box.appendChild(big);
             box.appendChild(actions);
             box.appendChild(note2);
+            box.appendChild(buildGroupInviteBlock(groupCodeInviteUrl(code),
+              t("shareGroupText", { name: group.name || t("groupFallback") })));
             return box;
           }
           var line = document.createElement("div");
@@ -4827,6 +5209,17 @@
           line.appendChild(label);
           line.appendChild(value);
           line.appendChild(copyBtn);
+          var linkBtn = document.createElement("button");
+          linkBtn.type = "button";
+          linkBtn.className = "btn-small btn-ghost btn-ico invite-copy";
+          linkBtn.dataset.inviteUrl = groupCodeInviteUrl(code);
+          linkBtn.dataset.inviteText = t("shareGroupText", { name: group.name || t("groupFallback") });
+          linkBtn.innerHTML = icon("link") + "<span>" + esc(t("copyLink")) + "</span>";
+          linkBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            copyText(groupCodeInviteUrl(code), linkBtn);
+          });
+          line.appendChild(linkBtn);
           box.appendChild(line);
           var note = document.createElement("div");
           note.className = "group-code-note";
@@ -4978,6 +5371,7 @@
         }
         myGroups.forEach(function (g) {
           var isMyPrivate = g.visibility === "private" && session && g.admin_id === session.user.id;
+          if (isMyPrivate) scrubPlaintextGroupCode(g.id);
           mineBox.appendChild(groupRow(g, [], { showCode: isMyPrivate, clickable: true }));
         });
 
@@ -5127,6 +5521,9 @@
           privNote.style.marginTop = "14px";
           privNote.textContent = t("privateGroupNote");
           panel.appendChild(privNote);
+        } else {
+          panel.appendChild(buildGroupInviteBlock(publicGroupInviteUrl(group),
+            t("shareGroupText", { name: group.name || t("groupFallback") })));
         }
         box.appendChild(panel);
 
@@ -5245,6 +5642,7 @@
               about: $("groupAbout").value.trim() || null,
               visibility: groupVisibility,
               join_code_hash: hash,
+              join_code: null,
               admin_id: session.user.id
             }
           });
@@ -5268,6 +5666,10 @@
             rememberGroupCode(group.id, code);
             $("groupCodeValue").textContent = code;
             $("groupCodeBox").classList.remove("hidden");
+            var inviteBox = $("groupCodeInvite");
+            inviteBox.innerHTML = "";
+            inviteBox.appendChild(buildGroupInviteBlock(groupCodeInviteUrl(code),
+              t("shareGroupText", { name: group.name || t("groupFallback") })));
           }
           $("groupName").value = "";
           $("groupAbout").value = "";
@@ -5680,6 +6082,823 @@
       }
 
 
+
+      /* ================= Einladungen: Link + QR-Code =================
+         Persönlicher Link: ?invite=USERNAME – wer ihn öffnet, schickt
+         nach Login/Registrierung automatisch eine Freundschaftsanfrage.
+         Gruppen-Link: ?group=123456 (privat, per Code) bzw.
+         ?groupId=… (öffentlich). QR-Codes werden lokal im Browser
+         erzeugt (qrcode-generator), kein Dienst sieht den Link. */
+      var INVITE_BASE = "https://frieder1337.github.io/another-round-web/";
+      var pendingInvite = (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var username = (params.get("invite") || "").trim().replace(/^@/, "");
+          var groupCode = (params.get("group") || params.get("groupInvite") || "").trim();
+          var groupId = (params.get("groupId") || "").trim();
+          var invite = {};
+          if (username.length >= 3 && username.length <= 30) invite.username = username;
+          if (/^\d{6}$/.test(groupCode)) invite.groupCode = groupCode;
+          if (/^[0-9a-fA-F-]{36}$/.test(groupId)) invite.groupId = groupId;
+          return (invite.username || invite.groupCode || invite.groupId) ? invite : null;
+        } catch (e) { return null; }
+      })();
+      var inviteProcessing = false;
+      var inviteFailed = false;
+
+      function personalInviteUrl() {
+        return INVITE_BASE + "?invite=" + encodeURIComponent(profile ? profile.username : "");
+      }
+      function groupCodeInviteUrl(code) {
+        return INVITE_BASE + "?group=" + encodeURIComponent(code);
+      }
+      function publicGroupInviteUrl(group) {
+        return INVITE_BASE + "?groupId=" + encodeURIComponent(group.id);
+      }
+
+      function renderQr(el, url) {
+        if (!el) return;
+        el.innerHTML = "";
+        try {
+          if (typeof qrcode === "undefined") throw new Error("no-qr-lib");
+          var qr = qrcode(0, "M");
+          qr.addData(url);
+          qr.make();
+          var n = qr.getModuleCount();
+          var quiet = 4;
+          var size = n + quiet * 2;
+          var d = "";
+          for (var r = 0; r < n; r++) {
+            for (var c = 0; c < n; c++) {
+              if (qr.isDark(r, c)) {
+                d += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
+              }
+            }
+          }
+          el.innerHTML =
+            '<svg viewBox="0 0 ' + size + " " + size + '" role="img" aria-hidden="true">' +
+            '<rect width="' + size + '" height="' + size + '" fill="#ffffff"/>' +
+            '<path d="' + d + '" fill="#1d1206"/></svg>';
+        } catch (e) {
+          var fb = document.createElement("div");
+          fb.className = "qr-fallback";
+          fb.textContent = url;
+          el.appendChild(fb);
+        }
+      }
+
+      function copyText(text, btn, doneMsg) {
+        function copied() {
+          toast(doneMsg || t("linkCopied"));
+          if (btn) {
+            var span = btn.querySelector("span");
+            if (span) {
+              var old = span.textContent;
+              span.textContent = t("copied");
+              setTimeout(function () { span.textContent = old; }, 1600);
+            }
+          }
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand && document.execCommand("copy"); } catch (e) { ok = false; }
+          ta.remove();
+          if (ok) copied();
+          else toast(t("linkSelectedCopy"));
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copied).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+      function shareText(title, text, url, btn) {
+        if (navigator.share) {
+          var data = { title: title, text: text };
+          if (url) data.url = url;
+          navigator.share(data).catch(function (err) {
+            if (!err || err.name !== "AbortError") {
+              copyText(url ? text + " " + url : text, btn);
+            }
+          });
+        } else {
+          copyText(url ? text + " " + url : text, btn);
+        }
+      }
+
+      function renderInvitePanels() {
+        if (!profile) return;
+        var url = personalInviteUrl();
+        var share = t("shareFriendText", { name: profile.username });
+        document.querySelectorAll("[data-invite-qr]").forEach(function (el) {
+          renderQr(el, url);
+        });
+        document.querySelectorAll("[data-invite-link]").forEach(function (el) {
+          el.value = url;
+        });
+        document.querySelectorAll(".invite-copy, .invite-share").forEach(function (btn) {
+          if (btn.dataset.invitePersonal === "1") {
+            btn.dataset.inviteUrl = url;
+            btn.dataset.inviteText = share;
+          }
+        });
+      }
+      // Persönliche Buttons markieren (Gruppen-Buttons bekommen ihre
+      // eigene URL direkt beim Erstellen).
+      document.querySelectorAll(".invite-copy, .invite-share").forEach(function (btn) {
+        btn.dataset.invitePersonal = "1";
+      });
+      document.addEventListener("click", function (ev) {
+        var el = ev.target;
+        while (el && el !== document.body &&
+               !(el.classList && (el.classList.contains("invite-copy") || el.classList.contains("invite-share")))) {
+          el = el.parentNode;
+        }
+        if (!el || el === document.body || !el.dataset || !el.dataset.inviteUrl) return;
+        ev.stopPropagation();
+        if (el.classList.contains("invite-copy")) {
+          copyText(el.dataset.inviteUrl, el);
+        } else {
+          shareText("Another Round", el.dataset.inviteText || "", el.dataset.inviteUrl, el);
+        }
+      });
+      document.addEventListener("click", function (ev) {
+        var el = ev.target;
+        if (el && el.hasAttribute &&
+            (el.hasAttribute("data-invite-link") || el.classList.contains("group-invite-link"))) {
+          el.select();
+        }
+      });
+
+      function buildGroupInviteBlock(url, share) {
+        var box = document.createElement("div");
+        box.className = "group-invite";
+        box.innerHTML =
+          '<div class="group-invite-title">' + icon("qr") + " " + esc(t("groupInviteTitle")) + "</div>" +
+          '<p class="group-invite-note">' + esc(t("groupInviteNote")) + "</p>" +
+          '<div class="invite-layout">' +
+            '<div class="qr-card" role="img" aria-label="' + esc(t("groupQrAlt")) + '"></div>' +
+            '<div class="invite-side">' +
+              '<div class="invite-link-row"><input type="text" readonly class="group-invite-link" aria-label="' +
+                esc(t("inviteLinkLabel")) + '" /></div>' +
+              '<div class="invite-actions">' +
+                '<button class="btn-gold btn-ico invite-copy" type="button">' + icon("copy") +
+                  "<span>" + esc(t("copyLink")) + "</span></button>" +
+                '<button class="btn-ghost btn-ico invite-share" type="button">' + icon("share") +
+                  "<span>" + esc(t("share")) + "</span></button>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+        renderQr(box.querySelector(".qr-card"), url);
+        box.querySelector(".group-invite-link").value = url;
+        box.querySelectorAll(".invite-copy, .invite-share").forEach(function (btn) {
+          btn.dataset.inviteUrl = url;
+          btn.dataset.inviteText = share;
+        });
+        return box;
+      }
+
+      function clearInviteParams() {
+        try {
+          window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+        } catch (e) { /* ignore */ }
+      }
+      function paintInviteBanner() {
+        var banner = $("inviteBanner");
+        if (!banner) return;
+        if (!pendingInvite) {
+          banner.classList.add("hidden");
+          return;
+        }
+        var loggedIn = !!profile;
+        var hasFriend = !!pendingInvite.username;
+        var hasGroup = !!(pendingInvite.groupCode || pendingInvite.groupId);
+        var text;
+        if (hasFriend && hasGroup) {
+          text = t(loggedIn ? "inviteBannerBothLoggedIn" : "inviteBannerBoth",
+            { name: pendingInvite.username });
+        } else if (hasFriend) {
+          text = t(loggedIn ? "inviteBannerFriendLoggedIn" : "inviteBannerFriend",
+            { name: pendingInvite.username });
+        } else {
+          text = t(loggedIn ? "inviteBannerGroupLoggedIn" : "inviteBannerGroup");
+        }
+        $("inviteBannerText").textContent = text;
+        $("inviteRetryBtn").classList.toggle("hidden", !(inviteFailed && loggedIn));
+        banner.classList.remove("hidden");
+      }
+      $("inviteDismissBtn").addEventListener("click", function () {
+        pendingInvite = null;
+        inviteFailed = false;
+        clearInviteParams();
+        paintInviteBanner();
+      });
+      $("inviteRetryBtn").addEventListener("click", function () {
+        inviteFailed = false;
+        processPendingInvite();
+      });
+
+      function processFriendInvite(username) {
+        if (profile && username.toLowerCase() === String(profile.username).toLowerCase()) {
+          toast(t("thatsYouSelf"));
+          return Promise.resolve(true);
+        }
+        return loadFriends().then(function () {
+          return api("/rest/v1/rpc/search_profile_by_username", {
+            method: "POST", body: { q: username }
+          });
+        }).then(function (res) {
+          if (!res.ok) throw new Error("invite-search");
+          return res.json();
+        }).then(function (data) {
+          var results = Array.isArray(data) ? data : (data ? [data] : []);
+          var person = null;
+          results.forEach(function (r) {
+            if (r && r.username && r.username.toLowerCase() === username.toLowerCase()) person = r;
+          });
+          if (!person) {
+            toast(t("inviteNotFound", { name: username }));
+            return false;
+          }
+          if (person.id === session.user.id) {
+            toast(t("thatsYouSelf"));
+            return true;
+          }
+          var existing = friendshipWith(person.id);
+          if (existing && existing.status === "accepted") {
+            toast(t("alreadyFriends"));
+            return true;
+          }
+          if (existing && existing.status === "pending" && existing.user_id === session.user.id) {
+            toast(t("requestPending"));
+            return true;
+          }
+          if (existing && existing.status === "pending") {
+            // Die eingeladene Person hatte schon angefragt: direkt annehmen.
+            return api("/rest/v1/friendships?user_id=eq." + encodeURIComponent(existing.user_id) +
+                "&friend_id=eq." + encodeURIComponent(session.user.id),
+              { method: "PATCH", body: { status: "accepted" } })
+              .then(function (res) {
+                if (!res.ok) throw new Error("invite-accept");
+                toast(t("friendshipAccepted"));
+                return loadFriends().then(function () { return true; });
+              });
+          }
+          return api("/rest/v1/friendships", {
+            method: "POST",
+            body: { user_id: session.user.id, friend_id: person.id, status: "pending" }
+          }).then(function (res) {
+            if (res.status === 409) {
+              toast(t("alreadyConnected"));
+              return loadFriends().then(function () { return true; });
+            }
+            if (!res.ok) throw new Error("invite-send");
+            toast(t("requestSentTo", { name: person.username }));
+            return loadFriends().then(function () { return true; });
+          });
+        });
+      }
+      function processGroupCodeInvite(code) {
+        return sha256Hex(code).then(function (hash) {
+          return api("/rest/v1/rpc/join_group_with_code", {
+            method: "POST", body: { code_hash: hash }
+          });
+        }).then(function (res) {
+          if (!res.ok) throw new Error("invite-group");
+          return res.json().catch(function () { return null; });
+        }).then(function (result) {
+          if (result === null || result === false) {
+            toast(t("codeWrong"));
+            return false;
+          }
+          toast(t("joinedGroup"));
+          return loadGroups().then(function () { return true; });
+        });
+      }
+      function processPublicGroupInvite(groupId) {
+        return api("/rest/v1/group_members", {
+          method: "POST",
+          body: { group_id: groupId, user_id: session.user.id, role: "member" }
+        }).then(function (res) {
+          if (res.status === 409) {
+            toast(t("alreadyInGroup"));
+            return loadGroups().then(function () { return true; });
+          }
+          if (!res.ok) throw new Error("invite-public-group");
+          toast(t("joinedGroup"));
+          return loadGroups().then(function () { return true; });
+        });
+      }
+      function processPendingInvite() {
+        if (!pendingInvite || !profile || !session || inviteProcessing) {
+          paintInviteBanner();
+          return Promise.resolve();
+        }
+        inviteProcessing = true;
+        paintInviteBanner();
+        var friendDone = false;
+        var groupDone = false;
+        var chain = Promise.resolve();
+        if (pendingInvite.username) {
+          chain = chain.then(function () {
+            return processFriendInvite(pendingInvite.username).then(function (ok) {
+              friendDone = !!ok;
+              if (ok && pendingInvite) delete pendingInvite.username;
+            });
+          });
+        }
+        if (pendingInvite && pendingInvite.groupCode) {
+          chain = chain.then(function () {
+            if (!pendingInvite || !pendingInvite.groupCode) return null;
+            return processGroupCodeInvite(pendingInvite.groupCode).then(function (ok) {
+              groupDone = !!ok;
+              if (ok && pendingInvite) delete pendingInvite.groupCode;
+            });
+          });
+        }
+        if (pendingInvite && pendingInvite.groupId) {
+          chain = chain.then(function () {
+            if (!pendingInvite || !pendingInvite.groupId) return null;
+            return processPublicGroupInvite(pendingInvite.groupId).then(function (ok) {
+              groupDone = !!ok;
+              if (ok && pendingInvite) delete pendingInvite.groupId;
+            });
+          });
+        }
+        return chain.then(function () {
+          inviteProcessing = false;
+          if (pendingInvite && !pendingInvite.username &&
+              !pendingInvite.groupCode && !pendingInvite.groupId) {
+            pendingInvite = null;
+            inviteFailed = false;
+            clearInviteParams();
+          } else if (pendingInvite) {
+            inviteFailed = true;
+          }
+          paintInviteBanner();
+          if (groupDone) setView("gruppen");
+          else if (friendDone) setView("freunde");
+        }).catch(function () {
+          inviteProcessing = false;
+          inviteFailed = true;
+          paintInviteBanner();
+          toast(t("inviteFailed"));
+        });
+      }
+
+      /* ================= Historie-Statistiken + Wrapped ================= */
+      var ownProstsReceived = []; // prosts rows on own check-ins
+      var ownProstsGiven = [];    // prosts rows by me
+      var statsPeriod = "month";  // month | year | all
+      var wrappedYear = null;
+
+      document.querySelectorAll("[data-stats-period]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          statsPeriod = btn.getAttribute("data-stats-period");
+          document.querySelectorAll("[data-stats-period]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderStats();
+        });
+      });
+
+      function dayKey(d) {
+        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      }
+      function periodStart(period) {
+        if (period === "all") return null;
+        var start = new Date();
+        start.setHours(0, 0, 0, 0);
+        start.setDate(start.getDate() - (period === "month" ? 29 : 364));
+        return start;
+      }
+      function rowsInPeriod(rows, period) {
+        var start = periodStart(period);
+        if (!start) return (rows || []).slice();
+        return (rows || []).filter(function (r) {
+          var when = new Date(r.created_at).getTime();
+          return !isNaN(when) && when >= start.getTime();
+        });
+      }
+      function countBy(rows, keyFn) {
+        var counts = {};
+        var reps = {};
+        rows.forEach(function (r) {
+          var key = keyFn(r);
+          if (!key) return;
+          counts[key] = (counts[key] || 0) + 1;
+          if (!reps[key]) reps[key] = r;
+        });
+        return Object.keys(counts).map(function (key) {
+          return { key: key, count: counts[key], rep: reps[key] };
+        }).sort(function (a, b) { return b.count - a.count; });
+      }
+      function placeGroupKey(c) {
+        var venue = c.venue_name || c.venue;
+        if (venue) return "venue:" + venue;
+        if (validCoords(c)) return "geo:" + placeKey(c);
+        return "none";
+      }
+      function placeGroupLabel(entry) {
+        var c = entry.rep;
+        var venue = c.venue_name || c.venue;
+        if (venue) return venue;
+        if (validCoords(c)) {
+          var key = placeKey(c);
+          if (Object.prototype.hasOwnProperty.call(placeCache, key) && placeCache[key]) {
+            return placeCache[key];
+          }
+          return t("location") + " (" + c.latitude.toFixed(2) + ", " + c.longitude.toFixed(2) + ")";
+        }
+        return t("noLocation");
+      }
+      function computeStats(rows, received, given) {
+        var days = {};
+        rows.forEach(function (c) {
+          var d = new Date(c.created_at);
+          if (!isNaN(d.getTime())) days[dayKey(d)] = true;
+        });
+        var topDrinks = countBy(rows, function (c) { return c.drink || "sonstiges"; });
+        var topPlaces = countBy(rows, placeGroupKey);
+        topPlaces.slice(0, 5).forEach(function (entry) { ensurePlace(entry.rep); });
+        return {
+          total: rows.length,
+          activeDays: Object.keys(days).length,
+          received: received.length,
+          given: given.length,
+          topDrinks: topDrinks,
+          topPlaces: topPlaces
+        };
+      }
+      function topListHtml(entries, labelFn) {
+        if (!entries.length) {
+          return '<p class="panel-note">' + esc(t("statsEmpty")) + "</p>";
+        }
+        var max = entries[0].count;
+        return entries.slice(0, 5).map(function (entry, i) {
+          return '<div class="top-row"><div class="top-row-line">' +
+            '<span class="top-row-rank">' + (i + 1) + ".</span>" +
+            '<span class="top-row-name">' + esc(labelFn(entry)) + "</span>" +
+            '<span class="top-row-count">' + esc(t("timesCount", { count: entry.count })) + "</span></div>" +
+            '<div class="top-bar"><span style="width:' +
+              Math.max(6, Math.round(entry.count / max * 100)) + '%"></span></div></div>';
+        }).join("");
+      }
+      function chartBuckets(rows, period) {
+        var buckets = [];
+        var byKey = {};
+        var now = new Date();
+        function addBucket(key, label) {
+          var bucket = { key: key, label: label, count: 0 };
+          buckets.push(bucket);
+          byKey[key] = bucket;
+        }
+        if (period === "month") {
+          for (var i = 29; i >= 0; i--) {
+            var d = new Date(now);
+            d.setHours(0, 0, 0, 0);
+            d.setDate(d.getDate() - i);
+            addBucket(dayKey(d), (i % 7 === 0 || i === 0) ? String(d.getDate()) : "");
+          }
+          rows.forEach(function (c) {
+            var when = new Date(c.created_at);
+            if (isNaN(when.getTime())) return;
+            var bucket = byKey[dayKey(when)];
+            if (bucket) bucket.count++;
+          });
+        } else {
+          var months = 12;
+          if (period === "all" && rows.length) {
+            var earliest = null;
+            rows.forEach(function (c) {
+              var when = new Date(c.created_at);
+              if (!isNaN(when.getTime()) && (!earliest || when < earliest)) earliest = when;
+            });
+            if (earliest) {
+              months = (now.getFullYear() - earliest.getFullYear()) * 12 +
+                (now.getMonth() - earliest.getMonth()) + 1;
+              months = Math.max(1, Math.min(24, months));
+            }
+          }
+          var monthFmt = new Intl.DateTimeFormat(locale(), { month: "short" });
+          for (var m = months - 1; m >= 0; m--) {
+            var md = new Date(now.getFullYear(), now.getMonth() - m, 1);
+            addBucket(md.getFullYear() + "-" + (md.getMonth() + 1),
+              monthFmt.format(md).replace(".", ""));
+          }
+          rows.forEach(function (c) {
+            var when = new Date(c.created_at);
+            if (isNaN(when.getTime())) return;
+            var bucket = byKey[when.getFullYear() + "-" + (when.getMonth() + 1)];
+            if (bucket) bucket.count++;
+          });
+        }
+        return buckets;
+      }
+      function chartHtml(rows, period) {
+        var buckets = chartBuckets(rows, period);
+        var max = 1;
+        buckets.forEach(function (b) { if (b.count > max) max = b.count; });
+        var bars = buckets.map(function (b) {
+          var height = b.count ? Math.max(6, Math.round(b.count / max * 92)) : 0;
+          return '<div class="chart-col" title="' + esc(b.label + " · " + b.count) + '">' +
+            (b.count ? '<span class="chart-val">' + b.count + "</span>" : "") +
+            '<span class="chart-bar' + (b.count ? "" : " zero") +
+              '" style="height:' + height + 'px"></span></div>';
+        }).join("");
+        var labels = buckets.map(function (b) {
+          return "<span>" + esc(b.label) + "</span>";
+        }).join("");
+        return '<div class="chart-wrap"><h4 class="chart-head">' +
+          esc(t(period === "month" ? "chartTitleDays" : "chartTitleMonths")) + "</h4>" +
+          '<div class="chart">' + bars + "</div>" +
+          '<div class="chart-labels">' + labels + "</div></div>";
+      }
+      function renderStats() {
+        var body = $("statsBody");
+        if (!body) return;
+        renderWrappedTeaser();
+        if (!ownHistory) {
+          body.innerHTML = '<p class="panel-note">' + esc(t("loading")) + "</p>";
+          return;
+        }
+        var rows = rowsInPeriod(ownHistory, statsPeriod);
+        var stats = computeStats(rows,
+          rowsInPeriod(ownProstsReceived, statsPeriod),
+          rowsInPeriod(ownProstsGiven, statsPeriod));
+        var tiles = [
+          [stats.total, t("statCheckins")],
+          [stats.activeDays, t("statActiveDays")],
+          [stats.received, t("statProstsReceived")],
+          [stats.given, t("statProstsGiven")]
+        ].map(function (tile) {
+          return '<div class="stat-tile"><div class="stat-num">' + tile[0] + "</div>" +
+            '<div class="stat-label">' + esc(tile[1]) + "</div></div>";
+        }).join("");
+        body.innerHTML =
+          '<div class="stats-grid">' + tiles + "</div>" +
+          (rows.length ? "" : '<p class="panel-note">' + esc(t("statsEmpty")) + "</p>") +
+          '<div class="stats-cols">' +
+            "<div><h4>" + esc(t("topDrinks")) + "</h4>" +
+              topListHtml(stats.topDrinks, function (entry) {
+                return drinkDisplayLabel(drinkInfo(entry.key));
+              }) + "</div>" +
+            "<div><h4>" + esc(t("topPlaces")) + "</h4>" +
+              topListHtml(stats.topPlaces, placeGroupLabel) + "</div>" +
+          "</div>" +
+          chartHtml(rows, statsPeriod);
+      }
+
+      /* ---------- Wrapped ---------- */
+      function wrappedYears() {
+        var years = {};
+        years[new Date().getFullYear()] = true;
+        (ownHistory || []).forEach(function (c) {
+          var d = new Date(c.created_at);
+          if (!isNaN(d.getTime())) years[d.getFullYear()] = true;
+        });
+        return Object.keys(years).map(Number).sort(function (a, b) { return b - a; });
+      }
+      function defaultWrappedYear() {
+        var current = new Date().getFullYear();
+        var hasCurrent = (ownHistory || []).some(function (c) {
+          return new Date(c.created_at).getFullYear() === current;
+        });
+        if (hasCurrent || !ownHistory || !ownHistory.length) return current;
+        return wrappedYears()[0];
+      }
+      function renderWrappedTeaser() {
+        var el = $("wrappedTeaserTitle");
+        if (el) el.textContent = t("wrappedTeaserTitle", { year: defaultWrappedYear() });
+      }
+      function computeWrapped(year) {
+        var rows = (ownHistory || []).filter(function (c) {
+          return new Date(c.created_at).getFullYear() === year;
+        });
+        var received = ownProstsReceived.filter(function (r) {
+          return new Date(r.created_at).getFullYear() === year;
+        });
+        var given = ownProstsGiven.filter(function (r) {
+          return new Date(r.created_at).getFullYear() === year;
+        });
+        var stats = computeStats(rows, received, given);
+        var months = countBy(rows, function (c) {
+          var d = new Date(c.created_at);
+          return d.getFullYear() + "-" + (d.getMonth() + 1);
+        });
+        var days = countBy(rows, function (c) { return dayKey(new Date(c.created_at)); });
+        var busiestMonth = null;
+        if (months.length) {
+          var parts = months[0].key.split("-");
+          busiestMonth = {
+            count: months[0].count,
+            label: new Intl.DateTimeFormat(locale(), { month: "long", year: "numeric" })
+              .format(new Date(Number(parts[0]), Number(parts[1]) - 1, 1))
+          };
+        }
+        var busiestDay = null;
+        if (days.length) {
+          busiestDay = {
+            count: days[0].count,
+            label: new Intl.DateTimeFormat(locale(),
+              { weekday: "long", day: "numeric", month: "long" })
+              .format(new Date(days[0].rep.created_at))
+          };
+        }
+        return {
+          year: year, rows: rows, stats: stats,
+          topDrink: stats.topDrinks[0] || null,
+          topPlace: stats.topPlaces[0] || null,
+          busiestMonth: busiestMonth, busiestDay: busiestDay
+        };
+      }
+      function wrappedSummaryText(w) {
+        var lines = [
+          t("wrappedSummaryHead", { year: w.year }),
+          t("wrappedSummaryTotal", { total: w.stats.total, days: w.stats.activeDays })
+        ];
+        if (w.topDrink) {
+          lines.push(t("wrappedSummaryDrink", {
+            drink: drinkDisplayLabel(drinkInfo(w.topDrink.key)), count: w.topDrink.count
+          }));
+        }
+        if (w.topPlace) {
+          lines.push(t("wrappedSummaryPlace", {
+            place: placeGroupLabel(w.topPlace), count: w.topPlace.count
+          }));
+        }
+        if (w.busiestMonth) {
+          lines.push(t("wrappedSummaryMonth", {
+            month: w.busiestMonth.label, count: w.busiestMonth.count
+          }));
+        }
+        lines.push(t("wrappedSummaryProsts", {
+          received: w.stats.received, given: w.stats.given
+        }));
+        return lines.join("\n");
+      }
+      function wrappedCard(cls, inner) {
+        return '<section class="wrapped-card ' + cls + '">' + inner + "</section>";
+      }
+      function renderWrapped() {
+        var track = $("wrappedTrack");
+        if (!track) return;
+        if (wrappedYear === null) wrappedYear = defaultWrappedYear();
+        var years = wrappedYears();
+        if (years.indexOf(wrappedYear) === -1) wrappedYear = years[0];
+        $("wrappedHeadTitle").textContent = t("wrappedTitle", { year: wrappedYear });
+        $("wrappedYearLabel").textContent = String(wrappedYear);
+        var idx = years.indexOf(wrappedYear);
+        $("wrappedPrevYear").disabled = idx >= years.length - 1;
+        $("wrappedNextYear").disabled = idx <= 0;
+
+        if (!ownHistory) {
+          track.innerHTML = wrappedCard("w-stout",
+            '<div class="w-ico">' + icon("trophy") + "</div>" +
+            '<div class="w-sub">' + esc(t("loading")) + "</div>");
+          paintWrappedDots(1, 0);
+          return;
+        }
+        var w = computeWrapped(wrappedYear);
+        if (!w.rows.length) {
+          track.innerHTML = wrappedCard("w-stout",
+            '<div class="w-ico">' + icon("beer") + "</div>" +
+            '<div class="w-big w-big-text">' + esc(String(wrappedYear)) + "</div>" +
+            '<div class="w-sub">' + esc(t("wrappedEmpty", { year: wrappedYear })) + "</div>");
+          paintWrappedDots(1, 0);
+          return;
+        }
+        var cards = [];
+        cards.push(wrappedCard("w-gold",
+          '<div class="w-kicker">' + esc(t("wrappedTotalKicker", { year: wrappedYear })) + "</div>" +
+          '<div class="w-big">' + w.stats.total + "</div>" +
+          '<div class="w-sub">' + esc(t("wrappedTotalSub", { days: w.stats.activeDays })) + "</div>"));
+        if (w.topDrink) {
+          var drink = drinkInfo(w.topDrink.key);
+          var share = Math.round(w.topDrink.count / w.stats.total * 100);
+          cards.push(wrappedCard("w-stout",
+            '<div class="w-kicker">' + esc(t("wrappedTopDrink")) + "</div>" +
+            '<div class="w-ico">' + drinkIcon(drink) + "</div>" +
+            '<div class="w-big w-big-text">' + esc(drinkDisplayLabel(drink)) + "</div>" +
+            '<div class="w-sub">' + esc(t("wrappedTopDrinkSub",
+              { count: w.topDrink.count, share: share })) + "</div>"));
+        }
+        if (w.topPlace) {
+          cards.push(wrappedCard("w-cream",
+            '<div class="w-kicker">' + esc(t("wrappedTopPlace")) + "</div>" +
+            '<div class="w-ico">' + icon("pin") + "</div>" +
+            '<div class="w-big w-big-text">' + esc(placeGroupLabel(w.topPlace)) + "</div>" +
+            '<div class="w-sub">' + esc(t("wrappedTopPlaceSub",
+              { count: w.topPlace.count })) + "</div>"));
+        }
+        if (w.busiestMonth && w.busiestDay) {
+          cards.push(wrappedCard("w-gold",
+            '<div class="w-kicker">' + esc(t("wrappedBusiest")) + "</div>" +
+            '<div class="w-ico">' + icon("chart") + "</div>" +
+            '<div class="w-sub"><strong>' + esc(t("wrappedBusiestMonth",
+              { month: w.busiestMonth.label, count: w.busiestMonth.count })) + "</strong></div>" +
+            '<div class="w-sub">' + esc(t("wrappedBusiestDay",
+              { day: w.busiestDay.label, count: w.busiestDay.count })) + "</div>"));
+        }
+        cards.push(wrappedCard("w-stout",
+          '<div class="w-kicker">' + esc(t("wrappedProsts")) + "</div>" +
+          '<div class="w-ico">' + icon("cheers") + "</div>" +
+          '<div class="w-big">' + (w.stats.received + w.stats.given) + "</div>" +
+          '<div class="w-sub">' + esc(t("wrappedProstsSub",
+            { received: w.stats.received, given: w.stats.given })) + "</div>"));
+        cards.push(wrappedCard("w-cream",
+          '<div class="w-kicker">' + esc(t("wrappedTitle", { year: wrappedYear })) + "</div>" +
+          '<div class="w-big w-big-text">' + esc(t("wrappedShareTitle")) + "</div>" +
+          '<div class="w-sub">' + esc(t("wrappedShareNote")) + "</div>" +
+          '<div class="w-actions">' +
+            '<button id="wrappedShareBtn" class="btn-gold btn-ico" type="button">' + icon("share") +
+              "<span>" + esc(t("shareSummary")) + "</span></button>" +
+            '<button id="wrappedCopyBtn" class="btn-ghost btn-ico" type="button">' + icon("copy") +
+              "<span>" + esc(t("copySummary")) + "</span></button>" +
+          "</div>"));
+        track.innerHTML = cards.join("");
+        track.scrollLeft = 0;
+        paintWrappedDots(cards.length, 0);
+        var summary = wrappedSummaryText(w);
+        var shareBtn = $("wrappedShareBtn");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", function () {
+            shareText(t("wrappedTitle", { year: wrappedYear }),
+              summary, personalInviteUrl(), shareBtn);
+          });
+        }
+        var copyBtn = $("wrappedCopyBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            copyText(summary + "\n" + personalInviteUrl(), copyBtn, t("summaryCopied"));
+          });
+        }
+      }
+      function paintWrappedDots(count, active) {
+        var dots = $("wrappedDots");
+        if (!dots) return;
+        var html = "";
+        for (var i = 0; i < count; i++) {
+          html += '<span class="' + (i === active ? "on" : "") + '"></span>';
+        }
+        dots.innerHTML = html;
+        $("wrappedPrevCard").disabled = active <= 0;
+        $("wrappedNextCard").disabled = active >= count - 1;
+      }
+      function wrappedCardIndex() {
+        var track = $("wrappedTrack");
+        var width = track.clientWidth + 12;
+        return width > 0 ? Math.round(track.scrollLeft / width) : 0;
+      }
+      function scrollWrappedTo(index) {
+        var track = $("wrappedTrack");
+        var count = track.children.length;
+        index = Math.max(0, Math.min(count - 1, index));
+        track.scrollTo({ left: index * (track.clientWidth + 12), behavior: "smooth" });
+        paintWrappedDots(count, index);
+      }
+      $("wrappedTrack").addEventListener("scroll", function () {
+        var track = $("wrappedTrack");
+        paintWrappedDots(track.children.length, wrappedCardIndex());
+      });
+      $("wrappedPrevCard").addEventListener("click", function () {
+        scrollWrappedTo(wrappedCardIndex() - 1);
+      });
+      $("wrappedNextCard").addEventListener("click", function () {
+        scrollWrappedTo(wrappedCardIndex() + 1);
+      });
+      $("wrappedPrevYear").addEventListener("click", function () {
+        var years = wrappedYears();
+        var idx = years.indexOf(wrappedYear);
+        if (idx < years.length - 1) { wrappedYear = years[idx + 1]; renderWrapped(); }
+      });
+      $("wrappedNextYear").addEventListener("click", function () {
+        var years = wrappedYears();
+        var idx = years.indexOf(wrappedYear);
+        if (idx > 0) { wrappedYear = years[idx - 1]; renderWrapped(); }
+      });
+      function openWrapped() {
+        $("wrappedOverlay").classList.remove("hidden");
+        renderWrapped();
+        loadOwnHistory(false).then(function () {
+          if (!$("wrappedOverlay").classList.contains("hidden")) renderWrapped();
+        });
+      }
+      function closeWrapped() {
+        $("wrappedOverlay").classList.add("hidden");
+      }
+      $("wrappedOpenBtn").addEventListener("click", openWrapped);
+      $("wrappedClose").addEventListener("click", closeWrapped);
+      $("wrappedOverlay").addEventListener("click", function (ev) {
+        if (ev.target === this) closeWrapped();
+      });
+
       /* ================= Sprache anwenden ================= */
       var lastFeedUpdate = null;
       function paintFeedStatus() {
@@ -5713,6 +6932,9 @@
             !$("notifOverlay").classList.contains("hidden")) renderNotifications();
         setAuthMode(authMode);
         setGroupVisibility(groupVisibility);
+        paintInviteBanner();
+        renderWrappedTeaser();
+        if (!$("wrappedOverlay").classList.contains("hidden")) renderWrapped();
         // Transient messages are re-created in the new language on demand.
         ["profileMsg", "settingsMsg", "usernameMsg"].forEach(function (id) {
           var el = $(id); if (el) { el.textContent = ""; el.className = "form-msg"; }
