@@ -134,6 +134,37 @@
       .form-msg.error { color: var(--danger); }
       .form-msg.ok { color: var(--gold-strong); font-weight: 600; }
       .hint { color: var(--muted); font-size: 13px; text-align: center; margin: 14px 0 0; line-height: 1.45; }
+      /* Erklärtexte stecken hinter einem kleinen Info-i im Kreis:
+         erst ein Tipp darauf klappt den Text auf. Das i sitzt in der
+         Überschrift bzw. am Feld-Label, sonst als eigene kleine Zeile. */
+      .has-info { display: flex; align-items: center; gap: 8px; }
+      .field > span.has-info, label.field > span.has-info { display: flex; }
+      .panel h3.has-info { margin-bottom: 10px; }
+      .info-anchor-text {
+        display: inline-flex; align-items: center; gap: 9px; min-width: 0;
+      }
+      .has-info .info-anchor-text { margin: 0; }
+      .group-invite-title.has-info .info-anchor-text { flex: 1; justify-content: center; }
+      .info-btn {
+        position: relative; flex: none; width: 28px; height: 28px; padding: 0;
+        margin-left: auto; border-radius: 50%;
+        border: 1.5px solid var(--gold); background: transparent;
+        color: var(--gold-strong);
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic; font-weight: 700; font-size: 16px; line-height: 1;
+        display: grid; place-items: center;
+      }
+      /* Größere Tippfläche als der sichtbare Kreis. */
+      .info-btn::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+      .info-btn.open { background: var(--gold); color: var(--on-gold); }
+      .info-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .info-note-row { display: flex; margin: 2px 0 10px; }
+      .info-note-row .info-btn { margin-left: 0; }
+      .info-note-row.center { justify-content: center; }
+      .code-box .info-note-row { margin-top: 10px; }
+      .auth-card .info-note-row { margin-top: 12px; }
+      p.info-note-body { margin-top: 8px; }
+      .panel p.info-note-body { margin-top: 0; }
       .auth-forgot {
         display: block; margin: 10px auto 0; padding: 8px 12px; min-height: 40px;
         border: 0; background: transparent; color: var(--gold-strong);
@@ -1658,7 +1689,7 @@
             <button id="forgotPasswordBtn" class="auth-forgot" type="button" data-i18n="forgotPassword">Passwort vergessen?</button>
             <p id="authMsg" class="form-msg" role="status"></p>
           </form>
-          <p class="hint" data-i18n="authHint">Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.</p>
+          <p class="hint" data-i18n="authHint" data-info-note>Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.</p>
           <div class="auth-legal-links">
             <button type="button" data-legal="privacy" data-i18n="privacyPolicy">Datenschutz</button>
             <button type="button" data-legal="support" data-i18n="support">Support</button>
@@ -1780,7 +1811,7 @@
 
           <div class="panel">
             <h3 data-i18n="inviteTitle">Freunde einladen</h3>
-            <p class="panel-note" data-i18n="inviteNote">Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
+            <p class="panel-note" data-i18n="inviteNote" data-info-note>Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
             <div class="invite-layout">
               <div class="qr-card" data-invite-qr role="img" aria-label="QR-Code zu deinem Einladungslink" data-i18n-aria="qrCodeAlt"></div>
               <div class="invite-side">
@@ -1796,7 +1827,7 @@
           </div>
           <div class="panel">
             <h3 data-i18n="findFriend">Freund:in finden</h3>
-            <p class="panel-note" data-i18n="findFriendNote">Such nach dem anonymen Username und schick eine Anfrage.</p>
+            <p class="panel-note" data-i18n="findFriendNote" data-info-note>Such nach dem anonymen Username und schick eine Anfrage.</p>
             <form id="friendSearchForm" class="inline-form">
               <input id="friendSearchInput" class="text-input" type="text" autocomplete="off" autocapitalize="none" placeholder="Username, z. B. prostfreund" data-i18n-placeholder="friendSearchPlaceholder" />
               <button id="friendSearchBtn" class="btn-gold btn-ico" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span data-i18n="search">Suchen</span></button>
@@ -1821,7 +1852,7 @@
           </div>
           <div class="panel groups-mine" id="groupsMinePanel">
             <h3 data-i18n="yourGroups">Deine Gruppen</h3>
-            <p class="panel-note" data-i18n="yourGroupsNote">Tippe auf eine Gruppe, um sie zu öffnen.</p>
+            <p class="panel-note" data-i18n="yourGroupsNote" data-info-note>Tippe auf eine Gruppe, um sie zu öffnen.</p>
             <div id="myGroupList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
             <div class="groups-quick-actions" id="groupsQuickActions">
               <button id="groupDiscoverQuickBtn" class="btn-ghost btn-small btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span data-i18n="discoverShort">Entdecken</span></button>
@@ -1834,7 +1865,7 @@
           </div>
           <div class="panel" id="groupJoinPanel">
             <h3 data-i18n="joinPrivate">Privater Gruppe beitreten</h3>
-            <p class="panel-note" data-i18n="joinPrivateNote">Gib den 6-stelligen Code ein, den du bekommen hast.</p>
+            <p class="panel-note" data-i18n="joinPrivateNote" data-info-note>Gib den 6-stelligen Code ein, den du bekommen hast.</p>
             <form id="groupJoinForm" class="inline-form">
               <input id="groupJoinCode" class="text-input code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
               <button id="groupJoinBtn" class="btn-gold" type="submit" data-i18n="join">Beitreten</button>
@@ -1870,14 +1901,14 @@
                 <button id="groupVisPublic" type="button" class="active btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg><span data-i18n="public">Öffentlich</span></button>
                 <button id="groupVisPrivate" type="button" class="btn-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg><span data-i18n="private">Privat</span></button>
               </div>
-              <p id="groupVisNote" class="mode-note">Öffentliche Gruppen findet jede:r und kann direkt beitreten.</p>
+              <p id="groupVisNote" class="mode-note" data-info-note>Öffentliche Gruppen findet jede:r und kann direkt beitreten.</p>
               <button id="groupCreateBtn" class="primary" type="submit" data-i18n="createGroup">Gruppe gründen</button>
             </form>
             <div id="groupCodeBox" class="code-box hidden">
               <div data-i18n="inviteCodeShare">Dein Einladungscode – teil ihn mit deinen Freund:innen:</div>
               <div class="code" id="groupCodeValue">000000</div>
               <button id="groupCodeCopy" class="btn-gold btn-small btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg><span data-i18n="copyCode">Code kopieren</span></button>
-              <div style="margin-top:10px" data-i18n="codeFindNote">Den Code findest du jederzeit in der Gruppe unter „Einladen“.</div>
+              <div style="margin-top:10px" data-i18n="codeFindNote" data-info-note>Den Code findest du jederzeit in der Gruppe unter „Einladen“.</div>
               <div id="groupCodeInvite"></div>
             </div>
           </div>
@@ -1908,7 +1939,7 @@
           
   <div class="panel">
               <h3 data-i18n="inviteTitle">Freunde einladen</h3>
-              <p class="panel-note" data-i18n="inviteNote">Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
+              <p class="panel-note" data-i18n="inviteNote" data-info-note>Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
               <div class="invite-layout">
                 <div class="qr-card" data-invite-qr role="img" aria-label="QR-Code zu deinem Einladungslink" data-i18n-aria="qrCodeAlt"></div>
                 <div class="invite-side">
@@ -1925,7 +1956,7 @@
           
   <form id="profileForm" class="panel">
               <h3 data-i18n="taglineFavorites">Tagline &amp; Lieblingsgetränke</h3>
-              <p class="panel-note" data-i18n="taglineFavoritesNote">Deine Tagline und dein Lieblingsgetränk stehen in deinem Profil. Du kannst bis zu zwei weitere Lieblingsgetränke hinzufügen.</p>
+              <p class="panel-note" data-i18n="taglineFavoritesNote" data-info-note>Deine Tagline und dein Lieblingsgetränk stehen in deinem Profil. Du kannst bis zu zwei weitere Lieblingsgetränke hinzufügen.</p>
               <label class="field">
                 <span data-i18n="tagline">Tagline</span>
                 <input id="profileTagline" class="text-input" type="text" maxlength="120" placeholder="z. B. Immer für ein Helles zu haben" data-i18n-placeholder="profileTaglinePlaceholder" autocomplete="off" />
@@ -1949,7 +1980,7 @@
           
   <form id="customDrinkForm" class="panel">
               <h3 data-i18n="customDrinks">Eigene Getränke</h3>
-              <p class="panel-note" data-i18n="customDrinksNote">Leg eigene Sorten an – mit eigenem Bild oder Emoji. Sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.</p>
+              <p class="panel-note" data-i18n="customDrinksNote" data-info-note>Leg eigene Sorten an – mit eigenem Bild oder Emoji. Sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.</p>
               <div class="custom-drink-form">
                 <label class="field" style="margin:0">
                   <span data-i18n="customDrinkCategory">Kategorie</span>
@@ -1988,7 +2019,7 @@
                     </div>
                   </div>
                 </div>
-                <p class="panel-note custom-drink-visual-note" data-i18n="customDrinkVisualNote">So taucht dein Getränk im Rad und im Feed auf. Bilder werden quadratisch auf 256 px verkleinert und bleiben gespeichert.</p>
+                <p class="panel-note custom-drink-visual-note" data-i18n="customDrinkVisualNote" data-info-note>So taucht dein Getränk im Rad und im Feed auf. Bilder werden quadratisch auf 256 px verkleinert und bleiben gespeichert.</p>
               </div>
               <button id="customDrinkAddBtn" class="btn-gold custom-drink-add" type="submit" data-i18n="customDrinkAdd">Getränk hinzufügen</button>
               <p id="customDrinkMsg" class="form-msg" role="status"></p>
@@ -1999,7 +2030,7 @@
           <div id="profileSectionStatistik" class="hidden" role="tabpanel">
   <div class="panel" id="statsPanel">
               <h3 class="settings-head"><svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg><span data-i18n="statsTitle">Deine Historie in Zahlen</span></h3>
-              <p class="panel-note" data-i18n="statsNote">Letzter Monat und letztes Jahr zählen rückwirkend ab heute.</p>
+              <p class="panel-note" data-i18n="statsNote" data-info-note>Letzter Monat und letztes Jahr zählen rückwirkend ab heute.</p>
               <div class="stats-tabs" role="group" aria-label="Zeitraum" data-i18n-aria="statsPeriodAria">
                 <button type="button" data-stats-period="month" class="active" data-i18n="periodMonth">Letzter Monat</button>
                 <button type="button" data-stats-period="year" data-i18n="periodYear">Letztes Jahr</button>
@@ -2010,13 +2041,13 @@
           
   <div class="panel wrapped-teaser hidden" id="wrappedTeaser">
               <h3 id="wrappedTeaserTitle">Dein Wrapped</h3>
-              <p class="panel-note" data-i18n="wrappedTeaserNote">Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle Prosts – als Karten zum Durchwischen.</p>
+              <p class="panel-note" data-i18n="wrappedTeaserNote" data-info-note>Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle Prosts – als Karten zum Durchwischen.</p>
               <button id="wrappedOpenBtn" class="primary btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-trophy"></use></svg><span data-i18n="wrappedOpen">Wrapped ansehen</span></button>
             </div>
           
   <div class="panel">
               <h3 data-i18n="ownHistory">Deine Check-in-Historie</h3>
-              <p class="panel-note" data-i18n="ownHistoryNote">Deine neuesten 100 Runden – die Statistiken oben zählen alle.</p>
+              <p class="panel-note" data-i18n="ownHistoryNote" data-info-note>Deine neuesten 100 Runden – die Statistiken oben zählen alle.</p>
               <div id="ownHistoryList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
             </div>
           
@@ -2057,7 +2088,7 @@
                 </div>
               </div>
               <div id="customImageBlock" class="hidden">
-                <p class="panel-note" data-i18n="customImageNote">Lad für ein Getränk oder eine ganze Kategorie ein eigenes Bild hoch. Es gilt nur für deine Ansicht auf diesem Gerät – wo keins hinterlegt ist, bleibt das KI-Bild.</p>
+                <p class="panel-note" data-i18n="customImageNote" data-info-note>Lad für ein Getränk oder eine ganze Kategorie ein eigenes Bild hoch. Es gilt nur für deine Ansicht auf diesem Gerät – wo keins hinterlegt ist, bleibt das KI-Bild.</p>
                 <label class="field" style="margin:0">
                   <span data-i18n="customImageTarget">Getränk oder Kategorie</span>
                   <select id="customImageTarget" class="text-input"></select>
@@ -2085,7 +2116,7 @@
                   <button type="button" data-feed-expand-default="collapsed" class="active" aria-pressed="true" data-i18n="feedExpandCollapsed">Eingeklappt</button>
                   <button type="button" data-feed-expand-default="expanded" aria-pressed="false" data-i18n="feedExpandExpanded">Ausgeklappt</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="feedExpandNote">Foto, Kommentare und frühere Getränke stecken unter jedem Post. Eingeklappt zeigt die Timeline nur die Kurzinfo – ein Tipp auf die Zeile unter dem Post klappt alles auf. Ausgeklappt zeigt alles sofort. Einzelne Posts kannst du jederzeit auf- und zuklappen.</p>
+                <p class="panel-note" style="margin:0" data-i18n="feedExpandNote" data-info-note>Foto, Kommentare und frühere Getränke stecken unter jedem Post. Eingeklappt zeigt die Timeline nur die Kurzinfo – ein Tipp auf die Zeile unter dem Post klappt alles auf. Ausgeklappt zeigt alles sofort. Einzelne Posts kannst du jederzeit auf- und zuklappen.</p>
               </div>
               <div class="field">
                 <span data-i18n="feedWindow">Sichtbarkeit im Feed</span>
@@ -2095,7 +2126,7 @@
                   <button type="button" data-feed-window="12" aria-pressed="false">12h</button>
                   <button type="button" data-feed-window="24" class="active" aria-pressed="true">24h</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="feedWindowNote">Posts anderer bleiben so lange in deiner Timeline sichtbar. Dein eigener aktiver Check-in ist immer dabei.</p>
+                <p class="panel-note" style="margin:0" data-i18n="feedWindowNote" data-info-note>Posts anderer bleiben so lange in deiner Timeline sichtbar. Dein eigener aktiver Check-in ist immer dabei.</p>
               </div>
               <div class="field">
                 <span data-i18n="routeApp">Karten-App für Routen</span>
@@ -2104,7 +2135,7 @@
                   <button type="button" data-route-pref="apple">Apple Maps</button>
                   <button type="button" data-route-pref="google">Google Maps</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="routeAppNote">„Fragen“ zeigt bei jeder Route Apple Maps und Google Maps zur Auswahl. Mit einer festen App öffnet die Route direkt dort.</p>
+                <p class="panel-note" style="margin:0" data-i18n="routeAppNote" data-info-note>„Fragen“ zeigt bei jeder Route Apple Maps und Google Maps zur Auswahl. Mit einer festen App öffnet die Route direkt dort.</p>
               </div>
               </div>
             </details>
@@ -2124,7 +2155,7 @@
                   <button type="button" data-friends-visible="off" aria-pressed="false" data-i18n="friendsVisibleOff">Aus</button>
                   <button type="button" data-friends-visible="on" class="active" aria-pressed="true" data-i18n="friendsVisibleOn">An</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="friendsVisibleNote">Deine bestätigten Freunde können dann in deinem Profil sehen, mit wem du befreundet bist – und sich gegenseitig hinzufügen. Gezeigt wird nur, wer das unten erlaubt. Aus heißt: Nur du siehst deine Freundesliste. Bei neuen Konten ist das standardmäßig an.</p>
+                <p class="panel-note" style="margin:0" data-i18n="friendsVisibleNote" data-info-note>Deine bestätigten Freunde können dann in deinem Profil sehen, mit wem du befreundet bist – und sich gegenseitig hinzufügen. Gezeigt wird nur, wer das unten erlaubt. Aus heißt: Nur du siehst deine Freundesliste. Bei neuen Konten ist das standardmäßig an.</p>
               </div>
               <div class="field">
                 <span data-i18n="showInFriendLists">Mich in Freundeslisten anderer zeigen</span>
@@ -2132,11 +2163,11 @@
                   <button type="button" data-show-in-friend-lists="off" aria-pressed="false" data-i18n="friendsVisibleOff">Aus</button>
                   <button type="button" data-show-in-friend-lists="on" class="active" aria-pressed="true" data-i18n="friendsVisibleOn">An</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="showInFriendListsNote">Wenn eine Freundin oder ein Freund die eigene Freundesliste zeigt, tauchst du dort auf. Aus heißt: Du erscheinst in keiner Freundesliste anderer – deine direkten Freunde sehen dich und deine Check-ins wie bisher.</p>
+                <p class="panel-note" style="margin:0" data-i18n="showInFriendListsNote" data-info-note>Wenn eine Freundin oder ein Freund die eigene Freundesliste zeigt, tauchst du dort auf. Aus heißt: Du erscheinst in keiner Freundesliste anderer – deine direkten Freunde sehen dich und deine Check-ins wie bisher.</p>
               </div>
               <div class="field" style="margin-top:18px">
                 <span data-i18n="blockedUsers">Blockierte Nutzer:innen</span>
-                <p class="panel-note" data-i18n="blockedUsersNote">Blockierte Personen siehst du nicht mehr im Feed, auf der Karte oder in Kommentaren – und sie können dir keine Freundschaftsanfragen, Prosts oder Kommentare schicken. Blockieren geht über das Profil einer Person oder das …-Menü an einem Check-in.</p>
+                <p class="panel-note" data-i18n="blockedUsersNote" data-info-note>Blockierte Personen siehst du nicht mehr im Feed, auf der Karte oder in Kommentaren – und sie können dir keine Freundschaftsanfragen, Prosts oder Kommentare schicken. Blockieren geht über das Profil einer Person oder das …-Menü an einem Check-in.</p>
                 <div id="blockedList" class="blocked-list"></div>
               </div>
               </div>
@@ -2151,7 +2182,7 @@
                 <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
               </summary>
               <div class="settings-section-body">
-              <p class="panel-note" data-i18n="drinkPaceNote">Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.</p>
+              <p class="panel-note" data-i18n="drinkPaceNote" data-info-note>Wie schnell trinkst du? Dein Check-in bleibt so lange aktiv – die Einstellung gilt für neue Check-ins, ein laufender behält seine Restzeit.</p>
               <label class="field" style="margin:0">
                 <span data-i18n="drinkPace">Trinktempo – Dauer pro Getränk</span>
                 <select id="drinkMinutesSelect" class="text-input">
@@ -2164,7 +2195,7 @@
               <p id="settingsMsg" class="form-msg" role="status"></p>
               <div class="field" style="margin-top:16px">
                 <span data-i18n="photoStorage">Fotos &amp; Speicher</span>
-                <p class="panel-note" style="margin:0" data-i18n="photoStorageNote">Check-in-Fotos (Drink-Foto, Selfie, Dual-Foto) werden nach 72 Stunden archiviert und sind dann im Feed und in der Historie nicht mehr sichtbar – der Check-in selbst bleibt in deiner Historie. Profilbilder und Bilder deiner eigenen Getränke verschwinden nicht. Check-in-Fotos werden vor dem Hochladen auf höchstens 1080 px verkleinert (Ziel: unter 300 KB), Profilbilder stärker (256 px), weil sie nur klein angezeigt werden.</p>
+                <p class="panel-note" style="margin:0" data-i18n="photoStorageNote" data-info-note>Check-in-Fotos (Drink-Foto, Selfie, Dual-Foto) werden nach 72 Stunden archiviert und sind dann im Feed und in der Historie nicht mehr sichtbar – der Check-in selbst bleibt in deiner Historie. Profilbilder und Bilder deiner eigenen Getränke verschwinden nicht. Check-in-Fotos werden vor dem Hochladen auf höchstens 1080 px verkleinert (Ziel: unter 300 KB), Profilbilder stärker (256 px), weil sie nur klein angezeigt werden.</p>
               </div>
               </div>
             </details>
@@ -2184,7 +2215,7 @@
                   <span data-i18n="newEmail">Neue E-Mail-Adresse</span>
                   <input id="newEmailInput" type="email" autocomplete="email" inputmode="email" placeholder="du@beispiel.de" data-i18n-placeholder="emailPlaceholder" />
                 </label>
-                <p class="panel-note" data-i18n="changeEmailNote">Wir schicken eine Bestätigungs-Mail an die neue Adresse. Erst wenn du auf den Link darin klickst, gilt sie für dein Konto – bis dahin meldest du dich mit der alten Adresse an. Kommt auch eine Mail an deine alte Adresse, bestätige bitte beide.</p>
+                <p class="panel-note" data-i18n="changeEmailNote" data-info-note>Wir schicken eine Bestätigungs-Mail an die neue Adresse. Erst wenn du auf den Link darin klickst, gilt sie für dein Konto – bis dahin meldest du dich mit der alten Adresse an. Kommt auch eine Mail an deine alte Adresse, bestätige bitte beide.</p>
                 <button id="changeEmailBtn" class="btn-gold" type="submit" data-i18n="changeEmail">E-Mail-Adresse ändern</button>
                 <p id="changeEmailMsg" class="form-msg" role="status"></p>
               </form>
@@ -2285,7 +2316,7 @@
           <h2 data-i18n="notifications">Benachrichtigungen</h2>
           <button id="notifClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
         </div>
-        <p class="notif-note" data-i18n="notifNote">Prosts, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.</p>
+        <p class="notif-note" data-i18n="notifNote" data-info-note>Prosts, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.</p>
         <button id="notifEnableBtn" class="btn-gold notif-enable btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg><span data-i18n="notifEnable">Browser-Benachrichtigungen aktivieren</span></button>
         <p id="notifPermNote" class="notif-note"></p>
         <div id="notifList" class="notif-list"></div>
@@ -2331,7 +2362,7 @@
             <span data-i18n="reportDetails">Details (optional)</span>
             <textarea id="reportDetails" class="text-input" maxlength="500" placeholder="Was ist passiert?" data-i18n-placeholder="reportDetailsPlaceholder"></textarea>
           </label>
-          <p class="notif-note" data-i18n="reportNote">Die gemeldete Person erfährt nicht, wer sie gemeldet hat. Mit „Melden &amp; blockieren“ siehst du sie danach auch nicht mehr.</p>
+          <p class="notif-note" data-i18n="reportNote" data-info-note>Die gemeldete Person erfährt nicht, wer sie gemeldet hat. Mit „Melden &amp; blockieren“ siehst du sie danach auch nicht mehr.</p>
           <div class="report-actions">
             <button id="reportSendBtn" class="primary" type="submit" data-i18n="reportSend">Meldung senden</button>
             <button id="reportBlockBtn" class="btn-ghost btn-danger" type="button" data-i18n="reportAndBlock">Melden &amp; blockieren</button>
@@ -2357,7 +2388,7 @@
         <div class="notif-head">
           <h2 data-i18n="routeChooseTitle">Route öffnen mit …</h2>
         </div>
-        <p class="notif-note" data-i18n="routeChooseNote">Wähl deine Karten-App – die Route ist zu Fuß.</p>
+        <p class="notif-note" data-i18n="routeChooseNote" data-info-note>Wähl deine Karten-App – die Route ist zu Fuß.</p>
         <div class="route-options">
           <a id="routeApple" class="route-option" href="#" target="_blank" rel="noopener" data-route-provider="apple">
             <span class="route-ico"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg></span>
@@ -2458,6 +2489,7 @@
           login: "Anmelden", register: "Registrieren", email: "E-Mail", password: "Passwort",
           emailPlaceholder: "du@beispiel.de", passwordPlaceholder: "Mindestens 6 Zeichen",
           authHint: "Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.",
+          infoShow: "Erklärung anzeigen", infoHide: "Erklärung ausblenden",
           createAccount: "Konto erstellen", loggingIn: "Anmelden …", creatingAccount: "Konto wird erstellt …",
           usernameTitle: "Wie heißt du hier?",
           usernameSub: "Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.",
@@ -3035,6 +3067,7 @@
           login: "Log in", register: "Sign up", email: "Email", password: "Password",
           emailPlaceholder: "you@example.com", passwordPlaceholder: "At least 6 characters",
           authHint: "Your username stays anonymous – friends only see the name you choose.",
+          infoShow: "Show explanation", infoHide: "Hide explanation",
           createAccount: "Create account", loggingIn: "Logging in …", creatingAccount: "Creating account …",
           usernameTitle: "What's your name here?",
           usernameSub: "Pick an anonymous username (3–30 characters). That's what your friends see in the feed.",
@@ -3629,6 +3662,115 @@
       function icon(name, cls) {
         return '<svg class="' + (cls || "ico") + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
       }
+
+      /* ================= Erklärtexte hinter Info-i =================
+         Ausgeschriebene Erklärungen (data-info-note im Markup bzw.
+         enhanceInfoNote() für dynamisch gebaute Panels) werden
+         eingeklappt: Sichtbar bleibt nur ein kleines i im Kreis in
+         der zugehörigen Überschrift / am Feld-Label, ein Tipp
+         klappt den Text darunter auf, ein zweiter wieder zu.
+         Status-, Fehler-, Lade- und Warntexte (z. B. Konto/Gruppe
+         löschen, Rückfragen) bleiben bewusst immer sichtbar. */
+      var infoNoteSeq = 0;
+      function makeInfoButton(note) {
+        if (!note.id) note.id = "info-note-" + (++infoNoteSeq);
+        note.classList.add("info-note-body");
+        note.hidden = true;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "info-btn";
+        btn.textContent = "i";
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-controls", note.id);
+        btn.setAttribute("aria-label", t("infoShow"));
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var open = note.hidden;
+          note.hidden = !open;
+          btn.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.setAttribute("aria-label", t(open ? "infoHide" : "infoShow"));
+        });
+        return btn;
+      }
+      // Wohin gehört das i? In die Überschrift über dem Text, ans
+      // Label des Felds, zu dem der Text gehört, oder in den Kopf
+      // eines Sheets. Steht der Text vor seinem Feld (Trinktempo,
+      // eigenes Bild), wandert er hinter das Feld, damit er beim
+      // Aufklappen unter dem Regler steht. Ohne Anker gibt es eine
+      // eigene kleine Zeile an der Stelle des Texts.
+      function infoAnchorFor(note) {
+        if (note.classList.contains("notif-note")) {
+          var panel = note.closest(".notif-panel");
+          var head = panel && panel.querySelector(".notif-head");
+          if (head) return { el: head, before: head.lastElementChild, raw: true };
+        }
+        var prev = note.previousElementSibling;
+        if (prev && /^(H2|H3|H4)$/.test(prev.tagName)) return { el: prev };
+        if (prev && prev.classList.contains("group-invite-title")) return { el: prev };
+        if (prev && prev.classList.contains("field")) {
+          var prevSpan = prev.querySelector(":scope > span");
+          if (prevSpan) return { el: prevSpan };
+        }
+        var field = note.closest(".field");
+        if (field) {
+          var fieldSpan = field.querySelector(":scope > span");
+          if (fieldSpan) return { el: fieldSpan };
+        }
+        var next = note.nextElementSibling;
+        if (next && next.classList.contains("field")) {
+          var nextSpan = next.querySelector(":scope > span");
+          if (nextSpan) {
+            next.parentNode.insertBefore(note, next.nextSibling);
+            return { el: nextSpan };
+          }
+        }
+        return null;
+      }
+      function enhanceInfoNote(note) {
+        if (!note || note.dataset.infoEnhanced) return;
+        note.dataset.infoEnhanced = "1";
+        var btn = makeInfoButton(note);
+        var anchor = infoAnchorFor(note);
+        if (anchor) {
+          if (!anchor.raw && !anchor.el.querySelector(":scope > .info-btn")) {
+            // Anker-Inhalt in einen Span packen, damit applyI18n()
+            // (textContent auf [data-i18n]) das i nicht mitlöscht:
+            // Das data-i18n wandert auf den inneren Span.
+            var wrap = document.createElement("span");
+            wrap.className = "info-anchor-text";
+            while (anchor.el.firstChild) wrap.appendChild(anchor.el.firstChild);
+            var i18nKey = anchor.el.getAttribute("data-i18n");
+            if (i18nKey) {
+              wrap.setAttribute("data-i18n", i18nKey);
+              anchor.el.removeAttribute("data-i18n");
+            }
+            anchor.el.appendChild(wrap);
+          }
+          anchor.el.classList.add("has-info");
+          if (anchor.before) anchor.el.insertBefore(btn, anchor.before);
+          else anchor.el.appendChild(btn);
+        } else {
+          var row = document.createElement("div");
+          row.className = "info-note-row";
+          if (note.classList.contains("hint") ||
+              note.classList.contains("mode-note") ||
+              note.closest(".code-box")) row.classList.add("center");
+          note.parentNode.insertBefore(row, note);
+          row.appendChild(btn);
+        }
+      }
+      function enhanceInfoNotes(root) {
+        root.querySelectorAll("[data-info-note]").forEach(enhanceInfoNote);
+      }
+      function paintInfoButtons() {
+        document.querySelectorAll(".info-btn").forEach(function (btn) {
+          btn.setAttribute("aria-label",
+            t(btn.getAttribute("aria-expanded") === "true" ? "infoHide" : "infoShow"));
+        });
+      }
+      enhanceInfoNotes(document);
       var CATEGORY_KEYS = {
         "Bier": "catBeer", "Wein & Sekt": "catWine", "Cocktail": "catCocktail",
         "Longdrink": "catLongdrink", "Alkoholfrei": "catNonAlcoholic",
@@ -7742,6 +7884,8 @@
             ? t("blockExplain", { name: person.username })
             : t("safetyNote");
           safety.appendChild(safetyNote);
+          // In der Blockier-Rückfrage bleibt die Erklärung sichtbar.
+          if (profileBlockConfirmId !== userId) enhanceInfoNote(safetyNote);
           var safetyActions = document.createElement("div");
           safetyActions.className = "safety-actions";
           function addSafetyAction(label, cls, onClick, iconName) {
@@ -10492,6 +10636,7 @@
           box.appendChild(big);
           box.appendChild(actions);
           box.appendChild(note);
+          enhanceInfoNote(note);
           box.appendChild(buildGroupInviteBlock(groupCodeInviteUrl(code),
             t("shareGroupText", { name: group.name || t("groupFallback") })));
           return box;
@@ -11189,6 +11334,7 @@
         note.className = "panel-note";
         note.textContent = t("groupStatsNote");
         panel.appendChild(note);
+        enhanceInfoNote(note);
 
         var tabs = document.createElement("div");
         tabs.className = "stats-tabs";
@@ -11513,6 +11659,7 @@
           mnote.className = "panel-note";
           mnote.textContent = t("removeMemberNote");
           panel.appendChild(mnote);
+          enhanceInfoNote(mnote);
         }
         if (!detailMembers) {
           panel.appendChild(emptyNote(t("membersLoading")));
@@ -11629,6 +11776,7 @@
           enote.className = "panel-note";
           enote.textContent = t("groupEditNote");
           editPanel.appendChild(enote);
+          enhanceInfoNote(enote);
 
           var avatarRow = document.createElement("div");
           avatarRow.className = "group-settings-avatar";
@@ -11662,6 +11810,8 @@
           picNote.textContent = groupAvatarColumnMissing
             ? t("groupPictureColumnMissing") : t("groupPictureNote");
           side.appendChild(picNote);
+          // Fehlt die Spalte, ist das ein Problemhinweis und bleibt sichtbar.
+          if (!groupAvatarColumnMissing) enhanceInfoNote(picNote);
           avatarRow.appendChild(side);
           editPanel.appendChild(avatarRow);
 
@@ -12562,6 +12712,7 @@
               "</div>" +
             "</div>" +
           "</div>";
+        enhanceInfoNote(box.querySelector(".group-invite-note"));
         renderQr(box.querySelector(".qr-card"), url);
         box.querySelector(".group-invite-link").value = url;
         box.querySelectorAll(".invite-copy, .invite-share").forEach(function (btn) {
@@ -12992,7 +13143,10 @@
         if (teaser) teaser.classList.toggle("hidden", !available);
         if (!available) closeWrapped();
         var el = $("wrappedTeaserTitle");
-        if (el) el.textContent = t("wrappedTeaserTitle", { year: defaultWrappedYear() });
+        // Nur den Text-Span beschreiben, damit das Info-i daneben bleibt.
+        var titleText = el && el.querySelector(".info-anchor-text");
+        if (el) (titleText || el).textContent =
+          t("wrappedTeaserTitle", { year: defaultWrappedYear() });
       }
       function computeWrapped(year) {
         var rows = (ownHistory || []).filter(function (c) {
@@ -13244,6 +13398,7 @@
         document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
           el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
         });
+        paintInfoButtons();
         var sel = $("languageSelect");
         if (sel) sel.value = langPref;
         paintThemeSelect();
