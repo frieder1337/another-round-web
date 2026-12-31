@@ -636,6 +636,25 @@
       .settings-section-body { padding: 2px 18px 18px; }
       .settings-section-body > .field:last-child,
       .settings-section-body > label.field:last-child { margin-bottom: 0; }
+      /* Über diese App: Entwurf für den Kaffee-/Spenden-Button.
+         Gestrichelter Rahmen + Badge machen klar: noch Dummy, erst
+         mit dem iOS-Release als Tip Jar aktiv. */
+      .about-app-text { font-size: 15px; line-height: 1.6; margin: 2px 0 16px; }
+      .about-donate-btn {
+        width: 100%; min-height: 54px; padding: 10px 14px;
+        display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap;
+        border: 1.5px dashed var(--gold); border-radius: 14px;
+        background: var(--gold-soft); color: var(--gold-strong);
+        font-size: 16px; font-weight: 800;
+      }
+      .about-donate-btn:disabled { opacity: 1; cursor: not-allowed; }
+      .about-donate-btn .ico { width: 22px; height: 22px; vertical-align: 0; }
+      .about-donate-badge {
+        padding: 3px 10px; border-radius: 999px;
+        background: var(--surface); border: 1px solid var(--border);
+        color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap;
+      }
+      .about-donate-note { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 10px 2px 0; text-align: center; }
       .panel.group-now-panel > .group-panel-head h3,
       .panel.group-stats-panel > h3 { font-size: 19px; }
       .detail-head { display: flex; align-items: center; gap: 16px; }
@@ -1567,7 +1586,7 @@
           <form id="usernameForm" novalidate>
             <label class="field">
               <span data-i18n="username">Username</span>
-              <input id="usernameInput" type="text" autocomplete="off" autocapitalize="none" maxlength="30" placeholder="z. B. FrieDURSTI" data-i18n-placeholder="usernamePlaceholder" required />
+              <input id="usernameInput" type="text" autocomplete="off" autocapitalize="none" maxlength="30" placeholder="z. B. prostfreund" data-i18n-placeholder="usernamePlaceholder" required />
             </label>
             <button id="usernameSubmit" class="primary" type="submit" data-i18n="letsGo">Los geht’s</button>
             <p id="usernameMsg" class="form-msg" role="status"></p>
@@ -1690,7 +1709,7 @@
             <h3 data-i18n="findFriend">Freund:in finden</h3>
             <p class="panel-note" data-i18n="findFriendNote">Such nach dem anonymen Username und schick eine Anfrage.</p>
             <form id="friendSearchForm" class="inline-form">
-              <input id="friendSearchInput" class="text-input" type="text" autocomplete="off" autocapitalize="none" placeholder="Username, z. B. FrieDURSTI" data-i18n-placeholder="friendSearchPlaceholder" />
+              <input id="friendSearchInput" class="text-input" type="text" autocomplete="off" autocapitalize="none" placeholder="Username, z. B. prostfreund" data-i18n-placeholder="friendSearchPlaceholder" />
               <button id="friendSearchBtn" class="btn-gold btn-ico" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span data-i18n="search">Suchen</span></button>
             </form>
             <div id="friendSearchResults"></div>
@@ -2070,6 +2089,25 @@
               <button id="profileLogoutBtn" class="btn-ghost" type="button" style="width:100%;margin-top:16px;color:var(--danger)" data-i18n="logOut">Abmelden</button>
               </div>
             </details>
+            <details class="panel settings-section">
+              <summary>
+                <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-coffee"></use></svg></span>
+                <span class="settings-section-head">
+                  <span class="settings-section-title" data-i18n="settingsAbout">Über diese App</span>
+                  <span class="settings-section-hint" data-i18n="settingsAboutHint">Ein kleiner Kaffee?</span>
+                </span>
+                <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+              </summary>
+              <div class="settings-section-body">
+              <p class="about-app-text" data-i18n="aboutAppText">Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt. Der Betrieb kostet ein wenig Geld – wenn du magst, hilft eine kleine Spende, ihn am Laufen zu halten. Aber wirklich nur, wenn du möchtest: Die App bleibt für alle gleich, ganz ohne Pflicht.</p>
+              <button class="about-donate-btn" type="button" disabled aria-disabled="true">
+                <svg class="ico" aria-hidden="true"><use href="#i-coffee"></use></svg>
+                <span data-i18n="aboutDonateBtn">Einen kleinen Kaffee spendieren</span>
+                <span class="about-donate-badge" data-i18n="aboutDonateBadge">Entwurf · iOS-Release</span>
+              </button>
+              <p class="about-donate-note" data-i18n="aboutDonateNote">Entwurf: Der Button ist noch ohne Funktion. Spenden kommen erst mit dem iOS-Release als Tip Jar direkt in der App – in dieser Web-Version wird noch nichts abgebucht oder weitergeleitet.</p>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -2252,7 +2290,7 @@
           createAccount: "Konto erstellen", loggingIn: "Anmelden …", creatingAccount: "Konto wird erstellt …",
           usernameTitle: "Wie heißt du hier?",
           usernameSub: "Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.",
-          username: "Username", usernamePlaceholder: "z. B. FrieDURSTI", letsGo: "Los geht’s",
+          username: "Username", usernamePlaceholder: "z. B. prostfreund", letsGo: "Los geht’s",
           logOutInstead: "Doch abmelden", usernameLength: "Der Username braucht 3 bis 30 Zeichen.",
           saving: "Wird gespeichert …", usernameTaken: "Dieser Username ist schon vergeben. Such dir einen anderen aus.",
           saveFailedRetry: "Speichern hat nicht geklappt. Versuch es noch einmal.",
@@ -2444,7 +2482,7 @@
           friends: "Freunde",
           findFriend: "Freund:in finden",
           findFriendNote: "Such nach dem anonymen Username und schick eine Anfrage.",
-          friendSearchPlaceholder: "Username, z. B. FrieDURSTI", search: "Suchen",
+          friendSearchPlaceholder: "Username, z. B. prostfreund", search: "Suchen",
           requestsToYou: "Anfragen an dich", yourFriends: "Deine Freunde", loading: "Wird geladen …",
           friendsLoadFailed: "Freunde konnten nicht geladen werden. Prüfe deine Verbindung.",
           noRequests: "Keine offenen Anfragen. Such oben nach einem Username!",
@@ -2597,6 +2635,10 @@
           settingsPrivacy: "Privatsphäre", settingsPrivacyHint: "Wer deine Freundesliste sieht",
           settingsCheckinPhotos: "Check-in & Fotos", settingsCheckinPhotosHint: "Trinktempo · Foto-Speicher",
           settingsAccount: "Konto", settingsAccountHint: "E-Mail ändern · Abmelden",
+          settingsAbout: "Über diese App", settingsAboutHint: "Ein kleiner Kaffee?",
+          aboutAppText: "Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt. Der Betrieb kostet ein wenig Geld – wenn du magst, hilft eine kleine Spende, ihn am Laufen zu halten. Aber wirklich nur, wenn du möchtest: Die App bleibt für alle gleich, ganz ohne Pflicht.",
+          aboutDonateBtn: "Einen kleinen Kaffee spendieren", aboutDonateBadge: "Entwurf · iOS-Release",
+          aboutDonateNote: "Entwurf: Der Button ist noch ohne Funktion. Spenden kommen erst mit dem iOS-Release als Tip Jar direkt in der App – in dieser Web-Version wird noch nichts abgebucht oder weitergeleitet.",
           customDrinks: "Eigene Getränke",
           customDrinksNote: "Leg eigene Sorten an – mit eigenem Bild oder Emoji. Sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.",
           customDrinkVisual: "Bild oder Emoji",
@@ -2767,7 +2809,7 @@
           createAccount: "Create account", loggingIn: "Logging in …", creatingAccount: "Creating account …",
           usernameTitle: "What's your name here?",
           usernameSub: "Pick an anonymous username (3–30 characters). That's what your friends see in the feed.",
-          username: "Username", usernamePlaceholder: "e.g. FrieDURSTI", letsGo: "Let's go",
+          username: "Username", usernamePlaceholder: "e.g. cheersfriend", letsGo: "Let's go",
           logOutInstead: "Log out instead", usernameLength: "Your username needs 3 to 30 characters.",
           saving: "Saving …", usernameTaken: "That username is already taken. Pick another one.",
           saveFailedRetry: "Saving didn't work. Please try again.",
@@ -2959,7 +3001,7 @@
           friends: "Friends",
           findFriend: "Find a friend",
           findFriendNote: "Search by anonymous username and send a request.",
-          friendSearchPlaceholder: "Username, e.g. FrieDURSTI", search: "Search",
+          friendSearchPlaceholder: "Username, e.g. cheersfriend", search: "Search",
           requestsToYou: "Requests for you", yourFriends: "Your friends", loading: "Loading …",
           friendsLoadFailed: "Friends couldn't be loaded. Check your connection.",
           noRequests: "No open requests. Search for a username above!",
@@ -3112,6 +3154,10 @@
           settingsPrivacy: "Privacy", settingsPrivacyHint: "Who sees your friends list",
           settingsCheckinPhotos: "Check-in & photos", settingsCheckinPhotosHint: "Drink pace · Photo storage",
           settingsAccount: "Account", settingsAccountHint: "Change email · Log out",
+          settingsAbout: "About this app", settingsAboutHint: "A small coffee?",
+          aboutAppText: "Another Round is a small private project. It's meant to make it easy to meet up for social activities – or to raise a glass together across the distance when meeting up isn't possible. Keeping it running costs a little money – if you'd like, a small donation helps cover that. Only if you want to, though: the app stays the same for everyone, with no obligation at all.",
+          aboutDonateBtn: "Buy a small coffee", aboutDonateBadge: "Draft · iOS release",
+          aboutDonateNote: "Draft: This button doesn't do anything yet. Donations will arrive with the iOS release as an in-app tip jar – nothing is charged or forwarded in this web version.",
           customDrinks: "Your own drinks",
           customDrinksNote: "Add your own drinks – with your own image or an emoji. They show up in the drink wheel under their category and can be deleted here.",
           customDrinkVisual: "Image or emoji",
@@ -5573,6 +5619,12 @@
         // history, whichever reaches further back; renderFeed()
         // applies the chosen window. Anything still active is
         // always included (map, own status, friend picker).
+        // Expired posts of friends/group members only come back
+        // with the RLS in data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogZnJlbWRlIFBvc3RzIGJsZWliZW4gbmFjaCBkZW0gQWJsYXVmIGltIEZlZWQuCi0tIEVpbm1hbGlnIGltIFN1cGFiYXNlIFNRTC1FZGl0b3IgYXVzZsO8aHJlbi4gSWRlbXBvdGVudDoga2FubgotLSBnZWZhaHJsb3MgZXJuZXV0IGxhdWZlbi4KLS0KLS0gUHJvYmxlbSAoMjkuMTIuMjAyNik6IHB1dHNlY2NvcyBQb3N0IHdhciBuYWNoIGNhLiAxIFN0dW5kZSBhdXMKLS0gZGVtIEZlZWQgdmVyc2Nod3VuZGVuLCBkZXIgZWlnZW5lIGFiZ2VsYXVmZW5lIFBvc3QgYmxpZWIuCi0tIFVyc2FjaGUgd2FyIGRpZSB1cnNwcsO8bmdsaWNoZSBQb2xpY3kgY2hlY2tfaW5zX3NlbGVjdCBhdXMgZGVtCi0tIFN0YXJ0LVNjaGVtYTogU2llIHZlcmxhbmd0ZSBleHBpcmVzX2F0ID4gbm93KCksIGZyZW1kZQotLSBDaGVjay1pbnMgd2FyZW4gYWxzbyBudXIgbGVzYmFyLCBzb2xhbmdlIHNpZSBha3RpdiB3YXJlbi4KLS0gRWlnZW5lIGJsaWViZW4gw7xiZXIgY2hlY2tfaW5zX3dyaXRlIChmb3IgYWxsLCBudXIgZWlnZW5lCi0tIFplaWxlbikgYXVjaCBhYmdlbGF1ZmVuIHNpY2h0YmFyIOKAkyBkYWhlciBkaWUgQXN5bW1ldHJpZS4KLS0KLS0gRGllIEFwcCBpc3QgaW56d2lzY2hlbiBhdWYgVmVybGF1ZiBnZWJhdXQ6IEZlZWQtU2ljaHRiYXJrZWl0Ci0tIDMvNi8xMi8yNGggZsO8ciBQb3N0cyBhbmRlcmVyIChQcm9maWwgLT4gRWluc3RlbGx1bmdlbiksCi0tIOKAnkZyw7xoZXIgaGV1dGXigJwtVGhyZWFkcyB1bmQgS29tbWVudGFyZSBhdWYgYWJnZWxhdWZlbmVuIFBvc3RzLgotLSBEYWbDvHIgbcO8c3NlbiBmcmVtZGUgQ2hlY2staW5zIGF1Y2ggbmFjaCBkZW0gQWJsYXVmIGxlc2JhcgotLSBzZWluIOKAkyBhYmVyIG51ciBzbyBsYW5nZSwgd2llIGRlciBGZWVkIHNpZSBow7ZjaHN0ZW5zIHplaWd0LgotLQotLSBEaWVzZSBQb2xpY3kgZXJzZXR6dCBkYXMgQWJsYXVmLUdhdGUgZHVyY2ggZWluIDI0aC1GZW5zdGVyCi0tIChkYXMgbMOkbmdzdGUgZWluc3RlbGxiYXJlIEZlZWQtRmVuc3RlcikgdW5kIGzDpHNzdCBkYXMKLS0gUHVibGlrdW0gZW5nOiBlaWdlbmUgQ2hlY2staW5zIGltbWVyLCBiZXN0w6R0aWd0ZQotLSBGcmV1bmQ6aW5uZW4gaW5uZXJoYWxiIGRlciBsZXR6dGVuIDI0IFN0dW5kZW4sIHVuZAotLSBDaGVjay1pbnMsIGRpZSBhdXNkcsO8Y2tsaWNoIG1pdCBlaW5lciBnZW1laW5zYW1lbiBHcnVwcGUKLS0gZ2V0ZWlsdCB3dXJkZW4gKGNoZWNrX2luX2dyb3VwcyksIGViZW5mYWxscyBudXIgMjQgU3R1bmRlbi4KLS0gS2VpbmUgdm9sbGUgSGlzdG9yaWUgZnJlbWRlciBDaGVjay1pbnMgw7xiZXIgZGllIEFQSSwga2VpbmUKLS0gU3RhbmRvcnRlL0ZvdG8tVVJMcyDDpGx0ZXIgYWxzIGRhcyBGZWVkLUZlbnN0ZXIuCi0tIEFub255bSAoYW5vbikgYmxlaWJ0IHdlaXRlcmhpbiBhbGxlcyB2ZXJib3JnZW4uCgotLSBIaWxmc2Z1bmt0aW9uZW4gKHNlY3VyaXR5IGRlZmluZXIsIGRhbWl0IGRpZSBQb2xpY3kgbmljaHQgaW4KLS0gZGllIFJMUyB2b24gZnJpZW5kc2hpcHMvZ3JvdXBfbWVtYmVycyBoaW5laW5yZWt1cnNpZXJ0KS4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmlzX2ZyaWVuZChvdGhlciB1dWlkKQpyZXR1cm5zIGJvb2xlYW4KbGFuZ3VhZ2Ugc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAogIHNlbGVjdCBleGlzdHMgKAogICAgc2VsZWN0IDEgZnJvbSBwdWJsaWMuZnJpZW5kc2hpcHMgZgogICAgd2hlcmUgZi5zdGF0dXMgPSAnYWNjZXB0ZWQnCiAgICAgIGFuZCAoKGYudXNlcl9pZCA9IGF1dGgudWlkKCkgYW5kIGYuZnJpZW5kX2lkID0gb3RoZXIpCiAgICAgICAgb3IgKGYuZnJpZW5kX2lkID0gYXV0aC51aWQoKSBhbmQgZi51c2VyX2lkID0gb3RoZXIpKQogICk7CiQkOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmlzX2dyb3VwX21lbWJlcihnaWQgdXVpZCkKcmV0dXJucyBib29sZWFuCmxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwX21lbWJlcnMgbQogICAgd2hlcmUgbS5ncm91cF9pZCA9IGdpZCBhbmQgbS51c2VyX2lkID0gYXV0aC51aWQoKQogICk7CiQkOwoKLS0gaXNfZnJpZW5kL2lzX2dyb3VwX21lbWJlciB3ZXJkZW4gYXVjaCB2b24gw6RsdGVyZW4gUG9saWNpZXMKLS0gb2huZSBUTy1LbGF1c2VsIGF1ZmdlcnVmZW4sIGRhcnVtIGJsZWliZW4gaWhyZQotLSBFeGVjdXRlLVJlY2h0ZSB1bnZlcsOkbmRlcnQuCgotLSBBbHRlIFBvbGljeSBtaXQgQWJsYXVmLUdhdGUgZW50ZmVybmVuIChmYWxscyBzaWUgdW50ZXIgZGllc2VtCi0tIE5hbWVuIGV4aXN0aWVydCkgdW5kIGR1cmNoIGRpZSB2ZXJsYXVmc2bDpGhpZ2UgZXJzZXR6ZW4uCi0tIGNoZWNrX2luc193cml0ZSBibGVpYnQgdW52ZXLDpG5kZXJ0OiBTY2hyZWliZW4vw4RuZGVybi9Mw7ZzY2hlbgotLSBnZWh0IHdlaXRlciBudXIgYXVmIGVpZ2VuZW4gWmVpbGVuLgpkcm9wIHBvbGljeSBpZiBleGlzdHMgY2hlY2tfaW5zX3NlbGVjdCBvbiBwdWJsaWMuY2hlY2tfaW5zOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgImNoZWNrX2lucyB2aXNpYmxlIHRvIGZyaWVuZHMgYW5kIGdyb3VwIG1lbWJlcnMiCiAgb24gcHVibGljLmNoZWNrX2luczsKY3JlYXRlIHBvbGljeSAiY2hlY2tfaW5zIHZpc2libGUgdG8gZnJpZW5kcyBhbmQgZ3JvdXAgbWVtYmVycyIKICBvbiBwdWJsaWMuY2hlY2tfaW5zIGZvciBzZWxlY3QgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICgKICAgIHVzZXJfaWQgPSBhdXRoLnVpZCgpCiAgICBvciAoCiAgICAgIGNyZWF0ZWRfYXQgPj0gbm93KCkgLSBpbnRlcnZhbCAnMjQgaG91cnMnCiAgICAgIGFuZCAoCiAgICAgICAgcHVibGljLmlzX2ZyaWVuZCh1c2VyX2lkKQogICAgICAgIG9yIGV4aXN0cyAoCiAgICAgICAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5jaGVja19pbl9ncm91cHMgY2cKICAgICAgICAgIHdoZXJlIGNnLmNoZWNrX2luX2lkID0gaWQKICAgICAgICAgICAgYW5kIHB1YmxpYy5pc19ncm91cF9tZW1iZXIoY2cuZ3JvdXBfaWQpCiAgICAgICAgKQogICAgICApCiAgICApCiAgKTsK – the
+        // original check_ins_select policy required
+        // expires_at > now(), so other people's posts vanished
+        // from the feed the moment they expired while own ones
+        // stayed (reported 29 Dec 2026).
         var windowStart = new Date(Date.now() - 24 * 60 * 60000);
         var feedStart = startToday < windowStart ? startToday : windowStart;
         var feedStartIso = encodeURIComponent(feedStart.toISOString());
