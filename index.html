@@ -1067,10 +1067,17 @@
       .empty .big { font-size: 38px; display: block; margin-bottom: 8px; }
       .feed-status { text-align: center; color: var(--muted); font-size: 13px; margin: 14px 0 0; min-height: 18px; }
 
-      .feed-photos { position: relative; margin-top: 9px; }
+      /* Check-in photos keep their natural aspect ratio – a fixed
+         height with object-fit: cover cropped portrait (dual)
+         photos at the top and bottom. fit-content keeps the
+         selfie overlay anchored to the photo's corner even when
+         the max-height cap makes the photo narrower than the
+         column. */
+      .feed-photos { position: relative; margin-top: 9px; width: fit-content; max-width: 100%; }
       .feed-photos .main-photo {
-        display: block; width: 100%; height: 152px;
-        object-fit: cover; border-radius: 14px; background: var(--surface-2);
+        display: block; width: auto; height: auto;
+        max-width: 100%; max-height: 380px;
+        border-radius: 14px; background: var(--surface-2);
       }
       .photo-archived-note {
         display: flex; align-items: center; gap: 7px; margin-top: 9px;
@@ -1085,7 +1092,8 @@
       }
       .history-photo-archived { color: var(--muted); font-size: 12.5px; font-weight: 650; }
       .profile-checkin-photo {
-        display: block; width: 100%; height: 152px; object-fit: cover;
+        display: block; width: auto; height: auto;
+        max-width: 100%; max-height: 380px;
         border-radius: 14px; background: var(--surface-2); margin-top: 9px;
       }
       .feed-photos .selfie-overlay {
