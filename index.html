@@ -2074,11 +2074,19 @@
                 <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg></span>
                 <span class="settings-section-head">
                   <span class="settings-section-title" data-i18n="settingsFeedMap">Feed &amp; Karte</span>
-                  <span class="settings-section-hint" data-i18n="settingsFeedMapHint">Sichtbarkeit im Feed · Karten-App</span>
+                  <span class="settings-section-hint" data-i18n="settingsFeedMapHint">Posts · Sichtbarkeit im Feed · Karten-App</span>
                 </span>
                 <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
               </summary>
               <div class="settings-section-body">
+              <div class="field">
+                <span data-i18n="feedExpandDefault">Posts in der Timeline</span>
+                <div class="seg-toggle" role="group" aria-label="Posts in der Timeline" data-i18n-aria="feedExpandDefault">
+                  <button type="button" data-feed-expand-default="collapsed" class="active" aria-pressed="true" data-i18n="feedExpandCollapsed">Eingeklappt</button>
+                  <button type="button" data-feed-expand-default="expanded" aria-pressed="false" data-i18n="feedExpandExpanded">Ausgeklappt</button>
+                </div>
+                <p class="panel-note" style="margin:0" data-i18n="feedExpandNote">Foto, Kommentare und frühere Getränke stecken unter jedem Post. Eingeklappt zeigt die Timeline nur die Kurzinfo – ein Tipp auf die Zeile unter dem Post klappt alles auf. Ausgeklappt zeigt alles sofort. Einzelne Posts kannst du jederzeit auf- und zuklappen.</p>
+              </div>
               <div class="field">
                 <span data-i18n="feedWindow">Sichtbarkeit im Feed</span>
                 <div class="seg-toggle four" role="group" aria-label="Sichtbarkeit im Feed" data-i18n-aria="feedWindow">
@@ -2608,6 +2616,12 @@
           feedCommentAction: "Kommentieren",
           feedCommentsOne: "1 Kommentar", feedCommentsMany: "{count} Kommentare",
           feedEarlierShortOne: "1 früheres Getränk", feedEarlierShortMany: "{count} frühere Getränke",
+          feedPhoto: "Foto",
+          feedExpandDefault: "Posts in der Timeline",
+          feedExpandCollapsed: "Eingeklappt", feedExpandExpanded: "Ausgeklappt",
+          feedExpandNote: "Foto, Kommentare und frühere Getränke stecken unter jedem Post. Eingeklappt zeigt die Timeline nur die Kurzinfo – ein Tipp auf die Zeile unter dem Post klappt alles auf. Ausgeklappt zeigt alles sofort. Einzelne Posts kannst du jederzeit auf- und zuklappen.",
+          feedExpandSavedCollapsed: "Posts starten jetzt eingeklappt",
+          feedExpandSavedExpanded: "Posts starten jetzt ausgeklappt",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>-Mitwirkende",
           mapAttribution: "Kacheln &copy; <a href=\"https://www.esri.com/\">Esri</a>",
           routeBtn: "Route öffnen",
@@ -2794,7 +2808,7 @@
           profileSaved: "Profil gespeichert", settings: "Einstellungen", language: "Sprache",
           profileTabStats: "Statistik", profileTabsAria: "Profil-Bereiche",
           settingsAppearance: "Darstellung & Sprache", settingsAppearanceHint: "Sprache · Tag/Nacht · Getränkebilder",
-          settingsFeedMap: "Feed & Karte", settingsFeedMapHint: "Sichtbarkeit im Feed · Karten-App",
+          settingsFeedMap: "Feed & Karte", settingsFeedMapHint: "Posts · Sichtbarkeit im Feed · Karten-App",
           settingsPrivacy: "Privatsphäre", settingsPrivacyHint: "Freundesliste · Blockierte Nutzer:innen",
           settingsCheckinPhotos: "Check-in & Fotos", settingsCheckinPhotosHint: "Trinktempo · Foto-Speicher",
           settingsAccount: "Konto", settingsAccountHint: "E-Mail · Konto löschen · Abmelden",
@@ -3179,6 +3193,12 @@
           feedCommentAction: "Comment",
           feedCommentsOne: "1 comment", feedCommentsMany: "{count} comments",
           feedEarlierShortOne: "1 earlier drink", feedEarlierShortMany: "{count} earlier drinks",
+          feedPhoto: "Photo",
+          feedExpandDefault: "Posts in the timeline",
+          feedExpandCollapsed: "Collapsed", feedExpandExpanded: "Expanded",
+          feedExpandNote: "The photo, comments and earlier drinks sit under each post. Collapsed keeps the timeline to the short version – tap the line under a post to open everything. Expanded shows it all right away. You can open and close single posts anytime.",
+          feedExpandSavedCollapsed: "Posts now start collapsed",
+          feedExpandSavedExpanded: "Posts now start expanded",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
           mapAttribution: "Tiles &copy; <a href=\"https://www.esri.com/\">Esri</a>",
           routeBtn: "Open directions",
@@ -3365,7 +3385,7 @@
           profileSaved: "Profile saved", settings: "Settings", language: "Language",
           profileTabStats: "Statistics", profileTabsAria: "Profile sections",
           settingsAppearance: "Appearance & language", settingsAppearanceHint: "Language · Light/dark · Drink images",
-          settingsFeedMap: "Feed & map", settingsFeedMapHint: "Feed visibility · Maps app",
+          settingsFeedMap: "Feed & map", settingsFeedMapHint: "Posts · Feed visibility · Maps app",
           settingsPrivacy: "Privacy", settingsPrivacyHint: "Friends list · Blocked users",
           settingsCheckinPhotos: "Check-in & photos", settingsCheckinPhotosHint: "Drink pace · Photo storage",
           settingsAccount: "Account", settingsAccountHint: "Email · Delete account · Log out",
@@ -4057,7 +4077,7 @@
       var notifKnown = null; // null until first poll (baseline, no popups for old items)
       var notifTimer = null;
       var notifLoading = false;
-      var expandedFeedCards = {}; // check_in_id -> true/false (comments + thread open)
+      var expandedFeedCards = {}; // check_in_id -> true/false (photo + comments + thread open, manual override of the default)
       var ownHistory = null;    // own check_ins rows, newest first
       var ownHistoryProsts = {};
       var ownHistoryLoading = false;
@@ -4259,6 +4279,46 @@
         });
       });
       paintFeedWindowPref();
+
+      /* ================= Posts auf-/einklappen ================= */
+      // Default state of a timeline post's extra info (photo,
+      // comments, earlier drinks) under the post itself
+      // (Profil → Einstellungen → Feed & Karte, persisted on this
+      // device like the feed window). Collapsed keeps the timeline
+      // scannable; single posts can always be opened/closed by hand
+      // (expandedFeedCards), and switching the default resets those
+      // manual choices so the new default applies to every post.
+      var FEED_EXPAND_KEY = "another-round-feed-expand-default";
+      var feedExpandDefault = "collapsed"; // collapsed | expanded
+      try {
+        if (localStorage.getItem(FEED_EXPAND_KEY) === "expanded") {
+          feedExpandDefault = "expanded";
+        }
+      } catch (e) { /* ignore */ }
+      function paintFeedExpandPref() {
+        document.querySelectorAll("[data-feed-expand-default]").forEach(function (btn) {
+          var on = btn.getAttribute("data-feed-expand-default") === feedExpandDefault;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      document.querySelectorAll("[data-feed-expand-default]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var value = btn.getAttribute("data-feed-expand-default");
+          if (value !== "collapsed" && value !== "expanded") return;
+          var changed = value !== feedExpandDefault;
+          feedExpandDefault = value;
+          try { localStorage.setItem(FEED_EXPAND_KEY, value); } catch (e) { /* ignore */ }
+          paintFeedExpandPref();
+          if (changed) {
+            expandedFeedCards = {};
+            if (session && profile) renderFeed();
+            toast(t(value === "expanded"
+              ? "feedExpandSavedExpanded" : "feedExpandSavedCollapsed"));
+          }
+        });
+      });
+      paintFeedExpandPref();
 
       /* ================= Check-in-Fotos: 72h-Archiv ================= */
       // Only the photos taken at check-in (drink photo, selfie, dual
@@ -6249,7 +6309,8 @@
           if (active && c.expires_at) metaParts.push(remaining(c.expires_at));
 
           var photosHtml = "";
-          if (checkinPhotoArchived(c, nowMs)) {
+          var photoArchived = checkinPhotoArchived(c, nowMs);
+          if (photoArchived) {
             photosHtml = checkinPhotoArchivedHtml();
           } else if (checkinPhotoVisible(c, nowMs)) {
             var mainUrl = c.drink_photo_url || c.selfie_url;
@@ -6303,7 +6364,6 @@
                 " · " + esc(metaParts.filter(Boolean).join(" · ")) +
               "</div>" +
               (c.tagline ? '<div class="tagline">„' + esc(c.tagline) + '“</div>' : "") +
-              photosHtml +
             "</div>";
           if (isMine && active) {
             card.classList.add("editable");
@@ -6318,28 +6378,27 @@
           }
           card.appendChild(main);
           bindProfileLinks(main);
-          var mainPhoto = card.querySelector(".main-photo");
-          if (mainPhoto) mainPhoto.addEventListener("error", function () {
-            var wrap = card.querySelector(".feed-photos");
-            if (wrap) wrap.style.display = "none";
-          });
-          var selfiePhoto = card.querySelector(".selfie-overlay");
-          if (selfiePhoto) selfiePhoto.addEventListener("error", function () {
-            selfiePhoto.style.display = "none";
-          });
 
           main.appendChild(prostControl(c, count, isMine, active, name));
 
-          // Comments and the earlier-drinks thread stay folded away
-          // behind one quiet toggle so cards read at a glance.
+          // The extra info under the post – photo, comments and the
+          // earlier-drinks thread – folds away behind one quiet
+          // toggle so cards read at a glance. Whether it starts open
+          // is the "Posts in der Timeline" setting (collapsed by
+          // default); a hand-toggled post keeps its own state, and a
+          // comment being written always keeps its post open.
           var commentCount = (commentsByCheckin[c.id] || [])
             .filter(function (cm) { return !isBlocked(cm.user_id); }).length;
           var earlierCount = sessionThread.earlier.length;
-          if (active || commentCount || earlierCount) {
+          if (photosHtml || active || commentCount || earlierCount) {
             var expanded = Object.prototype.hasOwnProperty.call(expandedFeedCards, c.id)
               ? !!expandedFeedCards[c.id]
-              : !!(commentDrafts[c.id] || sendingComments[c.id]);
+              : !!(commentDrafts[c.id] || sendingComments[c.id] ||
+                   feedExpandDefault === "expanded");
             var labelParts = [];
+            if (photosHtml) {
+              labelParts.push(t(photoArchived ? "photoArchivedShort" : "feedPhoto"));
+            }
             if (commentCount) {
               labelParts.push(t(commentCount === 1 ? "feedCommentsOne" : "feedCommentsMany",
                 { count: commentCount }));
@@ -6354,7 +6413,7 @@
             toggle.type = "button";
             toggle.className = "feed-expand-toggle";
             toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-            toggle.innerHTML = icon("comment") +
+            toggle.innerHTML = icon(photosHtml ? "camera" : "comment") +
               '<span class="feed-expand-label">' + esc(labelParts.join(" · ")) + "</span>" +
               '<span class="chev" aria-hidden="true">' + icon("chevron") + "</span>";
             toggle.addEventListener("click", function () {
@@ -6365,9 +6424,19 @@
             if (expanded) {
               var details = document.createElement("div");
               details.className = "feed-details";
+              if (photosHtml) details.innerHTML = photosHtml;
               if (active || commentCount) details.appendChild(renderComments(c));
               if (earlierCount) details.appendChild(renderThread(c, sessionThread.earlier));
               card.appendChild(details);
+              var mainPhoto = card.querySelector(".main-photo");
+              if (mainPhoto) mainPhoto.addEventListener("error", function () {
+                var wrap = card.querySelector(".feed-photos");
+                if (wrap) wrap.style.display = "none";
+              });
+              var selfiePhoto = card.querySelector(".selfie-overlay");
+              if (selfiePhoto) selfiePhoto.addEventListener("error", function () {
+                selfiePhoto.style.display = "none";
+              });
             }
           }
           feed.appendChild(card);
