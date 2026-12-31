@@ -636,25 +636,79 @@
       .settings-section-body { padding: 2px 18px 18px; }
       .settings-section-body > .field:last-child,
       .settings-section-body > label.field:last-child { margin-bottom: 0; }
-      /* Über diese App: Entwurf für den Kaffee-/Spenden-Button.
-         Gestrichelter Rahmen + Badge machen klar: noch Dummy, erst
-         mit dem iOS-Release als Tip Jar aktiv. */
+      /* Über diese App + Rechtliches/Support. Die öffentlichen
+         Privacy-/Support-URLs sind noch Platzhalter (Konstanten
+         PRIVACY_POLICY_URL/SUPPORT_URL im Skript); bis sie gesetzt
+         sind, öffnen die Links die Texte direkt in der App. */
       .about-app-text { font-size: 15px; line-height: 1.6; margin: 2px 0 16px; }
-      .about-donate-btn {
-        width: 100%; min-height: 54px; padding: 10px 14px;
-        display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap;
-        border: 1.5px dashed var(--gold); border-radius: 14px;
-        background: var(--gold-soft); color: var(--gold-strong);
-        font-size: 16px; font-weight: 800;
+      .legal-links { display: grid; gap: 8px; }
+      .legal-link {
+        display: flex; align-items: center; gap: 11px; width: 100%;
+        min-height: 54px; padding: 10px 14px; text-align: left;
+        border: 1px solid var(--border); border-radius: 14px;
+        background: var(--bg); font-size: 16px; font-weight: 750;
       }
-      .about-donate-btn:disabled { opacity: 1; cursor: not-allowed; }
-      .about-donate-btn .ico { width: 22px; height: 22px; vertical-align: 0; }
-      .about-donate-badge {
-        padding: 3px 10px; border-radius: 999px;
-        background: var(--surface); border: 1px solid var(--border);
-        color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap;
+      .legal-link .ico { width: 22px; height: 22px; color: var(--gold-strong); vertical-align: 0; }
+      .legal-link .legal-link-body { flex: 1; min-width: 0; }
+      .legal-link .legal-link-sub { display: block; color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 1px; }
+      .legal-link .chev { color: var(--muted); display: grid; place-items: center; }
+      .auth-legal-links {
+        display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+        margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
       }
-      .about-donate-note { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 10px 2px 0; text-align: center; }
+      .auth-legal-links button {
+        border: 0; background: transparent; min-height: 40px; padding: 6px 10px;
+        color: var(--gold-strong); font-size: 14.5px; font-weight: 700;
+      }
+      .legal-body { font-size: 15px; line-height: 1.6; }
+      .legal-body p { margin: 0 0 12px; }
+      .legal-placeholder-note {
+        border: 1px dashed var(--gold); border-radius: 12px;
+        background: var(--gold-soft); padding: 11px 13px;
+        font-size: 13.5px; line-height: 1.5; margin: 0 0 14px;
+      }
+      /* Melden / Blockieren */
+      .safety-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+      .safety-section h3 { margin: 0 0 6px; font-size: 16px; }
+      .safety-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .safety-actions button { flex: 1; min-width: 130px; min-height: 50px; }
+      .feed-report-btn, .comment-report-btn {
+        min-height: 38px; padding: 4px 8px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--muted); font-weight: 750; font-size: 13px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        white-space: nowrap;
+      }
+      .feed-report-btn .ico, .comment-report-btn .ico { width: 15px; height: 15px; vertical-align: 0; }
+      .comment-report-btn { flex: none; min-height: 40px; border: 0; background: transparent; }
+      .report-reasons { display: grid; gap: 8px; margin: 4px 0 14px; }
+      .report-reason {
+        display: flex; align-items: center; gap: 11px; min-height: 52px;
+        padding: 10px 13px; border: 1px solid var(--border); border-radius: 14px;
+        background: var(--bg); cursor: pointer; font-weight: 700; font-size: 15.5px;
+      }
+      .report-reason:has(input:checked) { border-color: var(--gold); background: var(--gold-soft); }
+      .report-reason input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--gold-strong); }
+      .report-actions { display: grid; gap: 8px; margin-top: 14px; }
+      .report-actions button { width: 100%; min-height: 52px; }
+      .blocked-list { display: grid; }
+      /* Konto löschen */
+      .danger-zone {
+        margin-top: 22px; padding: 16px; border: 1px solid var(--danger);
+        border-radius: 16px;
+      }
+      .danger-zone h3 { margin: 0 0 6px; font-size: 16px; color: var(--danger); }
+      .danger-zone .panel-note { margin-bottom: 12px; }
+      .danger-zone .btn-danger-solid {
+        width: 100%; min-height: 52px; border: 0; border-radius: 14px;
+        background: var(--danger); color: #fff; font-size: 16px; font-weight: 800;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .danger-zone .btn-danger-solid { color: #2b0a08; }
+      }
+      :root[data-theme="dark"] .danger-zone .btn-danger-solid { color: #2b0a08; }
+      .danger-zone .confirm-row { margin-top: 10px; }
+      .danger-zone .confirm-row button { min-height: 50px; }
       .panel.group-now-panel > .group-panel-head h3,
       .panel.group-stats-panel > h3 { font-size: 19px; }
       .detail-head { display: flex; align-items: center; gap: 16px; }
@@ -1539,6 +1593,9 @@
         <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20.5h16.5"/><path d="M7 20.5v-6M12 20.5V8M17 20.5v-9.5"/></symbol>
         <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5a2.5 2.5 0 0 0 2.6 4.4M17 5.5h2.5a2.5 2.5 0 0 1-2.6 4.4M12 14v3.5M8.5 20.5h7M10 17.5h4l.7 3H9.3z"/></symbol>
         <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 7c3-1.5 6-2 9-2s6 .5 9 2c0 6-3.5 10-9 10S3 13 3 7z"/><circle cx="8.5" cy="10.5" r="1.3"/><circle cx="15.5" cy="10.5" r="1.3"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/></symbol>
+        <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6V4.5A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5V6M6.5 6.5l1 13A1.8 1.8 0 0 0 9.3 21h5.4a1.8 1.8 0 0 0 1.8-1.5l1-13M10 10.5v6M14 10.5v6"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.4 2.9 7.4 7 9 4.1-1.6 7-4.6 7-9V6z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></symbol>
       </defs>
     </svg>
     <main class="wrap">
@@ -1582,6 +1639,10 @@
             <p id="authMsg" class="form-msg" role="status"></p>
           </form>
           <p class="hint" data-i18n="authHint">Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.</p>
+          <div class="auth-legal-links">
+            <button type="button" data-legal="privacy" data-i18n="privacyPolicy">Datenschutz</button>
+            <button type="button" data-legal="support" data-i18n="support">Support</button>
+          </div>
         </div>
       </section>
 
@@ -2045,6 +2106,11 @@
                 </div>
                 <p class="panel-note" style="margin:0" data-i18n="showInFriendListsNote">Wenn eine Freundin oder ein Freund die eigene Freundesliste zeigt, tauchst du dort auf. Aus heißt: Du erscheinst in keiner Freundesliste anderer – deine direkten Freunde sehen dich und deine Check-ins wie bisher.</p>
               </div>
+              <div class="field" style="margin-top:18px">
+                <span data-i18n="blockedUsers">Blockierte Nutzer:innen</span>
+                <p class="panel-note" data-i18n="blockedUsersNote">Blockierte Personen siehst du nicht mehr im Feed, auf der Karte oder in Kommentaren – und sie können dir keine Freundschaftsanfragen, Prosts oder Kommentare schicken. Blockieren geht über das Profil einer Person oder den Melden-Knopf an einem Check-in.</p>
+                <div id="blockedList" class="blocked-list"></div>
+              </div>
               </div>
             </details>
             <details class="panel settings-section">
@@ -2095,25 +2161,47 @@
                 <p id="changeEmailMsg" class="form-msg" role="status"></p>
               </form>
               <button id="profileLogoutBtn" class="btn-ghost" type="button" style="width:100%;margin-top:16px;color:var(--danger)" data-i18n="logOut">Abmelden</button>
+              <div class="danger-zone">
+                <h3 data-i18n="deleteAccount">Konto löschen</h3>
+                <p class="panel-note" data-i18n="deleteAccountNote">Löscht dein Konto endgültig: Profil, Check-ins, Fotos, Kommentare, Prosts, Freundschaften und Gruppen, die du gegründet hast. Das lässt sich nicht rückgängig machen.</p>
+                <button id="deleteAccountBtn" class="btn-ghost btn-danger" type="button" style="width:100%" data-i18n="deleteAccountBtn">Konto endgültig löschen …</button>
+                <form id="deleteAccountForm" class="hidden" novalidate>
+                  <label class="field" style="margin-top:14px">
+                    <span data-i18n="deleteAccountPassword">Zur Bestätigung: dein Passwort</span>
+                    <input id="deleteAccountPassword" class="text-input" type="password" autocomplete="current-password" />
+                  </label>
+                  <button id="deleteAccountConfirmBtn" class="btn-danger-solid" type="submit" data-i18n="deleteAccountFinal">Ja, Konto endgültig löschen</button>
+                  <div class="confirm-row">
+                    <button id="deleteAccountCancelBtn" class="btn-ghost" type="button" data-i18n="cancel">Abbrechen</button>
+                  </div>
+                  <p id="deleteAccountMsg" class="form-msg" role="status"></p>
+                </form>
+              </div>
               </div>
             </details>
             <details class="panel settings-section">
               <summary>
-                <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-coffee"></use></svg></span>
+                <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span>
                 <span class="settings-section-head">
                   <span class="settings-section-title" data-i18n="settingsAbout">Über diese App</span>
-                  <span class="settings-section-hint" data-i18n="settingsAboutHint">Ein kleiner Kaffee?</span>
+                  <span class="settings-section-hint" data-i18n="settingsAboutHint">Datenschutz · Support</span>
                 </span>
                 <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
               </summary>
               <div class="settings-section-body">
-              <p class="about-app-text" data-i18n="aboutAppText">Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt. Der Betrieb kostet ein wenig Geld – wenn du magst, hilft eine kleine Spende, ihn am Laufen zu halten. Aber wirklich nur, wenn du möchtest: Die App bleibt für alle gleich, ganz ohne Pflicht.</p>
-              <button class="about-donate-btn" type="button" disabled aria-disabled="true">
-                <svg class="ico" aria-hidden="true"><use href="#i-coffee"></use></svg>
-                <span data-i18n="aboutDonateBtn">Einen kleinen Kaffee spendieren</span>
-                <span class="about-donate-badge" data-i18n="aboutDonateBadge">Entwurf · iOS-Release</span>
-              </button>
-              <p class="about-donate-note" data-i18n="aboutDonateNote">Entwurf: Der Button ist noch ohne Funktion. Spenden kommen erst mit dem iOS-Release als Tip Jar direkt in der App – in dieser Web-Version wird noch nichts abgebucht oder weitergeleitet.</p>
+              <p class="about-app-text" data-i18n="aboutAppText">Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt.</p>
+              <div class="legal-links">
+                <button class="legal-link" type="button" data-legal="privacy">
+                  <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  <span class="legal-link-body"><span data-i18n="privacyPolicy">Datenschutz</span><span class="legal-link-sub" data-i18n="privacyPolicySub">Welche Daten die App speichert</span></span>
+                  <span class="chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+                </button>
+                <button class="legal-link" type="button" data-legal="support">
+                  <svg class="ico" aria-hidden="true"><use href="#i-comment"></use></svg>
+                  <span class="legal-link-body"><span data-i18n="support">Support</span><span class="legal-link-sub" data-i18n="supportSub">Hilfe, Melden &amp; Konto löschen</span></span>
+                  <span class="chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+                </button>
+              </div>
               </div>
             </details>
           </div>
@@ -2194,6 +2282,45 @@
           <button id="profileSheetClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
         </div>
         <div id="profileSheetBody"></div>
+      </div>
+    </div>
+
+    <div id="reportOverlay" class="notif-overlay sheet-overlay hidden" role="dialog" aria-modal="true" aria-label="Melden" data-i18n-aria="report">
+      <div class="notif-panel">
+        <div class="notif-head">
+          <h2 id="reportTitle" data-i18n="report">Melden</h2>
+          <button id="reportClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
+        </div>
+        <p id="reportTarget" class="notif-note"></p>
+        <form id="reportForm" novalidate>
+          <div class="report-reasons" role="radiogroup" aria-label="Grund" data-i18n-aria="reportReason">
+            <label class="report-reason"><input type="radio" name="reportReason" value="spam" checked /><span data-i18n="reasonSpam">Spam oder Werbung</span></label>
+            <label class="report-reason"><input type="radio" name="reportReason" value="harassment" /><span data-i18n="reasonHarassment">Belästigung oder Hass</span></label>
+            <label class="report-reason"><input type="radio" name="reportReason" value="inappropriate" /><span data-i18n="reasonInappropriate">Unangemessener Inhalt oder Foto</span></label>
+            <label class="report-reason"><input type="radio" name="reportReason" value="other" /><span data-i18n="reasonOther">Sonstiges</span></label>
+          </div>
+          <label class="field">
+            <span data-i18n="reportDetails">Details (optional)</span>
+            <textarea id="reportDetails" class="text-input" maxlength="500" placeholder="Was ist passiert?" data-i18n-placeholder="reportDetailsPlaceholder"></textarea>
+          </label>
+          <p class="notif-note" data-i18n="reportNote">Die gemeldete Person erfährt nicht, wer sie gemeldet hat. Mit „Melden &amp; blockieren“ siehst du sie danach auch nicht mehr.</p>
+          <div class="report-actions">
+            <button id="reportSendBtn" class="primary" type="submit" data-i18n="reportSend">Meldung senden</button>
+            <button id="reportBlockBtn" class="btn-ghost btn-danger" type="button" data-i18n="reportAndBlock">Melden &amp; blockieren</button>
+            <button id="reportCancelBtn" class="btn-ghost" type="button" data-i18n="cancel">Abbrechen</button>
+          </div>
+          <p id="reportMsg" class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="legalOverlay" class="notif-overlay sheet-overlay hidden" role="dialog" aria-modal="true" aria-label="Datenschutz" data-i18n-aria="privacyPolicy">
+      <div class="notif-panel">
+        <div class="notif-head">
+          <h2 id="legalTitle">Datenschutz</h2>
+          <button id="legalClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
+        </div>
+        <div id="legalBody" class="legal-body"></div>
       </div>
     </div>
 
@@ -2284,6 +2411,14 @@
       // Supabase-Mail-Links, unabhängig davon, wo die Seite
       // gerade geöffnet ist.
       var APP_URL = "https://frieder1337.github.io/another-round-web/";
+      // PLATZHALTER für den App-Store-Release: öffentliche URLs für
+      // Datenschutzerklärung und Support hier eintragen, sobald sie
+      // existieren (Apple verlangt beide als erreichbare Webseiten).
+      // Solange sie leer sind, öffnen die Datenschutz-/Support-Links
+      // die Texte direkt in der App (siehe openLegal unten) – kein
+      // toter Link, aber auch noch keine öffentliche Seite.
+      var PRIVACY_POLICY_URL = "";
+      var SUPPORT_URL = "";
       var SESSION_KEY = "another-round-session";
       var THEME_KEY = "another-round-theme";
       /* ================= i18n (Deutsch / English) ================= */
@@ -2566,7 +2701,7 @@
           yesRemoveMember: "Ja, entfernen", removingMember: "Entferne …",
           removedMember: "„{name}“ wurde aus der Gruppe entfernt.",
           removeMemberFailed: "Entfernen hat nicht geklappt. Versuch es noch einmal.",
-          removeMemberBlocked: "Entfernen wurde von der Datenbank abgelehnt (fehlende RLS-Policy). Führe einmalig data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= im Supabase SQL-Editor aus und versuch es dann noch einmal – das Mitglied ist noch in der Gruppe.",
+          removeMemberBlocked: "Entfernen wurde von der Datenbank abgelehnt (fehlende RLS-Policy). Führe einmalig assets/supabase-group-settings.sql im Supabase SQL-Editor aus und versuch es dann noch einmal – das Mitglied ist noch in der Gruppe.",
           drugNameBlockedGroup: "Name oder Beschreibung geht leider nicht: Begriffe, die nach Drogen klingen, lassen wir weg. Bitte wähl eine andere Formulierung.",
           drugNameBlockedDrink: "Dieser Getränkename geht leider nicht: Namen, die nach Drogen klingen, lassen wir weg. Wähl bitte einen anderen Namen.",
           groupNowTitle: "Gerade am Trinken",
@@ -2594,14 +2729,14 @@
           saveGroup: "Gruppe speichern", savingGroup: "Speichere …",
           groupSaved: "Gruppe gespeichert",
           groupSaveFailed: "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
-          groupSaveBlocked: "Speichern wurde von der Datenbank abgelehnt (RLS). Führe einmalig data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= im Supabase SQL-Editor aus und versuch es dann noch einmal.",
+          groupSaveBlocked: "Speichern wurde von der Datenbank abgelehnt (RLS). Führe einmalig assets/supabase-group-settings.sql im Supabase SQL-Editor aus und versuch es dann noch einmal.",
           groupPictureNote: "Quadratisch, auf 256 px verkleinert. Ohne Bild zeigt die Gruppe ihr Emoji.",
           uploadGroupPicture: "Gruppenbild hochladen",
           changeGroupPicture: "Gruppenbild ändern",
           uploadingGroupPicture: "Gruppenbild wird hochgeladen …",
           groupPictureDone: "Gruppenbild ist drin!",
           groupPictureFailed: "Gruppenbild konnte nicht hochgeladen werden. Versuch es noch einmal.",
-          groupPictureColumnMissing: "Für das Gruppenbild fehlt noch die Spalte avatar_url in der Datenbank. Führe einmalig data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= im Supabase SQL-Editor aus – danach klappt der Upload. Bis dahin bleibt das Emoji.",
+          groupPictureColumnMissing: "Für das Gruppenbild fehlt noch die Spalte avatar_url in der Datenbank. Führe einmalig assets/supabase-group-settings.sql im Supabase SQL-Editor aus – danach klappt der Upload. Bis dahin bleibt das Emoji.",
           leaveGroupNote: "Du siehst die Gruppe danach nicht mehr. Mit einem Einladungslink oder Code kannst du wieder beitreten.",
           deleteGroup: "Gruppe löschen",
           deleteGroupNote: "Löscht die Gruppe für alle Mitglieder. Das kann nicht rückgängig gemacht werden.",
@@ -2610,7 +2745,7 @@
           yesDeleteGroup: "Ja, Gruppe löschen", deletingGroup: "Lösche …",
           deletedGroup: "Gruppe „{name}“ gelöscht.",
           deleteGroupFailed: "Löschen hat nicht geklappt. Versuch es noch einmal.",
-          deleteGroupBlocked: "Löschen wurde von der Datenbank abgelehnt (fehlende RLS-Policy). Führe einmalig data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= im Supabase SQL-Editor aus und versuch es dann noch einmal – die Gruppe ist noch da.",
+          deleteGroupBlocked: "Löschen wurde von der Datenbank abgelehnt (fehlende RLS-Policy). Führe einmalig assets/supabase-group-settings.sql im Supabase SQL-Editor aus und versuch es dann noch einmal – die Gruppe ist noch da.",
           joining: "Trete bei …", alreadyInGroup: "Du bist schon in dieser Gruppe.",
           welcomeGroup: "Willkommen bei „{name}“!",
           joinFailed: "Beitreten hat nicht geklappt. Versuch es noch einmal.",
@@ -2640,13 +2775,63 @@
           profileTabStats: "Statistik", profileTabsAria: "Profil-Bereiche",
           settingsAppearance: "Darstellung & Sprache", settingsAppearanceHint: "Sprache · Tag/Nacht · Getränkebilder",
           settingsFeedMap: "Feed & Karte", settingsFeedMapHint: "Sichtbarkeit im Feed · Karten-App",
-          settingsPrivacy: "Privatsphäre", settingsPrivacyHint: "Wer deine Freundesliste sieht",
+          settingsPrivacy: "Privatsphäre", settingsPrivacyHint: "Freundesliste · Blockierte Nutzer:innen",
           settingsCheckinPhotos: "Check-in & Fotos", settingsCheckinPhotosHint: "Trinktempo · Foto-Speicher",
-          settingsAccount: "Konto", settingsAccountHint: "E-Mail ändern · Abmelden",
-          settingsAbout: "Über diese App", settingsAboutHint: "Ein kleiner Kaffee?",
-          aboutAppText: "Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt. Der Betrieb kostet ein wenig Geld – wenn du magst, hilft eine kleine Spende, ihn am Laufen zu halten. Aber wirklich nur, wenn du möchtest: Die App bleibt für alle gleich, ganz ohne Pflicht.",
-          aboutDonateBtn: "Einen kleinen Kaffee spendieren", aboutDonateBadge: "Entwurf · iOS-Release",
-          aboutDonateNote: "Entwurf: Der Button ist noch ohne Funktion. Spenden kommen erst mit dem iOS-Release als Tip Jar direkt in der App – in dieser Web-Version wird noch nichts abgebucht oder weitergeleitet.",
+          settingsAccount: "Konto", settingsAccountHint: "E-Mail · Konto löschen · Abmelden",
+          settingsAbout: "Über diese App", settingsAboutHint: "Datenschutz · Support",
+          aboutAppText: "Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt.",
+          privacyPolicy: "Datenschutz", privacyPolicySub: "Welche Daten die App speichert",
+          support: "Support", supportSub: "Hilfe, Melden & Konto löschen",
+          legalPlaceholderNote: "Hinweis: Die öffentliche Webseite dazu folgt vor dem App-Store-Release – bis dahin steht der Text hier in der App.",
+          privacyBody1: "Another Round speichert nur, was die App zum Funktionieren braucht: deine E-Mail-Adresse für die Anmeldung, deinen anonymen Username, Profilbild, Tagline und Lieblingsgetränke sowie deine Check-ins (Getränk, Zeit und – wenn du ihn teilst – Ort), Fotos, Kommentare, Prosts, Freundschaften und Gruppen. Meldungen und Blockierungen werden gespeichert, damit wir sie bearbeiten und durchsetzen können.",
+          privacyBody2: "Deine Check-ins sehen deine bestätigten Freund:innen und die Mitglieder gemeinsamer Gruppen. Check-in-Fotos werden nach 72 Stunden ausgeblendet. Es gibt keine Werbung, kein Tracking zu Werbezwecken und keinen Verkauf deiner Daten. Die Daten liegen bei unserem Backend-Anbieter Supabase.",
+          privacyBody3: "Du kannst dein Konto jederzeit unter Profil → Einstellungen → Konto endgültig löschen – damit verschwinden Profil, Check-ins, Fotos und Freundschaften. Für Auskunft oder Korrektur deiner Daten nutze den Support.",
+          supportBody1: "Etwas stimmt nicht oder jemand verhält sich daneben? Melde Nutzer:innen, Check-ins oder Kommentare über den Melden-Knopf oder im Profil der Person – und blockiere sie dort auch gleich, wenn du sie nicht mehr sehen willst. Blockierte Personen verwaltest du unter Profil → Einstellungen → Privatsphäre.",
+          supportBody2: "Passwort vergessen? Auf dem Anmelde-Bildschirm gibt es „Passwort vergessen?“. Dein Konto löschen geht unter Profil → Einstellungen → Konto.",
+          supportBody3: "Eine öffentliche Support-Seite mit Kontaktmöglichkeit folgt vor dem App-Store-Release.",
+          blockedUsers: "Blockierte Nutzer:innen",
+          blockedUsersNote: "Blockierte Personen siehst du nicht mehr im Feed, auf der Karte oder in Kommentaren – und sie können dir keine Freundschaftsanfragen, Prosts oder Kommentare schicken. Blockieren geht über das Profil einer Person oder den Melden-Knopf an einem Check-in.",
+          blockedEmpty: "Du hast niemanden blockiert.",
+          blockedLoadFailed: "Blockierte Nutzer:innen konnten nicht geladen werden.",
+          block: "Blockieren", unblock: "Blockierung aufheben",
+          blockExplain: "{name} blockieren? Ihr seid dann keine Freunde mehr, du siehst keine Check-ins und Kommentare von {name} mehr, und {name} kann dir keine Anfragen, Prosts oder Kommentare schicken. Aufheben geht jederzeit in den Einstellungen.",
+          confirmBlock: "Ja, blockieren",
+          blockedToast: "{name} ist blockiert.",
+          unblockedToast: "Blockierung von {name} aufgehoben.",
+          youBlocked: "Von dir blockiert",
+          safetyTitle: "Sicherheit",
+          safetyNote: "Melden ist anonym. Blockieren entfernt die Person aus deinem Feed und beendet die Freundschaft.",
+          report: "Melden",
+          reportAria: "Check-in von {name} melden",
+          commentReportAria: "Kommentar von {name} melden",
+          reportTargetUser: "Du meldest {name}.",
+          reportTargetCheckin: "Du meldest den Check-in von {name}.",
+          reportTargetComment: "Du meldest den Kommentar von {name}.",
+          reportReason: "Grund",
+          reasonSpam: "Spam oder Werbung",
+          reasonHarassment: "Belästigung oder Hass",
+          reasonInappropriate: "Unangemessener Inhalt oder Foto",
+          reasonOther: "Sonstiges",
+          reportDetails: "Details (optional)",
+          reportDetailsPlaceholder: "Was ist passiert?",
+          reportNote: "Die gemeldete Person erfährt nicht, wer sie gemeldet hat. Mit „Melden & blockieren“ siehst du sie danach auch nicht mehr.",
+          reportSend: "Meldung senden",
+          reportAndBlock: "Melden & blockieren",
+          sendingReport: "Wird gesendet …",
+          reportSent: "Danke – deine Meldung ist eingegangen.",
+          reportSentBlocked: "Meldung gesendet, {name} ist blockiert.",
+          reportFailed: "Die Meldung konnte nicht gesendet werden. Versuch es noch einmal.",
+          safetyBackendMissing: "Melden/Blockieren ist auf dem Server noch nicht freigeschaltet (assets/supabase-app-store-readiness.sql einmalig im Supabase SQL-Editor ausführen). Es wurde nichts gespeichert.",
+          deleteAccount: "Konto löschen",
+          deleteAccountNote: "Löscht dein Konto endgültig: Profil, Check-ins, Fotos, Kommentare, Prosts, Freundschaften und Gruppen, die du gegründet hast. Das lässt sich nicht rückgängig machen.",
+          deleteAccountBtn: "Konto endgültig löschen …",
+          deleteAccountPassword: "Zur Bestätigung: dein Passwort",
+          deleteAccountFinal: "Ja, Konto endgültig löschen",
+          deletingAccount: "Konto wird gelöscht …",
+          deleteAccountWrongPassword: "Das Passwort stimmt nicht – dein Konto wurde nicht gelöscht.",
+          deleteAccountFailed: "Das Konto konnte nicht gelöscht werden. Versuch es noch einmal – es wurde nichts gelöscht.",
+          deleteAccountBackendMissing: "Konto löschen ist auf dem Server noch nicht freigeschaltet (assets/supabase-app-store-readiness.sql einmalig im Supabase SQL-Editor ausführen). Dein Konto wurde nicht gelöscht.",
+          accountDeleted: "Dein Konto wurde endgültig gelöscht.",
           customDrinks: "Eigene Getränke",
           customDrinksNote: "Leg eigene Sorten an – mit eigenem Bild oder Emoji. Sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.",
           customDrinkVisual: "Bild oder Emoji",
@@ -3085,7 +3270,7 @@
           yesRemoveMember: "Yes, remove", removingMember: "Removing …",
           removedMember: "“{name}” was removed from the group.",
           removeMemberFailed: "Removing didn't work. Please try again.",
-          removeMemberBlocked: "Removing was rejected by the database (missing RLS policy). Run data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= once in the Supabase SQL editor, then try again – the member is still in the group.",
+          removeMemberBlocked: "Removing was rejected by the database (missing RLS policy). Run assets/supabase-group-settings.sql once in the Supabase SQL editor, then try again – the member is still in the group.",
           drugNameBlockedGroup: "That name or description won't work: we leave out terms that sound like drugs. Please choose different wording.",
           drugNameBlockedDrink: "That drink name won't work: we leave out names that sound like drugs. Please choose another name.",
           groupNowTitle: "Drinking now",
@@ -3113,14 +3298,14 @@
           saveGroup: "Save group", savingGroup: "Saving …",
           groupSaved: "Group saved",
           groupSaveFailed: "Saving didn't work. Check your connection and try again.",
-          groupSaveBlocked: "Saving was rejected by the database (RLS). Run data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= once in the Supabase SQL editor, then try again.",
+          groupSaveBlocked: "Saving was rejected by the database (RLS). Run assets/supabase-group-settings.sql once in the Supabase SQL editor, then try again.",
           groupPictureNote: "Cropped square and shrunk to 256 px. Without a picture, the group shows its emoji.",
           uploadGroupPicture: "Upload group picture",
           changeGroupPicture: "Change group picture",
           uploadingGroupPicture: "Uploading group picture …",
           groupPictureDone: "Group picture is in!",
           groupPictureFailed: "The group picture couldn't be uploaded. Please try again.",
-          groupPictureColumnMissing: "The avatar_url column for group pictures is still missing in the database. Run data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= once in the Supabase SQL editor – then the upload will work. Until then, the emoji stays.",
+          groupPictureColumnMissing: "The avatar_url column for group pictures is still missing in the database. Run assets/supabase-group-settings.sql once in the Supabase SQL editor – then the upload will work. Until then, the emoji stays.",
           leaveGroupNote: "You won't see the group afterwards. You can rejoin with an invite link or code.",
           deleteGroup: "Delete group",
           deleteGroupNote: "Deletes the group for all members. This can't be undone.",
@@ -3129,7 +3314,7 @@
           yesDeleteGroup: "Yes, delete group", deletingGroup: "Deleting …",
           deletedGroup: "Group “{name}” deleted.",
           deleteGroupFailed: "Deleting didn't work. Please try again.",
-          deleteGroupBlocked: "Deleting was rejected by the database (missing RLS policy). Run data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= once in the Supabase SQL editor, then try again – the group is still there.",
+          deleteGroupBlocked: "Deleting was rejected by the database (missing RLS policy). Run assets/supabase-group-settings.sql once in the Supabase SQL editor, then try again – the group is still there.",
           joining: "Joining …", alreadyInGroup: "You're already in this group.",
           welcomeGroup: "Welcome to “{name}”!",
           joinFailed: "Joining didn't work. Please try again.",
@@ -3159,13 +3344,63 @@
           profileTabStats: "Statistics", profileTabsAria: "Profile sections",
           settingsAppearance: "Appearance & language", settingsAppearanceHint: "Language · Light/dark · Drink images",
           settingsFeedMap: "Feed & map", settingsFeedMapHint: "Feed visibility · Maps app",
-          settingsPrivacy: "Privacy", settingsPrivacyHint: "Who sees your friends list",
+          settingsPrivacy: "Privacy", settingsPrivacyHint: "Friends list · Blocked users",
           settingsCheckinPhotos: "Check-in & photos", settingsCheckinPhotosHint: "Drink pace · Photo storage",
-          settingsAccount: "Account", settingsAccountHint: "Change email · Log out",
-          settingsAbout: "About this app", settingsAboutHint: "A small coffee?",
-          aboutAppText: "Another Round is a small private project. It's meant to make it easy to meet up for social activities – or to raise a glass together across the distance when meeting up isn't possible. Keeping it running costs a little money – if you'd like, a small donation helps cover that. Only if you want to, though: the app stays the same for everyone, with no obligation at all.",
-          aboutDonateBtn: "Buy a small coffee", aboutDonateBadge: "Draft · iOS release",
-          aboutDonateNote: "Draft: This button doesn't do anything yet. Donations will arrive with the iOS release as an in-app tip jar – nothing is charged or forwarded in this web version.",
+          settingsAccount: "Account", settingsAccountHint: "Email · Delete account · Log out",
+          settingsAbout: "About this app", settingsAboutHint: "Privacy · Support",
+          aboutAppText: "Another Round is a small private project. It's meant to make it easy to meet up for social activities – or to raise a glass together across the distance when meeting up isn't possible.",
+          privacyPolicy: "Privacy", privacyPolicySub: "What data the app stores",
+          support: "Support", supportSub: "Help, reporting & deleting your account",
+          legalPlaceholderNote: "Note: The public web page for this will follow before the App Store release – until then, the text lives here in the app.",
+          privacyBody1: "Another Round only stores what the app needs to work: your email address for signing in, your anonymous username, profile picture, tagline and favorite drinks, plus your check-ins (drink, time and – if you share it – place), photos, comments, cheers, friendships and groups. Reports and blocks are stored so we can review and enforce them.",
+          privacyBody2: "Your check-ins are visible to your confirmed friends and members of shared groups. Check-in photos are hidden after 72 hours. There are no ads, no tracking for advertising and no selling of your data. Data is stored with our backend provider Supabase.",
+          privacyBody3: "You can permanently delete your account at any time under Profile → Settings → Account – that removes your profile, check-ins, photos and friendships. For access to or correction of your data, use Support.",
+          supportBody1: "Something wrong, or someone behaving badly? Report users, check-ins or comments via the Report button or on the person's profile – and block them there too if you don't want to see them anymore. Manage blocked people under Profile → Settings → Privacy.",
+          supportBody2: "Forgot your password? There's a “Forgot password?” link on the sign-in screen. To delete your account, go to Profile → Settings → Account.",
+          supportBody3: "A public support page with a way to contact us will follow before the App Store release.",
+          blockedUsers: "Blocked users",
+          blockedUsersNote: "You no longer see blocked people in the feed, on the map or in comments – and they can't send you friend requests, cheers or comments. Block someone via their profile or the Report button on a check-in.",
+          blockedEmpty: "You haven't blocked anyone.",
+          blockedLoadFailed: "Blocked users couldn't be loaded.",
+          block: "Block", unblock: "Unblock",
+          blockExplain: "Block {name}? You'll no longer be friends, you won't see {name}'s check-ins or comments anymore, and {name} can't send you requests, cheers or comments. You can undo this anytime in Settings.",
+          confirmBlock: "Yes, block",
+          blockedToast: "{name} is blocked.",
+          unblockedToast: "{name} is unblocked.",
+          youBlocked: "Blocked by you",
+          safetyTitle: "Safety",
+          safetyNote: "Reporting is anonymous. Blocking removes the person from your feed and ends the friendship.",
+          report: "Report",
+          reportAria: "Report {name}'s check-in",
+          commentReportAria: "Report {name}'s comment",
+          reportTargetUser: "You're reporting {name}.",
+          reportTargetCheckin: "You're reporting {name}'s check-in.",
+          reportTargetComment: "You're reporting {name}'s comment.",
+          reportReason: "Reason",
+          reasonSpam: "Spam or advertising",
+          reasonHarassment: "Harassment or hate",
+          reasonInappropriate: "Inappropriate content or photo",
+          reasonOther: "Other",
+          reportDetails: "Details (optional)",
+          reportDetailsPlaceholder: "What happened?",
+          reportNote: "The reported person won't know who reported them. With “Report & block” you also won't see them anymore.",
+          reportSend: "Send report",
+          reportAndBlock: "Report & block",
+          sendingReport: "Sending …",
+          reportSent: "Thanks – your report has been received.",
+          reportSentBlocked: "Report sent, {name} is blocked.",
+          reportFailed: "The report couldn't be sent. Please try again.",
+          safetyBackendMissing: "Reporting/blocking isn't enabled on the server yet (run assets/supabase-app-store-readiness.sql once in the Supabase SQL editor). Nothing was saved.",
+          deleteAccount: "Delete account",
+          deleteAccountNote: "Permanently deletes your account: profile, check-ins, photos, comments, cheers, friendships and groups you founded. This can't be undone.",
+          deleteAccountBtn: "Permanently delete account …",
+          deleteAccountPassword: "To confirm: your password",
+          deleteAccountFinal: "Yes, permanently delete my account",
+          deletingAccount: "Deleting account …",
+          deleteAccountWrongPassword: "That password isn't correct – your account was not deleted.",
+          deleteAccountFailed: "Your account couldn't be deleted. Please try again – nothing was deleted.",
+          deleteAccountBackendMissing: "Account deletion isn't enabled on the server yet (run assets/supabase-app-store-readiness.sql once in the Supabase SQL editor). Your account was not deleted.",
+          accountDeleted: "Your account has been permanently deleted.",
           customDrinks: "Your own drinks",
           customDrinksNote: "Add your own drinks – with your own image or an emoji. They show up in the drink wheel under their category and can be deleted here.",
           customDrinkVisual: "Image or emoji",
@@ -3759,6 +3994,11 @@
       var prostRowsByCheckin = {}; // check_in_id -> [prost rows, newest first]
       var myProsts = {};       // check_in_id -> true
       var profileCache = {};   // user_id -> known public profile fields
+      var blockedIds = {};     // user_id -> true (von mir blockiert)
+      var blockedLoaded = false;
+      var blockedLoadError = false;
+      var reportTarget = null; // {userId, username, contentType, contentId}
+      var profileBlockConfirmId = null; // Profil-Sheet: Blockieren-Rückfrage offen
       var prostListCheckin = null;
       var prostListOwner = "";
       var prostListRows = null; // null = loading
@@ -3969,6 +4209,7 @@
         });
       }
       function isVisibleInFeed(c, nowMs) {
+        if (isBlocked(c.user_id)) return false;
         var created = new Date(c.created_at).getTime();
         if (isNaN(created)) return true;
         if (session && c.user_id === session.user.id) {
@@ -4000,16 +4241,27 @@
       // composite in drink_photo_url/selfie_url) are archived: 72h
       // after the check-in they are no longer rendered anywhere
       // (feed, own history, profile) and no longer downloaded. The
-      // check-in row itself stays in the history. Nothing is deleted
-      // from storage here. Avatars (avatar_url) and custom drink
-      // images are NOT check-in photos and never expire – this
-      // helper must never be applied to them.
+      // check-in row itself stays in the history. Avatars
+      // (avatar_url) and custom drink images are NOT check-in
+      // photos and never expire – this helper must never be
+      // applied to them.
+      //
+      // Enforcement is server-side, not just rendering:
+      // archive_expired_checkin_photos() (pg_cron, hourly, in
+      // assets/supabase-app-store-readiness.sql and
+      // assets/supabase-feed-history.sql) deletes the storage
+      // objects of expired check-in photos and nulls
+      // drink_photo_url/selfie_url, so the API stops returning
+      // the URLs and the public photo links die. As a second
+      // layer, stripArchivedPhotoUrls() drops expired URLs from
+      // every row the client ingests, so they never sit in the
+      // DOM or in memory waiting to be extracted.
       var CHECKIN_PHOTO_ARCHIVE_HOURS = 72;
       function hasCheckinPhoto(c) {
-        return !!(c && (c.drink_photo_url || c.selfie_url));
+        return !!(c && (c.drink_photo_url || c.selfie_url || c._photoArchived));
       }
       function checkinPhotoVisible(c, nowMs) {
-        if (!hasCheckinPhoto(c)) return false;
+        if (!c || !(c.drink_photo_url || c.selfie_url)) return false;
         var created = new Date(c.created_at).getTime();
         if (isNaN(created)) return false;
         return (nowMs || Date.now()) - created <
@@ -4017,6 +4269,17 @@
       }
       function checkinPhotoArchived(c, nowMs) {
         return hasCheckinPhoto(c) && !checkinPhotoVisible(c, nowMs);
+      }
+      function stripArchivedPhotoUrls(rows) {
+        (rows || []).forEach(function (c) {
+          if (c && (c.drink_photo_url || c.selfie_url) &&
+              !checkinPhotoVisible(c)) {
+            c._photoArchived = true;
+            c.drink_photo_url = null;
+            c.selfie_url = null;
+          }
+        });
+        return rows;
       }
       function checkinPhotoArchivedHtml() {
         return '<div class="photo-archived-note">' + icon("camera") +
@@ -4321,6 +4584,19 @@
           prostRowsByCheckin = {};
           myProsts = {};
           profileCache = {};
+          blockedIds = {};
+          blockedLoaded = false;
+          blockedLoadError = false;
+          blockedBackendMissing = false;
+          reportTarget = null;
+          profileBlockConfirmId = null;
+          closeReport();
+          closeLegal();
+          $("deleteAccountForm").classList.add("hidden");
+          $("deleteAccountBtn").classList.remove("hidden");
+          $("deleteAccountPassword").value = "";
+          $("deleteAccountMsg").textContent = "";
+          renderBlockedList();
           openProfileFriends = undefined;
           openProfileFriendsError = false;
           visibilitySaving = {};
@@ -4347,7 +4623,8 @@
           setResetMsg("", "");
           show("authView");
           setAuthMode("login");
-          setAuthMsg(t("signedOut"), "ok");
+          setAuthMsg(pendingAuthMessage || t("signedOut"), "ok");
+          pendingAuthMessage = null;
         };
         if (session && session.access_token) {
           fetch(SUPABASE_URL + "/auth/v1/logout", {
@@ -4511,6 +4788,7 @@
         renderInvitePanels();
         paintInviteBanner();
         processPendingInvite();
+        loadBlocks();
         refreshFeed(true);
         startAutoRefresh();
         loadNotifSeen();
@@ -4701,6 +4979,7 @@
           .filter(function (row) {
             if (row.status !== "accepted") return false;
             var id = otherId(row);
+            if (isBlocked(id)) return false;
             if (seen[id]) return false;
             seen[id] = true;
             return true;
@@ -5552,7 +5831,9 @@
             if (!res.ok) throw new Error("last-checkin");
             return res.json();
           })
-          .then(function (rows) { return rows && rows.length ? rows[0] : null; });
+          .then(function (rows) {
+            return rows && rows.length ? stripArchivedPhotoUrls(rows)[0] : null;
+          });
       }
       function knownLastCheckin(userId) {
         var best = null;
@@ -5628,7 +5909,7 @@
         // applies the chosen window. Anything still active is
         // always included (map, own status, friend picker).
         // Expired posts of friends/group members only come back
-        // with the RLS in data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogZnJlbWRlIFBvc3RzIGJsZWliZW4gbmFjaCBkZW0gQWJsYXVmIGltIEZlZWQuCi0tIEVpbm1hbGlnIGltIFN1cGFiYXNlIFNRTC1FZGl0b3IgYXVzZsO8aHJlbi4gSWRlbXBvdGVudDoga2FubgotLSBnZWZhaHJsb3MgZXJuZXV0IGxhdWZlbi4KLS0KLS0gUHJvYmxlbSAoMjkuMTIuMjAyNik6IHB1dHNlY2NvcyBQb3N0IHdhciBuYWNoIGNhLiAxIFN0dW5kZSBhdXMKLS0gZGVtIEZlZWQgdmVyc2Nod3VuZGVuLCBkZXIgZWlnZW5lIGFiZ2VsYXVmZW5lIFBvc3QgYmxpZWIuCi0tIFVyc2FjaGUgd2FyIGRpZSB1cnNwcsO8bmdsaWNoZSBQb2xpY3kgY2hlY2tfaW5zX3NlbGVjdCBhdXMgZGVtCi0tIFN0YXJ0LVNjaGVtYTogU2llIHZlcmxhbmd0ZSBleHBpcmVzX2F0ID4gbm93KCksIGZyZW1kZQotLSBDaGVjay1pbnMgd2FyZW4gYWxzbyBudXIgbGVzYmFyLCBzb2xhbmdlIHNpZSBha3RpdiB3YXJlbi4KLS0gRWlnZW5lIGJsaWViZW4gw7xiZXIgY2hlY2tfaW5zX3dyaXRlIChmb3IgYWxsLCBudXIgZWlnZW5lCi0tIFplaWxlbikgYXVjaCBhYmdlbGF1ZmVuIHNpY2h0YmFyIOKAkyBkYWhlciBkaWUgQXN5bW1ldHJpZS4KLS0KLS0gRGllIEFwcCBpc3QgaW56d2lzY2hlbiBhdWYgVmVybGF1ZiBnZWJhdXQ6IEZlZWQtU2ljaHRiYXJrZWl0Ci0tIDMvNi8xMi8yNGggZsO8ciBQb3N0cyBhbmRlcmVyIChQcm9maWwgLT4gRWluc3RlbGx1bmdlbiksCi0tIOKAnkZyw7xoZXIgaGV1dGXigJwtVGhyZWFkcyB1bmQgS29tbWVudGFyZSBhdWYgYWJnZWxhdWZlbmVuIFBvc3RzLgotLSBEYWbDvHIgbcO8c3NlbiBmcmVtZGUgQ2hlY2staW5zIGF1Y2ggbmFjaCBkZW0gQWJsYXVmIGxlc2JhcgotLSBzZWluIOKAkyBhYmVyIG51ciBzbyBsYW5nZSwgd2llIGRlciBGZWVkIHNpZSBow7ZjaHN0ZW5zIHplaWd0LgotLQotLSBEaWVzZSBQb2xpY3kgZXJzZXR6dCBkYXMgQWJsYXVmLUdhdGUgZHVyY2ggZWluIDI0aC1GZW5zdGVyCi0tIChkYXMgbMOkbmdzdGUgZWluc3RlbGxiYXJlIEZlZWQtRmVuc3RlcikgdW5kIGzDpHNzdCBkYXMKLS0gUHVibGlrdW0gZW5nOiBlaWdlbmUgQ2hlY2staW5zIGltbWVyLCBiZXN0w6R0aWd0ZQotLSBGcmV1bmQ6aW5uZW4gaW5uZXJoYWxiIGRlciBsZXR6dGVuIDI0IFN0dW5kZW4sIHVuZAotLSBDaGVjay1pbnMsIGRpZSBhdXNkcsO8Y2tsaWNoIG1pdCBlaW5lciBnZW1laW5zYW1lbiBHcnVwcGUKLS0gZ2V0ZWlsdCB3dXJkZW4gKGNoZWNrX2luX2dyb3VwcyksIGViZW5mYWxscyBudXIgMjQgU3R1bmRlbi4KLS0gS2VpbmUgdm9sbGUgSGlzdG9yaWUgZnJlbWRlciBDaGVjay1pbnMgw7xiZXIgZGllIEFQSSwga2VpbmUKLS0gU3RhbmRvcnRlL0ZvdG8tVVJMcyDDpGx0ZXIgYWxzIGRhcyBGZWVkLUZlbnN0ZXIuCi0tIEFub255bSAoYW5vbikgYmxlaWJ0IHdlaXRlcmhpbiBhbGxlcyB2ZXJib3JnZW4uCgotLSBIaWxmc2Z1bmt0aW9uZW4gKHNlY3VyaXR5IGRlZmluZXIsIGRhbWl0IGRpZSBQb2xpY3kgbmljaHQgaW4KLS0gZGllIFJMUyB2b24gZnJpZW5kc2hpcHMvZ3JvdXBfbWVtYmVycyBoaW5laW5yZWt1cnNpZXJ0KS4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmlzX2ZyaWVuZChvdGhlciB1dWlkKQpyZXR1cm5zIGJvb2xlYW4KbGFuZ3VhZ2Ugc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAogIHNlbGVjdCBleGlzdHMgKAogICAgc2VsZWN0IDEgZnJvbSBwdWJsaWMuZnJpZW5kc2hpcHMgZgogICAgd2hlcmUgZi5zdGF0dXMgPSAnYWNjZXB0ZWQnCiAgICAgIGFuZCAoKGYudXNlcl9pZCA9IGF1dGgudWlkKCkgYW5kIGYuZnJpZW5kX2lkID0gb3RoZXIpCiAgICAgICAgb3IgKGYuZnJpZW5kX2lkID0gYXV0aC51aWQoKSBhbmQgZi51c2VyX2lkID0gb3RoZXIpKQogICk7CiQkOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmlzX2dyb3VwX21lbWJlcihnaWQgdXVpZCkKcmV0dXJucyBib29sZWFuCmxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwX21lbWJlcnMgbQogICAgd2hlcmUgbS5ncm91cF9pZCA9IGdpZCBhbmQgbS51c2VyX2lkID0gYXV0aC51aWQoKQogICk7CiQkOwoKLS0gaXNfZnJpZW5kL2lzX2dyb3VwX21lbWJlciB3ZXJkZW4gYXVjaCB2b24gw6RsdGVyZW4gUG9saWNpZXMKLS0gb2huZSBUTy1LbGF1c2VsIGF1ZmdlcnVmZW4sIGRhcnVtIGJsZWliZW4gaWhyZQotLSBFeGVjdXRlLVJlY2h0ZSB1bnZlcsOkbmRlcnQuCgotLSBBbHRlIFBvbGljeSBtaXQgQWJsYXVmLUdhdGUgZW50ZmVybmVuIChmYWxscyBzaWUgdW50ZXIgZGllc2VtCi0tIE5hbWVuIGV4aXN0aWVydCkgdW5kIGR1cmNoIGRpZSB2ZXJsYXVmc2bDpGhpZ2UgZXJzZXR6ZW4uCi0tIGNoZWNrX2luc193cml0ZSBibGVpYnQgdW52ZXLDpG5kZXJ0OiBTY2hyZWliZW4vw4RuZGVybi9Mw7ZzY2hlbgotLSBnZWh0IHdlaXRlciBudXIgYXVmIGVpZ2VuZW4gWmVpbGVuLgpkcm9wIHBvbGljeSBpZiBleGlzdHMgY2hlY2tfaW5zX3NlbGVjdCBvbiBwdWJsaWMuY2hlY2tfaW5zOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgImNoZWNrX2lucyB2aXNpYmxlIHRvIGZyaWVuZHMgYW5kIGdyb3VwIG1lbWJlcnMiCiAgb24gcHVibGljLmNoZWNrX2luczsKY3JlYXRlIHBvbGljeSAiY2hlY2tfaW5zIHZpc2libGUgdG8gZnJpZW5kcyBhbmQgZ3JvdXAgbWVtYmVycyIKICBvbiBwdWJsaWMuY2hlY2tfaW5zIGZvciBzZWxlY3QgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICgKICAgIHVzZXJfaWQgPSBhdXRoLnVpZCgpCiAgICBvciAoCiAgICAgIGNyZWF0ZWRfYXQgPj0gbm93KCkgLSBpbnRlcnZhbCAnMjQgaG91cnMnCiAgICAgIGFuZCAoCiAgICAgICAgcHVibGljLmlzX2ZyaWVuZCh1c2VyX2lkKQogICAgICAgIG9yIGV4aXN0cyAoCiAgICAgICAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5jaGVja19pbl9ncm91cHMgY2cKICAgICAgICAgIHdoZXJlIGNnLmNoZWNrX2luX2lkID0gaWQKICAgICAgICAgICAgYW5kIHB1YmxpYy5pc19ncm91cF9tZW1iZXIoY2cuZ3JvdXBfaWQpCiAgICAgICAgKQogICAgICApCiAgICApCiAgKTsK – the
+        // with the RLS in assets/supabase-feed-history.sql – the
         // original check_ins_select policy required
         // expires_at > now(), so other people's posts vanished
         // from the feed the moment they expired while own ones
@@ -5644,7 +5925,7 @@
             return res.json();
           })
           .then(function (rows) {
-            feedItems = rows || [];
+            feedItems = stripArchivedPhotoUrls(rows || []);
             var userIds = [];
             var checkIds = [];
             feedItems.forEach(function (c) {
@@ -5969,7 +6250,7 @@
 
           var participantPeople = (participantsByCheckin[c.id] || [])
             .filter(function (id, index, ids) {
-              return id !== c.user_id && ids.indexOf(id) === index &&
+              return id !== c.user_id && !isBlocked(id) && ids.indexOf(id) === index &&
                 !(suppressedParticipants[c.id] && suppressedParticipants[c.id][id]);
             })
             .map(function (id) {
@@ -6027,7 +6308,8 @@
 
           // Comments and the earlier-drinks thread stay folded away
           // behind one quiet toggle so cards read at a glance.
-          var commentCount = (commentsByCheckin[c.id] || []).length;
+          var commentCount = (commentsByCheckin[c.id] || [])
+            .filter(function (cm) { return !isBlocked(cm.user_id); }).length;
           var earlierCount = sessionThread.earlier.length;
           if (active || commentCount || earlierCount) {
             var expanded = Object.prototype.hasOwnProperty.call(expandedFeedCards, c.id)
@@ -6125,7 +6407,7 @@
             return res.json();
           })
           .then(function (rows) {
-            ownHistory = rows || [];
+            ownHistory = stripArchivedPhotoUrls(rows || []);
             ownHistoryLoadedAt = Date.now();
             var ids = ownHistory.map(function (c) { return c.id; });
             var jobs = [];
@@ -6238,7 +6520,8 @@
 
       /* ================= Kommentare ================= */
       function renderComments(c) {
-        var comments = commentsByCheckin[c.id] || [];
+        var comments = (commentsByCheckin[c.id] || [])
+          .filter(function (cm) { return !isBlocked(cm.user_id); });
         var wrap = document.createElement("div");
         wrap.className = "comments";
 
@@ -6269,6 +6552,19 @@
             del.setAttribute("aria-label", t("deleteOwnComment"));
             del.addEventListener("click", function () { deleteComment(c, comment); });
             row.appendChild(del);
+          } else {
+            var rep = document.createElement("button");
+            rep.type = "button";
+            rep.className = "comment-report-btn";
+            rep.innerHTML = icon("flag") + "<span>" + esc(t("report")) + "</span>";
+            rep.setAttribute("aria-label", t("commentReportAria", { name: author }));
+            rep.addEventListener("click", function () {
+              openReport({
+                userId: comment.user_id, username: author,
+                contentType: "comment", contentId: String(comment.id)
+              });
+            });
+            row.appendChild(rep);
           }
           wrap.appendChild(row);
         });
@@ -6415,7 +6711,7 @@
          -- all (default on, so existing lists don't empty out;
          -- turning it off hides you there even if a friend shows
          -- their list). Full file:
-         -- data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogc2VsYnN0IGVudHNjaGVpZGVuLCBvYiBtYW4gaW4gRnJldW5kZXNsaXN0ZW4KLS0gYW5kZXJlciBhdWZ0YXVjaHQgKHByb2ZpbGVzLnNob3dfaW5fZnJpZW5kX2xpc3RzLCBEZWZhdWx0IGFuKS4KLS0gRWlubWFsaWcgaW0gU3VwYWJhc2UgU1FMLUVkaXRvciBhdXNmdWVocmVuLiBJZGVtcG90ZW50OgotLSBrYW5uIGdlZmFocmxvcyBlcm5ldXQgbGF1ZmVuIHVuZCBlbnRoYWVsdCBkZW4gU3RhbmQgdm9uCi0tIHN1cGFiYXNlLWZyaWVuZHMtb2YtZnJpZW5kcy5zcWwgZ2xlaWNoIG1pdC4KCi0tIERlZmF1bHQgdHJ1ZTogbmV3IGFjY291bnRzIHN0YXJ0IHdpdGggdGhlaXIgZnJpZW5kcyBsaXN0Ci0tIHZpc2libGUgdG8gY29uZmlybWVkIGZyaWVuZHMgKGV4aXN0aW5nIHJvd3Mga2VlcCB0aGVpcgotLSBzdG9yZWQgY2hvaWNlOyBzZWUgc3VwYWJhc2UtcHJpdmFjeS1kZWZhdWx0cy5zcWwpLgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgZnJpZW5kc192aXNpYmxlIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlOwoKYWx0ZXIgdGFibGUgcHVibGljLnByb2ZpbGVzCiAgYWx0ZXIgY29sdW1uIGZyaWVuZHNfdmlzaWJsZSBzZXQgZGVmYXVsdCB0cnVlOwoKLS0gUGVyIHBlcnNvbjogYXBwZWFyIGluIG90aGVyIHBlb3BsZSdzIGZyaWVuZHMgbGlzdHMgYXQgYWxsLgotLSBEZWZhdWx0IHRydWUgc28gZXhpc3RpbmcgZnJpZW5kcy1vZi1mcmllbmRzIGxpc3RzIGRvbid0IGVtcHR5Ci0tIG91dDsgdHVybmluZyBpdCBvZmYgaGlkZXMgeW91IHRoZXJlIGV2ZW4gaWYgYSBmcmllbmQgc2hvd3MKLS0gdGhlaXIgbGlzdC4gRGlyZWN0IGZyaWVuZHMgc3RpbGwgc2VlIHlvdSBhbmQgeW91ciBjaGVjay1pbnMuCmFsdGVyIHRhYmxlIHB1YmxpYy5wcm9maWxlcwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBzaG93X2luX2ZyaWVuZF9saXN0cyBib29sZWFuIG5vdCBudWxsIGRlZmF1bHQgdHJ1ZTsKCmFsdGVyIHRhYmxlIHB1YmxpYy5wcm9maWxlcwogIGFsdGVyIGNvbHVtbiBzaG93X2luX2ZyaWVuZF9saXN0cyBzZXQgZGVmYXVsdCB0cnVlOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9maWxlcyB2aXNpYmxlIHRvIGZyaWVuZHNoaXAgY291bnRlcnBhcnRzIgogIG9uIHB1YmxpYy5wcm9maWxlczsKY3JlYXRlIHBvbGljeSAicHJvZmlsZXMgdmlzaWJsZSB0byBmcmllbmRzaGlwIGNvdW50ZXJwYXJ0cyIKICBvbiBwdWJsaWMucHJvZmlsZXMgZm9yIHNlbGVjdCB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5mcmllbmRzaGlwcyBmCiAgICB3aGVyZSAoZi51c2VyX2lkID0gYXV0aC51aWQoKSBhbmQgZi5mcmllbmRfaWQgPSBwcm9maWxlcy5pZCkKICAgICAgIG9yIChmLmZyaWVuZF9pZCA9IGF1dGgudWlkKCkgYW5kIGYudXNlcl9pZCA9IHByb2ZpbGVzLmlkKSkpOwoKLS0gUmV0dXJuIHR5cGUgZ2FpbmVkIHNob3dfaW5fZnJpZW5kX2xpc3RzLCBzbyBkcm9wIGZpcnN0Ci0tIChjcmVhdGUgb3IgcmVwbGFjZSBjYW5ub3QgY2hhbmdlIGEgcmV0dXJuIHR5cGUpLgpkcm9wIGZ1bmN0aW9uIGlmIGV4aXN0cyBwdWJsaWMuZ2V0X3B1YmxpY19wcm9maWxlKHV1aWQpOwpjcmVhdGUgZnVuY3Rpb24gcHVibGljLmdldF9wdWJsaWNfcHJvZmlsZSh0YXJnZXRfaWQgdXVpZCkKcmV0dXJucyB0YWJsZSAoaWQgdXVpZCwgdXNlcm5hbWUgdGV4dCwgYXZhdGFyX3VybCB0ZXh0LCB0YWdsaW5lIHRleHQsCiAgICAgICAgICAgICAgIGZhdm9yaXRlX2RyaW5rcyBqc29uYiwgZnJpZW5kc192aXNpYmxlIGJvb2xlYW4sCiAgICAgICAgICAgICAgIHNob3dfaW5fZnJpZW5kX2xpc3RzIGJvb2xlYW4pCmxhbmd1YWdlIHNxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBzdGFibGUgYXMgJCQKICBzZWxlY3QgcC5pZCwgcC51c2VybmFtZTo6dGV4dCwgcC5hdmF0YXJfdXJsOjp0ZXh0LCBwLnRhZ2xpbmU6OnRleHQsCiAgICAgICAgIHRvX2pzb25iKHAuZmF2b3JpdGVfZHJpbmtzKSwgcC5mcmllbmRzX3Zpc2libGUsCiAgICAgICAgIHAuc2hvd19pbl9mcmllbmRfbGlzdHMKICBmcm9tIHB1YmxpYy5wcm9maWxlcyBwCiAgd2hlcmUgcC5pZCA9IHRhcmdldF9pZCBhbmQgYXV0aC51aWQoKSBpcyBub3QgbnVsbCBhbmQgKAogICAgcC5pZCA9IGF1dGgudWlkKCkKICAgIG9yIGV4aXN0cyAoc2VsZWN0IDEgZnJvbSBwdWJsaWMuZnJpZW5kc2hpcHMgZgogICAgICAgICAgICAgICB3aGVyZSAoZi51c2VyX2lkID0gYXV0aC51aWQoKSBhbmQgZi5mcmllbmRfaWQgPSBwLmlkKQogICAgICAgICAgICAgICAgICBvciAoZi5mcmllbmRfaWQgPSBhdXRoLnVpZCgpIGFuZCBmLnVzZXJfaWQgPSBwLmlkKSkKICAgIG9yIGV4aXN0cyAoc2VsZWN0IDEgZnJvbSBwdWJsaWMuZ3JvdXBfbWVtYmVycyBtaW5lCiAgICAgICAgICAgICAgIGpvaW4gcHVibGljLmdyb3VwX21lbWJlcnMgdGhlaXJzCiAgICAgICAgICAgICAgICAgb24gdGhlaXJzLmdyb3VwX2lkID0gbWluZS5ncm91cF9pZAogICAgICAgICAgICAgICB3aGVyZSBtaW5lLnVzZXJfaWQgPSBhdXRoLnVpZCgpIGFuZCB0aGVpcnMudXNlcl9pZCA9IHAuaWQpCiAgICBvciBleGlzdHMgKHNlbGVjdCAxIGZyb20gcHVibGljLmZyaWVuZHNoaXBzIGYxCiAgICAgICAgICAgICAgIGpvaW4gcHVibGljLnByb2ZpbGVzIG1pZAogICAgICAgICAgICAgICAgIG9uIG1pZC5pZCA9IGNhc2Ugd2hlbiBmMS51c2VyX2lkID0gYXV0aC51aWQoKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdGhlbiBmMS5mcmllbmRfaWQgZWxzZSBmMS51c2VyX2lkIGVuZAogICAgICAgICAgICAgICBqb2luIHB1YmxpYy5mcmllbmRzaGlwcyBmMgogICAgICAgICAgICAgICAgIG9uIChmMi51c2VyX2lkID0gbWlkLmlkIGFuZCBmMi5mcmllbmRfaWQgPSBwLmlkKQogICAgICAgICAgICAgICAgIG9yIChmMi5mcmllbmRfaWQgPSBtaWQuaWQgYW5kIGYyLnVzZXJfaWQgPSBwLmlkKQogICAgICAgICAgICAgICB3aGVyZSBmMS5zdGF0dXMgPSAnYWNjZXB0ZWQnIGFuZCBmMi5zdGF0dXMgPSAnYWNjZXB0ZWQnCiAgICAgICAgICAgICAgICAgYW5kIG1pZC5mcmllbmRzX3Zpc2libGUgYW5kIHAuc2hvd19pbl9mcmllbmRfbGlzdHMKICAgICAgICAgICAgICAgICBhbmQgKGYxLnVzZXJfaWQgPSBhdXRoLnVpZCgpIG9yIGYxLmZyaWVuZF9pZCA9IGF1dGgudWlkKCkpKSk7CiQkOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmdldF9wcm9maWxlX2ZyaWVuZHModGFyZ2V0X2lkIHV1aWQpCnJldHVybnMganNvbmIKbGFuZ3VhZ2Ugc3FsIHNlY3VyaXR5IGRlZmluZXIgc2V0IHNlYXJjaF9wYXRoID0gcHVibGljIHN0YWJsZSBhcyAkJAogIHdpdGggYWxsb3dlZCBhcyAoCiAgICBzZWxlY3QgZXhpc3RzICgKICAgICAgc2VsZWN0IDEgZnJvbSBwdWJsaWMucHJvZmlsZXMgdAogICAgICB3aGVyZSB0LmlkID0gdGFyZ2V0X2lkIGFuZCBhdXRoLnVpZCgpIGlzIG5vdCBudWxsIGFuZCAoCiAgICAgICAgdC5pZCA9IGF1dGgudWlkKCkKICAgICAgICBvciAodC5mcmllbmRzX3Zpc2libGUgYW5kIGV4aXN0cyAoCiAgICAgICAgICAgICAgc2VsZWN0IDEgZnJvbSBwdWJsaWMuZnJpZW5kc2hpcHMgZgogICAgICAgICAgICAgIHdoZXJlIGYuc3RhdHVzID0gJ2FjY2VwdGVkJwogICAgICAgICAgICAgICAgYW5kICgoZi51c2VyX2lkID0gYXV0aC51aWQoKSBhbmQgZi5mcmllbmRfaWQgPSB0LmlkKQogICAgICAgICAgICAgICAgICBvciAoZi5mcmllbmRfaWQgPSBhdXRoLnVpZCgpIGFuZCBmLnVzZXJfaWQgPSB0LmlkKSkpKSkpCiAgICAgIGFzIG9rKQogIHNlbGVjdCBqc29uYl9idWlsZF9vYmplY3QoCiAgICAndmlzaWJsZScsIChzZWxlY3Qgb2sgZnJvbSBhbGxvd2VkKSwKICAgICdmcmllbmRzJywgY29hbGVzY2UoKAogICAgICBzZWxlY3QganNvbmJfYWdnKGpzb25iX2J1aWxkX29iamVjdCgKICAgICAgICAgICAgICAgJ2lkJywgcC5pZCwgJ3VzZXJuYW1lJywgcC51c2VybmFtZSwKICAgICAgICAgICAgICAgJ2F2YXRhcl91cmwnLCBwLmF2YXRhcl91cmwsICd0YWdsaW5lJywgcC50YWdsaW5lLAogICAgICAgICAgICAgICAnc2hvd19pbl9mcmllbmRfbGlzdHMnLCBwLnNob3dfaW5fZnJpZW5kX2xpc3RzKQogICAgICAgICAgICAgb3JkZXIgYnkgbG93ZXIocC51c2VybmFtZTo6dGV4dCkpCiAgICAgIGZyb20gcHVibGljLmZyaWVuZHNoaXBzIGYKICAgICAgam9pbiBwdWJsaWMucHJvZmlsZXMgcAogICAgICAgIG9uIHAuaWQgPSBjYXNlIHdoZW4gZi51c2VyX2lkID0gdGFyZ2V0X2lkCiAgICAgICAgICAgICAgICAgICAgICAgdGhlbiBmLmZyaWVuZF9pZCBlbHNlIGYudXNlcl9pZCBlbmQKICAgICAgd2hlcmUgKHNlbGVjdCBvayBmcm9tIGFsbG93ZWQpIGFuZCBmLnN0YXR1cyA9ICdhY2NlcHRlZCcKICAgICAgICBhbmQgKGYudXNlcl9pZCA9IHRhcmdldF9pZCBvciBmLmZyaWVuZF9pZCA9IHRhcmdldF9pZCkKICAgICAgICAtLSBFYWNoIHBlcnNvbiBkZWNpZGVzIGZvciB0aGVtc2VsdmVzIHdoZXRoZXIgdGhleSBhcHBlYXIKICAgICAgICAtLSBpbiBvdGhlciBwZW9wbGUncyBsaXN0czsgdGhlIGxpc3Qgb3duZXIgc3RpbGwgc2VlcwogICAgICAgIC0tIHRoZWlyIG93biBmdWxsIGxpc3QuCiAgICAgICAgYW5kICh0YXJnZXRfaWQgPSBhdXRoLnVpZCgpIG9yIHAuc2hvd19pbl9mcmllbmRfbGlzdHMpKSwKICAgICAgJ1tdJzo6anNvbmIpKTsKJCQ7CgpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5nZXRfcHVibGljX3Byb2ZpbGUodXVpZCkgZnJvbSBwdWJsaWMsIGFub247CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmdldF9wcm9maWxlX2ZyaWVuZHModXVpZCkgZnJvbSBwdWJsaWMsIGFub247CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmdldF9wdWJsaWNfcHJvZmlsZSh1dWlkKSB0byBhdXRoZW50aWNhdGVkOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5nZXRfcHJvZmlsZV9mcmllbmRzKHV1aWQpIHRvIGF1dGhlbnRpY2F0ZWQ7Cg==
+         -- assets/supabase-show-in-friend-lists.sql
          alter table public.profiles
            add column if not exists show_in_friend_lists boolean not null default true;
 
@@ -6712,6 +7008,22 @@
         if (count) {
           wrap.appendChild(prostCountButton(checkin, count, ownerName, "prost-count-btn"));
         }
+        if (!isMine) {
+          var rep = document.createElement("button");
+          rep.type = "button";
+          rep.className = "feed-report-btn";
+          rep.innerHTML = icon("flag") + "<span>" + esc(t("report")) + "</span>";
+          rep.setAttribute("aria-label", t("reportAria", { name: ownerName }));
+          rep.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            openReport({
+              userId: checkin.user_id, username: ownerName,
+              contentType: "checkin", contentId: String(checkin.id)
+            });
+          });
+          wrap.appendChild(rep);
+        }
         return wrap;
       }
 
@@ -6814,7 +7126,8 @@
         }
         var list = document.createElement("div");
         list.className = "prost-list";
-        prostListRows.forEach(function (row) {
+        prostListRows.filter(function (row) { return !isBlocked(row.user_id); })
+          .forEach(function (row) {
           var isMe = row.user_id === session.user.id;
           var person = knownProfile(row.user_id);
           var item = document.createElement("button");
@@ -6860,6 +7173,7 @@
         openProfileError = false;
         openProfileFriends = undefined;
         openProfileFriendsError = false;
+        profileBlockConfirmId = null;
         renderPublicProfile();
         $("profileOverlay").classList.remove("hidden");
         setTimeout(function () { $("profileSheetClose").focus(); }, 30);
@@ -7181,6 +7495,14 @@
             closePublicProfile();
             setView("profil");
           });
+        } else if (isBlocked(userId)) {
+          var blockedPill = document.createElement("span");
+          blockedPill.className = "status-pill";
+          blockedPill.innerHTML = icon("ban") + esc(t("youBlocked"));
+          status.appendChild(blockedPill);
+          addAction(t("unblock"), "btn-ghost", function (b) {
+            unblockUser(userId, person.username, b);
+          });
         } else if (openProfileLoading || (!friendsLoaded && friendPickerLoading)) {
           var wait = document.createElement("p");
           wait.className = "friend-status-note";
@@ -7234,10 +7556,474 @@
         }
         if (actions.children.length) status.appendChild(actions);
         body.appendChild(status);
+
+        if (!isMe && identityKnown) {
+          var safety = document.createElement("div");
+          safety.className = "safety-section";
+          var safetyTitle = document.createElement("h3");
+          safetyTitle.textContent = t("safetyTitle");
+          safety.appendChild(safetyTitle);
+          var safetyNote = document.createElement("p");
+          safetyNote.className = "friend-status-note";
+          safetyNote.textContent = profileBlockConfirmId === userId
+            ? t("blockExplain", { name: person.username })
+            : t("safetyNote");
+          safety.appendChild(safetyNote);
+          var safetyActions = document.createElement("div");
+          safetyActions.className = "safety-actions";
+          function addSafetyAction(label, cls, onClick, iconName) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = cls + " btn-ico";
+            b.innerHTML = icon(iconName) + "<span>" + esc(label) + "</span>";
+            b.addEventListener("click", function () { onClick(b); });
+            safetyActions.appendChild(b);
+            return b;
+          }
+          if (profileBlockConfirmId === userId) {
+            addSafetyAction(t("confirmBlock"), "btn-ghost btn-danger", function (b) {
+              blockUser(userId, person.username, b);
+            }, "ban");
+            addSafetyAction(t("cancel"), "btn-ghost", function () {
+              profileBlockConfirmId = null;
+              renderPublicProfile();
+            }, "chevron");
+          } else {
+            addSafetyAction(t("report"), "btn-ghost", function () {
+              openReport({
+                userId: userId, username: person.username,
+                contentType: "user", contentId: String(userId)
+              });
+            }, "flag");
+            if (!isBlocked(userId)) {
+              addSafetyAction(t("block"), "btn-ghost btn-danger", function () {
+                profileBlockConfirmId = userId;
+                renderPublicProfile();
+              }, "ban");
+            }
+          }
+          safety.appendChild(safetyActions);
+          body.appendChild(safety);
+        }
       }
       $("profileSheetClose").addEventListener("click", closePublicProfile);
       $("profileOverlay").addEventListener("click", function (ev) {
         if (ev.target === this) closePublicProfile();
+      });
+
+      /* ================= Melden / Blockieren / Konto löschen =================
+         Backend: assets/supabase-app-store-readiness.sql (Tabellen
+         user_blocks + content_reports, RPC delete_my_account).
+         Solange das SQL nicht ausgeführt ist, antwortet PostgREST
+         mit 404 – dann sagen wir das ehrlich, statt Erfolg zu
+         faken, und speichern nichts. */
+      var blockedBackendMissing = false;
+      var legalKind = null; // privacy | support
+      var pendingAuthMessage = null;
+
+      function isBlocked(userId) {
+        return !!(userId && session && userId !== session.user.id && blockedIds[userId]);
+      }
+      function loadBlocks() {
+        if (!session || !profile) return Promise.resolve();
+        return api("/rest/v1/user_blocks?blocker_id=eq." +
+            encodeURIComponent(session.user.id) + "&select=blocked_id,created_at")
+          .then(function (res) {
+            if (!res.ok) {
+              blockedBackendMissing = res.status === 404;
+              blockedLoadError = true;
+              blockedLoaded = true;
+              renderBlockedList();
+              return null;
+            }
+            return res.json();
+          })
+          .then(function (rows) {
+            if (!rows) return null;
+            blockedIds = {};
+            (rows || []).forEach(function (r) { blockedIds[r.blocked_id] = true; });
+            blockedLoaded = true;
+            blockedLoadError = false;
+            blockedBackendMissing = false;
+            var missing = Object.keys(blockedIds).filter(function (id) {
+              return !usernames[id];
+            });
+            var job = missing.length
+              ? api("/rest/v1/profiles?id=in.(" + missing.join(",") +
+                  ")&select=id,username,avatar_url")
+                  .then(function (res) { return res.ok ? res.json() : []; })
+                  .then(function (profiles) {
+                    (profiles || []).forEach(function (p) {
+                      usernames[p.id] = p.username;
+                      cacheProfile(p);
+                    });
+                  })
+                  .catch(function () { /* Namen bleiben Fallback */ })
+              : Promise.resolve();
+            return job.then(function () {
+              renderBlockedList();
+              if (session && profile) {
+                renderAll();
+                if (friendsLoaded) renderFriends();
+                refreshOpenPublicProfile();
+              }
+            });
+          })
+          .catch(function () {
+            blockedLoadError = true;
+            blockedLoaded = true;
+            renderBlockedList();
+          });
+      }
+      function renderBlockedList() {
+        var box = $("blockedList");
+        if (!box) return;
+        box.innerHTML = "";
+        if (blockedBackendMissing) {
+          box.appendChild(emptyNote(t("safetyBackendMissing")));
+          return;
+        }
+        if (blockedLoadError) {
+          box.appendChild(emptyNote(t("blockedLoadFailed")));
+          return;
+        }
+        var ids = Object.keys(blockedIds);
+        if (!ids.length) {
+          box.appendChild(emptyNote(t("blockedEmpty")));
+          return;
+        }
+        ids.map(function (id) { return knownProfile(id); })
+          .sort(function (a, b) {
+            return String(a.username || "").localeCompare(
+              String(b.username || ""), locale());
+          })
+          .forEach(function (person) {
+            box.appendChild(personRow(person, t("youBlocked"), [
+              { label: t("unblock"), onClick: function (b) {
+                  unblockUser(person.id, person.username, b);
+                } }
+            ]));
+          });
+      }
+      function afterBlockChange() {
+        notifications = notifications.filter(function (n) {
+          return !isBlocked(n.actorId);
+        });
+        paintBell();
+        renderBlockedList();
+        if (session && profile) {
+          renderAll();
+          if (friendsLoaded) renderFriends();
+          renderFriendPicker();
+          refreshOpenPublicProfile();
+        }
+      }
+      function blockUser(userId, username, btn, silent) {
+        if (!session || !userId || userId === session.user.id) {
+          return Promise.resolve(false);
+        }
+        if (btn) btn.disabled = true;
+        return api("/rest/v1/user_blocks", {
+          method: "POST",
+          body: { blocker_id: session.user.id, blocked_id: userId }
+        }).then(function (res) {
+          if (!res.ok && res.status !== 409) {
+            if (btn) btn.disabled = false;
+            toast(t(res.status === 404 ? "safetyBackendMissing" : "reportFailed"));
+            return false;
+          }
+          blockedIds[userId] = true;
+          blockedBackendMissing = false;
+          blockedLoadError = false;
+          profileBlockConfirmId = null;
+          // Freundschaft beenden (falls vorhanden) – die UI filtert
+          // Blockierte ohnehin überall heraus, falls das Löschen
+          // serverseitig scheitert.
+          var existing = typeof friendshipWith === "function"
+            ? friendshipWith(userId) : null;
+          friendRows = friendRows.filter(function (r) {
+            return otherId(r) !== userId;
+          });
+          var job = existing
+            ? api("/rest/v1/friendships?user_id=eq." +
+                encodeURIComponent(existing.user_id) + "&friend_id=eq." +
+                encodeURIComponent(existing.friend_id), { method: "DELETE" })
+                .catch(function () { return null; })
+            : Promise.resolve(null);
+          return job.then(function () {
+            afterBlockChange();
+            if (!silent) toast(t("blockedToast", { name: username }));
+            return true;
+          });
+        }).catch(function () {
+          if (btn) btn.disabled = false;
+          toast(t("reportFailed"));
+          return false;
+        });
+      }
+      function unblockUser(userId, username, btn) {
+        if (!session || !userId) return Promise.resolve(false);
+        if (btn) btn.disabled = true;
+        return api("/rest/v1/user_blocks?blocker_id=eq." +
+            encodeURIComponent(session.user.id) + "&blocked_id=eq." +
+            encodeURIComponent(userId), { method: "DELETE" })
+          .then(function (res) {
+            if (!res.ok) {
+              if (btn) btn.disabled = false;
+              toast(t(res.status === 404 ? "safetyBackendMissing" : "reportFailed"));
+              return false;
+            }
+            delete blockedIds[userId];
+            var searchBox = $("friendSearchResults");
+            if (searchBox) searchBox.innerHTML = "";
+            afterBlockChange();
+            toast(t("unblockedToast", { name: username }));
+            return true;
+          })
+          .catch(function () {
+            if (btn) btn.disabled = false;
+            toast(t("reportFailed"));
+            return false;
+          });
+      }
+
+      function openReport(target) {
+        if (!target || !target.userId || !session) return;
+        reportTarget = target;
+        $("reportTitle").textContent = t("report");
+        $("reportTarget").textContent = t(
+          target.contentType === "checkin" ? "reportTargetCheckin"
+            : target.contentType === "comment" ? "reportTargetComment"
+            : "reportTargetUser",
+          { name: target.username || t("friendFallback") });
+        $("reportDetails").value = "";
+        var spam = document.querySelector(
+          'input[name="reportReason"][value="spam"]');
+        if (spam) spam.checked = true;
+        var msg = $("reportMsg");
+        msg.textContent = "";
+        msg.className = "form-msg";
+        $("reportBlockBtn").classList.toggle("hidden", isBlocked(target.userId));
+        $("reportOverlay").classList.remove("hidden");
+        setTimeout(function () { $("reportClose").focus(); }, 30);
+      }
+      function closeReport() {
+        reportTarget = null;
+        var el = $("reportOverlay");
+        if (el) el.classList.add("hidden");
+      }
+      function submitReport(alsoBlock) {
+        if (!reportTarget || !session) return;
+        var target = reportTarget;
+        var reasonEl = document.querySelector(
+          'input[name="reportReason"]:checked');
+        var reason = reasonEl ? reasonEl.value : "other";
+        var details = $("reportDetails").value.trim().slice(0, 500);
+        var sendBtn = $("reportSendBtn");
+        var blockBtn = $("reportBlockBtn");
+        var msg = $("reportMsg");
+        sendBtn.disabled = true;
+        blockBtn.disabled = true;
+        sendBtn.textContent = t("sendingReport");
+        msg.textContent = "";
+        msg.className = "form-msg";
+        api("/rest/v1/content_reports", {
+          method: "POST",
+          body: {
+            reporter_id: session.user.id,
+            reported_user_id: target.userId,
+            content_type: target.contentType,
+            content_id: target.contentId || null,
+            reason: reason,
+            details: details || null
+          }
+        }).then(function (res) {
+          if (!res.ok) {
+            msg.textContent = t(res.status === 404
+              ? "safetyBackendMissing" : "reportFailed");
+            msg.className = "form-msg error";
+            return null;
+          }
+          if (alsoBlock && !isBlocked(target.userId)) {
+            return blockUser(target.userId, target.username, null, true)
+              .then(function (blocked) {
+                if (blocked) {
+                  closeReport();
+                  toast(t("reportSentBlocked", { name: target.username }));
+                } else {
+                  msg.textContent = t("reportSent");
+                  msg.className = "form-msg ok";
+                }
+              });
+          }
+          closeReport();
+          toast(t("reportSent"));
+          return null;
+        }).catch(function () {
+          msg.textContent = t("reportFailed");
+          msg.className = "form-msg error";
+        }).then(function () {
+          sendBtn.disabled = false;
+          blockBtn.disabled = false;
+          sendBtn.textContent = t("reportSend");
+        });
+      }
+      $("reportForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        submitReport(false);
+      });
+      $("reportBlockBtn").addEventListener("click", function () {
+        submitReport(true);
+      });
+      $("reportClose").addEventListener("click", closeReport);
+      $("reportCancelBtn").addEventListener("click", closeReport);
+      $("reportOverlay").addEventListener("click", function (ev) {
+        if (ev.target === this) closeReport();
+      });
+
+      /* Datenschutz / Support: öffentliche URL, sobald gesetzt
+         (Platzhalter-Konstanten oben), sonst Text in der App. */
+      function openLegal(kind) {
+        var url = kind === "support" ? SUPPORT_URL : PRIVACY_POLICY_URL;
+        if (url) {
+          window.open(url, "_blank", "noopener");
+          return;
+        }
+        legalKind = kind;
+        $("legalTitle").textContent = t(kind === "support" ? "support" : "privacyPolicy");
+        var keys = kind === "support"
+          ? ["supportBody1", "supportBody2", "supportBody3"]
+          : ["privacyBody1", "privacyBody2", "privacyBody3"];
+        $("legalBody").innerHTML =
+          '<p class="legal-placeholder-note">' + esc(t("legalPlaceholderNote")) + "</p>" +
+          keys.map(function (key) {
+            return "<p>" + esc(t(key)) + "</p>";
+          }).join("");
+        $("legalOverlay").classList.remove("hidden");
+        setTimeout(function () { $("legalClose").focus(); }, 30);
+      }
+      function closeLegal() {
+        legalKind = null;
+        var el = $("legalOverlay");
+        if (el) el.classList.add("hidden");
+      }
+      document.querySelectorAll("[data-legal]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openLegal(btn.getAttribute("data-legal"));
+        });
+      });
+      $("legalClose").addEventListener("click", closeLegal);
+      $("legalOverlay").addEventListener("click", function (ev) {
+        if (ev.target === this) closeLegal();
+      });
+
+      /* Konto löschen: Passwort erneut prüfen, dann RPC
+         delete_my_account (löscht Daten + Auth-User serverseitig).
+         Vorher per OpenAPI prüfen, ob die RPC existiert – sonst
+         würde die Foto-Bereinigung laufen und das Konto bliebe. */
+      function deleteAccountStorageCleanup() {
+        var uid = session.user.id;
+        function cleanBucket(bucket) {
+          return fetch(SUPABASE_URL + "/storage/v1/object/list/" + bucket, {
+            method: "POST",
+            headers: headers(true),
+            body: JSON.stringify({ prefix: uid, limit: 1000, offset: 0 })
+          }).then(function (res) {
+            return res.ok ? res.json() : [];
+          }).then(function (files) {
+            var prefixes = (files || [])
+              .filter(function (f) { return f && f.name; })
+              .map(function (f) { return uid + "/" + f.name; });
+            if (!prefixes.length) return null;
+            return fetch(SUPABASE_URL + "/storage/v1/object/" + bucket, {
+              method: "DELETE",
+              headers: headers(true),
+              body: JSON.stringify({ prefixes: prefixes })
+            });
+          }).catch(function () { return null; });
+        }
+        return Promise.all([cleanBucket("checkin-photos"), cleanBucket("groups")]);
+      }
+      $("deleteAccountBtn").addEventListener("click", function () {
+        $("deleteAccountForm").classList.remove("hidden");
+        $("deleteAccountBtn").classList.add("hidden");
+        setTimeout(function () { $("deleteAccountPassword").focus(); }, 30);
+      });
+      $("deleteAccountCancelBtn").addEventListener("click", function () {
+        $("deleteAccountForm").classList.add("hidden");
+        $("deleteAccountBtn").classList.remove("hidden");
+        $("deleteAccountPassword").value = "";
+        var msg = $("deleteAccountMsg");
+        msg.textContent = "";
+        msg.className = "form-msg";
+      });
+      $("deleteAccountForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!session || !session.user) return;
+        var password = $("deleteAccountPassword").value;
+        var btn = $("deleteAccountConfirmBtn");
+        var msg = $("deleteAccountMsg");
+        msg.textContent = "";
+        msg.className = "form-msg";
+        if (!password) {
+          msg.textContent = t("deleteAccountWrongPassword");
+          msg.className = "form-msg error";
+          $("deleteAccountPassword").focus();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = t("deletingAccount");
+        function fail(text) {
+          msg.textContent = text;
+          msg.className = "form-msg error";
+          btn.disabled = false;
+          btn.textContent = t("deleteAccountFinal");
+        }
+        fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: session.user.email, password: password })
+        }).then(function (res) {
+          if (!res.ok) {
+            return readError(res).then(function (err) {
+              var m = (err.msg || "").toLowerCase();
+              fail(t(m.indexOf("invalid login credentials") !== -1
+                ? "deleteAccountWrongPassword" : "deleteAccountFailed"));
+              return null;
+            });
+          }
+          return fetch(SUPABASE_URL + "/rest/v1/", { headers: headers(false) })
+            .then(function (specRes) {
+              return specRes.ok ? specRes.text() : "";
+            })
+            .catch(function () { return ""; })
+            .then(function (spec) {
+              if (spec && spec.indexOf("delete_my_account") === -1) {
+                fail(t("deleteAccountBackendMissing"));
+                return null;
+              }
+              return deleteAccountStorageCleanup()
+                .then(function () {
+                  return api("/rest/v1/rpc/delete_my_account", {
+                    method: "POST", body: {}
+                  });
+                })
+                .then(function (res) {
+                  if (!res.ok) {
+                    fail(t(res.status === 404
+                      ? "deleteAccountBackendMissing" : "deleteAccountFailed"));
+                    return null;
+                  }
+                  $("deleteAccountPassword").value = "";
+                  pendingAuthMessage = t("accountDeleted");
+                  signOut();
+                  toast(t("accountDeleted"));
+                  return null;
+                });
+            });
+        }).catch(function () {
+          fail(t("deleteAccountFailed"));
+        });
       });
 
       /* ================= Benachrichtigungen (Glocke) ================= */
@@ -7519,6 +8305,7 @@
           .then(function () {
             var seenIds = {};
             notifications = items.filter(function (n) {
+              if (isBlocked(n.actorId)) return false;
               if (seenIds[n.id]) return false;
               seenIds[n.id] = true;
               return true;
@@ -7836,7 +8623,9 @@
       function renderMap(forceCenter) {
         ensureMapGroupMembers();
         var list = $("mapList");
-        var allActive = feedItems.filter(isActiveCheckin);
+        var allActive = feedItems.filter(function (c) {
+          return isActiveCheckin(c) && !isBlocked(c.user_id);
+        });
         // The own active check-in is always on the map, even if a
         // feed refresh momentarily dropped it from the list.
         var mine = session ? myCheckin() : null;
@@ -7906,7 +8695,7 @@
             ensurePlace(c);
             var participantNames = (participantsByCheckin[c.id] || [])
               .filter(function (id, index, ids) {
-                return id !== c.user_id && ids.indexOf(id) === index;
+                return id !== c.user_id && !isBlocked(id) && ids.indexOf(id) === index;
               })
               .map(function (id) { return "@" + (usernames[id] || t("friendFallback")); });
             var metaParts = [timeAgo(c.created_at)];
@@ -8634,9 +9423,9 @@
       //    check-ins either way.
       // Existing users keep their stored choice; only new
       // profiles start with both on (client insert below plus
-      // the DB default in data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogUHJpdmF0c3Bow6RyZS1EZWZhdWx0cyBmw7xyIE5FVUUgTnV0emVyOmlubmVuLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQuCi0tCi0tIEJlaWRlIFNjaGFsdGVyIHN0YXJ0ZW4gYmVpIG5ldWVuIEtvbnRlbiBhdWYgQU46Ci0tICAgZnJpZW5kc192aXNpYmxlICAgICAgIOKAkyBiZXN0w6R0aWd0ZSBGcmV1bmRlIHNlaGVuIG1laW5lIEZyZXVuZGVzbGlzdGUKLS0gICBzaG93X2luX2ZyaWVuZF9saXN0cyAg4oCTIGljaCB0YXVjaGUgaW4gRnJldW5kZXNsaXN0ZW4gYW5kZXJlciBhdWYKLS0gQmVzdGVoZW5kZSBQcm9maWxlIGJsZWliZW4gdW52ZXLDpG5kZXJ0IChrZWluIFVQREFURSBhdWYgQmVzdGFuZCk7Ci0tIHdlciBzY2hvbiBhdXNnZXN0ZWxsdCBoYXQsIGJsZWlidCBhdXMuIERlciBDbGllbnQgc2V0enQgYmVpZGUKLS0gV2VydGUgYmVpbSBBbmxlZ2VuIGVpbmVzIFByb2ZpbHMgenVzw6R0emxpY2ggZXhwbGl6aXQgYXVmIHRydWUsCi0tIGRpZXNlIERlZmF1bHRzIGdyZWlmZW4gZsO8ciBqZWRlbiBhbmRlcmVuIEluc2VydC1XZWcuCgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgZnJpZW5kc192aXNpYmxlIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlOwoKYWx0ZXIgdGFibGUgcHVibGljLnByb2ZpbGVzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIHNob3dfaW5fZnJpZW5kX2xpc3RzIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlOwoKLS0gRmFsbHMgZGllIFNwYWx0ZW4gc2Nob24gZXhpc3RpZXJlbiAoZnJpZW5kc192aXNpYmxlIGthbQotLSB1cnNwcsO8bmdsaWNoIG1pdCBkZWZhdWx0IGZhbHNlKTogRGVmYXVsdCBmw7xyIGvDvG5mdGlnZQotLSBJbnNlcnRzIHVtc3RlbGxlbiwgb2huZSBiZXN0ZWhlbmRlIFplaWxlbiBhbnp1ZmFzc2VuLgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhbHRlciBjb2x1bW4gZnJpZW5kc192aXNpYmxlIHNldCBkZWZhdWx0IHRydWU7CgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhbHRlciBjb2x1bW4gc2hvd19pbl9mcmllbmRfbGlzdHMgc2V0IGRlZmF1bHQgdHJ1ZTsK).
+      // the DB default in assets/supabase-privacy-defaults.sql).
       // Saving fails gracefully until the backend columns exist
-      // (data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogc2VsYnN0IGVudHNjaGVpZGVuLCBvYiBtYW4gaW4gRnJldW5kZXNsaXN0ZW4KLS0gYW5kZXJlciBhdWZ0YXVjaHQgKHByb2ZpbGVzLnNob3dfaW5fZnJpZW5kX2xpc3RzLCBEZWZhdWx0IGFuKS4KLS0gRWlubWFsaWcgaW0gU3VwYWJhc2UgU1FMLUVkaXRvciBhdXNmdWVocmVuLiBJZGVtcG90ZW50OgotLSBrYW5uIGdlZmFocmxvcyBlcm5ldXQgbGF1ZmVuIHVuZCBlbnRoYWVsdCBkZW4gU3RhbmQgdm9uCi0tIHN1cGFiYXNlLWZyaWVuZHMtb2YtZnJpZW5kcy5zcWwgZ2xlaWNoIG1pdC4KCi0tIERlZmF1bHQgdHJ1ZTogbmV3IGFjY291bnRzIHN0YXJ0IHdpdGggdGhlaXIgZnJpZW5kcyBsaXN0Ci0tIHZpc2libGUgdG8gY29uZmlybWVkIGZyaWVuZHMgKGV4aXN0aW5nIHJvd3Mga2VlcCB0aGVpcgotLSBzdG9yZWQgY2hvaWNlOyBzZWUgc3VwYWJhc2UtcHJpdmFjeS1kZWZhdWx0cy5zcWwpLgphbHRlciB0YWJsZSBwdWJsaWMucHJvZmlsZXMKICBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgZnJpZW5kc192aXNpYmxlIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlOwoKYWx0ZXIgdGFibGUgcHVibGljLnByb2ZpbGVzCiAgYWx0ZXIgY29sdW1uIGZyaWVuZHNfdmlzaWJsZSBzZXQgZGVmYXVsdCB0cnVlOwoKLS0gUGVyIHBlcnNvbjogYXBwZWFyIGluIG90aGVyIHBlb3BsZSdzIGZyaWVuZHMgbGlzdHMgYXQgYWxsLgotLSBEZWZhdWx0IHRydWUgc28gZXhpc3RpbmcgZnJpZW5kcy1vZi1mcmllbmRzIGxpc3RzIGRvbid0IGVtcHR5Ci0tIG91dDsgdHVybmluZyBpdCBvZmYgaGlkZXMgeW91IHRoZXJlIGV2ZW4gaWYgYSBmcmllbmQgc2hvd3MKLS0gdGhlaXIgbGlzdC4gRGlyZWN0IGZyaWVuZHMgc3RpbGwgc2VlIHlvdSBhbmQgeW91ciBjaGVjay1pbnMuCmFsdGVyIHRhYmxlIHB1YmxpYy5wcm9maWxlcwogIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBzaG93X2luX2ZyaWVuZF9saXN0cyBib29sZWFuIG5vdCBudWxsIGRlZmF1bHQgdHJ1ZTsKCmFsdGVyIHRhYmxlIHB1YmxpYy5wcm9maWxlcwogIGFsdGVyIGNvbHVtbiBzaG93X2luX2ZyaWVuZF9saXN0cyBzZXQgZGVmYXVsdCB0cnVlOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9maWxlcyB2aXNpYmxlIHRvIGZyaWVuZHNoaXAgY291bnRlcnBhcnRzIgogIG9uIHB1YmxpYy5wcm9maWxlczsKY3JlYXRlIHBvbGljeSAicHJvZmlsZXMgdmlzaWJsZSB0byBmcmllbmRzaGlwIGNvdW50ZXJwYXJ0cyIKICBvbiBwdWJsaWMucHJvZmlsZXMgZm9yIHNlbGVjdCB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5mcmllbmRzaGlwcyBmCiAgICB3aGVyZSAoZi51c2VyX2lkID0gYXV0aC51aWQoKSBhbmQgZi5mcmllbmRfaWQgPSBwcm9maWxlcy5pZCkKICAgICAgIG9yIChmLmZyaWVuZF9pZCA9IGF1dGgudWlkKCkgYW5kIGYudXNlcl9pZCA9IHByb2ZpbGVzLmlkKSkpOwoKLS0gUmV0dXJuIHR5cGUgZ2FpbmVkIHNob3dfaW5fZnJpZW5kX2xpc3RzLCBzbyBkcm9wIGZpcnN0Ci0tIChjcmVhdGUgb3IgcmVwbGFjZSBjYW5ub3QgY2hhbmdlIGEgcmV0dXJuIHR5cGUpLgpkcm9wIGZ1bmN0aW9uIGlmIGV4aXN0cyBwdWJsaWMuZ2V0X3B1YmxpY19wcm9maWxlKHV1aWQpOwpjcmVhdGUgZnVuY3Rpb24gcHVibGljLmdldF9wdWJsaWNfcHJvZmlsZSh0YXJnZXRfaWQgdXVpZCkKcmV0dXJucyB0YWJsZSAoaWQgdXVpZCwgdXNlcm5hbWUgdGV4dCwgYXZhdGFyX3VybCB0ZXh0LCB0YWdsaW5lIHRleHQsCiAgICAgICAgICAgICAgIGZhdm9yaXRlX2RyaW5rcyBqc29uYiwgZnJpZW5kc192aXNpYmxlIGJvb2xlYW4sCiAgICAgICAgICAgICAgIHNob3dfaW5fZnJpZW5kX2xpc3RzIGJvb2xlYW4pCmxhbmd1YWdlIHNxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBzdGFibGUgYXMgJCQKICBzZWxlY3QgcC5pZCwgcC51c2VybmFtZTo6dGV4dCwgcC5hdmF0YXJfdXJsOjp0ZXh0LCBwLnRhZ2xpbmU6OnRleHQsCiAgICAgICAgIHRvX2pzb25iKHAuZmF2b3JpdGVfZHJpbmtzKSwgcC5mcmllbmRzX3Zpc2libGUsCiAgICAgICAgIHAuc2hvd19pbl9mcmllbmRfbGlzdHMKICBmcm9tIHB1YmxpYy5wcm9maWxlcyBwCiAgd2hlcmUgcC5pZCA9IHRhcmdldF9pZCBhbmQgYXV0aC51aWQoKSBpcyBub3QgbnVsbCBhbmQgKAogICAgcC5pZCA9IGF1dGgudWlkKCkKICAgIG9yIGV4aXN0cyAoc2VsZWN0IDEgZnJvbSBwdWJsaWMuZnJpZW5kc2hpcHMgZgogICAgICAgICAgICAgICB3aGVyZSAoZi51c2VyX2lkID0gYXV0aC51aWQoKSBhbmQgZi5mcmllbmRfaWQgPSBwLmlkKQogICAgICAgICAgICAgICAgICBvciAoZi5mcmllbmRfaWQgPSBhdXRoLnVpZCgpIGFuZCBmLnVzZXJfaWQgPSBwLmlkKSkKICAgIG9yIGV4aXN0cyAoc2VsZWN0IDEgZnJvbSBwdWJsaWMuZ3JvdXBfbWVtYmVycyBtaW5lCiAgICAgICAgICAgICAgIGpvaW4gcHVibGljLmdyb3VwX21lbWJlcnMgdGhlaXJzCiAgICAgICAgICAgICAgICAgb24gdGhlaXJzLmdyb3VwX2lkID0gbWluZS5ncm91cF9pZAogICAgICAgICAgICAgICB3aGVyZSBtaW5lLnVzZXJfaWQgPSBhdXRoLnVpZCgpIGFuZCB0aGVpcnMudXNlcl9pZCA9IHAuaWQpCiAgICBvciBleGlzdHMgKHNlbGVjdCAxIGZyb20gcHVibGljLmZyaWVuZHNoaXBzIGYxCiAgICAgICAgICAgICAgIGpvaW4gcHVibGljLnByb2ZpbGVzIG1pZAogICAgICAgICAgICAgICAgIG9uIG1pZC5pZCA9IGNhc2Ugd2hlbiBmMS51c2VyX2lkID0gYXV0aC51aWQoKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdGhlbiBmMS5mcmllbmRfaWQgZWxzZSBmMS51c2VyX2lkIGVuZAogICAgICAgICAgICAgICBqb2luIHB1YmxpYy5mcmllbmRzaGlwcyBmMgogICAgICAgICAgICAgICAgIG9uIChmMi51c2VyX2lkID0gbWlkLmlkIGFuZCBmMi5mcmllbmRfaWQgPSBwLmlkKQogICAgICAgICAgICAgICAgIG9yIChmMi5mcmllbmRfaWQgPSBtaWQuaWQgYW5kIGYyLnVzZXJfaWQgPSBwLmlkKQogICAgICAgICAgICAgICB3aGVyZSBmMS5zdGF0dXMgPSAnYWNjZXB0ZWQnIGFuZCBmMi5zdGF0dXMgPSAnYWNjZXB0ZWQnCiAgICAgICAgICAgICAgICAgYW5kIG1pZC5mcmllbmRzX3Zpc2libGUgYW5kIHAuc2hvd19pbl9mcmllbmRfbGlzdHMKICAgICAgICAgICAgICAgICBhbmQgKGYxLnVzZXJfaWQgPSBhdXRoLnVpZCgpIG9yIGYxLmZyaWVuZF9pZCA9IGF1dGgudWlkKCkpKSk7CiQkOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmdldF9wcm9maWxlX2ZyaWVuZHModGFyZ2V0X2lkIHV1aWQpCnJldHVybnMganNvbmIKbGFuZ3VhZ2Ugc3FsIHNlY3VyaXR5IGRlZmluZXIgc2V0IHNlYXJjaF9wYXRoID0gcHVibGljIHN0YWJsZSBhcyAkJAogIHdpdGggYWxsb3dlZCBhcyAoCiAgICBzZWxlY3QgZXhpc3RzICgKICAgICAgc2VsZWN0IDEgZnJvbSBwdWJsaWMucHJvZmlsZXMgdAogICAgICB3aGVyZSB0LmlkID0gdGFyZ2V0X2lkIGFuZCBhdXRoLnVpZCgpIGlzIG5vdCBudWxsIGFuZCAoCiAgICAgICAgdC5pZCA9IGF1dGgudWlkKCkKICAgICAgICBvciAodC5mcmllbmRzX3Zpc2libGUgYW5kIGV4aXN0cyAoCiAgICAgICAgICAgICAgc2VsZWN0IDEgZnJvbSBwdWJsaWMuZnJpZW5kc2hpcHMgZgogICAgICAgICAgICAgIHdoZXJlIGYuc3RhdHVzID0gJ2FjY2VwdGVkJwogICAgICAgICAgICAgICAgYW5kICgoZi51c2VyX2lkID0gYXV0aC51aWQoKSBhbmQgZi5mcmllbmRfaWQgPSB0LmlkKQogICAgICAgICAgICAgICAgICBvciAoZi5mcmllbmRfaWQgPSBhdXRoLnVpZCgpIGFuZCBmLnVzZXJfaWQgPSB0LmlkKSkpKSkpCiAgICAgIGFzIG9rKQogIHNlbGVjdCBqc29uYl9idWlsZF9vYmplY3QoCiAgICAndmlzaWJsZScsIChzZWxlY3Qgb2sgZnJvbSBhbGxvd2VkKSwKICAgICdmcmllbmRzJywgY29hbGVzY2UoKAogICAgICBzZWxlY3QganNvbmJfYWdnKGpzb25iX2J1aWxkX29iamVjdCgKICAgICAgICAgICAgICAgJ2lkJywgcC5pZCwgJ3VzZXJuYW1lJywgcC51c2VybmFtZSwKICAgICAgICAgICAgICAgJ2F2YXRhcl91cmwnLCBwLmF2YXRhcl91cmwsICd0YWdsaW5lJywgcC50YWdsaW5lLAogICAgICAgICAgICAgICAnc2hvd19pbl9mcmllbmRfbGlzdHMnLCBwLnNob3dfaW5fZnJpZW5kX2xpc3RzKQogICAgICAgICAgICAgb3JkZXIgYnkgbG93ZXIocC51c2VybmFtZTo6dGV4dCkpCiAgICAgIGZyb20gcHVibGljLmZyaWVuZHNoaXBzIGYKICAgICAgam9pbiBwdWJsaWMucHJvZmlsZXMgcAogICAgICAgIG9uIHAuaWQgPSBjYXNlIHdoZW4gZi51c2VyX2lkID0gdGFyZ2V0X2lkCiAgICAgICAgICAgICAgICAgICAgICAgdGhlbiBmLmZyaWVuZF9pZCBlbHNlIGYudXNlcl9pZCBlbmQKICAgICAgd2hlcmUgKHNlbGVjdCBvayBmcm9tIGFsbG93ZWQpIGFuZCBmLnN0YXR1cyA9ICdhY2NlcHRlZCcKICAgICAgICBhbmQgKGYudXNlcl9pZCA9IHRhcmdldF9pZCBvciBmLmZyaWVuZF9pZCA9IHRhcmdldF9pZCkKICAgICAgICAtLSBFYWNoIHBlcnNvbiBkZWNpZGVzIGZvciB0aGVtc2VsdmVzIHdoZXRoZXIgdGhleSBhcHBlYXIKICAgICAgICAtLSBpbiBvdGhlciBwZW9wbGUncyBsaXN0czsgdGhlIGxpc3Qgb3duZXIgc3RpbGwgc2VlcwogICAgICAgIC0tIHRoZWlyIG93biBmdWxsIGxpc3QuCiAgICAgICAgYW5kICh0YXJnZXRfaWQgPSBhdXRoLnVpZCgpIG9yIHAuc2hvd19pbl9mcmllbmRfbGlzdHMpKSwKICAgICAgJ1tdJzo6anNvbmIpKTsKJCQ7CgpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5nZXRfcHVibGljX3Byb2ZpbGUodXVpZCkgZnJvbSBwdWJsaWMsIGFub247CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmdldF9wcm9maWxlX2ZyaWVuZHModXVpZCkgZnJvbSBwdWJsaWMsIGFub247CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmdldF9wdWJsaWNfcHJvZmlsZSh1dWlkKSB0byBhdXRoZW50aWNhdGVkOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5nZXRfcHJvZmlsZV9mcmllbmRzKHV1aWQpIHRvIGF1dGhlbnRpY2F0ZWQ7Cg==).
+      // (assets/supabase-show-in-friend-lists.sql).
       function visibilityPrefs() {
         return [
           { key: "friends_visible", attr: "data-friends-visible",
@@ -9102,9 +9891,9 @@
       }
 
       function renderFriends() {
-        var incoming = friendRows.filter(function (r) { return r.status === "pending" && r.friend_id === session.user.id; });
-        var outgoing = friendRows.filter(function (r) { return r.status === "pending" && r.user_id === session.user.id; });
-        var accepted = friendRows.filter(function (r) { return r.status === "accepted"; });
+        var incoming = friendRows.filter(function (r) { return r.status === "pending" && r.friend_id === session.user.id && !isBlocked(r.user_id); });
+        var outgoing = friendRows.filter(function (r) { return r.status === "pending" && r.user_id === session.user.id && !isBlocked(r.friend_id); });
+        var accepted = friendRows.filter(function (r) { return r.status === "accepted" && !isBlocked(otherId(r)); });
 
         var reqBox = $("friendRequests");
         reqBox.innerHTML = "";
@@ -9232,7 +10021,11 @@
               }
               var existing = friendshipWith(person.id);
               var actions;
-              if (existing && existing.status === "accepted") {
+              if (isBlocked(person.id)) {
+                actions = [{ label: t("unblock"), onClick: function (b) {
+                  unblockUser(person.id, person.username, b);
+                } }];
+              } else if (existing && existing.status === "accepted") {
                 actions = [{ label: t("alreadyFriends"), disabled: true, onClick: function () {} }];
               } else if (existing && existing.status === "pending" && existing.user_id === session.user.id) {
                 actions = [{ label: t("requestPending"), disabled: true, onClick: function () {} }];
@@ -9555,7 +10348,7 @@
       }
 
       // Gruppenzeilen laden. Fehlt die avatar_url-Spalte noch
-      // (data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo= nicht ausgeführt), fällt
+      // (assets/supabase-group-settings.sql nicht ausgeführt), fällt
       // die Abfrage auf die Basis-Spalten zurück – die Gruppe zeigt
       // dann einfach ihr Emoji statt gar nicht zu laden.
       function fetchGroupRows(query) {
@@ -10045,7 +10838,7 @@
         var seen = {};
         var rows = [];
         (detailCheckins || []).forEach(function (c) {
-          if (!isActiveCheckin(c) || seen[c.user_id]) return;
+          if (!isActiveCheckin(c) || seen[c.user_id] || isBlocked(c.user_id)) return;
           if (!detailMemberById(c.user_id)) return;
           seen[c.user_id] = true;
           rows.push(c);
@@ -10329,7 +11122,7 @@
 
       // Admin: Mitglied entfernen (Einstellungen -> Mitglieder).
       // Sich selbst und andere Admins kann man nicht entfernen –
-      // die RLS-Policy in data:application/octet-stream;base64,LS0gQW5vdGhlciBSb3VuZDogR3J1cHBlbi1FaW5zdGVsbHVuZ2VuIChHcnVwcGVuYmlsZCwgQmVhcmJlaXRlbiwKLS0gVmVybGFzc2VuLCBMw7ZzY2hlbiBkdXJjaCBkZW4gQWRtaW4pLgotLSBFaW5tYWxpZyBpbSBTdXBhYmFzZSBTUUwtRWRpdG9yIGF1c2bDvGhyZW4uIElkZW1wb3RlbnQ6IGthbm4KLS0gZ2VmYWhybG9zIGVybmV1dCBsYXVmZW4uCi0tCi0tIFdhcyBkYXMgZnJlaXNjaGFsdGV0OgotLSAgIGdyb3Vwcy5hdmF0YXJfdXJsICAg4oCTIEdydXBwZW5iaWxkIChBZG1pbiBsw6RkdCBlcyBpbiBkZXIgQXBwIHVudGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSAtPiBFaW5zdGVsbHVuZ2VuIGhvY2g7IGRhcyBCaWxkIHNlbGJzdAotLSAgICAgICAgICAgICAgICAgICAgICAgICBsaWVndCB3aWUgUHJvZmlsYmlsZGVyIGltIEJ1Y2tldAotLSAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2luLXBob3RvcyB1bnRlciA8dXNlci1pZD4vZ3JvdXAtPGlkPi5qcGcsCi0tICAgICAgICAgICAgICAgICAgICAgICAgIHF1YWRyYXRpc2NoIGF1ZiAyNTYgcHggdmVya2xlaW5lcnQpCi0tICAgVVBEQVRFIGF1ZiBncm91cHMgICDigJMgbnVyIGRlciBBZG1pbiAoTmFtZSwgQmVzY2hyZWlidW5nLCBCaWxkLAotLSAgICAgICAgICAgICAgICAgICAgICAgICBFaW5sYWR1bmdzY29kZS1IYXNoKQotLSAgIERFTEVURSBhdWYgZ3JvdXBzICAg4oCTIG51ciBkZXIgQWRtaW4gKEdydXBwZSBmw7xyIGFsbGUgbMO2c2NoZW4pCi0tICAgREVMRVRFIGF1ZgotLSAgIGdyb3VwX21lbWJlcnMgICAgICAg4oCTIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCAoR3J1cHBlIHZlcmxhc3NlbikKLS0gICAgICAgICAgICAgICAgICAgICAgICAgdW5kIGFscyBHcnVwcGVuLUFkbWluIGZyZW1kZSBNaXRnbGllZHNjaGFmdGVuCi0tICAgICAgICAgICAgICAgICAgICAgICAgIGVudGZlcm5lbiAobmljaHQgc2ljaCBzZWxic3QsIGtlaW5lIEFkbWlucykKLS0gICBGSyBncm91cF9tZW1iZXJzCi0tICAgLT4gZ3JvdXBzICAgICAgICAgICDigJMgT04gREVMRVRFIENBU0NBREUsIGRhbWl0IGJlaW0gTMO2c2NoZW4gZGVyCi0tICAgICAgICAgICAgICAgICAgICAgICAgIEdydXBwZSBkaWUgTWl0Z2xpZWRzY2hhZnRlbiBtaXQgdmVyc2Nod2luZGVuCgphbHRlciB0YWJsZSBwdWJsaWMuZ3JvdXBzCiAgYWRkIGNvbHVtbiBpZiBub3QgZXhpc3RzIGF2YXRhcl91cmwgdGV4dDsKCi0tIEdydXBwZW5iaWxkZXIgZMO8cmZlbiBudXIgYXVzIGRlbSBlaWdlbmVuIFN0b3JhZ2Uga29tbWVuLCBzb25zdAotLSBrw7ZubnRlIGVpbiBBZG1pbiBwZXIgQVBJIGVpbiBmcmVtZGVzIFRyYWNraW5nLUJpbGQgZWludHJhZ2VuLCBkYXMKLS0gYmVpIGFsbGVuIE1pdGdsaWVkZXJuIGzDpGR0LiBGcmVtZGUgQWx0d2VydGUgd2VyZGVuIGdlbGVlcnQuCnVwZGF0ZSBwdWJsaWMuZ3JvdXBzCnNldCBhdmF0YXJfdXJsID0gbnVsbAp3aGVyZSBhdmF0YXJfdXJsIGlzIG5vdCBudWxsCiAgYW5kIGF2YXRhcl91cmwgbm90IGxpa2UKICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogIGFuZCBhdmF0YXJfdXJsIG5vdCBsaWtlCiAgICAnaHR0cHM6Ly9ycW9uaWpheXF0eWlvemJpb3p2by5zdXBhYmFzZS5jby9zdG9yYWdlL3YxL29iamVjdC9wdWJsaWMvZ3JvdXBzLyUnOwoKZG8gJCQKYmVnaW4KICBpZiBub3QgZXhpc3RzICgKICAgIHNlbGVjdCAxIGZyb20gcGdfY29uc3RyYWludAogICAgd2hlcmUgY29ubmFtZSA9ICdncm91cHNfYXZhdGFyX3VybF9zdG9yYWdlX29ubHknCiAgICAgIGFuZCBjb25yZWxpZCA9ICdwdWJsaWMuZ3JvdXBzJzo6cmVnY2xhc3MKICApIHRoZW4KICAgIGFsdGVyIHRhYmxlIHB1YmxpYy5ncm91cHMKICAgICAgYWRkIGNvbnN0cmFpbnQgZ3JvdXBzX2F2YXRhcl91cmxfc3RvcmFnZV9vbmx5IGNoZWNrICgKICAgICAgICBhdmF0YXJfdXJsIGlzIG51bGwKICAgICAgICBvciBhdmF0YXJfdXJsIGxpa2UKICAgICAgICAgICdodHRwczovL3Jxb25pamF5cXR5aW96YmlvenZvLnN1cGFiYXNlLmNvL3N0b3JhZ2UvdjEvb2JqZWN0L3B1YmxpYy9jaGVja2luLXBob3Rvcy8lJwogICAgICAgIG9yIGF2YXRhcl91cmwgbGlrZQogICAgICAgICAgJ2h0dHBzOi8vcnFvbmlqYXlxdHlpb3piaW96dm8uc3VwYWJhc2UuY28vc3RvcmFnZS92MS9vYmplY3QvcHVibGljL2dyb3Vwcy8lJwogICAgICApOwogIGVuZCBpZjsKZW5kICQkOwoKLS0gTnVyIGRlciBBZG1pbiBkYXJmIHNlaW5lIEdydXBwZSDDpG5kZXJuIC8gbMO2c2NoZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIHVwZGF0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpCiAgd2l0aCBjaGVjayAoYWRtaW5faWQgPSBhdXRoLnVpZCgpKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIgb24gcHVibGljLmdyb3VwczsKY3JlYXRlIHBvbGljeSAiZ3JvdXBzIGRlbGV0ZSBieSBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nIChhZG1pbl9pZCA9IGF1dGgudWlkKCkpOwoKLS0gSmVkZTpyIGRhcmYgZGllIGVpZ2VuZSBNaXRnbGllZHNjaGFmdCBsw7ZzY2hlbiAoR3J1cHBlIHZlcmxhc3NlbikuCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIiBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVyczsKY3JlYXRlIHBvbGljeSAiZ3JvdXAgbWVtYmVycyBkZWxldGUgb3duIgogIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZAogIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSk7CgotLSBEZXIgR3J1cHBlbi1BZG1pbiBkYXJmIE1pdGdsaWVkZXIgZW50ZmVybmVuIChHcnVwcGUgLT4KLS0gRWluc3RlbGx1bmdlbiAtPiBNaXRnbGllZGVyKSwgYWJlciBuaWNodCBzaWNoIHNlbGJzdCB1bmQga2VpbmUKLS0gYW5kZXJlbiBBZG1pbnMuIEVudGZlcm50ZSBrw7ZubmVuIHBlciBFaW5sYWR1bmdzbGluay9Db2RlIHdpZWRlcgotLSBiZWl0cmV0ZW4uCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiZ3JvdXAgbWVtYmVycyBkZWxldGUgYnkgZ3JvdXAgYWRtaW4iIG9uIHB1YmxpYy5ncm91cF9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJncm91cCBtZW1iZXJzIGRlbGV0ZSBieSBncm91cCBhZG1pbiIKICBvbiBwdWJsaWMuZ3JvdXBfbWVtYmVycyBmb3IgZGVsZXRlIHRvIGF1dGhlbnRpY2F0ZWQKICB1c2luZyAoCiAgICB1c2VyX2lkIDw+IGF1dGgudWlkKCkKICAgIGFuZCBjb2FsZXNjZShyb2xlLCAnbWVtYmVyJykgPD4gJ2FkbWluJwogICAgYW5kIGV4aXN0cyAoCiAgICAgIHNlbGVjdCAxIGZyb20gcHVibGljLmdyb3VwcyBnCiAgICAgIHdoZXJlIGcuaWQgPSBncm91cF9tZW1iZXJzLmdyb3VwX2lkCiAgICAgICAgYW5kIGcuYWRtaW5faWQgPSBhdXRoLnVpZCgpCiAgICApCiAgKTsKCi0tIE1pdGdsaWVkc2NoYWZ0ZW4gYmVpbSBMw7ZzY2hlbiBkZXIgR3J1cHBlIG1pdCBlbnRmZXJuZW4uIERlcgotLSBDb25zdHJhaW50LU5hbWUgaXN0IHByb2pla3RhYmjDpG5naWcsIGRhcnVtIHdpcmQgZXIgZ2VzdWNodCBzdGF0dAotLSBnZXJhdGVuOyBudXIgZGllIGdyb3VwX2lkLVNwYWx0ZSB3aXJkIGFuZ2VmYXNzdC4KZG8gJCQKZGVjbGFyZQogIGZrIHJlY29yZDsKYmVnaW4KICBmb3IgZmsgaW4KICAgIHNlbGVjdCBjLmNvbm5hbWUKICAgIGZyb20gcGdfY29uc3RyYWludCBjCiAgICBqb2luIHBnX2F0dHJpYnV0ZSBhCiAgICAgIG9uIGEuYXR0cmVsaWQgPSBjLmNvbnJlbGlkIGFuZCBhLmF0dG51bSA9IGMuY29ua2V5WzFdCiAgICB3aGVyZSBjLmNvbnJlbGlkID0gJ3B1YmxpYy5ncm91cF9tZW1iZXJzJzo6cmVnY2xhc3MKICAgICAgYW5kIGMuY29uZnJlbGlkID0gJ3B1YmxpYy5ncm91cHMnOjpyZWdjbGFzcwogICAgICBhbmQgYy5jb250eXBlID0gJ2YnCiAgICAgIGFuZCBhLmF0dG5hbWUgPSAnZ3JvdXBfaWQnCiAgICAgIGFuZCBjLmNvbmZkZWx0eXBlIDw+ICdjJwogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnYWx0ZXIgdGFibGUgcHVibGljLmdyb3VwX21lbWJlcnMgZHJvcCBjb25zdHJhaW50ICVJJywgZmsuY29ubmFtZSk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2FsdGVyIHRhYmxlIHB1YmxpYy5ncm91cF9tZW1iZXJzIGFkZCBjb25zdHJhaW50ICVJICcKICAgICAgJ2ZvcmVpZ24ga2V5IChncm91cF9pZCkgcmVmZXJlbmNlcyBwdWJsaWMuZ3JvdXBzIChpZCkgJwogICAgICAnb24gZGVsZXRlIGNhc2NhZGUnLCBmay5jb25uYW1lKTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gUG9zdGdSRVNUIHNvbGwgZGllIG5ldWUgU3BhbHRlIHNvZm9ydCBrZW5uZW4uCm5vdGlmeSBwZ3JzdCwgJ3JlbG9hZCBzY2hlbWEnOwo=
+      // die RLS-Policy in assets/supabase-group-settings.sql
       // erzwingt dasselbe serverseitig. return=representation,
       // damit eine fehlende Policy (0 Zeilen) nicht als Erfolg zählt.
       function removeGroupMember(group, member, btn) {
@@ -12284,6 +13077,9 @@
         if (typeof paintCustomDrinkPreview === "function") paintCustomDrinkPreview();
         paintFeedWindowPref();
         paintVisibilityPrefs();
+        if (typeof renderBlockedList === "function") renderBlockedList();
+        if (typeof legalKind !== "undefined" && legalKind &&
+            !$("legalOverlay").classList.contains("hidden")) openLegal(legalKind);
         if (typeof paintBell === "function") paintBell();
         if (typeof renderNotifications === "function" &&
             !$("notifOverlay").classList.contains("hidden")) renderNotifications();
