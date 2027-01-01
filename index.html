@@ -225,6 +225,22 @@
       .notif-ico .ico { width: 21px; height: 21px; vertical-align: 0; }
       .notif-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
       .notif-time { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+      .notif-pref-list { display: grid; }
+      .notif-pref-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 2px; border-bottom: 1px solid var(--border);
+      }
+      .notif-pref-row:last-child { border-bottom: 0; }
+      .notif-pref-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 650; }
+      .notif-pref-toggle {
+        flex: none; min-width: 64px; min-height: 38px; padding: 6px 14px;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: var(--surface-2); color: var(--muted);
+        font-size: 14px; font-weight: 750;
+      }
+      .notif-pref-toggle[aria-pressed="true"] {
+        background: var(--gold); border-color: var(--gold); color: var(--on-gold);
+      }
       .settings-mail { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 14px 0 0; overflow-wrap: anywhere; }
       @media (max-width: 480px) { #logoutBtn { display: none; } }
       .icon-btn {
@@ -1790,7 +1806,7 @@
         <div class="auth-card">
           <div class="beer"><svg class="ico" aria-hidden="true"><use href="#i-cheers"></use></svg></div>
           <h1>Another Round</h1>
-          <p class="sub" data-i18n="authSub">Zeig deinen Freund:innen, was du gerade trinkst – egal, wo auf der Welt.</p>
+          <p class="sub" data-i18n="authSub">Zeig deinen Freund:innen, was du trinkst.</p>
           <div class="tabs" role="tablist">
             <button id="tabLogin" type="button" class="active" data-i18n="login">Anmelden</button>
             <button id="tabRegister" type="button" data-i18n="register">Registrieren</button>
@@ -1821,7 +1837,7 @@
         <div class="auth-card">
           <div class="beer username-mark"><svg class="ico" aria-hidden="true"><use href="#i-mask"></use></svg></div>
           <h1 data-i18n="usernameTitle">Wie heißt du hier?</h1>
-          <p class="sub" data-i18n="usernameSub">Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.</p>
+          <p class="sub" data-i18n="usernameSub">Anonymer Username, 3–30 Zeichen.</p>
           <form id="usernameForm" novalidate>
             <label class="field">
               <span data-i18n="username">Username</span>
@@ -1839,7 +1855,7 @@
         <div class="auth-card">
           <div class="beer"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg></div>
           <h1 data-i18n="resetTitle">Neues Passwort</h1>
-          <p class="sub" data-i18n="resetSub">Vergib ein neues Passwort für dein Konto. Danach bist du direkt wieder drin.</p>
+          <p class="sub" data-i18n="resetSub">Neues Passwort vergeben – danach bist du wieder drin.</p>
           <form id="resetForm" novalidate>
             <label class="field">
               <span data-i18n="newPassword">Neues Passwort</span>
@@ -1880,7 +1896,7 @@
               <strong data-i18n="whosWithYou">Wer ist dabei?</strong>
               <span id="friendPickerCount" class="friend-picker-count"></span>
             </div>
-            <p id="friendPickerNote" class="friend-picker-note" role="status" data-i18n="pickerNote">Nur Freund:innen mit aktivem Check-in in 100 m Umkreis kannst du auswählen – dann wie gewohnt ein Getränk einchecken.</p>
+            <p id="friendPickerNote" class="friend-picker-note" role="status" data-i18n="pickerNote">Nur aktive Freund:innen in 100 m Umkreis.</p>
             <div id="friendPickerList" class="friend-picker-list"></div>
           </div>
           <div class="slot-machine" aria-label="Getränke-Auswahl" data-i18n-aria="drinkSelectionAria">
@@ -1958,7 +1974,7 @@
             </div>
           <div class="panel hidden" data-add-panel="invite">
             <h3 data-i18n="inviteTitle">Freunde einladen</h3>
-            <p class="panel-note" data-i18n="inviteNote" data-info-note>Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
+            <p class="panel-note" data-i18n="inviteNote" data-info-note>Link/QR teilen – nach dem Anmelden kommt dir direkt eine Anfrage.</p>
             <div class="invite-layout">
               <div class="qr-card" data-invite-qr role="img" aria-label="QR-Code zu deinem Einladungslink" data-i18n-aria="qrCodeAlt"></div>
               <div class="invite-side">
@@ -2015,7 +2031,7 @@
                 <span data-i18n="groupAboutLabel">Worum geht’s? (optional)</span>
                 <textarea id="groupAbout" class="text-input" maxlength="240" placeholder="Kurze Beschreibung für deine Runde …" data-i18n-placeholder="groupAboutPlaceholder"></textarea>
               </label>
-              <p class="mode-note" data-i18n="privateNote" data-info-note>Private Gruppen sind nur per 6-stelligem Einladungscode zugänglich. Den Code findest du nach dem Gründen in der Gruppe unter „Einladen“.</p>
+              <p class="mode-note" data-i18n="privateNote" data-info-note>Nur per 6-stelligem Code. Den findest du danach unter „Einladen“.</p>
               <button id="groupCreateBtn" class="primary" type="submit" data-i18n="createGroup">Gruppe gründen</button>
             </form>
             <div id="groupCodeBox" class="code-box hidden">
@@ -2071,7 +2087,7 @@
           
   <div class="panel">
               <h3 data-i18n="inviteTitle">Freunde einladen</h3>
-              <p class="panel-note" data-i18n="inviteNote" data-info-note>Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
+              <p class="panel-note" data-i18n="inviteNote" data-info-note>Link/QR teilen – nach dem Anmelden kommt dir direkt eine Anfrage.</p>
               <div class="invite-layout">
                 <div class="qr-card" data-invite-qr role="img" aria-label="QR-Code zu deinem Einladungslink" data-i18n-aria="qrCodeAlt"></div>
                 <div class="invite-side">
@@ -2088,7 +2104,7 @@
           
   <form id="profileForm" class="panel">
               <h3 data-i18n="taglineFavorites">Tagline &amp; Lieblingsgetränke</h3>
-              <p class="panel-note" data-i18n="taglineFavoritesNote" data-info-note>Deine Tagline und dein Lieblingsgetränk stehen in deinem Profil. Du kannst bis zu zwei weitere Lieblingsgetränke hinzufügen.</p>
+              <p class="panel-note" data-i18n="taglineFavoritesNote" data-info-note>Steht in deinem Profil. Bis zu zwei weitere Lieblingsgetränke gehen.</p>
               <label class="field">
                 <span data-i18n="tagline">Tagline</span>
                 <input id="profileTagline" class="text-input" type="text" maxlength="120" placeholder="z. B. Immer für ein Helles zu haben" data-i18n-placeholder="profileTaglinePlaceholder" autocomplete="off" />
@@ -2169,7 +2185,7 @@
                   <button id="toastCustomSave" class="btn-gold" type="button" data-i18n="save">Speichern</button>
                 </div>
                 <p id="toastWordMsg" class="form-msg" role="status"></p>
-                <p class="panel-note" style="margin:0" data-i18n="toastWordNote" data-info-note>So heißt dein Anstoßen überall in der App – Button, Zähler, Benachrichtigungen und Statistik. Standard: Prost auf Deutsch, Cheers auf Englisch. Die Wahl gilt auf diesem Gerät.</p>
+                <p class="panel-note" style="margin:0" data-i18n="toastWordNote" data-info-note>Gilt überall in der App, auf diesem Gerät. Standard: Prost / Cheers.</p>
               </div>
               <label class="field">
                 <span data-i18n="appearance">Tag / Nacht</span>
@@ -2188,7 +2204,7 @@
                 </div>
               </div>
               <div id="customImageBlock" class="hidden">
-                <p class="panel-note" data-i18n="customImageNote" data-info-note>Lad für ein Getränk oder eine ganze Kategorie ein eigenes Bild hoch. Es gilt nur für deine Ansicht auf diesem Gerät – wo keins hinterlegt ist, bleibt das KI-Bild.</p>
+                <p class="panel-note" data-i18n="customImageNote" data-info-note>Nur für deine Ansicht auf diesem Gerät – sonst bleibt das KI-Bild.</p>
                 <label class="field" style="margin:0">
                   <span data-i18n="customImageTarget">Getränk oder Kategorie</span>
                   <select id="customImageTarget" class="text-input"></select>
@@ -2213,10 +2229,10 @@
               <div class="field">
                 <span data-i18n="feedExpandDefault">Posts in der Timeline</span>
                 <div class="seg-toggle" role="group" aria-label="Posts in der Timeline" data-i18n-aria="feedExpandDefault">
-                  <button type="button" data-feed-expand-default="collapsed" class="active" aria-pressed="true" data-i18n="feedExpandCollapsed">Eingeklappt</button>
-                  <button type="button" data-feed-expand-default="expanded" aria-pressed="false" data-i18n="feedExpandExpanded">Ausgeklappt</button>
+                  <button type="button" data-feed-expand-default="collapsed" aria-pressed="false" data-i18n="feedExpandCollapsed">Eingeklappt</button>
+                  <button type="button" data-feed-expand-default="expanded" class="active" aria-pressed="true" data-i18n="feedExpandExpanded">Ausgeklappt</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="feedExpandNote" data-info-note>Foto, Kommentare und frühere Getränke stecken unter jedem Post. Eingeklappt zeigt die Timeline nur die Kurzinfo – ein Tipp auf die Zeile unter dem Post klappt alles auf. Ausgeklappt zeigt alles sofort. Einzelne Posts kannst du jederzeit auf- und zuklappen.</p>
+                <p class="panel-note" style="margin:0" data-i18n="feedExpandNote" data-info-note>Ausgeklappt: Foto, Kommentare & Verlauf sofort sichtbar. Einzelne Posts gehen jederzeit auf/zu.</p>
               </div>
               <div class="field">
                 <span data-i18n="feedWindow">Sichtbarkeit im Feed</span>
@@ -2226,7 +2242,7 @@
                   <button type="button" data-feed-window="12" aria-pressed="false">12h</button>
                   <button type="button" data-feed-window="24" class="active" aria-pressed="true">24h</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="feedWindowNote" data-info-note>Posts anderer bleiben so lange in deiner Timeline sichtbar. Dein eigener aktiver Check-in ist immer dabei.</p>
+                <p class="panel-note" style="margin:0" data-i18n="feedWindowNote" data-info-note>So lange bleiben fremde Posts sichtbar. Deiner ist immer dabei.</p>
               </div>
               <div class="field">
                 <span data-i18n="routeApp">Karten-App für Routen</span>
@@ -2236,6 +2252,27 @@
                   <button type="button" data-route-pref="google">Google Maps</button>
                 </div>
                 <p class="panel-note" style="margin:0" data-i18n="routeAppNote" data-info-note>„Fragen“ zeigt bei jeder Route Apple Maps und Google Maps zur Auswahl. Mit einer festen App öffnet die Route direkt dort.</p>
+              </div>
+              </div>
+            </details>
+            <details class="panel settings-section">
+              <summary>
+                <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg></span>
+                <span class="settings-section-head">
+                  <span class="settings-section-title" data-i18n="settingsNotifications">Benachrichtigungen</span>
+                  <span class="settings-section-hint" data-i18n="settingsNotificationsHint">Glocke · Browser-Popups</span>
+                </span>
+                <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+              </summary>
+              <div class="settings-section-body">
+              <p class="panel-note" style="margin:0" data-i18n="notifPrefsNote" data-info-note>Gilt für Glocke &amp; Browser-Popups, auf diesem Gerät. Popups kommen nur, solange die App offen ist und der Browser sie erlaubt (Glocke → aktivieren).</p>
+              <div class="notif-pref-list">
+                <div class="notif-pref-row"><span class="notif-pref-label" data-i18n="notifPrefCheckins">Check-ins von Freund:innen</span><button type="button" class="notif-pref-toggle" data-notif-pref="checkin" aria-pressed="true" aria-label="Check-ins von Freund:innen" data-i18n-aria="notifPrefCheckins">An</button></div>
+                <div class="notif-pref-row"><span class="notif-pref-label" data-i18n="notifPrefProsts">Prosts</span><button type="button" class="notif-pref-toggle" data-notif-pref="prost" aria-pressed="true" aria-label="Prosts" data-i18n-aria="notifPrefProsts">An</button></div>
+                <div class="notif-pref-row"><span class="notif-pref-label" data-i18n="notifPrefComments">Kommentare</span><button type="button" class="notif-pref-toggle" data-notif-pref="comment" aria-pressed="true" aria-label="Kommentare" data-i18n-aria="notifPrefComments">An</button></div>
+                <div class="notif-pref-row"><span class="notif-pref-label" data-i18n="notifPrefFriendRequests">Freundschaftsanfragen</span><button type="button" class="notif-pref-toggle" data-notif-pref="friendRequest" aria-pressed="true" aria-label="Freundschaftsanfragen" data-i18n-aria="notifPrefFriendRequests">An</button></div>
+                <div class="notif-pref-row"><span class="notif-pref-label" data-i18n="notifPrefFriendAccepted">Freundschaft bestätigt</span><button type="button" class="notif-pref-toggle" data-notif-pref="friendAccepted" aria-pressed="true" aria-label="Freundschaft bestätigt" data-i18n-aria="notifPrefFriendAccepted">An</button></div>
+                <div class="notif-pref-row"><span class="notif-pref-label" data-i18n="notifPrefGroupMembers">Neue Gruppenmitglieder</span><button type="button" class="notif-pref-toggle" data-notif-pref="group" aria-pressed="true" aria-label="Neue Gruppenmitglieder" data-i18n-aria="notifPrefGroupMembers">An</button></div>
               </div>
               </div>
             </details>
@@ -2255,7 +2292,7 @@
                   <button type="button" data-friends-visible="off" aria-pressed="false" data-i18n="friendsVisibleOff">Aus</button>
                   <button type="button" data-friends-visible="on" class="active" aria-pressed="true" data-i18n="friendsVisibleOn">An</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="friendsVisibleNote" data-info-note>Deine bestätigten Freunde können dann in deinem Profil sehen, mit wem du befreundet bist – und sich gegenseitig hinzufügen. Gezeigt wird nur, wer das unten erlaubt. Aus heißt: Nur du siehst deine Freundesliste. Bei neuen Konten ist das standardmäßig an.</p>
+                <p class="panel-note" style="margin:0" data-i18n="friendsVisibleNote" data-info-note>Freunde sehen dann deine Freundesliste (nur wer es unten erlaubt) und können sich gegenseitig hinzufügen. Aus: nur du. Neu: standardmäßig an.</p>
               </div>
               <div class="field">
                 <span data-i18n="showInFriendLists">Mich in Freundeslisten anderer zeigen</span>
@@ -2263,7 +2300,7 @@
                   <button type="button" data-show-in-friend-lists="off" aria-pressed="false" data-i18n="friendsVisibleOff">Aus</button>
                   <button type="button" data-show-in-friend-lists="on" class="active" aria-pressed="true" data-i18n="friendsVisibleOn">An</button>
                 </div>
-                <p class="panel-note" style="margin:0" data-i18n="showInFriendListsNote" data-info-note>Wenn eine Freundin oder ein Freund die eigene Freundesliste zeigt, tauchst du dort auf. Aus heißt: Du erscheinst in keiner Freundesliste anderer – deine direkten Freunde sehen dich und deine Check-ins wie bisher.</p>
+                <p class="panel-note" style="margin:0" data-i18n="showInFriendListsNote" data-info-note>Aus: Du tauchst in keiner fremden Freundesliste auf. Direkte Freunde sehen dich wie bisher.</p>
               </div>
               <div class="field" style="margin-top:18px">
                 <span data-i18n="blockedUsers">Blockierte Nutzer:innen</span>
@@ -2295,7 +2332,7 @@
               <p id="settingsMsg" class="form-msg" role="status"></p>
               <div class="field" style="margin-top:16px">
                 <span data-i18n="photoStorage">Fotos &amp; Speicher</span>
-                <p class="panel-note" style="margin:0" data-i18n="photoStorageNote" data-info-note>Check-in-Fotos (Drink-Foto, Selfie, Dual-Foto) werden nach 72 Stunden archiviert und sind dann im Feed und in der Historie nicht mehr sichtbar – der Check-in selbst bleibt in deiner Historie. Profilbilder und Bilder deiner eigenen Getränke verschwinden nicht. Check-in-Fotos werden vor dem Hochladen auf höchstens 1080 px verkleinert (Ziel: unter 300 KB), Profilbilder stärker (256 px), weil sie nur klein angezeigt werden.</p>
+                <p class="panel-note" style="margin:0" data-i18n="photoStorageNote" data-info-note>Check-in-Fotos verschwinden nach 72 Std. aus Feed & Historie (Check-in bleibt). Profil- & eigene Getränkebilder bleiben. Uploads werden verkleinert (max. 1080 px, Profil 256 px).</p>
               </div>
               </div>
             </details>
@@ -2356,7 +2393,7 @@
               <div id="customDrinkList" class="custom-drink-list"></div>
               <details class="standard-drinks" id="standardDrinksDetails">
                 <summary data-i18n="standardDrinks">Standard-Getränke</summary>
-                <p class="panel-note" data-i18n="standardDrinksNote" data-info-note>Häkchen weg = Sorte taucht im Getränke-Rad und bei den Lieblingsgetränken nicht mehr auf. Einzelne Sorten kannst du hier wieder einblenden, „Auf Standard zurücksetzen“ blendet alle wieder ein. Gilt auf diesem Gerät.</p>
+                <p class="panel-note" data-i18n="standardDrinksNote" data-info-note>Häkchen weg = Sorte ausgeblendet (Rad & Favoriten). Gilt auf diesem Gerät.</p>
                 <div id="standardDrinkList"></div>
               </details>
               <div class="custom-drinks-reset">
@@ -2388,7 +2425,7 @@
                   <span data-i18n="newEmail">Neue E-Mail-Adresse</span>
                   <input id="newEmailInput" type="email" autocomplete="email" inputmode="email" placeholder="du@beispiel.de" data-i18n-placeholder="emailPlaceholder" />
                 </label>
-                <p class="panel-note" data-i18n="changeEmailNote" data-info-note>Wir schicken eine Bestätigungs-Mail an die neue Adresse. Erst wenn du auf den Link darin klickst, gilt sie für dein Konto – bis dahin meldest du dich mit der alten Adresse an. Kommt auch eine Mail an deine alte Adresse, bestätige bitte beide.</p>
+                <p class="panel-note" data-i18n="changeEmailNote" data-info-note>Bestätigungs-Mail an die neue Adresse – erst nach dem Klick gilt sie. Kommt auch eine an die alte: beide bestätigen.</p>
                 <button id="changeEmailBtn" class="btn-gold" type="submit" data-i18n="changeEmail">E-Mail-Adresse ändern</button>
                 <p id="changeEmailMsg" class="form-msg" role="status"></p>
               </form>
@@ -2421,7 +2458,7 @@
                 <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
               </summary>
               <div class="settings-section-body">
-              <p class="about-app-text" data-i18n="aboutAppText">Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt.</p>
+              <p class="about-app-text" data-i18n="aboutAppText">Ein kleines privates Projekt: leichter zusammenkommen – oder sich über Distanz zuprosten.</p>
               <div class="legal-links">
                 <button class="legal-link" type="button" data-legal="privacy">
                   <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
@@ -2545,7 +2582,7 @@
           <h2 data-i18n="notifications">Benachrichtigungen</h2>
           <button id="notifClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
         </div>
-        <p class="notif-note" data-i18n="notifNote" data-info-note>Prosts, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.</p>
+        <p class="notif-note" data-i18n="notifNote" data-info-note>Check-ins, Prosts, Kommentare, Freundschaften &amp; Gruppen – alles hier. Was davon, stellst du in den Einstellungen ein.</p>
         <button id="notifEnableBtn" class="btn-gold notif-enable btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg><span data-i18n="notifEnable">Browser-Benachrichtigungen aktivieren</span></button>
         <p id="notifPermNote" class="notif-note"></p>
         <div id="notifList" class="notif-list"></div>
@@ -2714,14 +2751,14 @@
       var STRINGS = {
         de: {
           boot: "Zapfhahn wird geöffnet …",
-          authSub: "Zeig deinen Freund:innen, was du gerade trinkst – egal, wo auf der Welt.",
+          authSub: "Zeig deinen Freund:innen, was du trinkst.",
           login: "Anmelden", register: "Registrieren", email: "E-Mail", password: "Passwort",
           emailPlaceholder: "du@beispiel.de", passwordPlaceholder: "Mindestens 6 Zeichen",
           authHint: "Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.",
           infoShow: "Erklärung anzeigen", infoHide: "Erklärung ausblenden",
           createAccount: "Konto erstellen", loggingIn: "Anmelden …", creatingAccount: "Konto wird erstellt …",
           usernameTitle: "Wie heißt du hier?",
-          usernameSub: "Wähl einen anonymen Username (3–30 Zeichen). Den sehen deine Freund:innen im Feed.",
+          usernameSub: "Anonymer Username, 3–30 Zeichen.",
           username: "Username", usernamePlaceholder: "z. B. prostfreund", letsGo: "Los geht’s",
           logOutInstead: "Doch abmelden", usernameLength: "Der Username braucht 3 bis 30 Zeichen.",
           saving: "Wird gespeichert …", usernameTaken: "Dieser Username ist schon vergeben. Such dir einen anderen aus.",
@@ -2744,7 +2781,7 @@
           resetSending: "Reset-Mail wird geschickt …",
           resetSent: "Wenn es ein Konto mit {email} gibt, haben wir dir eine Mail zum Zurücksetzen geschickt. Klick auf den Link darin und vergib ein neues Passwort (auch im Spam schauen).",
           resetTitle: "Neues Passwort",
-          resetSub: "Vergib ein neues Passwort für dein Konto. Danach bist du direkt wieder drin.",
+          resetSub: "Neues Passwort vergeben – danach bist du wieder drin.",
           newPassword: "Neues Passwort", newPasswordRepeat: "Neues Passwort wiederholen",
           passwordRepeatPlaceholder: "Noch einmal eingeben",
           saveNewPassword: "Neues Passwort speichern", savingNewPassword: "Wird gespeichert …",
@@ -2755,7 +2792,7 @@
           authLinkExpired: "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere unten einfach einen neuen an.",
           newEmail: "Neue E-Mail-Adresse", changeEmail: "E-Mail-Adresse ändern",
           changingEmail: "Wird geschickt …",
-          changeEmailNote: "Wir schicken eine Bestätigungs-Mail an die neue Adresse. Erst wenn du auf den Link darin klickst, gilt sie für dein Konto – bis dahin meldest du dich mit der alten Adresse an. Kommt auch eine Mail an deine alte Adresse, bestätige bitte beide.",
+          changeEmailNote: "Bestätigungs-Mail an die neue Adresse – erst nach dem Klick gilt sie. Kommt auch eine an die alte: beide bestätigen.",
           emailChangeSent: "Bestätigungs-Mail an {email} geschickt. Klick auf den Link darin, um die neue Adresse zu übernehmen (auch im Spam schauen).",
           emailChanged: "E-Mail-Adresse geändert: {email}",
           emailChangeSame: "Das ist schon deine aktuelle E-Mail-Adresse.",
@@ -2777,11 +2814,11 @@
           modeAlone: "Alleine", modeFriends: "Mit Freunden", checkinTypeAria: "Check-in-Art",
           friendPickerAria: "Freunde für den Check-in auswählen", whosWithYou: "Wer ist dabei?",
           selectedCount: "{count} ausgewählt",
-          pickerNote: "Nur Freund:innen mit aktivem Check-in in 100 m Umkreis kannst du auswählen – dann wie gewohnt ein Getränk einchecken.",
+          pickerNote: "Nur aktive Freund:innen in 100 m Umkreis.",
           pickerLocating: "Dein Standort wird ermittelt, damit wir den 100-m-Umkreis prüfen können …",
-          pickerNoLocation: "Ohne deinen Standort können wir den 100-m-Umkreis nicht prüfen. Erlaube den Standortzugriff – oder check alleine ein, das geht immer.",
+          pickerNoLocation: "Ohne Standort kein 100-m-Check – erlaube ihn oder check alleine ein.",
           pickerRetryLocation: "Standort erneut versuchen",
-          pickerNoneNearby: "Gerade ist niemand aus deiner Freundesliste aktiv in 100 m Umkreis eingecheckt. Sobald jemand in der Nähe eincheckt, kannst du sie oder ihn hier auswählen – oder check alleine ein.",
+          pickerNoneNearby: "Niemand in 100 m Umkreis aktiv – check alleine ein.",
           friendNearby: "Aktiv eingecheckt · {dist}",
           friendTooFar: "Zu weit weg · {dist} (max. 100 m)",
           friendNotCheckedIn: "Gerade nicht eingecheckt",
@@ -2794,7 +2831,7 @@
           pickerLoading: "Deine Freunde werden geladen …",
           pickerError: "Deine Freunde konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
           reloadFriends: "Freunde erneut laden",
-          pickerEmpty: "Du hast noch keine bestätigten Freunde hier. Füg zuerst jemanden unter „Freunde“ hinzu – danach kannst du gemeinsam einchecken.",
+          pickerEmpty: "Noch keine Freunde – füg erst jemanden unter „Freunde“ hinzu.",
           goFriends: "Zu den Freunden",
           pickerStale: "Die Freundesliste konnte gerade nicht aktualisiert werden. Deine bisherige Auswahl kannst du trotzdem verwenden.",
           pickerUpdating: "Deine Freunde werden aktualisiert …",
@@ -2821,7 +2858,7 @@
           feedError: "Der Feed konnte nicht geladen werden.<br />Prüfe deine Verbindung und tippe auf „Aktualisieren“.",
           feedUpdated: "Zuletzt aktualisiert um {time} Uhr · aktualisiert sich automatisch",
           feedRefreshFailed: "Aktualisieren hat nicht geklappt – bist du online?",
-          feedEmpty: "Heute hat noch niemand eingecheckt.<br />Sei die erste Person und check über das Plus in der Mitte ein Getränk ein!",
+          feedEmpty: "Heute noch kein Check-in.<br />Mach den Anfang – Plus in der Mitte!",
           feedActive: "Aktiv", feedEarlier: "Früher heute", feedAtTime: "um {time} Uhr", wasDrinking: "{name} hat {drink} getrunken",
           thatsYou: "das bist du", withParticipants: "mit {names}",
           prostOne: "{count} {toast}", prostMany: "{count} {toasts}", prostBtn: "{toast}",
@@ -2866,7 +2903,7 @@
           goOwnProfile: "Zu deinem Profil",
           map: "Karte",
           mapAria: "Karte mit aktiven Check-ins",
-          mapEmpty: "In den letzten 3 Stunden hat niemand eingecheckt.<br />Check über das Plus in der Mitte ein Getränk ein, dann tauchst du hier auf der Karte auf.",
+          mapEmpty: "In den letzten 3 Stunden kein Check-in.<br />Check ein und tauch hier auf!",
           mapLoadFailed: "Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.",
           mapFilterAria: "Karte filtern", mapFriends: "Freunde", mapAll: "Alle",
           mapWhoNow: "Wer trinkt gerade?",
@@ -2881,7 +2918,7 @@
           feedPhoto: "Foto",
           feedExpandDefault: "Posts in der Timeline",
           feedExpandCollapsed: "Eingeklappt", feedExpandExpanded: "Ausgeklappt",
-          feedExpandNote: "Foto, Kommentare und frühere Getränke stecken unter jedem Post. Eingeklappt zeigt die Timeline nur die Kurzinfo – ein Tipp auf die Zeile unter dem Post klappt alles auf. Ausgeklappt zeigt alles sofort. Einzelne Posts kannst du jederzeit auf- und zuklappen.",
+          feedExpandNote: "Ausgeklappt: Foto, Kommentare & Verlauf sofort sichtbar. Einzelne Posts gehen jederzeit auf/zu.",
           feedExpandSavedCollapsed: "Posts starten jetzt eingeklappt",
           feedExpandSavedExpanded: "Posts starten jetzt ausgeklappt",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>-Mitwirkende",
@@ -2892,19 +2929,19 @@
           routeWalking: "Route zu Fuß", routeLastUsed: "Zuletzt verwendet",
           routeApp: "Karten-App für Routen", routeAsk: "Fragen",
           feedWindow: "Sichtbarkeit im Feed",
-          feedWindowNote: "Posts anderer bleiben so lange in deiner Timeline sichtbar. Dein eigener aktiver Check-in ist immer dabei.",
+          feedWindowNote: "So lange bleiben fremde Posts sichtbar. Deiner ist immer dabei.",
           feedWindowSaved: "Feed zeigt Posts anderer aus den letzten {hours} Stunden",
           friendsVisible: "Meine Freundesliste zeigen",
-          friendsVisibleNote: "Deine bestätigten Freunde können dann in deinem Profil sehen, mit wem du befreundet bist – und sich gegenseitig hinzufügen. Gezeigt wird nur, wer das unten erlaubt. Aus heißt: Nur du siehst deine Freundesliste. Bei neuen Konten ist das standardmäßig an.",
+          friendsVisibleNote: "Freunde sehen dann deine Freundesliste (nur wer es unten erlaubt) und können sich gegenseitig hinzufügen. Aus: nur du. Neu: standardmäßig an.",
           friendsVisibleOn: "An", friendsVisibleOff: "Aus",
           friendsVisibleSavedOn: "Deine Freunde können jetzt deine Freundesliste sehen",
           friendsVisibleSavedOff: "Deine Freundesliste ist jetzt nur für dich sichtbar",
           showInFriendLists: "Mich in Freundeslisten anderer zeigen",
-          showInFriendListsNote: "Wenn eine Freundin oder ein Freund die eigene Freundesliste zeigt, tauchst du dort auf. Aus heißt: Du erscheinst in keiner Freundesliste anderer – deine direkten Freunde sehen dich und deine Check-ins wie bisher.",
+          showInFriendListsNote: "Aus: Du tauchst in keiner fremden Freundesliste auf. Direkte Freunde sehen dich wie bisher.",
           showInFriendListsSavedOn: "Du erscheinst jetzt in Freundeslisten deiner Freunde",
           showInFriendListsSavedOff: "Du erscheinst jetzt nicht mehr in Freundeslisten anderer",
           friendsVisibleSaveFailed: "Das konnte nicht gespeichert werden. Prüfe deine Verbindung und versuch es noch einmal.",
-          feedEmptyWindow: "In den letzten {hours} Stunden hat niemand eingecheckt.<br />Stell unter Profil → Einstellungen einen längeren Zeitraum ein oder check über das Plus in der Mitte selbst ein!",
+          feedEmptyWindow: "In den letzten {hours} Stunden kein Check-in.<br />Zeitraum in den Einstellungen verlängern – oder selbst einchecken!",
           routeAppNote: "„Fragen“ zeigt bei jeder Route Apple Maps und Google Maps zur Auswahl. Mit einer festen App öffnet die Route direkt dort.",
           youLabel: "Du", youAreHere: "Du bist hier",
           locateMe: "Zu meinem Standort",
@@ -2928,7 +2965,7 @@
           wantsToBeFriend: "möchte dein:e Freund:in sein", accept: "Annehmen", decline: "Ablehnen",
           requestSentWaiting: "Anfrage gesendet – wartet auf Antwort", withdraw: "Zurückziehen",
           requestWithdrawn: "Anfrage zurückgezogen.",
-          noFriendsYet: "Noch keine Freunde hier. Lad deine Runde über das Plus oben rechts ein und trinkt zusammen, egal wo ihr seid!",
+          noFriendsYet: "Noch keine Freunde – lad deine Runde über das Plus ein!",
           mutualCheckins: "Ihr seht gegenseitig eure Check-ins", remove: "Entfernen",
           friendRemoved: "Freund:in entfernt.",
           friendshipAccepted: "Freundschaft angenommen!", requestDeclined: "Anfrage abgelehnt.",
@@ -2952,7 +2989,7 @@
           groupAboutLabel: "Worum geht’s? (optional)",
           groupAboutPlaceholder: "Kurze Beschreibung für deine Runde …",
           private: "Privat",
-          privateNote: "Private Gruppen sind nur per 6-stelligem Einladungscode zugänglich. Den Code findest du nach dem Gründen in der Gruppe unter „Einladen“.",
+          privateNote: "Nur per 6-stelligem Code. Den findest du danach unter „Einladen“.",
           createGroup: "Gruppe gründen",
           inviteCodeShare: "Dein Einladungscode – teil ihn mit deinen Freund:innen:",
           copyCode: "Code kopieren",
@@ -2964,7 +3001,7 @@
           groupNobodyActive: "Gerade niemand aktiv", groupStatsShort: "Statistik",
           groupInviteShort: "Einladen",
           groupsLoadFailed: "Gruppen konnten nicht geladen werden. Prüfe deine Verbindung.",
-          noGroupsYet: "Noch keine Gruppen. Über das Plus oben rechts kannst du eine private Gruppe gründen oder per Code beitreten.",
+          noGroupsYet: "Noch keine Gruppen – über das Plus gründen oder beitreten.",
           groupInviteLegacyNote: "Neue Mitglieder kommen nur über eine persönliche Einladung dazu.",
           memberOne: "1 Mitglied", members: "{count} Mitglieder",
           youAreAdmin: "du bist Admin", groupFallback: "Gruppe",
@@ -3054,7 +3091,7 @@
           profilePictureDone: "Profilbild ist drin!",
           profilePictureFailed: "Profilbild konnte nicht hochgeladen werden. Versuch es noch einmal.",
           taglineFavorites: "Tagline & Lieblingsgetränke",
-          taglineFavoritesNote: "Deine Tagline und dein Lieblingsgetränk stehen in deinem Profil. Du kannst bis zu zwei weitere Lieblingsgetränke hinzufügen.",
+          taglineFavoritesNote: "Steht in deinem Profil. Bis zu zwei weitere Lieblingsgetränke gehen.",
           tagline: "Tagline", profileTaglinePlaceholder: "z. B. Immer für ein Helles zu haben",
           favoriteDrinkMain: "Lieblingsgetränk",
           favoriteDrinkExtra: "Weiteres Lieblingsgetränk",
@@ -3065,13 +3102,13 @@
           saveProfile: "Profil speichern",
           profileSaved: "Profil gespeichert", settings: "Einstellungen", language: "Sprache",
           profileTabStats: "Statistik", profileTabsAria: "Profil-Bereiche",
-          settingsAppearance: "Darstellung & Sprache", settingsAppearanceHint: "Sprache · Anstoß-Wort · Tag/Nacht · Getränkebilder",
+          settingsAppearance: "Darstellung & Sprache", settingsAppearanceHint: "Sprache · Anstoß-Wort · Bilder",
           settingsFeedMap: "Feed & Karte", settingsFeedMapHint: "Posts · Sichtbarkeit im Feed · Karten-App",
           settingsPrivacy: "Privatsphäre", settingsPrivacyHint: "Freundesliste · Blockierte Nutzer:innen",
           settingsCheckinPhotos: "Check-in & Fotos", settingsCheckinPhotosHint: "Trinktempo · Foto-Speicher",
           settingsAccount: "Konto", settingsAccountHint: "E-Mail · Konto löschen · Abmelden",
           settingsAbout: "Über diese App", settingsAboutHint: "Datenschutz · Support",
-          aboutAppText: "Another Round ist ein kleines privates Projekt. Es soll es einfach machen, sich für gemeinsame Aktivitäten zu treffen – oder sich auch über Distanz kurz zuzuprosten, wenn ein Treffen gerade nicht klappt.",
+          aboutAppText: "Ein kleines privates Projekt: leichter zusammenkommen – oder sich über Distanz zuprosten.",
           privacyPolicy: "Datenschutz", privacyPolicySub: "Welche Daten die App speichert",
           support: "Support", supportSub: "Hilfe, Melden & Konto löschen",
           legalPlaceholderNote: "Hinweis: Die öffentliche Webseite dazu folgt vor dem App-Store-Release – bis dahin steht der Text hier in der App.",
@@ -3082,7 +3119,7 @@
           supportBody2: "Passwort vergessen? Auf dem Anmelde-Bildschirm gibt es „Passwort vergessen?“. Dein Konto löschen geht unter Profil → Einstellungen → Konto.",
           supportBody3: "Eine öffentliche Support-Seite mit Kontaktmöglichkeit folgt vor dem App-Store-Release.",
           blockedUsers: "Blockierte Nutzer:innen",
-          blockedUsersNote: "Blockierte Personen siehst du nicht mehr im Feed, auf der Karte oder in Kommentaren – und sie können dir keine Freundschaftsanfragen, {toasts} oder Kommentare schicken. Blockieren geht über das Profil einer Person oder das …-Menü an einem Check-in.",
+          blockedUsersNote: "Blockierte siehst du nirgends mehr; sie können dir nichts schicken. Blockieren: Profil oder …-Menü am Check-in.",
           blockedEmpty: "Du hast niemanden blockiert.",
           blockedLoadFailed: "Blockierte Nutzer:innen konnten nicht geladen werden.",
           block: "Blockieren", unblock: "Blockierung aufheben",
@@ -3108,7 +3145,7 @@
           reasonOther: "Sonstiges",
           reportDetails: "Details (optional)",
           reportDetailsPlaceholder: "Was ist passiert?",
-          reportNote: "Die gemeldete Person erfährt nicht, wer sie gemeldet hat. Mit „Melden & blockieren“ siehst du sie danach auch nicht mehr.",
+          reportNote: "Anonym. Mit „Melden & blockieren“ siehst du sie danach nicht mehr.",
           reportSend: "Meldung senden",
           reportAndBlock: "Melden & blockieren",
           sendingReport: "Wird gesendet …",
@@ -3127,7 +3164,7 @@
           deleteAccountBackendMissing: "Konto löschen ist auf dem Server noch nicht freigeschaltet (assets/supabase-app-store-readiness.sql einmalig im Supabase SQL-Editor ausführen). Dein Konto wurde nicht gelöscht.",
           accountDeleted: "Dein Konto wurde endgültig gelöscht.",
           customDrinks: "Eigene Getränke",
-          customDrinksNote: "Eigene Sorten tauchen im Sorten-Rad unter ihrer Kategorie auf – ganz rechts im Rad legst du über das + direkt eine neue an. Hier kannst du sie bearbeiten, sortieren oder löschen, Standard-Sorten ausblenden oder alles auf Standard zurücksetzen.",
+          customDrinksNote: "Im Sorten-Rad unter ihrer Kategorie (+ ganz rechts legt neue an). Hier bearbeiten, sortieren, löschen, zurücksetzen.",
           customDrinkVisual: "Bild oder Emoji",
           customDrinkImageChoose: "Bild auswählen", customDrinkImageChange: "Bild ändern",
           customDrinkImageRemove: "Bild entfernen", customDrinkEmojiLabel: "oder Emoji",
@@ -3165,11 +3202,11 @@
           customDrinksResetDone: "Zurückgesetzt – es gelten wieder alle Standard-Sorten.",
           toastWord: "Anstoß-Wort", toastCustomOption: "Eigenes",
           toastCustomPlaceholder: "z. B. Salut", toastCustomAria: "Eigenes Anstoß-Wort",
-          toastWordNote: "So heißt dein Anstoßen überall in der App – Button, Zähler, Benachrichtigungen und Statistik. Standard: Prost auf Deutsch, Cheers auf Englisch. Die Wahl gilt auf diesem Gerät.",
+          toastWordNote: "Gilt überall in der App, auf diesem Gerät. Standard: Prost / Cheers.",
           toastCustomInvalid: "Bitte 2 bis 20 Zeichen, nur Buchstaben, Leerzeichen, Bindestrich oder Apostroph.",
           toastWordSaved: "Anstoß-Wort: {toast}",
           standardDrinks: "Standard-Getränke",
-          standardDrinksNote: "Häkchen weg = Sorte taucht im Getränke-Rad und bei den Lieblingsgetränken nicht mehr auf. Einzelne Sorten kannst du hier wieder einblenden, „Auf Standard zurücksetzen“ blendet alle wieder ein. Gilt auf diesem Gerät.",
+          standardDrinksNote: "Häkchen weg = Sorte ausgeblendet (Rad & Favoriten). Gilt auf diesem Gerät.",
           standardDrinkHiddenBadge: "Ausgeblendet",
           standardDrinkShowAria: "{name} im Getränke-Rad zeigen",
           standardDrinkHiddenMsg: "„{name}“ ist jetzt ausgeblendet.",
@@ -3177,7 +3214,7 @@
           standardDrinkLastVisible: "Mindestens eine Sorte pro Kategorie muss im Rad bleiben.",
           drinkImageStyle: "Getränkebilder",
           drinkStyleAi: "KI-Bilder", drinkStyleEmoji: "Emoji", drinkStyleCustom: "Eigenes Bild",
-          customImageNote: "Lad für ein Getränk oder eine ganze Kategorie ein eigenes Bild hoch. Es gilt nur für deine Ansicht auf diesem Gerät – wo keins hinterlegt ist, bleibt das KI-Bild.",
+          customImageNote: "Nur für deine Ansicht auf diesem Gerät – sonst bleibt das KI-Bild.",
           customImageTarget: "Getränk oder Kategorie",
           customImageUpload: "Bild hochladen",
           customImageCategoryOption: "Kategorie: {category}",
@@ -3192,24 +3229,36 @@
           pace15: "15 Minuten",
           pace30: "30 Minuten", pace45: "45 Minuten", pace60: "60 Minuten (1 Stunde)",
           photoStorage: "Fotos & Speicher",
-          photoStorageNote: "Check-in-Fotos (Drink-Foto, Selfie, Dual-Foto) werden nach 72 Stunden archiviert und sind dann im Feed und in der Historie nicht mehr sichtbar – der Check-in selbst bleibt in deiner Historie. Profilbilder und Bilder deiner eigenen Getränke verschwinden nicht. Check-in-Fotos werden vor dem Hochladen auf höchstens 1080 px verkleinert (Ziel: unter 300 KB), Profilbilder stärker (256 px), weil sie nur klein angezeigt werden.",
+          photoStorageNote: "Check-in-Fotos verschwinden nach 72 Std. aus Feed & Historie (Check-in bleibt). Profil- & eigene Getränkebilder bleiben. Uploads werden verkleinert (max. 1080 px, Profil 256 px).",
           photoArchived: "Foto archiviert – nach 72 Stunden ausgeblendet",
           photoArchivedShort: "Foto archiviert",
           registeredEmail: "Registrierte E-Mail", close: "Schließen",
           notifications: "Benachrichtigungen", notificationsUnread: "Benachrichtigungen, {count} ungelesen",
-          notifNote: "{toasts}, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.",
+          notifNote: "Check-ins, {toasts}, Kommentare, Freundschaften & Gruppen – alles hier. Was davon, stellst du in den Einstellungen ein.",
           notifEnable: "Browser-Benachrichtigungen aktivieren",
-          notifEnabled: "Browser-Benachrichtigungen sind aktiv, solange Another Round geöffnet ist.",
-          notifDenied: "Browser-Benachrichtigungen sind im Browser blockiert. Die Glocke zeigt dir trotzdem alles Neue.",
-          notifUnsupported: "Dieser Browser unterstützt keine Benachrichtigungen. Die Glocke zeigt dir trotzdem alles Neue.",
-          notifOpenNote: "Ein neues {toast} meldet sich dann auch als Browser-Benachrichtigung, solange die App geöffnet ist.",
-          notifEmpty: "Noch nichts Neues. Sobald dir jemand ein {toast} gibt, landet es hier.",
+          notifEnabled: "Browser-Popups aktiv, solange die App offen ist.",
+          notifDenied: "Browser-Popups blockiert – die Glocke zeigt trotzdem alles.",
+          notifUnsupported: "Keine Browser-Popups hier – die Glocke zeigt trotzdem alles.",
+          notifOpenNote: "Neues meldet sich dann auch als Popup, solange die App offen ist.",
+          notifEmpty: "Noch nichts Neues.",
           notifLoading: "Benachrichtigungen werden geladen …",
           notifProst: "{name} hat dir ein {toast} gegeben",
           notifProstDrink: "{name} hat deinem {drink} ein {toast} gegeben",
           notifComment: "{name} hat kommentiert: „{text}“",
           notifFriendRequest: "{name} möchte dein:e Freund:in sein",
+          notifFriendAccepted: "{name} hat deine Freundschaftsanfrage angenommen",
+          notifCheckin: "{name} hat eingecheckt: {drink}",
+          notifCheckinPlain: "{name} hat eingecheckt",
           notifGroupJoin: "{name} ist „{group}“ beigetreten",
+          settingsNotifications: "Benachrichtigungen",
+          settingsNotificationsHint: "Glocke · Browser-Popups",
+          notifPrefsNote: "Gilt für Glocke & Browser-Popups, auf diesem Gerät. Popups nur bei offener App und Browser-Erlaubnis (Glocke → aktivieren).",
+          notifPrefCheckins: "Check-ins von Freund:innen",
+          notifPrefProsts: "{toasts}",
+          notifPrefComments: "Kommentare",
+          notifPrefFriendRequests: "Freundschaftsanfragen",
+          notifPrefFriendAccepted: "Freundschaft bestätigt",
+          notifPrefGroupMembers: "Neue Gruppenmitglieder",
           threadEarlier: "Verlauf · {count} weitere Getränke",
           threadEarlierOne: "Verlauf · 1 weiteres Getränk",
           ownHistory: "Deine Check-in-Historie",
@@ -3258,7 +3307,7 @@
           capturePhoto: "Foto aufnehmen",
           somethingTasty: "Etwas Leckeres",
           inviteTitle: "Freunde einladen",
-          inviteNote: "Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.",
+          inviteNote: "Link/QR teilen – nach dem Anmelden kommt dir direkt eine Anfrage.",
           inviteLinkLabel: "Dein Einladungslink", copyLink: "Einladung kopieren", share: "Teilen",
           linkCopied: "Einladungslink kopiert",
           linkSelectedCopy: "Link ist markiert – bitte jetzt kopieren",
@@ -3289,7 +3338,7 @@
           statsEmpty: "In diesem Zeitraum noch keine Check-ins.",
           timesCount: "{count}×",
           wrappedTeaserTitle: "Dein {year} Wrapped",
-          wrappedTeaserNote: "Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle {toasts} – als Karten zum Durchwischen.",
+          wrappedTeaserNote: "Top-Drink, Top-Ort, stärkster Monat, alle {toasts}.",
           wrappedOpen: "Wrapped ansehen",
           wrappedTitle: "{year} Wrapped", wrappedTitleAria: "Wrapped",
           wrappedPrevYear: "Vorheriges Jahr", wrappedNextYear: "Nächstes Jahr",
@@ -3322,14 +3371,14 @@
         },
         en: {
           boot: "Opening the tap …",
-          authSub: "Show your friends what you're drinking right now – wherever you are in the world.",
+          authSub: "Show your friends what you're drinking.",
           login: "Log in", register: "Sign up", email: "Email", password: "Password",
           emailPlaceholder: "you@example.com", passwordPlaceholder: "At least 6 characters",
           authHint: "Your username stays anonymous – friends only see the name you choose.",
           infoShow: "Show explanation", infoHide: "Hide explanation",
           createAccount: "Create account", loggingIn: "Logging in …", creatingAccount: "Creating account …",
           usernameTitle: "What's your name here?",
-          usernameSub: "Pick an anonymous username (3–30 characters). That's what your friends see in the feed.",
+          usernameSub: "Anonymous username, 3–30 characters.",
           username: "Username", usernamePlaceholder: "e.g. cheersfriend", letsGo: "Let's go",
           logOutInstead: "Log out instead", usernameLength: "Your username needs 3 to 30 characters.",
           saving: "Saving …", usernameTaken: "That username is already taken. Pick another one.",
@@ -3352,7 +3401,7 @@
           resetSending: "Sending reset email …",
           resetSent: "If there's an account for {email}, we've sent you an email to reset your password. Tap the link in it and set a new password (check spam, too).",
           resetTitle: "New password",
-          resetSub: "Set a new password for your account. You'll be straight back in afterwards.",
+          resetSub: "Set a new password – then you're back in.",
           newPassword: "New password", newPasswordRepeat: "Repeat new password",
           passwordRepeatPlaceholder: "Enter it again",
           saveNewPassword: "Save new password", savingNewPassword: "Saving …",
@@ -3363,7 +3412,7 @@
           authLinkExpired: "That link has expired or was already used. Just request a new one below.",
           newEmail: "New email address", changeEmail: "Change email address",
           changingEmail: "Sending …",
-          changeEmailNote: "We'll send a confirmation email to the new address. It only counts for your account once you tap the link in it – until then, log in with your old address. If an email also arrives at your old address, please confirm both.",
+          changeEmailNote: "Confirmation email to the new address – it counts once you tap the link. If one also lands at the old address, confirm both.",
           emailChangeSent: "Confirmation email sent to {email}. Tap the link in it to switch to the new address (check spam, too).",
           emailChanged: "Email address changed: {email}",
           emailChangeSame: "That's already your current email address.",
@@ -3385,11 +3434,11 @@
           modeAlone: "On my own", modeFriends: "With friends", checkinTypeAria: "Check-in type",
           friendPickerAria: "Choose friends for this check-in", whosWithYou: "Who's with you?",
           selectedCount: "{count} selected",
-          pickerNote: "You can only pick friends with an active check-in within 100 m of you – then check in a drink as usual.",
+          pickerNote: "Only active friends within 100 m.",
           pickerLocating: "Getting your location so we can check the 100 m radius …",
-          pickerNoLocation: "Without your location we can't check the 100 m radius. Allow location access – or check in on your own, that always works.",
+          pickerNoLocation: "No location, no 100 m check – allow it or check in alone.",
           pickerRetryLocation: "Try location again",
-          pickerNoneNearby: "None of your friends has an active check-in within 100 m right now. As soon as someone nearby checks in, you can pick them here – or check in on your own.",
+          pickerNoneNearby: "No friend active within 100 m – check in on your own.",
           friendNearby: "Checked in now · {dist}",
           friendTooFar: "Too far away · {dist} (max. 100 m)",
           friendNotCheckedIn: "Not checked in right now",
@@ -3402,7 +3451,7 @@
           pickerLoading: "Loading your friends …",
           pickerError: "Your friends couldn't be loaded. Check your connection and try again.",
           reloadFriends: "Reload friends",
-          pickerEmpty: "You don't have any confirmed friends here yet. Add someone under “Friends” first – then you can check in together.",
+          pickerEmpty: "No friends yet – add someone under “Friends” first.",
           goFriends: "Go to friends",
           pickerStale: "The friends list couldn't be refreshed just now. You can still use your current selection.",
           pickerUpdating: "Refreshing your friends …",
@@ -3429,7 +3478,7 @@
           feedError: "The feed couldn't be loaded.<br />Check your connection and tap “Refresh”.",
           feedUpdated: "Last updated at {time} · refreshes automatically",
           feedRefreshFailed: "Refreshing didn't work – are you online?",
-          feedEmpty: "Nobody has checked in today yet.<br />Be the first and check in a drink with the plus in the middle!",
+          feedEmpty: "No check-ins today yet.<br />Be the first – plus in the middle!",
           feedActive: "Active", feedEarlier: "Earlier today", feedAtTime: "at {time}", wasDrinking: "{name} was drinking {drink}",
           thatsYou: "that's you", withParticipants: "with {names}",
           prostOne: "{count} {toast}", prostMany: "{count} {toasts}", prostBtn: "{toast}",
@@ -3474,7 +3523,7 @@
           goOwnProfile: "Go to your profile",
           map: "Map",
           mapAria: "Map with active check-ins",
-          mapEmpty: "Nobody has checked in in the last 3 hours.<br />Check in a drink with the plus in the middle and you'll show up here on the map.",
+          mapEmpty: "No check-ins in the last 3 hours.<br />Check in and show up here!",
           mapLoadFailed: "The map couldn't be loaded.<br />The list below shows all active check-ins.",
           mapFilterAria: "Filter map", mapFriends: "Friends", mapAll: "Everyone",
           mapWhoNow: "Who's drinking now?",
@@ -3489,7 +3538,7 @@
           feedPhoto: "Photo",
           feedExpandDefault: "Posts in the timeline",
           feedExpandCollapsed: "Collapsed", feedExpandExpanded: "Expanded",
-          feedExpandNote: "The photo, comments and earlier drinks sit under each post. Collapsed keeps the timeline to the short version – tap the line under a post to open everything. Expanded shows it all right away. You can open and close single posts anytime.",
+          feedExpandNote: "Expanded: photo, comments & thread right away. Single posts open/close anytime.",
           feedExpandSavedCollapsed: "Posts now start collapsed",
           feedExpandSavedExpanded: "Posts now start expanded",
           osmAttribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
@@ -3500,19 +3549,19 @@
           routeWalking: "Walking directions", routeLastUsed: "Last used",
           routeApp: "Maps app for directions", routeAsk: "Ask",
           feedWindow: "Feed visibility",
-          feedWindowNote: "Other people's posts stay in your timeline for this long. Your own active check-in always shows.",
+          feedWindowNote: "How long others' posts stay visible. Yours always shows.",
           feedWindowSaved: "Feed now shows other people's posts from the last {hours} hours",
           friendsVisible: "Show my friends list",
-          friendsVisibleNote: "Your confirmed friends can then see in your profile who you're friends with – and add each other. Only people who allow it below are shown. Off means only you see your friends list. New accounts start with this on.",
+          friendsVisibleNote: "Friends then see your friends list (only those who allow it below) and can add each other. Off: only you. New accounts: on.",
           friendsVisibleOn: "On", friendsVisibleOff: "Off",
           friendsVisibleSavedOn: "Your friends can now see your friends list",
           friendsVisibleSavedOff: "Your friends list is now only visible to you",
           showInFriendLists: "Show me in other people's friends lists",
-          showInFriendListsNote: "When a friend shows their friends list, you appear in it. Off means you don't appear in anyone else's friends list – your direct friends still see you and your check-ins as before.",
+          showInFriendListsNote: "Off: you appear in nobody else's friends list. Direct friends still see you as before.",
           showInFriendListsSavedOn: "You now appear in your friends' friends lists",
           showInFriendListsSavedOff: "You no longer appear in other people's friends lists",
           friendsVisibleSaveFailed: "That couldn't be saved. Check your connection and try again.",
-          feedEmptyWindow: "Nobody has checked in during the last {hours} hours.<br />Pick a longer timeframe under Profile → Settings, or check in with the plus in the middle!",
+          feedEmptyWindow: "No check-ins in the last {hours} hours.<br />Extend the timeframe in Settings – or check in yourself!",
           routeAppNote: "\u201CAsk\u201D shows Apple Maps and Google Maps to choose from for every route. Picking one app opens directions straight there.",
           youLabel: "You", youAreHere: "You are here",
           locateMe: "Go to my location",
@@ -3536,7 +3585,7 @@
           wantsToBeFriend: "wants to be your friend", accept: "Accept", decline: "Decline",
           requestSentWaiting: "Request sent – waiting for a reply", withdraw: "Withdraw",
           requestWithdrawn: "Request withdrawn.",
-          noFriendsYet: "No friends here yet. Invite your round with the plus at the top right and drink together, wherever you are!",
+          noFriendsYet: "No friends yet – invite your round with the plus!",
           mutualCheckins: "You can see each other's check-ins", remove: "Remove",
           friendRemoved: "Friend removed.",
           friendshipAccepted: "Friendship accepted!", requestDeclined: "Request declined.",
@@ -3560,7 +3609,7 @@
           groupAboutLabel: "What's it about? (optional)",
           groupAboutPlaceholder: "A short description for your round …",
           private: "Private",
-          privateNote: "Private groups are only accessible with a 6-digit invite code. After creating one, you'll find the code in the group under “Invite”.",
+          privateNote: "Invite code only (6 digits) – find it afterwards under “Invite”.",
           createGroup: "Create group",
           inviteCodeShare: "Your invite code – share it with your friends:",
           copyCode: "Copy code",
@@ -3572,7 +3621,7 @@
           groupNobodyActive: "Nobody active right now", groupStatsShort: "Statistics",
           groupInviteShort: "Invite",
           groupsLoadFailed: "Groups couldn't be loaded. Check your connection.",
-          noGroupsYet: "No groups yet. Use the plus at the top right to start a private group or join one with a code.",
+          noGroupsYet: "No groups yet – start or join one with the plus.",
           groupInviteLegacyNote: "New members can only join with a personal invite.",
           memberOne: "1 member", members: "{count} members",
           youAreAdmin: "you're the admin", groupFallback: "Group",
@@ -3662,7 +3711,7 @@
           profilePictureDone: "Profile picture is in!",
           profilePictureFailed: "Your profile picture couldn't be uploaded. Please try again.",
           taglineFavorites: "Tagline & favorite drinks",
-          taglineFavoritesNote: "Your tagline and your favorite drink appear on your profile. You can add up to two more favorite drinks.",
+          taglineFavoritesNote: "Shown on your profile. Up to two more favorites allowed.",
           tagline: "Tagline", profileTaglinePlaceholder: "e.g. Always up for a Helles",
           favoriteDrinkMain: "Favorite drink",
           favoriteDrinkExtra: "Another favorite drink",
@@ -3673,13 +3722,13 @@
           saveProfile: "Save profile",
           profileSaved: "Profile saved", settings: "Settings", language: "Language",
           profileTabStats: "Statistics", profileTabsAria: "Profile sections",
-          settingsAppearance: "Appearance & language", settingsAppearanceHint: "Language · Toast word · Light/dark · Drink images",
+          settingsAppearance: "Appearance & language", settingsAppearanceHint: "Language · Toast word · Images",
           settingsFeedMap: "Feed & map", settingsFeedMapHint: "Posts · Feed visibility · Maps app",
           settingsPrivacy: "Privacy", settingsPrivacyHint: "Friends list · Blocked users",
           settingsCheckinPhotos: "Check-in & photos", settingsCheckinPhotosHint: "Drink pace · Photo storage",
           settingsAccount: "Account", settingsAccountHint: "Email · Delete account · Log out",
           settingsAbout: "About this app", settingsAboutHint: "Privacy · Support",
-          aboutAppText: "Another Round is a small private project. It's meant to make it easy to meet up for social activities – or to raise a glass together across the distance when meeting up isn't possible.",
+          aboutAppText: "A small private project: meet up more easily – or raise a glass across the distance.",
           privacyPolicy: "Privacy", privacyPolicySub: "What data the app stores",
           support: "Support", supportSub: "Help, reporting & deleting your account",
           legalPlaceholderNote: "Note: The public web page for this will follow before the App Store release – until then, the text lives here in the app.",
@@ -3690,7 +3739,7 @@
           supportBody2: "Forgot your password? There's a “Forgot password?” link on the sign-in screen. To delete your account, go to Profile → Settings → Account.",
           supportBody3: "A public support page with a way to contact us will follow before the App Store release.",
           blockedUsers: "Blocked users",
-          blockedUsersNote: "You no longer see blocked people in the feed, on the map or in comments – and they can't send you friend requests, {toasts} or comments. Block someone via their profile or the … menu on a check-in.",
+          blockedUsersNote: "Blocked people vanish everywhere and can't send you anything. Block via profile or the … menu on a check-in.",
           blockedEmpty: "You haven't blocked anyone.",
           blockedLoadFailed: "Blocked users couldn't be loaded.",
           block: "Block", unblock: "Unblock",
@@ -3716,7 +3765,7 @@
           reasonOther: "Other",
           reportDetails: "Details (optional)",
           reportDetailsPlaceholder: "What happened?",
-          reportNote: "The reported person won't know who reported them. With “Report & block” you also won't see them anymore.",
+          reportNote: "Anonymous. With “Report & block” you won't see them anymore.",
           reportSend: "Send report",
           reportAndBlock: "Report & block",
           sendingReport: "Sending …",
@@ -3735,7 +3784,7 @@
           deleteAccountBackendMissing: "Account deletion isn't enabled on the server yet (run assets/supabase-app-store-readiness.sql once in the Supabase SQL editor). Your account was not deleted.",
           accountDeleted: "Your account has been permanently deleted.",
           customDrinks: "Your own drinks",
-          customDrinksNote: "Your drinks show up in the drink wheel under their category – use the + at the far right of the wheel to add one right there. Here you can edit, reorder or delete them, hide standard drinks, or reset everything to the standard drinks.",
+          customDrinksNote: "In the drink wheel under their category (+ at the far right adds one). Edit, reorder, delete, reset here.",
           customDrinkVisual: "Image or emoji",
           customDrinkImageChoose: "Choose image", customDrinkImageChange: "Change image",
           customDrinkImageRemove: "Remove image", customDrinkEmojiLabel: "or emoji",
@@ -3773,11 +3822,11 @@
           customDrinksResetDone: "Reset done – all standard drinks are back.",
           toastWord: "Toast word", toastCustomOption: "Custom",
           toastCustomPlaceholder: "e.g. Salut", toastCustomAria: "Your own toast word",
-          toastWordNote: "This is what toasting is called everywhere in the app – button, counts, notifications and statistics. Default: Cheers in English, Prost in German. Your choice applies on this device.",
+          toastWordNote: "Used everywhere in the app, on this device. Default: Cheers / Prost.",
           toastCustomInvalid: "Please use 2 to 20 characters, letters, spaces, hyphens or apostrophes only.",
           toastWordSaved: "Toast word: {toast}",
           standardDrinks: "Standard drinks",
-          standardDrinksNote: "Untick a drink and it disappears from the drink wheel and your favorite drinks. Tick it again here to bring it back, or use “Reset to standard” to restore them all. Applies on this device.",
+          standardDrinksNote: "Unticked = hidden (wheel & favorites). Applies on this device.",
           standardDrinkHiddenBadge: "Hidden",
           standardDrinkShowAria: "Show {name} in the drink wheel",
           standardDrinkHiddenMsg: "“{name}” is now hidden.",
@@ -3785,7 +3834,7 @@
           standardDrinkLastVisible: "At least one drink per category has to stay in the wheel.",
           drinkImageStyle: "Drink images",
           drinkStyleAi: "AI images", drinkStyleEmoji: "Emoji", drinkStyleCustom: "Your image",
-          customImageNote: "Upload your own image for a drink or a whole category. It only applies to your view on this device – where none is set, the AI image stays.",
+          customImageNote: "Only your view on this device – otherwise the AI image stays.",
           customImageTarget: "Drink or category",
           customImageUpload: "Upload image",
           customImageCategoryOption: "Category: {category}",
@@ -3800,24 +3849,36 @@
           pace15: "15 minutes",
           pace30: "30 minutes", pace45: "45 minutes", pace60: "60 minutes (1 hour)",
           photoStorage: "Photos & storage",
-          photoStorageNote: "Check-in photos (drink photo, selfie, dual photo) are archived after 72 hours and are then no longer visible in the feed or history – the check-in itself stays in your history. Profile pictures and images of your own drinks never disappear. Check-in photos are shrunk to at most 1080 px before upload (target: under 300 KB), profile pictures more (256 px) because they're only shown small.",
+          photoStorageNote: "Check-in photos leave feed & history after 72 h (the check-in stays). Profile & own-drink images stay. Uploads are shrunk (max 1080 px, profile 256 px).",
           photoArchived: "Photo archived – hidden after 72 hours",
           photoArchivedShort: "Photo archived",
           registeredEmail: "Registered email", close: "Close",
           notifications: "Notifications", notificationsUnread: "Notifications, {count} unread",
-          notifNote: "{toasts}, comments, friend requests and new group members – everything in one place.",
+          notifNote: "Check-ins, {toasts}, comments, friendships & groups – all here. Pick what counts in Settings.",
           notifEnable: "Enable browser notifications",
-          notifEnabled: "Browser notifications are on while Another Round is open.",
-          notifDenied: "Browser notifications are blocked in your browser. The bell still shows everything new.",
-          notifUnsupported: "This browser doesn't support notifications. The bell still shows everything new.",
-          notifOpenNote: "A new {toast} will then also pop up as a browser notification while the app is open.",
-          notifEmpty: "Nothing new yet. As soon as someone gives you a {toast}, it lands here.",
+          notifEnabled: "Browser popups on while the app is open.",
+          notifDenied: "Browser popups blocked – the bell still shows everything.",
+          notifUnsupported: "No browser popups here – the bell still shows everything.",
+          notifOpenNote: "New items then also pop up while the app is open.",
+          notifEmpty: "Nothing new yet.",
           notifLoading: "Loading notifications …",
           notifProst: "{name} gave you a {toast}",
           notifProstDrink: "{name} gave your {drink} a {toast}",
           notifComment: "{name} commented: “{text}”",
           notifFriendRequest: "{name} wants to be your friend",
+          notifFriendAccepted: "{name} accepted your friend request",
+          notifCheckin: "{name} checked in: {drink}",
+          notifCheckinPlain: "{name} checked in",
           notifGroupJoin: "{name} joined “{group}”",
+          settingsNotifications: "Notifications",
+          settingsNotificationsHint: "Bell · Browser popups",
+          notifPrefsNote: "Applies to the bell & browser popups, on this device. Popups only while the app is open and the browser allows them (bell → enable).",
+          notifPrefCheckins: "Check-ins by friends",
+          notifPrefProsts: "{toasts}",
+          notifPrefComments: "Comments",
+          notifPrefFriendRequests: "Friend requests",
+          notifPrefFriendAccepted: "Friendship accepted",
+          notifPrefGroupMembers: "New group members",
           threadEarlier: "Thread · {count} earlier drinks",
           threadEarlierOne: "Thread · 1 earlier drink",
           ownHistory: "Your check-in history",
@@ -3866,7 +3927,7 @@
           capturePhoto: "Take photo",
           somethingTasty: "Something tasty",
           inviteTitle: "Invite friends",
-          inviteNote: "Share your personal link or show the QR code – whoever opens it sends you a friend request right after logging in.",
+          inviteNote: "Share link/QR – a request lands with you right after they log in.",
           inviteLinkLabel: "Your invite link", copyLink: "Copy invite", share: "Share",
           linkCopied: "Invite link copied",
           linkSelectedCopy: "Link is selected – please copy it now",
@@ -3897,7 +3958,7 @@
           statsEmpty: "No check-ins in this period yet.",
           timesCount: "{count}×",
           wrappedTeaserTitle: "Your {year} Wrapped",
-          wrappedTeaserNote: "Your year in rounds: top drink, top place, busiest month and all the {toasts} – as swipeable cards.",
+          wrappedTeaserNote: "Top drink, top place, busiest month, all the {toasts}.",
           wrappedOpen: "View Wrapped",
           wrappedTitle: "{year} Wrapped", wrappedTitleAria: "Wrapped",
           wrappedPrevYear: "Previous year", wrappedNextYear: "Next year",
@@ -4621,6 +4682,11 @@
       var notifKnown = null; // null until first poll (baseline, no popups for old items)
       var notifTimer = null;
       var notifLoading = false;
+      // Notification preferences (Settings → Benachrichtigungen),
+      // persisted per device + user; everything defaults to on.
+      var NOTIF_PREF_DEFAULTS = { checkin: true, prost: true, comment: true,
+        friendRequest: true, friendAccepted: true, group: true };
+      var notifPrefs = Object.assign({}, NOTIF_PREF_DEFAULTS);
       var expandedFeedCards = {}; // check_in_id -> true/false (photo + comments + thread open, manual override of the default)
       var ownHistory = null;    // own check_ins rows, newest first
       var ownHistoryProsts = {};
@@ -4829,15 +4895,22 @@
       // Default state of a timeline post's extra info (photo,
       // comments, earlier drinks) under the post itself
       // (Profil → Einstellungen → Feed & Karte, persisted on this
-      // device like the feed window). Collapsed keeps the timeline
-      // scannable; single posts can always be opened/closed by hand
+      // device like the feed window). Posts start expanded; single
+      // posts can always be opened/closed by hand
       // (expandedFeedCards), and switching the default resets those
       // manual choices so the new default applies to every post.
-      var FEED_EXPAND_KEY = "another-round-feed-expand-default";
-      var feedExpandDefault = "collapsed"; // collapsed | expanded
+      // Default is EXPANDED. Only an explicit tap on the setting is
+      // stored (v2 key; the legacy key was likewise only written on
+      // tap), so a stored "collapsed" is a real user choice and
+      // stays – everyone who never chose gets expanded posts.
+      var FEED_EXPAND_KEY = "another-round-feed-expand-default-v2";
+      var FEED_EXPAND_LEGACY_KEY = "another-round-feed-expand-default";
+      var feedExpandDefault = "expanded"; // collapsed | expanded
       try {
-        if (localStorage.getItem(FEED_EXPAND_KEY) === "expanded") {
-          feedExpandDefault = "expanded";
+        var savedExpand = localStorage.getItem(FEED_EXPAND_KEY) ||
+          localStorage.getItem(FEED_EXPAND_LEGACY_KEY);
+        if (savedExpand === "collapsed" || savedExpand === "expanded") {
+          feedExpandDefault = savedExpand;
         }
       } catch (e) { /* ignore */ }
       function paintFeedExpandPref() {
@@ -5240,6 +5313,8 @@
           mapGroupMembersKey = "";
           notifSeen = {};
           notifKnown = null;
+          notifPrefs = Object.assign({}, NOTIF_PREF_DEFAULTS);
+          paintNotifPrefs();
           stopNotificationPolling();
           closeNotifications();
           paintBell();
@@ -5423,6 +5498,7 @@
         refreshFeed(true);
         startAutoRefresh();
         loadNotifSeen();
+        loadNotifPrefs();
         paintBell();
         pollNotifications();
         startNotificationPolling();
@@ -8774,6 +8850,55 @@
       });
 
       /* ================= Benachrichtigungen (Glocke) ================= */
+      function notifPrefsKey() {
+        return "another-round-notif-prefs-" +
+          (session && session.user ? session.user.id : "anon");
+      }
+      function loadNotifPrefs() {
+        notifPrefs = Object.assign({}, NOTIF_PREF_DEFAULTS);
+        try {
+          var saved = JSON.parse(localStorage.getItem(notifPrefsKey()) || "{}");
+          Object.keys(NOTIF_PREF_DEFAULTS).forEach(function (k) {
+            if (typeof saved[k] === "boolean") notifPrefs[k] = saved[k];
+          });
+        } catch (e) { /* defaults stay */ }
+        paintNotifPrefs();
+      }
+      function paintNotifPrefs() {
+        document.querySelectorAll("[data-notif-pref]").forEach(function (btn) {
+          var on = notifPrefs[btn.getAttribute("data-notif-pref")] !== false;
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.textContent = t(on ? "friendsVisibleOn" : "friendsVisibleOff");
+        });
+      }
+      document.querySelectorAll("[data-notif-pref]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-notif-pref");
+          if (!(key in NOTIF_PREF_DEFAULTS)) return;
+          notifPrefs[key] = notifPrefs[key] === false;
+          try {
+            localStorage.setItem(notifPrefsKey(), JSON.stringify(notifPrefs));
+          } catch (e) { /* ignore */ }
+          paintNotifPrefs();
+          paintBell();
+          if (!$("notifOverlay").classList.contains("hidden")) {
+            renderNotifications();
+          }
+        });
+      });
+      // Item type -> preference key. Polling always collects every
+      // type (so re-enabling never floods popups for old items);
+      // badge, panel and browser popups only show enabled types.
+      function notifPrefOn(type) {
+        var key = type === "friend" ? "friendRequest"
+          : type === "accepted" ? "friendAccepted" : type;
+        return notifPrefs[key] !== false;
+      }
+      function visibleNotifications() {
+        return notifications.filter(function (n) {
+          return notifPrefOn(n.type);
+        });
+      }
       function notifSeenKey() {
         return "another-round-notifications-seen-" + (session && session.user ? session.user.id : "anon");
       }
@@ -8790,7 +8915,8 @@
         } catch (e) { /* ignore */ }
       }
       function unreadNotifCount() {
-        return notifications.filter(function (n) { return !notifSeen[n.id]; }).length;
+        return visibleNotifications()
+          .filter(function (n) { return !notifSeen[n.id]; }).length;
       }
       function paintBell() {
         var badge = $("bellBadge");
@@ -8813,7 +8939,16 @@
           if (text.length > 90) text = text.slice(0, 90) + "…";
           return t("notifComment", { name: name, text: text });
         }
+        if (n.type === "checkin") {
+          return n.drink
+            ? t("notifCheckin", { name: name,
+                drink: drinkDisplayLabel(drinkInfo(n.drink)) })
+            : t("notifCheckinPlain", { name: name });
+        }
         if (n.type === "friend") return t("notifFriendRequest", { name: name });
+        if (n.type === "accepted") {
+          return t("notifFriendAccepted", { name: name });
+        }
         if (n.type === "group") {
           return t("notifGroupJoin", { name: name, group: n.groupName || t("groupFallback") });
         }
@@ -8821,19 +8956,21 @@
       }
       function notifIcon(type) {
         return icon(type === "prost" ? "cheers" : type === "comment" ? "comment"
-          : type === "friend" ? "users" : "flag");
+          : type === "checkin" ? "beer"
+          : (type === "friend" || type === "accepted") ? "users" : "flag");
       }
       function renderNotifications() {
         var list = $("notifList");
         if (!list) return;
         paintNotifPermission();
         list.innerHTML = "";
-        if (!notifications.length) {
+        var visible = visibleNotifications();
+        if (!visible.length) {
           list.innerHTML = '<p class="notif-note">' +
             esc(t(notifLoading ? "notifLoading" : "notifEmpty")) + "</p>";
           return;
         }
-        notifications.forEach(function (n) {
+        visible.forEach(function (n) {
           var item = document.createElement("button");
           item.type = "button";
           item.className = "notif-item" + (notifSeen[n.id] ? "" : " unread");
@@ -8873,7 +9010,9 @@
         renderNotifications();
         // Opening the bell marks everything currently listed as seen;
         // the unread highlight above was already painted for this view.
-        notifications.forEach(function (n) { notifSeen[n.id] = true; });
+        visibleNotifications().forEach(function (n) {
+          notifSeen[n.id] = true;
+        });
         saveNotifSeen();
         paintBell();
         pollNotifications();
@@ -8974,16 +9113,124 @@
             });
           });
 
-        var friendJob = notifJson("/rest/v1/friendships?friend_id=eq." + meEnc +
-            "&status=eq.pending&select=*")
+        // Friendships both ways: pending requests to me, my requests
+        // that got accepted, and the confirmed-friend set that
+        // check-in notifications are limited to.
+        var friendJob = notifJson("/rest/v1/friendships?or=(user_id.eq." +
+            meEnc + ",friend_id.eq." + meEnc + ")&select=*")
           .then(function (rows) {
+            var friendIds = [];
+            var acceptedByOthers = []; // rows where I asked, they accepted
             (rows || []).forEach(function (r) {
-              items.push({
-                id: "friend:" + r.user_id + ":" + (r.created_at || ""),
-                type: "friend", actorId: r.user_id, time: r.created_at || null,
-                view: "freunde"
-              });
+              if (r.status === "pending" && r.friend_id === me) {
+                items.push({
+                  id: "friend:" + r.user_id + ":" + (r.created_at || ""),
+                  type: "friend", actorId: r.user_id,
+                  time: r.created_at || null, view: "freunde"
+                });
+              } else if (r.status === "accepted") {
+                var other = r.user_id === me ? r.friend_id : r.user_id;
+                if (other && other !== me &&
+                    friendIds.indexOf(other) === -1) {
+                  friendIds.push(other);
+                }
+                if (r.user_id === me) acceptedByOthers.push(r);
+              }
             });
+
+            // "Friendship accepted": no reliable accepted-at column,
+            // so track known accepted friends per device+user. First
+            // poll ever is a silent baseline (no flood for existing
+            // friends); a newly appearing accepted friend becomes a
+            // bell item kept for 7 days. Tracking runs regardless of
+            // the preference toggle, so re-enabling stays quiet.
+            var acceptedKey = "another-round-notif-accepted-" + me;
+            var acceptedState = null;
+            try {
+              acceptedState = JSON.parse(
+                localStorage.getItem(acceptedKey) || "null");
+            } catch (e) { acceptedState = null; }
+            var nowMs = Date.now();
+            if (!acceptedState || !Array.isArray(acceptedState.known)) {
+              acceptedState = {
+                known: acceptedByOthers.map(function (r) { return r.friend_id; }),
+                items: []
+              };
+            } else {
+              acceptedByOthers.forEach(function (r) {
+                if (acceptedState.known.indexOf(r.friend_id) !== -1) return;
+                var when = r.updated_at || null;
+                var whenMs = when ? new Date(when).getTime() : NaN;
+                if (isNaN(whenMs) || whenMs < nowMs - 7 * 86400000) {
+                  when = new Date(nowMs).toISOString();
+                }
+                acceptedState.items.push({
+                  id: "accepted:" + r.friend_id + ":" + when,
+                  actorId: r.friend_id, time: when
+                });
+              });
+              // Removed friendships leave the known set, so a later
+              // re-acceptance notifies again.
+              acceptedState.known = acceptedByOthers.map(function (r) {
+                return r.friend_id;
+              });
+            }
+            acceptedState.items = (acceptedState.items || []).filter(
+              function (it) {
+                var tms = new Date(it.time || 0).getTime();
+                return !isNaN(tms) && tms >= nowMs - 7 * 86400000;
+              }).slice(-60);
+            try {
+              localStorage.setItem(acceptedKey,
+                JSON.stringify(acceptedState));
+            } catch (e) { /* ignore */ }
+            acceptedState.items.forEach(function (it) {
+              items.push({ id: it.id, type: "accepted",
+                actorId: it.actorId, time: it.time, view: "freunde" });
+            });
+
+            // Friend check-ins from the last 24 h (the widest feed
+            // window), newest per friend only, so a long evening
+            // stays one bell item per person. Only confirmed
+            // friends, never my own; RLS/feed visibility and the
+            // blocked filter below still apply. A check-in I took
+            // part in does not notify me.
+            if (!friendIds.length) return null;
+            var dayAgo = encodeURIComponent(
+              new Date(nowMs - 24 * 60 * 60000).toISOString());
+            return notifJson("/rest/v1/check_ins?user_id=in.(" +
+                friendIds.join(",") + ")&created_at=gte." + dayAgo +
+                "&select=id,user_id,drink,created_at" +
+                "&order=created_at.desc&limit=100")
+              .then(function (checkins) {
+                var latestByFriend = {};
+                (checkins || []).forEach(function (c) {
+                  if (c.user_id === me || latestByFriend[c.user_id]) return;
+                  latestByFriend[c.user_id] = c;
+                });
+                var latest = Object.keys(latestByFriend).map(function (id) {
+                  return latestByFriend[id];
+                });
+                if (!latest.length) return null;
+                return notifJson("/rest/v1/check_in_participants?user_id=eq." +
+                    meEnc + "&check_in_id=in.(" +
+                    latest.map(function (c) { return c.id; }).join(",") +
+                    ")&select=check_in_id")
+                  .then(function (parts) {
+                    var mine = {};
+                    (parts || []).forEach(function (p) {
+                      mine[p.check_in_id] = true;
+                    });
+                    latest.forEach(function (c) {
+                      if (mine[c.id]) return;
+                      items.push({
+                        id: "checkin:" + c.id, type: "checkin",
+                        actorId: c.user_id, time: c.created_at || null,
+                        drink: c.drink, view: "feed"
+                      });
+                    });
+                  });
+              });
           });
 
         var groupJob = notifJson("/rest/v1/group_members?user_id=eq." + meEnc + "&select=*")
@@ -9055,6 +9302,19 @@
               return new Date(b.time || 0) - new Date(a.time || 0);
             }).slice(0, 60);
 
+            // First run with check-in notifications: check-ins from
+            // before the feature are baseline, not unread news.
+            try {
+              var checkinBaseKey = "another-round-notif-checkin-base-" + me;
+              if (!localStorage.getItem(checkinBaseKey)) {
+                notifications.forEach(function (n) {
+                  if (n.type === "checkin") notifSeen[n.id] = true;
+                });
+                saveNotifSeen();
+                localStorage.setItem(checkinBaseKey, "1");
+              }
+            } catch (e) { /* ignore */ }
+
             if (notifKnown === null) {
               // First poll after login is the baseline: badge shows
               // unread items, but no popups for things from before.
@@ -9063,13 +9323,17 @@
             } else {
               var fresh = notifications.filter(function (n) { return !notifKnown[n.id]; });
               notifications.forEach(function (n) { notifKnown[n.id] = true; });
-              fresh.filter(function (n) { return n.type === "prost"; })
-                .forEach(browserNotify);
+              // Popups for every enabled type, at most 3 per poll –
+              // the rest wait quietly in the bell.
+              fresh.filter(function (n) { return notifPrefOn(n.type); })
+                .slice(0, 3).forEach(browserNotify);
             }
             paintBell();
             if (!$("notifOverlay").classList.contains("hidden")) {
               renderNotifications();
-              notifications.forEach(function (n) { notifSeen[n.id] = true; });
+              visibleNotifications().forEach(function (n) {
+                notifSeen[n.id] = true;
+              });
               saveNotifSeen();
               paintBell();
             }
@@ -14306,6 +14570,7 @@
         if (typeof legalKind !== "undefined" && legalKind &&
             !$("legalOverlay").classList.contains("hidden")) openLegal(legalKind);
         if (typeof paintBell === "function") paintBell();
+        if (typeof paintNotifPrefs === "function") paintNotifPrefs();
         if (typeof renderNotifications === "function" &&
             !$("notifOverlay").classList.contains("hidden")) renderNotifications();
         if (typeof renderProstList === "function" &&
