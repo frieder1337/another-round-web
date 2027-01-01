@@ -778,6 +778,16 @@
         color: var(--gold-strong); font-size: 14.5px; font-weight: 700;
       }
       .legal-body { font-size: 15px; line-height: 1.6; }
+      .terms-consent { display: flex; gap: 10px; align-items: flex-start;
+        margin: 4px 0 14px; font-size: 14.5px; line-height: 1.5; cursor: pointer; }
+      .terms-consent input { width: 22px; height: 22px; flex: none; margin: 1px 0 0;
+        accent-color: var(--gold-strong); }
+      .terms-consent button { border: 0; background: transparent; padding: 0;
+        color: var(--gold-strong); font: inherit; font-weight: 750;
+        text-decoration: underline; cursor: pointer; }
+      .terms-actions { display: grid; gap: 8px; margin-top: 14px; }
+      .terms-actions button, .terms-actions a { width: 100%; min-height: 52px; }
+      .report-mailto { display: grid; place-items: center; text-decoration: none; }
       .legal-body p { margin: 0 0 12px; }
       .legal-placeholder-note {
         border: 1px dashed var(--gold); border-radius: 12px;
@@ -1820,12 +1830,20 @@
               <span data-i18n="password">Passwort</span>
               <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen" data-i18n-placeholder="passwordPlaceholder" required />
             </label>
+            <label id="termsConsentRow" class="terms-consent hidden">
+              <input id="termsConsent" type="checkbox" />
+              <span><span data-i18n="termsConsentBefore">Ich bin mindestens 18 und stimme den</span>
+              <button type="button" data-legal="terms" data-i18n="termsOfUse">Nutzungsbedingungen</button>
+              <span data-i18n="termsConsentAnd">und der</span>
+              <button type="button" data-legal="privacy" data-i18n="privacyPolicy">Datenschutz</button><span data-i18n="termsConsentAfter">erklärung zu.</span></span>
+            </label>
             <button id="authSubmit" class="primary" type="submit">Anmelden</button>
             <button id="forgotPasswordBtn" class="auth-forgot" type="button" data-i18n="forgotPassword">Passwort vergessen?</button>
             <p id="authMsg" class="form-msg" role="status"></p>
           </form>
           <p class="hint" data-i18n="authHint" data-info-note>Dein Username bleibt anonym – Freund:innen sehen nur den Namen, den du dir aussuchst.</p>
           <div class="auth-legal-links">
+            <button type="button" data-legal="terms" data-i18n="termsOfUse">Nutzungsbedingungen</button>
             <button type="button" data-legal="privacy" data-i18n="privacyPolicy">Datenschutz</button>
             <button type="button" data-legal="support" data-i18n="support">Support</button>
           </div>
@@ -2453,13 +2471,18 @@
                 <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span>
                 <span class="settings-section-head">
                   <span class="settings-section-title" data-i18n="settingsAbout">Über diese App</span>
-                  <span class="settings-section-hint" data-i18n="settingsAboutHint">Datenschutz · Support</span>
+                  <span class="settings-section-hint" data-i18n="settingsAboutHint">Nutzungsbedingungen · Datenschutz · Support</span>
                 </span>
                 <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
               </summary>
               <div class="settings-section-body">
               <p class="about-app-text" data-i18n="aboutAppText">Ein kleines privates Projekt: leichter zusammenkommen – oder sich über Distanz zuprosten.</p>
               <div class="legal-links">
+                <button class="legal-link" type="button" data-legal="terms">
+                  <svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg>
+                  <span class="legal-link-body"><span data-i18n="termsOfUse">Nutzungsbedingungen</span><span class="legal-link-sub" data-i18n="termsOfUseSub">Regeln, 18+, Null Toleranz</span></span>
+                  <span class="chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+                </button>
                 <button class="legal-link" type="button" data-legal="privacy">
                   <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
                   <span class="legal-link-body"><span data-i18n="privacyPolicy">Datenschutz</span><span class="legal-link-sub" data-i18n="privacyPolicySub">Welche Daten die App speichert</span></span>
@@ -2635,7 +2658,20 @@
             <button id="reportCancelBtn" class="btn-ghost" type="button" data-i18n="cancel">Abbrechen</button>
           </div>
           <p id="reportMsg" class="form-msg" role="status"></p>
+          <a id="reportMailto" class="btn-ghost report-mailto hidden" href="#" data-i18n="reportMailSupport">Support zusätzlich per Mail informieren (optional)</a>
         </form>
+      </div>
+    </div>
+
+    <div id="termsOverlay" class="notif-overlay sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+      <div class="notif-panel">
+        <div class="notif-head"><h2 id="termsTitle" data-i18n="termsPromptTitle">Nutzungsbedingungen</h2></div>
+        <p class="notif-note" data-i18n="termsPromptBody">Damit alle freundlich miteinander umgehen: Bitte bestätige einmal unsere Nutzungsbedingungen (18+, Null Toleranz für Belästigung und illegale Inhalte, Melden &amp; Blockieren in der App).</p>
+        <div class="terms-actions">
+          <button id="termsAcceptBtn" class="primary" type="button" data-i18n="termsAccept">Ich stimme zu</button>
+          <button id="termsReadBtn" class="btn-ghost" type="button" data-i18n="termsRead">Bedingungen lesen</button>
+          <button id="termsLogoutBtn" class="btn-ghost" type="button" data-i18n="logOutInstead">Doch abmelden</button>
+        </div>
       </div>
     </div>
 
@@ -2736,14 +2772,14 @@
       // Supabase-Mail-Links, unabhängig davon, wo die Seite
       // gerade geöffnet ist.
       var APP_URL = "https://frieder1337.github.io/another-round-web/";
-      // PLATZHALTER für den App-Store-Release: öffentliche URLs für
-      // Datenschutzerklärung und Support hier eintragen, sobald sie
-      // existieren (Apple verlangt beide als erreichbare Webseiten).
-      // Solange sie leer sind, öffnen die Datenschutz-/Support-Links
-      // die Texte direkt in der App (siehe openLegal unten) – kein
-      // toter Link, aber auch noch keine öffentliche Seite.
-      var PRIVACY_POLICY_URL = "";
-      var SUPPORT_URL = "";
+      // Öffentliche Seiten auf GitHub Pages (anonym, DE/EN).
+      var PRIVACY_POLICY_URL = APP_URL + "privacy.html";
+      var SUPPORT_URL = APP_URL + "support.html";
+      var TERMS_URL = APP_URL + "terms.html";
+      // Bei inhaltlicher Änderung erhöhen: Bestandsnutzer:innen
+      // werden dann einmalig erneut um Zustimmung gebeten.
+      var TERMS_VERSION = "2027-01-01-v1";
+      var SUPPORT_EMAIL = "anotherroundsupport@gmail.com";
       var SESSION_KEY = "another-round-session";
       var THEME_KEY = "another-round-theme";
       /* ================= i18n (Deutsch / English) ================= */
@@ -3107,17 +3143,30 @@
           settingsPrivacy: "Privatsphäre", settingsPrivacyHint: "Freundesliste · Blockierte Nutzer:innen",
           settingsCheckinPhotos: "Check-in & Fotos", settingsCheckinPhotosHint: "Trinktempo · Foto-Speicher",
           settingsAccount: "Konto", settingsAccountHint: "E-Mail · Konto löschen · Abmelden",
-          settingsAbout: "Über diese App", settingsAboutHint: "Datenschutz · Support",
+          settingsAbout: "Über diese App", settingsAboutHint: "Nutzungsbedingungen · Datenschutz · Support",
           aboutAppText: "Ein kleines privates Projekt: leichter zusammenkommen – oder sich über Distanz zuprosten.",
           privacyPolicy: "Datenschutz", privacyPolicySub: "Welche Daten die App speichert",
           support: "Support", supportSub: "Hilfe, Melden & Konto löschen",
+          termsOfUse: "Nutzungsbedingungen", termsOfUseSub: "Regeln, 18+, Null Toleranz",
+          termsConsentBefore: "Ich bin mindestens 18 und stimme den",
+          termsConsentAnd: "und der", termsConsentAfter: "erklärung zu.",
+          termsRequired: "Bitte stimme zuerst den Nutzungsbedingungen und der Datenschutzerklärung zu (Häkchen setzen).",
+          termsPromptTitle: "Nutzungsbedingungen",
+          termsPromptBody: "Damit alle freundlich miteinander umgehen: Bitte bestätige einmal unsere Nutzungsbedingungen (18+, Null Toleranz für Belästigung und illegale Inhalte, Melden & Blockieren in der App).",
+          termsAccept: "Ich stimme zu", termsRead: "Bedingungen lesen",
+          termsBody1: "Another Round ist ein kleines privates Projekt zum Treffen und Anstoßen über Distanz. Nutzung ab 18 Jahren. Null Toleranz für Belästigung, Hass, Bedrohungen, sexuelle Inhalte mit Minderjährigen, illegale Inhalte und Spam – Inhalte können entfernt und Konten gesperrt oder gelöscht werden, gemeldete Inhalte werden in der Regel innerhalb von 24 Stunden geprüft.",
+          termsBody2: "Du bist für deine Inhalte verantwortlich. Standort wird nur beim Check-in mit Freund:innen und gewählten privaten Gruppen geteilt. Melden und Blockieren geht in der App, dein Konto kannst du dort jederzeit löschen. Bitte trinke verantwortungsvoll.",
+          termsBody3: "Die vollständige Fassung steht auf der öffentlichen Terms-Seite (Link in den Einstellungen unter Über diese App). Fragen: anotherroundsupport@gmail.com.",
+          reportMailSupport: "Support zusätzlich per Mail informieren (optional)",
+          reportMailSubject: "Meldung in Another Round: {reason}",
+          reportMailBody: "Hallo, ich habe in Another Round einen Inhalt gemeldet.\n\nGemeldete Person: {name}\nArt: {type}\nGrund: {reason}\nInhalts-ID: {id}\n\nBitte prüft die Meldung in der Moderation. Danke!",
           legalPlaceholderNote: "Hinweis: Die öffentliche Webseite dazu folgt vor dem App-Store-Release – bis dahin steht der Text hier in der App.",
           privacyBody1: "Another Round speichert nur, was die App zum Funktionieren braucht: deine E-Mail-Adresse für die Anmeldung, deinen anonymen Username, Profilbild, Tagline und Lieblingsgetränke sowie deine Check-ins (Getränk, Zeit und – wenn du ihn teilst – Ort), Fotos, Kommentare, {toasts}, Freundschaften und Gruppen. Meldungen und Blockierungen werden gespeichert, damit wir sie bearbeiten und durchsetzen können.",
           privacyBody2: "Deine Check-ins sehen deine bestätigten Freund:innen und die Mitglieder gemeinsamer Gruppen. Check-in-Fotos werden nach 72 Stunden ausgeblendet. Es gibt keine Werbung, kein Tracking zu Werbezwecken und keinen Verkauf deiner Daten. Die Daten liegen bei unserem Backend-Anbieter Supabase.",
           privacyBody3: "Du kannst dein Konto jederzeit unter Profil → Einstellungen → Konto endgültig löschen – damit verschwinden Profil, Check-ins, Fotos und Freundschaften. Für Auskunft oder Korrektur deiner Daten nutze den Support.",
           supportBody1: "Etwas stimmt nicht oder jemand verhält sich daneben? Melde Nutzer:innen, Check-ins oder Kommentare über das …-Menü am Check-in oder Kommentar oder im Profil der Person – und blockiere sie dort auch gleich, wenn du sie nicht mehr sehen willst. Blockierte Personen verwaltest du unter Profil → Einstellungen → Privatsphäre.",
           supportBody2: "Passwort vergessen? Auf dem Anmelde-Bildschirm gibt es „Passwort vergessen?“. Dein Konto löschen geht unter Profil → Einstellungen → Konto.",
-          supportBody3: "Eine öffentliche Support-Seite mit Kontaktmöglichkeit folgt vor dem App-Store-Release.",
+          supportBody3: "Kontakt: anotherroundsupport@gmail.com. Meldungen prüfen wir in der Regel innerhalb von 24 Stunden.",
           blockedUsers: "Blockierte Nutzer:innen",
           blockedUsersNote: "Blockierte siehst du nirgends mehr; sie können dir nichts schicken. Blockieren: Profil oder …-Menü am Check-in.",
           blockedEmpty: "Du hast niemanden blockiert.",
@@ -3727,17 +3776,30 @@
           settingsPrivacy: "Privacy", settingsPrivacyHint: "Friends list · Blocked users",
           settingsCheckinPhotos: "Check-in & photos", settingsCheckinPhotosHint: "Drink pace · Photo storage",
           settingsAccount: "Account", settingsAccountHint: "Email · Delete account · Log out",
-          settingsAbout: "About this app", settingsAboutHint: "Privacy · Support",
+          settingsAbout: "About this app", settingsAboutHint: "Terms · Privacy · Support",
           aboutAppText: "A small private project: meet up more easily – or raise a glass across the distance.",
           privacyPolicy: "Privacy", privacyPolicySub: "What data the app stores",
           support: "Support", supportSub: "Help, reporting & deleting your account",
+          termsOfUse: "Terms of Use", termsOfUseSub: "Rules, 18+, zero tolerance",
+          termsConsentBefore: "I am at least 18 and agree to the",
+          termsConsentAnd: "and the", termsConsentAfter: " policy.",
+          termsRequired: "Please agree to the Terms of Use and Privacy Policy first (tick the box).",
+          termsPromptTitle: "Terms of Use",
+          termsPromptBody: "So everyone treats each other kindly: please confirm our Terms of Use once (18+, zero tolerance for harassment and illegal content, report & block in the app).",
+          termsAccept: "I agree", termsRead: "Read the terms",
+          termsBody1: "Another Round is a small private project for meeting up and toasting over distance. You must be 18 or older. Zero tolerance for harassment, hate, threats, sexual content involving minors, illegal content and spam – content may be removed and accounts suspended or deleted; reported content is normally reviewed within 24 hours.",
+          termsBody2: "You are responsible for your content. Location is shared only at check-in with friends and chosen private groups. Report and block are available in the app, and you can delete your account there at any time. Please drink responsibly.",
+          termsBody3: "The full version is on the public terms page (link in Settings under About this app). Questions: anotherroundsupport@gmail.com.",
+          reportMailSupport: "Also notify support by email (optional)",
+          reportMailSubject: "Report in Another Round: {reason}",
+          reportMailBody: "Hi, I reported content in Another Round.\n\nReported person: {name}\nType: {type}\nReason: {reason}\nContent ID: {id}\n\nPlease review the report in moderation. Thanks!",
           legalPlaceholderNote: "Note: The public web page for this will follow before the App Store release – until then, the text lives here in the app.",
           privacyBody1: "Another Round only stores what the app needs to work: your email address for signing in, your anonymous username, profile picture, tagline and favorite drinks, plus your check-ins (drink, time and – if you share it – place), photos, comments, {toasts}, friendships and groups. Reports and blocks are stored so we can review and enforce them.",
           privacyBody2: "Your check-ins are visible to your confirmed friends and members of shared groups. Check-in photos are hidden after 72 hours. There are no ads, no tracking for advertising and no selling of your data. Data is stored with our backend provider Supabase.",
           privacyBody3: "You can permanently delete your account at any time under Profile → Settings → Account – that removes your profile, check-ins, photos and friendships. For access to or correction of your data, use Support.",
           supportBody1: "Something wrong, or someone behaving badly? Report users, check-ins or comments via the … menu on the check-in or comment, or on the person's profile – and block them there too if you don't want to see them anymore. Manage blocked people under Profile → Settings → Privacy.",
           supportBody2: "Forgot your password? There's a “Forgot password?” link on the sign-in screen. To delete your account, go to Profile → Settings → Account.",
-          supportBody3: "A public support page with a way to contact us will follow before the App Store release.",
+          supportBody3: "Contact: anotherroundsupport@gmail.com. We normally review reports within 24 hours.",
           blockedUsers: "Blocked users",
           blockedUsersNote: "Blocked people vanish everywhere and can't send you anything. Block via profile or the … menu on a check-in.",
           blockedEmpty: "You haven't blocked anyone.",
@@ -5011,7 +5073,8 @@
           access_token: data.access_token,
           refresh_token: data.refresh_token || null,
           expires_at: expiresAt,
-          user: { id: data.user.id, email: data.user.email || "" }
+          user: { id: data.user.id, email: data.user.email || "",
+            user_metadata: data.user.user_metadata || {} }
         };
       }
 
@@ -5113,6 +5176,7 @@
         $("authSubmit").textContent = mode === "login" ? t("login") : t("createAccount");
         $("authPassword").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
         $("forgotPasswordBtn").classList.toggle("hidden", mode !== "login");
+        $("termsConsentRow").classList.toggle("hidden", mode !== "register");
         setAuthMsg("", "");
       }
       function setAuthMsg(text, kind) {
@@ -5163,6 +5227,11 @@
         var password = $("authPassword").value;
         if (!email || email.indexOf("@") === -1) { setAuthMsg(t("enterValidEmail"), "error"); return; }
         if (!password || password.length < 6) { setAuthMsg(t("passwordMin"), "error"); return; }
+        if (authMode === "register" && !$("termsConsent").checked) {
+          setAuthMsg(t("termsRequired"), "error");
+          $("termsConsent").focus();
+          return;
+        }
 
         var btn = $("authSubmit");
         btn.disabled = true;
@@ -5176,7 +5245,11 @@
         fetch(SUPABASE_URL + path, {
           method: "POST",
           headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email, password: password })
+          body: JSON.stringify(authMode === "register"
+            ? { email: email, password: password, data: {
+                terms_version: TERMS_VERSION,
+                terms_accepted_at: new Date().toISOString() } }
+            : { email: email, password: password })
         }).then(function (res) {
           if (!res.ok) {
             return readError(res).then(function (err) {
@@ -5185,6 +5258,8 @@
           }
           return res.json().then(function (data) {
             var s = sessionFromAuth(data);
+            if (authMode === "register") rememberTermsAcceptance(
+              s && s.user ? s.user.id : null, email);
             if (s) {
               saveSession(s);
               return enterApp();
@@ -5296,6 +5371,7 @@
           profileBlockConfirmId = null;
           closeReport();
           closeLegal();
+          $("termsOverlay").classList.add("hidden");
           $("deleteAccountForm").classList.add("hidden");
           $("deleteAccountBtn").classList.remove("hidden");
           $("deleteAccountPassword").value = "";
@@ -5453,6 +5529,73 @@
         return t("durationMinutes", { n: mins });
       }
       /* ================= App entry ================= */
+      /* Nutzungsbedingungen: Zustimmung ohne Schema-Änderung in
+         Supabase user_metadata (terms_version/terms_accepted_at)
+         plus lokal pro Nutzer:in. Bestandsnutzer:innen ohne
+         Zustimmung sehen einmalig das Terms-Overlay. */
+      function termsKey(userId) {
+        return "another-round-terms-" + userId;
+      }
+      function rememberTermsAcceptance(userId, email) {
+        try {
+          var value = JSON.stringify({ version: TERMS_VERSION,
+            at: new Date().toISOString(), email: email || "" });
+          if (userId) localStorage.setItem(termsKey(userId), value);
+          else localStorage.setItem("another-round-terms-pending", value);
+        } catch (e) { /* ignore */ }
+      }
+      function hasAcceptedTerms() {
+        if (!session || !session.user) return true;
+        var meta = session.user.user_metadata || {};
+        if (meta.terms_version === TERMS_VERSION) return true;
+        try {
+          var raw = localStorage.getItem(termsKey(session.user.id));
+          if (raw && JSON.parse(raw).version === TERMS_VERSION) return true;
+          var pending = localStorage.getItem("another-round-terms-pending");
+          if (pending) {
+            var p = JSON.parse(pending);
+            if (p.version === TERMS_VERSION && p.email &&
+                session.user.email &&
+                p.email.toLowerCase() === session.user.email.toLowerCase()) {
+              rememberTermsAcceptance(session.user.id, p.email);
+              localStorage.removeItem("another-round-terms-pending");
+              return true;
+            }
+          }
+        } catch (e) { /* ignore */ }
+        return false;
+      }
+      function maybePromptTerms() {
+        if (!hasAcceptedTerms()) {
+          $("termsOverlay").classList.remove("hidden");
+          setTimeout(function () { $("termsAcceptBtn").focus(); }, 30);
+        }
+      }
+      function acceptTerms() {
+        if (!session || !session.user) return;
+        rememberTermsAcceptance(session.user.id, session.user.email);
+        session.user.user_metadata = Object.assign(
+          {}, session.user.user_metadata || {},
+          { terms_version: TERMS_VERSION,
+            terms_accepted_at: new Date().toISOString() });
+        saveSession(session);
+        $("termsOverlay").classList.add("hidden");
+        // Best effort serverseitig in user_metadata (kein Secret,
+        // eigene Session); lokal gilt die Zustimmung schon.
+        api("/auth/v1/user", { method: "PUT", body: { data: {
+          terms_version: TERMS_VERSION,
+          terms_accepted_at: session.user.user_metadata.terms_accepted_at
+        } } }).catch(function () { return null; });
+      }
+      $("termsAcceptBtn").addEventListener("click", acceptTerms);
+      $("termsReadBtn").addEventListener("click", function () {
+        openLegal("terms");
+      });
+      $("termsLogoutBtn").addEventListener("click", function () {
+        $("termsOverlay").classList.add("hidden");
+        signOut();
+      });
+
       function enterApp() {
         show("bootView");
         return fetchProfile().then(function (p) {
@@ -5502,6 +5645,7 @@
         paintBell();
         pollNotifications();
         startNotificationPolling();
+        maybePromptTerms();
       }
 
       function startAutoRefresh() {
@@ -8626,6 +8770,7 @@
         var msg = $("reportMsg");
         msg.textContent = "";
         msg.className = "form-msg";
+        $("reportMailto").classList.add("hidden");
         $("reportBlockBtn").classList.toggle("hidden", isBlocked(target.userId));
         $("reportOverlay").classList.remove("hidden");
         setTimeout(function () { $("reportClose").focus(); }, 30);
@@ -8667,6 +8812,14 @@
             msg.className = "form-msg error";
             return null;
           }
+          var mail = $("reportMailto");
+          mail.href = "mailto:" + SUPPORT_EMAIL +
+            "?subject=" + encodeURIComponent(t("reportMailSubject",
+              { reason: reason })) +
+            "&body=" + encodeURIComponent(t("reportMailBody", {
+              name: target.username || "", type: target.contentType,
+              reason: reason, id: target.contentId || "-" }));
+          mail.classList.remove("hidden");
           if (alsoBlock && !isBlocked(target.userId)) {
             return blockUser(target.userId, target.username, null, true)
               .then(function (blocked) {
@@ -8679,8 +8832,8 @@
                 }
               });
           }
-          closeReport();
-          toast(t("reportSent"));
+          msg.textContent = t("reportSent");
+          msg.className = "form-msg ok";
           return null;
         }).catch(function () {
           msg.textContent = t("reportFailed");
@@ -8707,16 +8860,20 @@
       /* Datenschutz / Support: öffentliche URL, sobald gesetzt
          (Platzhalter-Konstanten oben), sonst Text in der App. */
       function openLegal(kind) {
-        var url = kind === "support" ? SUPPORT_URL : PRIVACY_POLICY_URL;
+        var url = kind === "support" ? SUPPORT_URL
+          : kind === "terms" ? TERMS_URL : PRIVACY_POLICY_URL;
         if (url) {
           window.open(url, "_blank", "noopener");
           return;
         }
         legalKind = kind;
-        $("legalTitle").textContent = t(kind === "support" ? "support" : "privacyPolicy");
+        $("legalTitle").textContent = t(kind === "support" ? "support"
+          : kind === "terms" ? "termsOfUse" : "privacyPolicy");
         var keys = kind === "support"
           ? ["supportBody1", "supportBody2", "supportBody3"]
-          : ["privacyBody1", "privacyBody2", "privacyBody3"];
+          : kind === "terms"
+            ? ["termsBody1", "termsBody2", "termsBody3"]
+            : ["privacyBody1", "privacyBody2", "privacyBody3"];
         $("legalBody").innerHTML =
           '<p class="legal-placeholder-note">' + esc(t("legalPlaceholderNote")) + "</p>" +
           keys.map(function (key) {
@@ -8731,7 +8888,9 @@
         if (el) el.classList.add("hidden");
       }
       document.querySelectorAll("[data-legal]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
           openLegal(btn.getAttribute("data-legal"));
         });
       });
