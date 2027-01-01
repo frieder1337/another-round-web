@@ -1334,6 +1334,20 @@
       }
       .map-pin.mine::after { background: #242428; }
       .map-pin.mine .ico { width: 26px; height: 26px; }
+      /* Recent check-in, drink already finished (map grace period):
+         muted grey instead of orange/dark, no pulse. */
+      .map-pin.recent {
+        background: #8a8a93; opacity: 0.88;
+        box-shadow: 0 3px 10px rgba(36, 36, 40, 0.28);
+      }
+      .map-pin.recent::after { background: #8a8a93; }
+      .map-pin.mine.recent {
+        background: #6d6d78;
+        box-shadow: 0 4px 14px rgba(36, 36, 40, 0.35), 0 0 0 5px rgba(138, 138, 147, 0.75), 0 0 0 11px rgba(138, 138, 147, 0.20);
+      }
+      .map-pin.mine.recent::after { background: #6d6d78; }
+      .map-pin.mine.recent::before { animation: none; border-color: rgba(138, 138, 147, 0.45); }
+      .map-pin.recent .map-pin-label { background: #6d6d78; }
       .map-pin.mine::before {
         content: ""; position: absolute; inset: -11px; border-radius: 50%;
         border: 2px solid rgba(252, 76, 2, 0.55);
@@ -1455,6 +1469,12 @@
         box-shadow: 0 1px 4px rgba(36, 36, 40, 0.06);
       }
       .map-list-item.selected { border-color: #FC4C02; box-shadow: 0 0 0 1px #FC4C02 inset, 0 4px 14px rgba(252, 76, 2, 0.16); }
+      .map-list-item.recent { background: #f7f7fa; }
+      .map-list-item.recent .map-avatar { background: #e6e6eb; color: #6d6d78; }
+      .map-list-item.recent.mine .map-avatar { background: #6d6d78; color: #ffffff; box-shadow: 0 0 0 3px rgba(138, 138, 147, 0.8); }
+      .map-list-item.recent .map-drink-badge { color: #8a8a93; }
+      .map-list-item.recent .place-line { color: #6d6d78; }
+      .map-list-item.recent .map-list-route { background: #8a8a93; box-shadow: 0 3px 10px rgba(36, 36, 40, 0.22); }
       .map-list-main {
         flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
         border: 0; background: transparent; padding: 2px 0; text-align: left; color: inherit;
@@ -2829,12 +2849,14 @@
           goOwnProfile: "Zu deinem Profil",
           map: "Karte",
           mapAria: "Karte mit aktiven Check-ins",
-          mapEmpty: "Gerade ist niemand eingecheckt.<br />Check über das Plus in der Mitte ein Getränk ein, dann tauchst du hier auf der Karte auf.",
+          mapEmpty: "In den letzten 3 Stunden hat niemand eingecheckt.<br />Check über das Plus in der Mitte ein Getränk ein, dann tauchst du hier auf der Karte auf.",
           mapLoadFailed: "Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.",
           mapFilterAria: "Karte filtern", mapFriends: "Freunde", mapAll: "Alle",
           mapWhoNow: "Wer trinkt gerade?",
           mapActiveOne: "1 aktiv", mapActiveMany: "{count} aktiv",
-          mapEmptyFriends: "Gerade ist niemand aus deinen Freunden oder Gruppen eingecheckt.",
+          mapRecentOne: "1 in den letzten 3 Stunden", mapRecentMany: "{count} in den letzten 3 Stunden",
+          mapDrinkFinished: "Getränk leer · {when}",
+          mapEmptyFriends: "In den letzten 3 Stunden hat niemand aus deinen Freunden oder Gruppen eingecheckt.",
           mapShowAll: "Alle anzeigen",
           feedCommentAction: "Kommentieren",
           feedCommentsOne: "1 Kommentar", feedCommentsMany: "{count} Kommentare",
@@ -3424,12 +3446,14 @@
           goOwnProfile: "Go to your profile",
           map: "Map",
           mapAria: "Map with active check-ins",
-          mapEmpty: "Nobody's checked in right now.<br />Check in a drink with the plus in the middle and you'll show up here on the map.",
+          mapEmpty: "Nobody has checked in in the last 3 hours.<br />Check in a drink with the plus in the middle and you'll show up here on the map.",
           mapLoadFailed: "The map couldn't be loaded.<br />The list below shows all active check-ins.",
           mapFilterAria: "Filter map", mapFriends: "Friends", mapAll: "Everyone",
           mapWhoNow: "Who's drinking now?",
           mapActiveOne: "1 active", mapActiveMany: "{count} active",
-          mapEmptyFriends: "Nobody from your friends or groups is checked in right now.",
+          mapRecentOne: "1 in the last 3 hours", mapRecentMany: "{count} in the last 3 hours",
+          mapDrinkFinished: "Drink finished · {when}",
+          mapEmptyFriends: "Nobody from your friends or groups has checked in in the last 3 hours.",
           mapShowAll: "Show everyone",
           feedCommentAction: "Comment",
           feedCommentsOne: "1 comment", feedCommentsMany: "{count} comments",
@@ -4641,6 +4665,7 @@
           paintFeedWindowPref();
           if (changed) {
             if (session && profile) renderFeed();
+            if (session && profile && currentView === "karte") renderMap();
             toast(t("feedWindowSaved", { hours: value }));
           }
         });
@@ -9033,7 +9058,7 @@
             locateBtnEl.innerHTML = icon("locate");
             L.DomEvent.disableClickPropagation(bar);
             L.DomEvent.on(locateBtnEl, "click", function () {
-              var mine = myCheckin();
+              var mine = myMapCheckin();
               var target = (mine && pinCoords(mine, true)) ||
                 (currentPos && [currentPos.latitude, currentPos.longitude]);
               if (target && map) map.flyTo(target, Math.max(map.getZoom(), 14));
@@ -9100,9 +9125,9 @@
             if (currentView !== "karte") return;
             // First fix with nothing else to show: center on me.
             // Otherwise just add the dot without moving the map.
-            var mine = myCheckin();
-            var hasPins = feedItems.some(function (c) {
-              return isActiveCheckin(c) && pinCoords(c, isMyPin(c));
+            var mine = myMapCheckin();
+            var hasPins = latestMapCheckins().some(function (c) {
+              return pinCoords(c, isMyPin(c));
             });
             renderMap(firstFix && !hasPins && !mine);
           },
@@ -9185,16 +9210,59 @@
       $("mapFilterFriends").addEventListener("click", function () { setMapFilter("friends"); });
       $("mapFilterAll").addEventListener("click", function () { setMapFilter("all"); });
 
+      /* Map grace period: a check-in stays on the map (pins, list,
+         counters, Freunde/Alle filter) for up to 3 hours after
+         check-in, even once the drink is finished/expired – it then
+         shows muted grey with a "Getränk leer · vor …" /
+         "Drink finished · … ago" label instead of remaining time.
+         Other people's window is min(feed window, 3h) so a longer
+         feed setting never stretches the map past 3h; the own pin
+         always shows while within 3h. Only the latest check-in per
+         person appears. Data is the already-loaded 24h feed query,
+         so blocked users and RLS visibility are unchanged. */
+      var MAP_GRACE_HOURS = 3;
+      function mapWindowHours(c) {
+        if (session && c && c.user_id === session.user.id) return MAP_GRACE_HOURS;
+        return Math.min(feedWindowHours, MAP_GRACE_HOURS);
+      }
+      function isOnMap(c, nowMs) {
+        if (!c || isBlocked(c.user_id)) return false;
+        var created = new Date(c.created_at).getTime();
+        if (isNaN(created)) return isActiveCheckin(c);
+        return created >= nowMs - mapWindowHours(c) * 60 * 60000;
+      }
+      function latestMapCheckins() {
+        var nowMs = Date.now();
+        var seen = {};
+        var out = [];
+        feedItems.slice()
+          .sort(function (a, b) {
+            return new Date(b.created_at) - new Date(a.created_at);
+          })
+          .forEach(function (c) {
+            if (seen[c.user_id]) return;
+            seen[c.user_id] = true;
+            if (isOnMap(c, nowMs)) out.push(c);
+          });
+        return out;
+      }
+      function myMapCheckin() {
+        if (!session) return null;
+        var items = latestMapCheckins();
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].user_id === session.user.id) return items[i];
+        }
+        return null;
+      }
+      function mapFinishedLabel(c) {
+        return t("mapDrinkFinished", { when: timeAgo(c.created_at) });
+      }
+
       function renderMap(forceCenter) {
         ensureMapGroupMembers();
         var list = $("mapList");
-        var allActive = feedItems.filter(function (c) {
-          return isActiveCheckin(c) && !isBlocked(c.user_id);
-        });
-        // The own active check-in is always on the map, even if a
-        // feed refresh momentarily dropped it from the list.
-        var mine = session ? myCheckin() : null;
-        if (mine && allActive.indexOf(mine) === -1) allActive.unshift(mine);
+        var allActive = latestMapCheckins();
+        var mine = session ? myMapCheckin() : null;
         var circleIds = friendOrGroupIds();
         var friendItems = allActive.filter(function (c) {
           return isFriendOrGroupCheckin(c, circleIds);
@@ -9204,7 +9272,7 @@
         var countEl = $("mapListCount");
         if (countEl) {
           countEl.textContent = activeItems.length
-            ? t(activeItems.length === 1 ? "mapActiveOne" : "mapActiveMany",
+            ? t(activeItems.length === 1 ? "mapRecentOne" : "mapRecentMany",
                 { count: activeItems.length })
             : "";
         }
@@ -9263,8 +9331,11 @@
                 return id !== c.user_id && !isBlocked(id) && ids.indexOf(id) === index;
               })
               .map(function (id) { return "@" + (usernames[id] || t("friendFallback")); });
-            var metaParts = [timeAgo(c.created_at)];
-            if (c.expires_at) metaParts.push(remaining(c.expires_at));
+            var isActive = isActiveCheckin(c);
+            var metaParts = isActive
+              ? [timeAgo(c.created_at)]
+              : [mapFinishedLabel(c)];
+            if (isActive && c.expires_at) metaParts.push(remaining(c.expires_at));
             var dist = distanceLabel(c);
             if (dist) metaParts.push(dist);
             if (participantNames.length) {
@@ -9277,13 +9348,16 @@
 
             var item = document.createElement("div");
             item.className = "map-list-item" + (isMine ? " mine" : "") +
+              (isActive ? "" : " recent") +
               (selectedMapCheckinId === c.id ? " selected" : "");
             item.dataset.checkinId = c.id;
             var mainBtn = document.createElement("button");
             mainBtn.type = "button";
             mainBtn.className = "map-list-main";
             mainBtn.setAttribute("aria-label",
-              t("isDrinking", { name: name, drink: drinkDisplayLabel(d) }));
+              t(isActive ? "isDrinking" : "wasDrinking",
+                { name: name, drink: drinkDisplayLabel(d) }) +
+              (isActive ? "" : " – " + mapFinishedLabel(c)));
             mainBtn.innerHTML =
               '<span class="map-avatar-wrap">' +
                 '<span class="map-avatar">' + avatarInnerHtml(person) + "</span>" +
@@ -9380,9 +9454,11 @@
           // NOTE: never name this `icon` – that shadows the icon()
           // helper used for the route button below and throws,
           // aborting renderMap before any pin is added.
+          var pinActive = isActiveCheckin(c);
           var pinIcon = L.divIcon({
             className: "",
-            html: '<div class="map-pin' + (pin.mine ? " mine" : "") + '">' +
+            html: '<div class="map-pin' + (pin.mine ? " mine" : "") +
+              (pinActive ? "" : " recent") + '">' +
               (pin.mine ? '<span class="map-pin-label">' + esc(t("youLabel")) + "</span>" : "") +
               drinkPinIcon(d) + "</div>",
             iconSize: [pinSize, pinSize],
@@ -9395,10 +9471,13 @@
             title: name
           })
             .bindPopup(
-              t("isDrinking", { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) +
+              t(pinActive ? "isDrinking" : "wasDrinking",
+                { name: "<b>" + esc(name) + "</b>", drink: esc(drinkDisplayLabel(d)) }) +
               '<div class="place-line">' + placeHtml(c) + "</div>" +
-              esc([timeAgo(c.created_at),
-                c.expires_at ? remaining(c.expires_at) : ""].filter(Boolean).join(" · ")) +
+              esc(pinActive
+                ? [timeAgo(c.created_at),
+                    c.expires_at ? remaining(c.expires_at) : ""].filter(Boolean).join(" · ")
+                : mapFinishedLabel(c)) +
               (c.tagline ? "<br />„" + esc(c.tagline) + "“" : "") +
               '<button type="button" class="map-route-btn" data-lat="' + pin.coords[0] +
               '" data-lng="' + pin.coords[1] + '">' + icon("nav") + esc(t("routeBtn")) + "</button>",
