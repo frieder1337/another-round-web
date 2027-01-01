@@ -414,11 +414,6 @@
         box-shadow: var(--shadow); padding: 16px 0 18px; margin-bottom: 26px;
         overflow: hidden;
       }
-      .slot-label {
-        text-align: center; font-size: 12px; font-weight: 800;
-        letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-        margin: 2px 0 2px;
-      }
       .slot-wheel-wrap { position: relative; }
       .slot-wheel-wrap::before, .slot-wheel-wrap::after {
         content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 3; pointer-events: none;
@@ -457,8 +452,6 @@
       .cat-wheel .slot-tile .drink-glyph { font-size: 40px; line-height: 1.1; }
       .var-wheel .slot-tile { min-height: 154px; font-size: 17px; }
       .var-wheel .slot-tile .drink-glyph { font-size: 56px; line-height: 1.1; }
-      .slot-tile .tap-hint { font-size: 11px; font-weight: 700; color: var(--gold-strong); visibility: hidden; }
-      .var-wheel .slot-tile.center .tap-hint { visibility: visible; }
       /* +-Kachel ganz rechts im Sorten-Rad: eigene Sorte direkt anlegen */
       .slot-add-tile .add-glyph {
         width: 92px; height: 92px; border-radius: 18px;
@@ -474,10 +467,6 @@
       .slot-divider::before, .slot-divider::after {
         content: ""; flex: 1; border-top: 1.5px dashed var(--border);
       }
-      .slot-selection {
-        text-align: center; font-size: 19px; font-weight: 800; margin: 8px 16px 12px;
-      }
-      .slot-selection .sel-cat { color: var(--muted); font-weight: 700; }
       .slot-checkin-btn { width: calc(100% - 36px); margin: 0 18px; }
       @media (prefers-reduced-motion: reduce) {
         .slot-tile { transition: none; }
@@ -908,6 +897,19 @@
       .custom-drink-actions .btn-ghost { min-height: 42px; padding: 0 12px; font-size: 14px; }
       .custom-drink-move { min-width: 42px; font-size: 17px !important; }
       .custom-drink-move:disabled { opacity: 0.35; }
+      .toast-custom-row { display: flex; gap: 8px; margin-top: 10px; }
+      .toast-custom-row .text-input { flex: 1; min-width: 0; }
+      .standard-drinks { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+      .standard-drinks > summary { font-weight: 800; cursor: pointer; padding: 6px 0; }
+      .standard-drink-cat { font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+      .standard-drink-row { display: flex; align-items: center; gap: 10px;
+        padding: 8px 2px; border-bottom: 1px solid var(--border); cursor: pointer; }
+      .standard-drink-row:last-child { border-bottom: 0; }
+      .standard-drink-row input { width: 20px; height: 20px; flex: none; accent-color: var(--gold); }
+      .standard-drink-row .sd-name { flex: 1; min-width: 0; font-weight: 700; }
+      .standard-drink-row.is-hidden .sd-name { color: var(--muted); text-decoration: line-through; }
+      .standard-drink-row .sd-badge { font-size: 12px; font-weight: 700; color: var(--muted); }
       .custom-drinks-reset { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
       .custom-drinks-reset-btn { width: 100%; color: var(--danger); }
       .custom-drinks-reset-btn:disabled { opacity: 0.45; }
@@ -1882,18 +1884,15 @@
             <div id="friendPickerList" class="friend-picker-list"></div>
           </div>
           <div class="slot-machine" aria-label="Getränke-Auswahl" data-i18n-aria="drinkSelectionAria">
-            <div class="slot-label" data-i18n="category">Kategorie</div>
             <div class="slot-wheel-wrap">
               <div class="slot-center-frame" aria-hidden="true"></div>
               <div id="catWheel" class="slot-wheel cat-wheel" aria-label="Kategorie wählen" data-i18n-aria="chooseCategory"></div>
             </div>
             <div class="slot-divider" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-cheers"></use></svg></div>
-            <div class="slot-label" data-i18n="drinkType">Sorte</div>
             <div class="slot-wheel-wrap">
               <div class="slot-center-frame" aria-hidden="true"></div>
               <div id="varWheel" class="slot-wheel var-wheel" aria-label="Sorte wählen" data-i18n-aria="chooseDrink"></div>
             </div>
-            <div id="slotSelection" class="slot-selection" aria-live="polite"></div>
             <button id="slotCheckinBtn" class="primary slot-checkin-btn" type="button" data-i18n="checkInNow">Prost! Einchecken</button>
           </div>
 
@@ -2158,6 +2157,20 @@
                   <option value="en">English</option>
                 </select>
               </label>
+              <div class="field">
+                <span data-i18n="toastWord">Anstoß-Wort</span>
+                <div class="seg-toggle three" role="group" aria-label="Anstoß-Wort" data-i18n-aria="toastWord">
+                  <button type="button" data-toast-mode="prost">Prost</button>
+                  <button type="button" data-toast-mode="cheers">Cheers</button>
+                  <button type="button" data-toast-mode="custom" data-i18n="toastCustomOption">Eigenes</button>
+                </div>
+                <div id="toastCustomRow" class="toast-custom-row hidden">
+                  <input id="toastCustomInput" class="text-input" type="text" maxlength="20" autocomplete="off" placeholder="z. B. Salut" data-i18n-placeholder="toastCustomPlaceholder" aria-label="Eigenes Anstoß-Wort" data-i18n-aria="toastCustomAria" />
+                  <button id="toastCustomSave" class="btn-gold" type="button" data-i18n="save">Speichern</button>
+                </div>
+                <p id="toastWordMsg" class="form-msg" role="status"></p>
+                <p class="panel-note" style="margin:0" data-i18n="toastWordNote" data-info-note>So heißt dein Anstoßen überall in der App – Button, Zähler, Benachrichtigungen und Statistik. Standard: Prost auf Deutsch, Cheers auf Englisch. Die Wahl gilt auf diesem Gerät.</p>
+              </div>
               <label class="field">
                 <span data-i18n="appearance">Tag / Nacht</span>
                 <select id="themeSelect" class="text-input">
@@ -2341,6 +2354,11 @@
               <button id="customDrinkAddBtn" class="btn-gold custom-drink-add" type="submit" data-i18n="customDrinkAdd">Getränk hinzufügen</button>
               <p id="customDrinkMsg" class="form-msg" role="status"></p>
               <div id="customDrinkList" class="custom-drink-list"></div>
+              <details class="standard-drinks" id="standardDrinksDetails">
+                <summary data-i18n="standardDrinks">Standard-Getränke</summary>
+                <p class="panel-note" data-i18n="standardDrinksNote" data-info-note>Häkchen weg = Sorte taucht im Getränke-Rad und bei den Lieblingsgetränken nicht mehr auf. Einzelne Sorten kannst du hier wieder einblenden, „Auf Standard zurücksetzen“ blendet alle wieder ein. Gilt auf diesem Gerät.</p>
+                <div id="standardDrinkList"></div>
+              </details>
               <div class="custom-drinks-reset">
                 <button id="customDrinksResetBtn" class="btn-ghost custom-drinks-reset-btn" type="button" data-i18n="customDrinksReset">Auf Standard zurücksetzen</button>
                 <div id="customDrinksResetConfirm" class="custom-drinks-reset-confirm hidden" role="alertdialog" aria-labelledby="customDrinksResetConfirmText">
@@ -2783,10 +2801,9 @@
           friendFallback: "Freund:in", isWithAria: "{name} ist dabei",
           category: "Kategorie", drinkType: "Sorte", drinkSelectionAria: "Getränke-Auswahl",
           chooseCategory: "Kategorie wählen", chooseDrink: "Sorte wählen",
-          tapToCheckin: "Antippen = einchecken",
           checkInDrinkAria: "{drink} einchecken", categoryAria: "Kategorie {category}",
           checkingIn: "Wird eingecheckt …", checkedInAs: "✓ {drink} – du bist eingecheckt",
-          prostCheckin: "Prost! {drink} einchecken", checkInNow: "Prost! Einchecken",
+          prostCheckin: "{toast}! {drink} einchecken", checkInNow: "{toast}! Einchecken",
           pickerStillLoading: "Deine Freunde werden noch geladen – gleich kannst du auswählen, wer dabei ist.",
           pickerStillLoadingToast: "Einen Moment: Deine Freunde werden noch geladen.",
           needFriendsToast: "Für einen Gruppen-Check-in brauchst du zuerst bestätigte Freunde.",
@@ -2794,10 +2811,10 @@
           pickWhosWithYou: "Wähl noch aus, wer in deiner Nähe dabei ist.",
           checkingInToast: "{drink} wird eingecheckt …",
           participantsFailed: "Dein Check-in ist drin, aber deine Freunde konnten nicht hinzugefügt werden. Check für eine neue Runde noch einmal mit ihnen ein.",
-          checkedInWith: "Prost! Du bist mit {names} eingecheckt.",
+          checkedInWith: "{toast}! Du bist mit {names} eingecheckt.",
           locationFallbackSuffix: " Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.",
           checkedInFallback: "Eingecheckt! Standort war nicht verfügbar – wir haben Berlin Kreuzberg genommen.",
-          checkedInToast: "Prost! Du bist mit {drink} eingecheckt.",
+          checkedInToast: "{toast}! Du bist mit {drink} eingecheckt.",
           checkinFailed: "Check-in hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.",
           drinkingNow: "In der Runde", refresh: "Aktualisieren",
           feedLoading: "Feed wird geladen …",
@@ -2807,7 +2824,7 @@
           feedEmpty: "Heute hat noch niemand eingecheckt.<br />Sei die erste Person und check über das Plus in der Mitte ein Getränk ein!",
           feedActive: "Aktiv", feedEarlier: "Früher heute", feedAtTime: "um {time} Uhr", wasDrinking: "{name} hat {drink} getrunken",
           thatsYou: "das bist du", withParticipants: "mit {names}",
-          prostOne: "{count} Prost", prostMany: "{count} Prosts", prostBtn: "Prost",
+          prostOne: "{count} {toast}", prostMany: "{count} {toasts}", prostBtn: "{toast}",
           isDrinking: "{name} trinkt {drink}",
           comments: "Kommentare", commentsEmpty: "Noch keine Kommentare – sag was dazu!",
           delete: "Löschen", deleteOwnComment: "Eigenen Kommentar löschen",
@@ -2816,12 +2833,12 @@
           commentFailed: "Kommentar konnte nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal.",
           commentDeleted: "Kommentar gelöscht.",
           deleteFailed: "Löschen hat nicht geklappt. Versuch es noch einmal.",
-          prostToast: "Prost!", prostFailed: "Prost hat nicht geklappt. Versuch es noch einmal.",
-          prostListTitle: "Prosts", prostListSub: "Für {name} · {drink}",
-          prostListLoading: "Prosts werden geladen …",
-          prostListEmpty: "Noch keine Prosts hier.",
-          prostListFailed: "Die Prosts konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
-          viewProstsAria: "Ansehen, wer {name} zugeprostet hat",
+          prostToast: "{toast}!", prostFailed: "{toast} hat nicht geklappt. Versuch es noch einmal.",
+          prostListTitle: "{toasts}", prostListSub: "Für {name} · {drink}",
+          prostListLoading: "{toasts} werden geladen …",
+          prostListEmpty: "Noch keine {toasts} hier.",
+          prostListFailed: "Die {toasts} konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
+          viewProstsAria: "Ansehen, wer {name} ein {toast} gegeben hat",
           openProfileAria: "Profil von {name} öffnen", openOwnProfile: "Dein Profil öffnen",
           profileLoading: "Profil wird geladen …",
           profileLoadFailed: "Das Profil konnte nicht vollständig geladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
@@ -3048,7 +3065,7 @@
           saveProfile: "Profil speichern",
           profileSaved: "Profil gespeichert", settings: "Einstellungen", language: "Sprache",
           profileTabStats: "Statistik", profileTabsAria: "Profil-Bereiche",
-          settingsAppearance: "Darstellung & Sprache", settingsAppearanceHint: "Sprache · Tag/Nacht · Getränkebilder",
+          settingsAppearance: "Darstellung & Sprache", settingsAppearanceHint: "Sprache · Anstoß-Wort · Tag/Nacht · Getränkebilder",
           settingsFeedMap: "Feed & Karte", settingsFeedMapHint: "Posts · Sichtbarkeit im Feed · Karten-App",
           settingsPrivacy: "Privatsphäre", settingsPrivacyHint: "Freundesliste · Blockierte Nutzer:innen",
           settingsCheckinPhotos: "Check-in & Fotos", settingsCheckinPhotosHint: "Trinktempo · Foto-Speicher",
@@ -3058,18 +3075,18 @@
           privacyPolicy: "Datenschutz", privacyPolicySub: "Welche Daten die App speichert",
           support: "Support", supportSub: "Hilfe, Melden & Konto löschen",
           legalPlaceholderNote: "Hinweis: Die öffentliche Webseite dazu folgt vor dem App-Store-Release – bis dahin steht der Text hier in der App.",
-          privacyBody1: "Another Round speichert nur, was die App zum Funktionieren braucht: deine E-Mail-Adresse für die Anmeldung, deinen anonymen Username, Profilbild, Tagline und Lieblingsgetränke sowie deine Check-ins (Getränk, Zeit und – wenn du ihn teilst – Ort), Fotos, Kommentare, Prosts, Freundschaften und Gruppen. Meldungen und Blockierungen werden gespeichert, damit wir sie bearbeiten und durchsetzen können.",
+          privacyBody1: "Another Round speichert nur, was die App zum Funktionieren braucht: deine E-Mail-Adresse für die Anmeldung, deinen anonymen Username, Profilbild, Tagline und Lieblingsgetränke sowie deine Check-ins (Getränk, Zeit und – wenn du ihn teilst – Ort), Fotos, Kommentare, {toasts}, Freundschaften und Gruppen. Meldungen und Blockierungen werden gespeichert, damit wir sie bearbeiten und durchsetzen können.",
           privacyBody2: "Deine Check-ins sehen deine bestätigten Freund:innen und die Mitglieder gemeinsamer Gruppen. Check-in-Fotos werden nach 72 Stunden ausgeblendet. Es gibt keine Werbung, kein Tracking zu Werbezwecken und keinen Verkauf deiner Daten. Die Daten liegen bei unserem Backend-Anbieter Supabase.",
           privacyBody3: "Du kannst dein Konto jederzeit unter Profil → Einstellungen → Konto endgültig löschen – damit verschwinden Profil, Check-ins, Fotos und Freundschaften. Für Auskunft oder Korrektur deiner Daten nutze den Support.",
           supportBody1: "Etwas stimmt nicht oder jemand verhält sich daneben? Melde Nutzer:innen, Check-ins oder Kommentare über das …-Menü am Check-in oder Kommentar oder im Profil der Person – und blockiere sie dort auch gleich, wenn du sie nicht mehr sehen willst. Blockierte Personen verwaltest du unter Profil → Einstellungen → Privatsphäre.",
           supportBody2: "Passwort vergessen? Auf dem Anmelde-Bildschirm gibt es „Passwort vergessen?“. Dein Konto löschen geht unter Profil → Einstellungen → Konto.",
           supportBody3: "Eine öffentliche Support-Seite mit Kontaktmöglichkeit folgt vor dem App-Store-Release.",
           blockedUsers: "Blockierte Nutzer:innen",
-          blockedUsersNote: "Blockierte Personen siehst du nicht mehr im Feed, auf der Karte oder in Kommentaren – und sie können dir keine Freundschaftsanfragen, Prosts oder Kommentare schicken. Blockieren geht über das Profil einer Person oder das …-Menü an einem Check-in.",
+          blockedUsersNote: "Blockierte Personen siehst du nicht mehr im Feed, auf der Karte oder in Kommentaren – und sie können dir keine Freundschaftsanfragen, {toasts} oder Kommentare schicken. Blockieren geht über das Profil einer Person oder das …-Menü an einem Check-in.",
           blockedEmpty: "Du hast niemanden blockiert.",
           blockedLoadFailed: "Blockierte Nutzer:innen konnten nicht geladen werden.",
           block: "Blockieren", unblock: "Blockierung aufheben",
-          blockExplain: "{name} blockieren? Ihr seid dann keine Freunde mehr, du siehst keine Check-ins und Kommentare von {name} mehr, und {name} kann dir keine Anfragen, Prosts oder Kommentare schicken. Aufheben geht jederzeit in den Einstellungen.",
+          blockExplain: "{name} blockieren? Ihr seid dann keine Freunde mehr, du siehst keine Check-ins und Kommentare von {name} mehr, und {name} kann dir keine Anfragen, {toasts} oder Kommentare schicken. Aufheben geht jederzeit in den Einstellungen.",
           confirmBlock: "Ja, blockieren",
           blockedToast: "{name} ist blockiert.",
           unblockedToast: "Blockierung von {name} aufgehoben.",
@@ -3100,7 +3117,7 @@
           reportFailed: "Die Meldung konnte nicht gesendet werden. Versuch es noch einmal.",
           safetyBackendMissing: "Melden/Blockieren ist auf dem Server noch nicht freigeschaltet (assets/supabase-app-store-readiness.sql einmalig im Supabase SQL-Editor ausführen). Es wurde nichts gespeichert.",
           deleteAccount: "Konto löschen",
-          deleteAccountNote: "Löscht dein Konto endgültig: Profil, Check-ins, Fotos, Kommentare, Prosts, Freundschaften und Gruppen, die du gegründet hast. Das lässt sich nicht rückgängig machen.",
+          deleteAccountNote: "Löscht dein Konto endgültig: Profil, Check-ins, Fotos, Kommentare, {toasts}, Freundschaften und Gruppen, die du gegründet hast. Das lässt sich nicht rückgängig machen.",
           deleteAccountBtn: "Konto endgültig löschen …",
           deleteAccountPassword: "Zur Bestätigung: dein Passwort",
           deleteAccountFinal: "Ja, Konto endgültig löschen",
@@ -3110,7 +3127,7 @@
           deleteAccountBackendMissing: "Konto löschen ist auf dem Server noch nicht freigeschaltet (assets/supabase-app-store-readiness.sql einmalig im Supabase SQL-Editor ausführen). Dein Konto wurde nicht gelöscht.",
           accountDeleted: "Dein Konto wurde endgültig gelöscht.",
           customDrinks: "Eigene Getränke",
-          customDrinksNote: "Eigene Sorten tauchen im Sorten-Rad unter ihrer Kategorie auf – ganz rechts im Rad legst du über das + direkt eine neue an. Hier kannst du sie bearbeiten, sortieren, löschen oder alles auf Standard zurücksetzen.",
+          customDrinksNote: "Eigene Sorten tauchen im Sorten-Rad unter ihrer Kategorie auf – ganz rechts im Rad legst du über das + direkt eine neue an. Hier kannst du sie bearbeiten, sortieren oder löschen, Standard-Sorten ausblenden oder alles auf Standard zurücksetzen.",
           customDrinkVisual: "Bild oder Emoji",
           customDrinkImageChoose: "Bild auswählen", customDrinkImageChange: "Bild ändern",
           customDrinkImageRemove: "Bild entfernen", customDrinkEmojiLabel: "oder Emoji",
@@ -3129,8 +3146,8 @@
           customDrinkInvalid: "Gib einen Namen mit 2 bis 40 Zeichen ein (ohne „·“).",
           customDrinkDuplicate: "„{name}“ gibt es unter {category} schon.",
           customDrinkLimit: "Mehr als 50 eigene Getränke gehen nicht – lösch zuerst eins.",
-          settingsCustomDrinksHint: "Eigene Sorten · Reihenfolge · Zurücksetzen",
-          customDrinkAddTile: "Eigene Sorte", customDrinkAddTileHint: "Hinzufügen",
+          settingsCustomDrinksHint: "Eigene Sorten · Standard ausblenden · Zurücksetzen",
+          customDrinkAddTile: "Eigene Sorte",
           customDrinkAddTileAria: "Eigene Sorte hinzufügen",
           customDrinkAddTileBtn: "+ Eigene Sorte hinzufügen",
           customDrinkSheetNote: "Name, Kategorie und Bild oder Emoji – die Sorte taucht danach im Sorten-Rad unter ihrer Kategorie auf. Bilder werden quadratisch auf 256 px verkleinert.",
@@ -3143,9 +3160,21 @@
           customDrinkMoveUpAria: "{name} im Sorten-Rad nach vorne schieben",
           customDrinkMoveDownAria: "{name} im Sorten-Rad nach hinten schieben",
           customDrinksReset: "Auf Standard zurücksetzen",
-          customDrinksResetConfirm: "Alle eigenen Getränke löschen? Übrig bleiben nur die Standard-Sorten in jeder Kategorie.",
+          customDrinksResetConfirm: "Alle eigenen Getränke löschen und ausgeblendete Standard-Sorten wieder einblenden? Übrig bleiben nur die Standard-Sorten in jeder Kategorie.",
           customDrinksResetYes: "Ja, zurücksetzen",
-          customDrinksResetDone: "Eigene Getränke gelöscht – es gelten wieder die Standard-Sorten.",
+          customDrinksResetDone: "Zurückgesetzt – es gelten wieder alle Standard-Sorten.",
+          toastWord: "Anstoß-Wort", toastCustomOption: "Eigenes",
+          toastCustomPlaceholder: "z. B. Salut", toastCustomAria: "Eigenes Anstoß-Wort",
+          toastWordNote: "So heißt dein Anstoßen überall in der App – Button, Zähler, Benachrichtigungen und Statistik. Standard: Prost auf Deutsch, Cheers auf Englisch. Die Wahl gilt auf diesem Gerät.",
+          toastCustomInvalid: "Bitte 2 bis 20 Zeichen, nur Buchstaben, Leerzeichen, Bindestrich oder Apostroph.",
+          toastWordSaved: "Anstoß-Wort: {toast}",
+          standardDrinks: "Standard-Getränke",
+          standardDrinksNote: "Häkchen weg = Sorte taucht im Getränke-Rad und bei den Lieblingsgetränken nicht mehr auf. Einzelne Sorten kannst du hier wieder einblenden, „Auf Standard zurücksetzen“ blendet alle wieder ein. Gilt auf diesem Gerät.",
+          standardDrinkHiddenBadge: "Ausgeblendet",
+          standardDrinkShowAria: "{name} im Getränke-Rad zeigen",
+          standardDrinkHiddenMsg: "„{name}“ ist jetzt ausgeblendet.",
+          standardDrinkShownMsg: "„{name}“ ist wieder im Getränke-Rad.",
+          standardDrinkLastVisible: "Mindestens eine Sorte pro Kategorie muss im Rad bleiben.",
           drinkImageStyle: "Getränkebilder",
           drinkStyleAi: "KI-Bilder", drinkStyleEmoji: "Emoji", drinkStyleCustom: "Eigenes Bild",
           customImageNote: "Lad für ein Getränk oder eine ganze Kategorie ein eigenes Bild hoch. Es gilt nur für deine Ansicht auf diesem Gerät – wo keins hinterlegt ist, bleibt das KI-Bild.",
@@ -3168,16 +3197,16 @@
           photoArchivedShort: "Foto archiviert",
           registeredEmail: "Registrierte E-Mail", close: "Schließen",
           notifications: "Benachrichtigungen", notificationsUnread: "Benachrichtigungen, {count} ungelesen",
-          notifNote: "Prosts, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.",
+          notifNote: "{toasts}, Kommentare, Freundschaftsanfragen und neue Gruppenmitglieder – hier siehst du alles auf einen Blick.",
           notifEnable: "Browser-Benachrichtigungen aktivieren",
           notifEnabled: "Browser-Benachrichtigungen sind aktiv, solange Another Round geöffnet ist.",
           notifDenied: "Browser-Benachrichtigungen sind im Browser blockiert. Die Glocke zeigt dir trotzdem alles Neue.",
           notifUnsupported: "Dieser Browser unterstützt keine Benachrichtigungen. Die Glocke zeigt dir trotzdem alles Neue.",
-          notifOpenNote: "Ein neues Prost meldet sich dann auch als Browser-Benachrichtigung, solange die App geöffnet ist.",
-          notifEmpty: "Noch nichts Neues. Sobald dir jemand zuprostet, landet es hier.",
+          notifOpenNote: "Ein neues {toast} meldet sich dann auch als Browser-Benachrichtigung, solange die App geöffnet ist.",
+          notifEmpty: "Noch nichts Neues. Sobald dir jemand ein {toast} gibt, landet es hier.",
           notifLoading: "Benachrichtigungen werden geladen …",
-          notifProst: "{name} hat dir zugeprostet",
-          notifProstDrink: "{name} hat deinem {drink} zugeprostet",
+          notifProst: "{name} hat dir ein {toast} gegeben",
+          notifProstDrink: "{name} hat deinem {drink} ein {toast} gegeben",
           notifComment: "{name} hat kommentiert: „{text}“",
           notifFriendRequest: "{name} möchte dein:e Freund:in sein",
           notifGroupJoin: "{name} ist „{group}“ beigetreten",
@@ -3223,7 +3252,7 @@
           dualFileBtn: "Stattdessen Foto aus Dateien wählen",
           dualCheckinFirst: "Check erst ein Getränk ein, dann kommt das Dual-Foto.",
           dualBlack: "Das Bild war noch schwarz. Warte kurz und löse nochmal aus.",
-          dualUploadDone: "Dual-Foto ist drin! Prost!",
+          dualUploadDone: "Dual-Foto ist drin! {toast}!",
           dualUploadFailed: "Dual-Foto konnte nicht hochgeladen werden. Prüfe deine Verbindung und versuch es noch einmal.",
           checkinNoLongerActive: "Dein Check-in ist nicht mehr aktiv.",
           capturePhoto: "Foto aufnehmen",
@@ -3233,12 +3262,12 @@
           inviteLinkLabel: "Dein Einladungslink", copyLink: "Einladung kopieren", share: "Teilen",
           linkCopied: "Einladungslink kopiert",
           linkSelectedCopy: "Link ist markiert – bitte jetzt kopieren",
-          shareFriendText: "Prost! Ich bin {name} bei Another Round. Öffne meinen Link und schick mir eine Freundschaftsanfrage:",
+          shareFriendText: "{toast}! Ich bin {name} bei Another Round. Öffne meinen Link und schick mir eine Freundschaftsanfrage:",
           qrCodeAlt: "QR-Code zu deinem Einladungslink",
           groupQrAlt: "QR-Code zum Gruppen-Einladungslink",
           groupInviteTitle: "Per Link oder QR-Code einladen",
           groupInviteNote: "Wer den Link öffnet, tritt nach dem Anmelden direkt dieser Gruppe bei.",
-          shareGroupText: "Prost! Tritt unserer Gruppe „{name}“ bei Another Round bei:",
+          shareGroupText: "{toast}! Tritt unserer Gruppe „{name}“ bei Another Round bei:",
           inviteBannerFriend: "Einladung von {name}: Meld dich an oder registrier dich – danach schicken wir automatisch eine Freundschaftsanfrage an {name}.",
           inviteBannerFriendLoggedIn: "Einladung von {name} wird verarbeitet …",
           inviteBannerGroup: "Gruppen-Einladung: Meld dich an oder registrier dich – danach trittst du automatisch der Gruppe bei.",
@@ -3253,14 +3282,14 @@
           statsPeriodAria: "Zeitraum",
           periodMonth: "Letzter Monat", periodYear: "Letztes Jahr", periodAll: "Gesamt",
           statCheckins: "Check-ins", statActiveDays: "Aktive Tage",
-          statProstsReceived: "Prosts bekommen", statProstsGiven: "Prosts gegeben",
+          statProstsReceived: "{toasts} bekommen", statProstsGiven: "{toasts} gegeben",
           topDrinks: "Top-Getränke", topPlaces: "Top-Orte",
           chartTitleDays: "Check-ins pro Tag (letzte 30 Tage)",
           chartTitleMonths: "Check-ins pro Monat",
           statsEmpty: "In diesem Zeitraum noch keine Check-ins.",
           timesCount: "{count}×",
           wrappedTeaserTitle: "Dein {year} Wrapped",
-          wrappedTeaserNote: "Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle Prosts – als Karten zum Durchwischen.",
+          wrappedTeaserNote: "Deine Runde des Jahres: Top-Drink, Top-Ort, stärkster Monat und alle {toasts} – als Karten zum Durchwischen.",
           wrappedOpen: "Wrapped ansehen",
           wrappedTitle: "{year} Wrapped", wrappedTitleAria: "Wrapped",
           wrappedPrevYear: "Vorheriges Jahr", wrappedNextYear: "Nächstes Jahr",
@@ -3274,7 +3303,7 @@
           wrappedBusiest: "Deine stärkste Zeit",
           wrappedBusiestMonth: "Stärkster Monat: {month} ({count} Check-ins)",
           wrappedBusiestDay: "Stärkster Tag: {day} ({count} Check-ins)",
-          wrappedProsts: "Prosts",
+          wrappedProsts: "{toasts}",
           wrappedProstsSub: "{received} bekommen · {given} gegeben",
           wrappedShareTitle: "Teil dein Wrapped",
           wrappedShareNote: "Schick deine Jahresbilanz an deine Runde.",
@@ -3286,7 +3315,7 @@
           wrappedSummaryDrink: "Top-Drink: {drink} ({count}×)",
           wrappedSummaryPlace: "Top-Ort: {place} ({count}×)",
           wrappedSummaryMonth: "Stärkster Monat: {month} ({count} Check-ins)",
-          wrappedSummaryProsts: "Prosts: {received} bekommen, {given} gegeben",
+          wrappedSummaryProsts: "{toasts}: {received} bekommen, {given} gegeben",
           catBeer: "Bier", catWine: "Wein & Sekt", catCocktail: "Cocktail",
           catLongdrink: "Longdrink", catNonAlcoholic: "Alkoholfrei",
           catCoffeeTea: "Kaffee & Tee", catShot: "Shot"
@@ -3380,10 +3409,9 @@
           friendFallback: "Friend", isWithAria: "{name} is joining",
           category: "Category", drinkType: "Drink", drinkSelectionAria: "Drink selection",
           chooseCategory: "Choose a category", chooseDrink: "Choose a drink",
-          tapToCheckin: "Tap to check in",
           checkInDrinkAria: "Check in with {drink}", categoryAria: "Category {category}",
           checkingIn: "Checking in …", checkedInAs: "✓ {drink} – you're checked in",
-          prostCheckin: "Cheers! Check in with {drink}", checkInNow: "Cheers! Check in",
+          prostCheckin: "{toast}! Check in with {drink}", checkInNow: "{toast}! Check in",
           pickerStillLoading: "Your friends are still loading – you'll be able to pick who's joining in a moment.",
           pickerStillLoadingToast: "One moment: your friends are still loading.",
           needFriendsToast: "For a group check-in you first need confirmed friends.",
@@ -3391,10 +3419,10 @@
           pickWhosWithYou: "Pick who's nearby and joining you first.",
           checkingInToast: "Checking in with {drink} …",
           participantsFailed: "Your check-in is in, but your friends couldn't be added. Check in again with them for a new round.",
-          checkedInWith: "Cheers! You're checked in with {names}.",
+          checkedInWith: "{toast}! You're checked in with {names}.",
           locationFallbackSuffix: " Location wasn't available – we used Berlin Kreuzberg.",
           checkedInFallback: "Checked in! Location wasn't available – we used Berlin Kreuzberg.",
-          checkedInToast: "Cheers! You're checked in with {drink}.",
+          checkedInToast: "{toast}! You're checked in with {drink}.",
           checkinFailed: "Check-in didn't work. Check your connection and try again.",
           drinkingNow: "The round", refresh: "Refresh",
           feedLoading: "Loading feed …",
@@ -3404,7 +3432,7 @@
           feedEmpty: "Nobody has checked in today yet.<br />Be the first and check in a drink with the plus in the middle!",
           feedActive: "Active", feedEarlier: "Earlier today", feedAtTime: "at {time}", wasDrinking: "{name} was drinking {drink}",
           thatsYou: "that's you", withParticipants: "with {names}",
-          prostOne: "{count} cheers", prostMany: "{count} cheers", prostBtn: "Cheers",
+          prostOne: "{count} {toast}", prostMany: "{count} {toasts}", prostBtn: "{toast}",
           isDrinking: "{name} is drinking {drink}",
           comments: "Comments", commentsEmpty: "No comments yet – say something!",
           delete: "Delete", deleteOwnComment: "Delete your comment",
@@ -3413,12 +3441,12 @@
           commentFailed: "Your comment couldn't be sent. Check your connection and try again.",
           commentDeleted: "Comment deleted.",
           deleteFailed: "Deleting didn't work. Please try again.",
-          prostToast: "Cheers!", prostFailed: "That didn't work. Please try again.",
-          prostListTitle: "Cheers", prostListSub: "For {name} · {drink}",
-          prostListLoading: "Loading cheers …",
-          prostListEmpty: "No cheers here yet.",
-          prostListFailed: "The cheers couldn't be loaded. Check your connection and try again.",
-          viewProstsAria: "See who cheered {name}",
+          prostToast: "{toast}!", prostFailed: "That {toast} didn't work. Please try again.",
+          prostListTitle: "{toasts}", prostListSub: "For {name} · {drink}",
+          prostListLoading: "Loading {toasts} …",
+          prostListEmpty: "No {toasts} here yet.",
+          prostListFailed: "The {toasts} couldn't be loaded. Check your connection and try again.",
+          viewProstsAria: "See who gave {name} a {toast}",
           openProfileAria: "Open {name}'s profile", openOwnProfile: "Open your profile",
           profileLoading: "Loading profile …",
           profileLoadFailed: "The profile couldn't be loaded in full. Check your connection and try again.",
@@ -3645,7 +3673,7 @@
           saveProfile: "Save profile",
           profileSaved: "Profile saved", settings: "Settings", language: "Language",
           profileTabStats: "Statistics", profileTabsAria: "Profile sections",
-          settingsAppearance: "Appearance & language", settingsAppearanceHint: "Language · Light/dark · Drink images",
+          settingsAppearance: "Appearance & language", settingsAppearanceHint: "Language · Toast word · Light/dark · Drink images",
           settingsFeedMap: "Feed & map", settingsFeedMapHint: "Posts · Feed visibility · Maps app",
           settingsPrivacy: "Privacy", settingsPrivacyHint: "Friends list · Blocked users",
           settingsCheckinPhotos: "Check-in & photos", settingsCheckinPhotosHint: "Drink pace · Photo storage",
@@ -3655,18 +3683,18 @@
           privacyPolicy: "Privacy", privacyPolicySub: "What data the app stores",
           support: "Support", supportSub: "Help, reporting & deleting your account",
           legalPlaceholderNote: "Note: The public web page for this will follow before the App Store release – until then, the text lives here in the app.",
-          privacyBody1: "Another Round only stores what the app needs to work: your email address for signing in, your anonymous username, profile picture, tagline and favorite drinks, plus your check-ins (drink, time and – if you share it – place), photos, comments, cheers, friendships and groups. Reports and blocks are stored so we can review and enforce them.",
+          privacyBody1: "Another Round only stores what the app needs to work: your email address for signing in, your anonymous username, profile picture, tagline and favorite drinks, plus your check-ins (drink, time and – if you share it – place), photos, comments, {toasts}, friendships and groups. Reports and blocks are stored so we can review and enforce them.",
           privacyBody2: "Your check-ins are visible to your confirmed friends and members of shared groups. Check-in photos are hidden after 72 hours. There are no ads, no tracking for advertising and no selling of your data. Data is stored with our backend provider Supabase.",
           privacyBody3: "You can permanently delete your account at any time under Profile → Settings → Account – that removes your profile, check-ins, photos and friendships. For access to or correction of your data, use Support.",
           supportBody1: "Something wrong, or someone behaving badly? Report users, check-ins or comments via the … menu on the check-in or comment, or on the person's profile – and block them there too if you don't want to see them anymore. Manage blocked people under Profile → Settings → Privacy.",
           supportBody2: "Forgot your password? There's a “Forgot password?” link on the sign-in screen. To delete your account, go to Profile → Settings → Account.",
           supportBody3: "A public support page with a way to contact us will follow before the App Store release.",
           blockedUsers: "Blocked users",
-          blockedUsersNote: "You no longer see blocked people in the feed, on the map or in comments – and they can't send you friend requests, cheers or comments. Block someone via their profile or the … menu on a check-in.",
+          blockedUsersNote: "You no longer see blocked people in the feed, on the map or in comments – and they can't send you friend requests, {toasts} or comments. Block someone via their profile or the … menu on a check-in.",
           blockedEmpty: "You haven't blocked anyone.",
           blockedLoadFailed: "Blocked users couldn't be loaded.",
           block: "Block", unblock: "Unblock",
-          blockExplain: "Block {name}? You'll no longer be friends, you won't see {name}'s check-ins or comments anymore, and {name} can't send you requests, cheers or comments. You can undo this anytime in Settings.",
+          blockExplain: "Block {name}? You'll no longer be friends, you won't see {name}'s check-ins or comments anymore, and {name} can't send you requests, {toasts} or comments. You can undo this anytime in Settings.",
           confirmBlock: "Yes, block",
           blockedToast: "{name} is blocked.",
           unblockedToast: "{name} is unblocked.",
@@ -3697,7 +3725,7 @@
           reportFailed: "The report couldn't be sent. Please try again.",
           safetyBackendMissing: "Reporting/blocking isn't enabled on the server yet (run assets/supabase-app-store-readiness.sql once in the Supabase SQL editor). Nothing was saved.",
           deleteAccount: "Delete account",
-          deleteAccountNote: "Permanently deletes your account: profile, check-ins, photos, comments, cheers, friendships and groups you founded. This can't be undone.",
+          deleteAccountNote: "Permanently deletes your account: profile, check-ins, photos, comments, {toasts}, friendships and groups you founded. This can't be undone.",
           deleteAccountBtn: "Permanently delete account …",
           deleteAccountPassword: "To confirm: your password",
           deleteAccountFinal: "Yes, permanently delete my account",
@@ -3707,7 +3735,7 @@
           deleteAccountBackendMissing: "Account deletion isn't enabled on the server yet (run assets/supabase-app-store-readiness.sql once in the Supabase SQL editor). Your account was not deleted.",
           accountDeleted: "Your account has been permanently deleted.",
           customDrinks: "Your own drinks",
-          customDrinksNote: "Your drinks show up in the drink wheel under their category – use the + at the far right of the wheel to add one right there. Here you can edit, reorder or delete them, or reset everything to the standard drinks.",
+          customDrinksNote: "Your drinks show up in the drink wheel under their category – use the + at the far right of the wheel to add one right there. Here you can edit, reorder or delete them, hide standard drinks, or reset everything to the standard drinks.",
           customDrinkVisual: "Image or emoji",
           customDrinkImageChoose: "Choose image", customDrinkImageChange: "Change image",
           customDrinkImageRemove: "Remove image", customDrinkEmojiLabel: "or emoji",
@@ -3726,8 +3754,8 @@
           customDrinkInvalid: "Enter a name with 2 to 40 characters (no “·”).",
           customDrinkDuplicate: "“{name}” already exists under {category}.",
           customDrinkLimit: "50 of your own drinks is the limit – delete one first.",
-          settingsCustomDrinksHint: "Your drinks · Order · Reset",
-          customDrinkAddTile: "Your drink", customDrinkAddTileHint: "Add yours",
+          settingsCustomDrinksHint: "Your drinks · Hide standard · Reset",
+          customDrinkAddTile: "Your drink",
           customDrinkAddTileAria: "Add your own drink",
           customDrinkAddTileBtn: "+ Add your own drink",
           customDrinkSheetNote: "Name, category and image or emoji – your drink then shows up in the drink wheel under its category. Images are cropped square and shrunk to 256 px.",
@@ -3740,9 +3768,21 @@
           customDrinkMoveUpAria: "Move {name} earlier in the drink wheel",
           customDrinkMoveDownAria: "Move {name} later in the drink wheel",
           customDrinksReset: "Reset to standard",
-          customDrinksResetConfirm: "Delete all of your own drinks? Only the standard drinks in each category will remain.",
+          customDrinksResetConfirm: "Delete all of your own drinks and show hidden standard drinks again? Only the standard drinks in each category will remain.",
           customDrinksResetYes: "Yes, reset",
-          customDrinksResetDone: "Your drinks are deleted – the standard drinks are back.",
+          customDrinksResetDone: "Reset done – all standard drinks are back.",
+          toastWord: "Toast word", toastCustomOption: "Custom",
+          toastCustomPlaceholder: "e.g. Salut", toastCustomAria: "Your own toast word",
+          toastWordNote: "This is what toasting is called everywhere in the app – button, counts, notifications and statistics. Default: Cheers in English, Prost in German. Your choice applies on this device.",
+          toastCustomInvalid: "Please use 2 to 20 characters, letters, spaces, hyphens or apostrophes only.",
+          toastWordSaved: "Toast word: {toast}",
+          standardDrinks: "Standard drinks",
+          standardDrinksNote: "Untick a drink and it disappears from the drink wheel and your favorite drinks. Tick it again here to bring it back, or use “Reset to standard” to restore them all. Applies on this device.",
+          standardDrinkHiddenBadge: "Hidden",
+          standardDrinkShowAria: "Show {name} in the drink wheel",
+          standardDrinkHiddenMsg: "“{name}” is now hidden.",
+          standardDrinkShownMsg: "“{name}” is back in the drink wheel.",
+          standardDrinkLastVisible: "At least one drink per category has to stay in the wheel.",
           drinkImageStyle: "Drink images",
           drinkStyleAi: "AI images", drinkStyleEmoji: "Emoji", drinkStyleCustom: "Your image",
           customImageNote: "Upload your own image for a drink or a whole category. It only applies to your view on this device – where none is set, the AI image stays.",
@@ -3765,16 +3805,16 @@
           photoArchivedShort: "Photo archived",
           registeredEmail: "Registered email", close: "Close",
           notifications: "Notifications", notificationsUnread: "Notifications, {count} unread",
-          notifNote: "Cheers, comments, friend requests and new group members – everything in one place.",
+          notifNote: "{toasts}, comments, friend requests and new group members – everything in one place.",
           notifEnable: "Enable browser notifications",
           notifEnabled: "Browser notifications are on while Another Round is open.",
           notifDenied: "Browser notifications are blocked in your browser. The bell still shows everything new.",
           notifUnsupported: "This browser doesn't support notifications. The bell still shows everything new.",
-          notifOpenNote: "A new cheers will then also pop up as a browser notification while the app is open.",
-          notifEmpty: "Nothing new yet. As soon as someone cheers you, it lands here.",
+          notifOpenNote: "A new {toast} will then also pop up as a browser notification while the app is open.",
+          notifEmpty: "Nothing new yet. As soon as someone gives you a {toast}, it lands here.",
           notifLoading: "Loading notifications …",
-          notifProst: "{name} cheered you",
-          notifProstDrink: "{name} cheered your {drink}",
+          notifProst: "{name} gave you a {toast}",
+          notifProstDrink: "{name} gave your {drink} a {toast}",
           notifComment: "{name} commented: “{text}”",
           notifFriendRequest: "{name} wants to be your friend",
           notifGroupJoin: "{name} joined “{group}”",
@@ -3820,7 +3860,7 @@
           dualFileBtn: "Choose a photo from files instead",
           dualCheckinFirst: "Check in a drink first, then take the dual photo.",
           dualBlack: "That frame was still black. Wait a moment and tap again.",
-          dualUploadDone: "Dual photo is in! Cheers!",
+          dualUploadDone: "Dual photo is in! {toast}!",
           dualUploadFailed: "The dual photo couldn't be uploaded. Check your connection and try again.",
           checkinNoLongerActive: "Your check-in is no longer active.",
           capturePhoto: "Take photo",
@@ -3830,12 +3870,12 @@
           inviteLinkLabel: "Your invite link", copyLink: "Copy invite", share: "Share",
           linkCopied: "Invite link copied",
           linkSelectedCopy: "Link is selected – please copy it now",
-          shareFriendText: "Cheers! I'm {name} on Another Round. Open my link and send me a friend request:",
+          shareFriendText: "{toast}! I'm {name} on Another Round. Open my link and send me a friend request:",
           qrCodeAlt: "QR code for your invite link",
           groupQrAlt: "QR code for the group invite link",
           groupInviteTitle: "Invite by link or QR code",
           groupInviteNote: "Whoever opens the link joins this group right after logging in.",
-          shareGroupText: "Cheers! Join our group “{name}” on Another Round:",
+          shareGroupText: "{toast}! Join our group “{name}” on Another Round:",
           inviteBannerFriend: "Invite from {name}: log in or sign up – then we'll automatically send a friend request to {name}.",
           inviteBannerFriendLoggedIn: "Processing the invite from {name} …",
           inviteBannerGroup: "Group invite: log in or sign up – then you'll join the group automatically.",
@@ -3850,14 +3890,14 @@
           statsPeriodAria: "Time period",
           periodMonth: "Last month", periodYear: "Last year", periodAll: "All time",
           statCheckins: "Check-ins", statActiveDays: "Active days",
-          statProstsReceived: "Cheers received", statProstsGiven: "Cheers given",
+          statProstsReceived: "{toasts} received", statProstsGiven: "{toasts} given",
           topDrinks: "Top drinks", topPlaces: "Top places",
           chartTitleDays: "Check-ins per day (last 30 days)",
           chartTitleMonths: "Check-ins per month",
           statsEmpty: "No check-ins in this period yet.",
           timesCount: "{count}×",
           wrappedTeaserTitle: "Your {year} Wrapped",
-          wrappedTeaserNote: "Your year in rounds: top drink, top place, busiest month and all the cheers – as swipeable cards.",
+          wrappedTeaserNote: "Your year in rounds: top drink, top place, busiest month and all the {toasts} – as swipeable cards.",
           wrappedOpen: "View Wrapped",
           wrappedTitle: "{year} Wrapped", wrappedTitleAria: "Wrapped",
           wrappedPrevYear: "Previous year", wrappedNextYear: "Next year",
@@ -3871,7 +3911,7 @@
           wrappedBusiest: "Your busiest time",
           wrappedBusiestMonth: "Busiest month: {month} ({count} check-ins)",
           wrappedBusiestDay: "Busiest day: {day} ({count} check-ins)",
-          wrappedProsts: "Cheers",
+          wrappedProsts: "{toasts}",
           wrappedProstsSub: "{received} received · {given} given",
           wrappedShareTitle: "Share your Wrapped",
           wrappedShareNote: "Send your year in rounds to your friends.",
@@ -3883,7 +3923,7 @@
           wrappedSummaryDrink: "Top drink: {drink} ({count}×)",
           wrappedSummaryPlace: "Top place: {place} ({count}×)",
           wrappedSummaryMonth: "Busiest month: {month} ({count} check-ins)",
-          wrappedSummaryProsts: "Cheers: {received} received, {given} given",
+          wrappedSummaryProsts: "{toasts}: {received} received, {given} given",
           catBeer: "Beer", catWine: "Wine & sparkling", catCocktail: "Cocktail",
           catLongdrink: "Long drink", catNonAlcoholic: "Non-alcoholic",
           catCoffeeTea: "Coffee & tea", catShot: "Shot"
@@ -3899,8 +3939,48 @@
         return (navigator.language || "").toLowerCase().indexOf("de") === 0 ? "de" : "en";
       }
       function locale() { return effectiveLang() === "de" ? "de-DE" : "en-GB"; }
+      /* Anstoß-Wort: Standard Prost (DE) / Cheers (EN), in den
+         Einstellungen fest auf Prost/Cheers oder ein eigenes Wort
+         stellbar. Gilt auf diesem Gerät (localStorage), wie Sprache
+         und Darstellung; kein Server-Feld nötig. */
+      var TOAST_WORD_KEY = "another-round-toast-word";
+      var toastWordPref = { mode: "auto", custom: "" };
+      try {
+        var savedToast = JSON.parse(localStorage.getItem(TOAST_WORD_KEY) || "null");
+        if (savedToast && ["prost", "cheers", "custom"].indexOf(savedToast.mode) !== -1) {
+          toastWordPref = { mode: savedToast.mode,
+            custom: cleanToastWord(savedToast.custom) || "" };
+          if (toastWordPref.mode === "custom" && !toastWordPref.custom) {
+            toastWordPref.mode = "auto";
+          }
+        }
+      } catch (e) { /* ignore */ }
+      // 2–20 Zeichen, nur Buchstaben (inkl. Akzente), Leerzeichen,
+      // Bindestrich, Apostroph und ! – plus derselbe Drogen-Filter
+      // wie bei eigenen Getränken/Gruppen.
+      function cleanToastWord(value) {
+        if (typeof value !== "string") return "";
+        var word = value.replace(/\s+/g, " ").trim();
+        if (word.length < 2 || word.length > 20) return "";
+        if (!/^[\p{L}][\p{L} '\u2019!-]*$/u.test(word)) return "";
+        if (typeof hasBlockedDrugTerm === "function" && hasBlockedDrugTerm(word)) return "";
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      }
+      function toastWord() {
+        if (toastWordPref.mode === "prost") return "Prost";
+        if (toastWordPref.mode === "cheers") return "Cheers";
+        if (toastWordPref.mode === "custom" && toastWordPref.custom) return toastWordPref.custom;
+        return effectiveLang() === "de" ? "Prost" : "Cheers";
+      }
+      function toastWordPlural() {
+        var word = toastWord();
+        return word === "Prost" ? "Prosts" : word;
+      }
       function t(key, vars) {
         var str = (STRINGS[effectiveLang()] && STRINGS[effectiveLang()][key]) || STRINGS.de[key] || key;
+        vars = vars || {};
+        if (!("toast" in vars)) vars.toast = toastWord();
+        if (!("toasts" in vars)) vars.toasts = toastWordPlural();
         if (vars) {
           Object.keys(vars).forEach(function (k) {
             str = str.split("{" + k + "}").join(String(vars[k]));
@@ -4295,6 +4375,43 @@
       // Stored per user in localStorage; if the profile row carries a
       // custom_drinks column, it is merged in and kept in sync too.
       var customDrinksByUser = {}; // user_id -> [eigene Getränke von Freund:innen]
+      // Ausgeblendete Standard-Sorten (Keys "Kategorie · Sorte"),
+      // pro Nutzer:in auf diesem Gerät gespeichert.
+      var hiddenStandardDrinks = [];
+      function hiddenDrinksKey() {
+        return "another-round-hidden-drinks:" + (session && session.user ? session.user.id : "anon");
+      }
+      function isStandardHidden(key) { return hiddenStandardDrinks.indexOf(key) !== -1; }
+      function sanitizeHiddenDrinks(list) {
+        var standardKeys = {};
+        CATEGORIES.forEach(function (cat) {
+          cat.variants.forEach(function (v) { standardKeys[v.key] = cat; });
+        });
+        var out = [];
+        (Array.isArray(list) ? list : []).forEach(function (key) {
+          if (standardKeys[key] && out.indexOf(key) === -1) out.push(key);
+        });
+        // Nie eine Kategorie komplett leeren: bleibt sonst keine
+        // sichtbare Sorte (Standard + eigene), erste wieder einblenden.
+        CATEGORIES.forEach(function (cat) {
+          var visibleStandard = cat.variants.some(function (v) { return out.indexOf(v.key) === -1; });
+          var own = (typeof customDrinks !== "undefined" ? customDrinks : [])
+            .some(function (d) { return d.category === cat.label; });
+          if (!visibleStandard && !own && cat.variants.length) {
+            out = out.filter(function (key) { return key !== cat.variants[0].key; });
+          }
+        });
+        return out;
+      }
+      function loadHiddenStandardDrinks() {
+        var local = [];
+        try { local = JSON.parse(localStorage.getItem(hiddenDrinksKey()) || "[]"); } catch (e) { /* ignore */ }
+        hiddenStandardDrinks = sanitizeHiddenDrinks(local);
+        saveHiddenStandardDrinks();
+      }
+      function saveHiddenStandardDrinks() {
+        try { localStorage.setItem(hiddenDrinksKey(), JSON.stringify(hiddenStandardDrinks)); } catch (e) { /* ignore */ }
+      }
       // Ein einzelnes Emoji (erstes Zeichen-Cluster); Buchstaben/Ziffern raus.
       function cleanDrinkEmoji(value) {
         if (typeof value !== "string") return "";
@@ -4373,6 +4490,7 @@
         }
         customDrinks = merged;
         saveCustomDrinksLocal();
+        loadHiddenStandardDrinks();
       }
       function saveCustomDrinksLocal() {
         try {
@@ -4401,7 +4519,7 @@
           .map(function (d) {
             return { label: d.name, emoji: d.emoji || cat.emoji, image: d.image || "", category: cat.label, key: cat.label + " · " + d.name, custom: true };
           });
-        return cat.variants.concat(own);
+        return cat.variants.filter(function (v) { return !isStandardHidden(v.key); }).concat(own);
       }
       function refreshVariantWheel() {
         var variants = variantsForCategory(currentCategory());
@@ -4415,9 +4533,11 @@
         var favValues = [$("favDrink1").value, $("favDrink2").value, $("favDrink3").value];
         favSelectsBuilt = false;
         buildFavSelects();
-        if (favValues[0]) $("favDrink1").value = favValues[0];
-        if (favValues[1]) $("favDrink2").value = favValues[1];
-        if (favValues[2]) $("favDrink3").value = favValues[2];
+        favValues.forEach(function (value, i) {
+          var sel = $("favDrink" + (i + 1));
+          if (value && !isStandardHidden(value)) sel.value = value;
+          if (!sel.value) sel.value = firstVisibleFavKey(favValues);
+        });
       }
 
       /* ================= State ================= */
@@ -5041,6 +5161,7 @@
           pickerPosAt = 0;
           lastPickerSig = null;
           customDrinks = [];
+          hiddenStandardDrinks = [];
           favSelectsBuilt = false;
           favExtraCount = 0;
           friendRows = [];
@@ -5328,8 +5449,7 @@
             drinkVisual(isVariant
               ? { key: item.key, label: item.key, category: item.category, variant: item.label, emoji: item.emoji, image: item.image || "" }
               : { key: item.label, label: item.label, category: item.label, emoji: item.emoji }) +
-            '<span class="slot-name">' + esc(isVariant ? variantDisplayLabel(item.category, item.label, item.custom) : categoryLabel(item.label)) + "</span>" +
-            (isVariant ? '<span class="tap-hint">' + esc(t("tapToCheckin")) + "</span>" : "");
+            '<span class="slot-name">' + esc(isVariant ? variantDisplayLabel(item.category, item.label, item.custom) : categoryLabel(item.label)) + "</span>";
           btn.addEventListener("click", function () {
             if (isVariant) {
               if (i === varIndex) checkIn(currentDrink(), btn);
@@ -5350,8 +5470,7 @@
           addBtn.setAttribute("aria-label", t("customDrinkAddTileAria"));
           addBtn.innerHTML =
             '<span class="add-glyph">' + icon("plus") + "</span>" +
-            '<span class="slot-name">' + esc(t("customDrinkAddTile")) + "</span>" +
-            '<span class="tap-hint">' + esc(t("customDrinkAddTileHint")) + "</span>";
+            '<span class="slot-name">' + esc(t("customDrinkAddTile")) + "</span>";
           addBtn.addEventListener("click", function () { openCustomDrinkSheet(); });
           wheel.appendChild(addBtn);
         }
@@ -5401,14 +5520,6 @@
         var drink = currentDrink();
         var onAddTile = varIndex >= variantsForCategory(currentCategory()).length;
         var checkedInHere = !onAddTile && !!(mine && mine.drink === drink.key);
-        // Beim Auswählen hilft die Kategorie als Kontext ("Bier · Helles");
-        // ist man mit genau diesem Drink eingecheckt, steht wie im Feed
-        // nur noch der Drink da ("Helles").
-        $("slotSelection").innerHTML = onAddTile
-          ? '<span class="sel-cat">' + esc(categoryLabel(currentCategory().label)) + " ·</span> " + esc(t("customDrinkAddTile"))
-          : checkedInHere
-            ? esc(drink.variantLabel)
-            : '<span class="sel-cat">' + esc(categoryLabel(drink.category)) + " ·</span> " + esc(drink.variantLabel);
         var btn = $("slotCheckinBtn");
         if (checkingIn) {
           btn.disabled = true;
@@ -5718,9 +5829,7 @@
           } else if (elig.status === "near") {
             meta.textContent = t("friendNearby", { dist: t("distanceM", { n: Math.round(elig.meters) }) });
           } else if (elig.status === "far") {
-            var dist = elig.meters < 950
-              ? t("distanceM", { n: Math.round(elig.meters / 10) * 10 })
-              : t("distanceKm", { n: new Intl.NumberFormat(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(elig.meters / 1000) });
+            var dist = formatDistanceMeters(elig.meters);
             meta.textContent = t("friendTooFar", { dist: dist });
           } else if (elig.status === "noloc") {
             meta.textContent = t("friendNoLocation");
@@ -6245,6 +6354,16 @@
       function placeKey(c) {
         return Number(c.latitude).toFixed(3) + "," + Number(c.longitude).toFixed(3);
       }
+      // Entfernung: unter 950 m in Metern, bis 10 km eine
+      // Nachkommastelle, darüber ganze km ohne Nachkommastellen.
+      function formatDistanceMeters(meters) {
+        if (meters < 950) return t("distanceM", { n: Math.round(meters / 10) * 10 });
+        var km = meters / 1000;
+        var n = km > 10
+          ? new Intl.NumberFormat(locale(), { maximumFractionDigits: 0 }).format(km)
+          : new Intl.NumberFormat(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(km);
+        return t("distanceKm", { n: n });
+      }
       function distanceLabel(c) {
         var origin = ownPos || currentPos;
         if (!origin || !validCoords(c)) return "";
@@ -6257,8 +6376,7 @@
           Math.cos(origin.latitude * Math.PI / 180) * Math.cos(c.latitude * Math.PI / 180) *
           Math.sin(dLon / 2) * Math.sin(dLon / 2);
         var meters = 2 * R * Math.asin(Math.sqrt(a));
-        if (meters < 950) return t("distanceM", { n: Math.round(meters / 10) * 10 });
-        return t("distanceKm", { n: new Intl.NumberFormat(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(meters / 1000) });
+        return formatDistanceMeters(meters);
       }
       function placeLabel(c, includeDistance) {
         var venue = c.venue_name || c.venue;
@@ -9558,6 +9676,28 @@
       // Exactly one main favorite is always shown; up to two extras are optional.
       var favExtraCount = 0;
       var FAV_DEFAULTS = ["Bier · Helles", "Alkoholfrei · 0,0% Bier", "Kaffee & Tee · Filterkaffee"];
+      function isVisibleDrinkKey(key) {
+        return CATEGORIES.some(function (cat) {
+          return variantsForCategory(cat).some(function (v) { return v.key === key; });
+        });
+      }
+      // Lieblings-Fallback, wenn ein Favorit ausgeblendet/gelöscht wird:
+      // erster sichtbarer Standard-Favorit, sonst erste sichtbare Sorte.
+      function firstVisibleFavKey(exclude) {
+        exclude = exclude || [];
+        for (var i = 0; i < FAV_DEFAULTS.length; i++) {
+          if (exclude.indexOf(FAV_DEFAULTS[i]) === -1 && isVisibleDrinkKey(FAV_DEFAULTS[i])) {
+            return FAV_DEFAULTS[i];
+          }
+        }
+        for (var c = 0; c < CATEGORIES.length; c++) {
+          var variants = variantsForCategory(CATEGORIES[c]);
+          for (var j = 0; j < variants.length; j++) {
+            if (exclude.indexOf(variants[j].key) === -1) return variants[j].key;
+          }
+        }
+        return FAV_DEFAULTS[0];
+      }
       function paintFavExtras() {
         $("favExtra1Row").classList.toggle("hidden", favExtraCount < 1);
         $("favExtra2Row").classList.toggle("hidden", favExtraCount < 2);
@@ -9569,7 +9709,7 @@
         paintFavExtras();
       }
       function currentFavValues() {
-        var values = [$("favDrink1").value || FAV_DEFAULTS[0]];
+        var values = [$("favDrink1").value || firstVisibleFavKey([])];
         if (favExtraCount >= 1 && $("favDrink2").value) values.push($("favDrink2").value);
         if (favExtraCount >= 2 && $("favDrink3").value) values.push($("favDrink3").value);
         return values;
@@ -9577,7 +9717,7 @@
       function pickFavDefault() {
         var used = currentFavValues();
         for (var i = 0; i < FAV_DEFAULTS.length; i++) {
-          if (used.indexOf(FAV_DEFAULTS[i]) === -1) return FAV_DEFAULTS[i];
+          if (used.indexOf(FAV_DEFAULTS[i]) === -1 && isVisibleDrinkKey(FAV_DEFAULTS[i])) return FAV_DEFAULTS[i];
         }
         var sel = $("favDrink1");
         for (var j = 0; j < sel.options.length; j++) {
@@ -9639,7 +9779,8 @@
         if (!select.value) select.value = CATEGORIES[0].label;
         paintCustomDrinkPreview();
         var resetBtn = $("customDrinksResetBtn");
-        if (resetBtn) resetBtn.disabled = !customDrinks.length;
+        if (resetBtn) resetBtn.disabled = !customDrinks.length && !hiddenStandardDrinks.length;
+        renderStandardDrinks();
 
         var list = $("customDrinkList");
         list.innerHTML = "";
@@ -9808,7 +9949,7 @@
           return;
         }
         var cat = CATEGORIES.filter(function (c) { return c.label === category; })[0] || CATEGORIES[0];
-        var duplicate = variantsForCategory(cat).some(function (v) {
+        var duplicate = cat.variants.concat(variantsForCategory(cat)).some(function (v) {
           return v.label.toLowerCase() === name.toLowerCase();
         });
         if (duplicate) {
@@ -9862,22 +10003,14 @@
         var favValues = favIds.map(function (id) { return $(id) ? $(id).value : ""; });
         var nextValues = favValues.map(function (value, i) {
           var mapped = remapValue(value);
-          if (mapped === null) {
-            mapped = FAV_DEFAULTS.filter(function (d) {
-              return favValues.indexOf(d) === -1;
-            })[0] || FAV_DEFAULTS[i] || FAV_DEFAULTS[0];
-          }
+          if (mapped === null) mapped = firstVisibleFavKey(favValues);
           return mapped;
         });
         if (profile && Array.isArray(profile.favorite_drinks)) {
           var before = profile.favorite_drinks.slice();
           var after = before.map(function (value) {
             var mapped = remapValue(value);
-            if (mapped === null) {
-              mapped = FAV_DEFAULTS.filter(function (d) {
-                return before.indexOf(d) === -1;
-              })[0] || FAV_DEFAULTS[0];
-            }
+            if (mapped === null) mapped = firstVisibleFavKey(before);
             return mapped;
           }).filter(function (value, i, arr) { return arr.indexOf(value) === i; });
           if (JSON.stringify(after) !== JSON.stringify(before)) {
@@ -9896,6 +10029,70 @@
             if ($(id) && nextValues[i]) $(id).value = nextValues[i];
           });
         };
+      }
+      function renderStandardDrinks() {
+        var list = $("standardDrinkList");
+        if (!list) return;
+        list.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          var head = document.createElement("div");
+          head.className = "standard-drink-cat";
+          head.textContent = categoryLabel(cat.label);
+          list.appendChild(head);
+          cat.variants.forEach(function (v) {
+            var hidden = isStandardHidden(v.key);
+            var row = document.createElement("label");
+            row.className = "standard-drink-row" + (hidden ? " is-hidden" : "");
+            var box = document.createElement("input");
+            box.type = "checkbox";
+            box.checked = !hidden;
+            box.setAttribute("aria-label",
+              t("standardDrinkShowAria", { name: variantDisplayLabel(v.category, v.label) }));
+            box.addEventListener("change", function () {
+              toggleStandardDrink(v, box.checked, box);
+            });
+            var name = document.createElement("span");
+            name.className = "sd-name";
+            name.textContent = v.emoji + " " + variantDisplayLabel(v.category, v.label);
+            row.appendChild(box);
+            row.appendChild(name);
+            if (hidden) {
+              var badge = document.createElement("span");
+              badge.className = "sd-badge";
+              badge.textContent = t("standardDrinkHiddenBadge");
+              row.appendChild(badge);
+            }
+            list.appendChild(row);
+          });
+        });
+      }
+      function toggleStandardDrink(variant, show, box) {
+        var msg = $("customDrinkMsg");
+        msg.className = "form-msg";
+        if (!show && variantsForCategory(
+              CATEGORIES.filter(function (c) { return c.label === variant.category; })[0]
+            ).length <= 1) {
+          if (box) box.checked = true;
+          msg.textContent = t("standardDrinkLastVisible");
+          msg.classList.add("error");
+          return;
+        }
+        if (show) {
+          hiddenStandardDrinks = hiddenStandardDrinks.filter(function (k) { return k !== variant.key; });
+        } else if (!isStandardHidden(variant.key)) {
+          hiddenStandardDrinks.push(variant.key);
+        }
+        saveHiddenStandardDrinks();
+        // Ausgeblendeter Favorit wird ersetzt (Profil inklusive).
+        var restoreFavs = show ? null : remapFavoriteDrinks([[variant.key, null]]);
+        refreshVariantWheel();
+        if (restoreFavs) restoreFavs();
+        renderCustomDrinks();
+        var doneText = t(show ? "standardDrinkShownMsg" : "standardDrinkHiddenMsg",
+          { name: variantDisplayLabel(variant.category, variant.label) });
+        msg.className = "form-msg ok";
+        msg.textContent = doneText;
+        toast(doneText);
       }
       function customDrinkKeyOf(drink) { return drink.category + " · " + drink.name; }
       function deleteCustomDrink(drink) {
@@ -9954,6 +10151,8 @@
         }));
         customDrinks = [];
         persistCustomDrinks();
+        hiddenStandardDrinks = [];
+        saveHiddenStandardDrinks();
         $("customDrinksResetConfirm").classList.add("hidden");
         refreshVariantWheel();
         restoreFavs();
@@ -10093,7 +10292,7 @@
           msg.classList.add("error");
           return;
         }
-        var duplicate = variantsForCategory(cat).some(function (v) {
+        var duplicate = cat.variants.concat(variantsForCategory(cat)).some(function (v) {
           if (target && v.custom && v.category === target.category &&
               v.label.toLowerCase() === target.name.toLowerCase()) return false;
           return v.label.toLowerCase() === name.toLowerCase();
@@ -10361,14 +10560,16 @@
         (Array.isArray(profile.favorite_drinks) ? profile.favorite_drinks : [])
           .forEach(function (fav) {
             var value = favValue(fav, "");
-            if (value && favs.indexOf(value) === -1 && favs.length < 3) favs.push(value);
+            // Ausgeblendete Standard-Sorten fallen als Favorit raus.
+            if (value && isVisibleDrinkKey(value) &&
+                favs.indexOf(value) === -1 && favs.length < 3) favs.push(value);
           });
-        $("favDrink1").value = favs[0] || FAV_DEFAULTS[0];
-        if (!$("favDrink1").value) $("favDrink1").value = FAV_DEFAULTS[0];
-        $("favDrink2").value = favs[1] || FAV_DEFAULTS[1];
-        if (!$("favDrink2").value) $("favDrink2").value = FAV_DEFAULTS[1];
-        $("favDrink3").value = favs[2] || FAV_DEFAULTS[2];
-        if (!$("favDrink3").value) $("favDrink3").value = FAV_DEFAULTS[2];
+        $("favDrink1").value = favs[0] || firstVisibleFavKey(favs);
+        if (!$("favDrink1").value) $("favDrink1").value = firstVisibleFavKey(favs);
+        $("favDrink2").value = favs[1] || firstVisibleFavKey(favs.concat([$("favDrink1").value]));
+        if (!$("favDrink2").value) $("favDrink2").value = firstVisibleFavKey(favs);
+        $("favDrink3").value = favs[2] || firstVisibleFavKey(favs.concat([$("favDrink1").value, $("favDrink2").value]));
+        if (!$("favDrink3").value) $("favDrink3").value = firstVisibleFavKey(favs);
         setFavExtraCount(Math.max(0, favs.length - 1));
         if (document.activeElement !== $("drinkMinutesSelect")) {
           $("drinkMinutesSelect").value = String(drinkMinutes());
@@ -14013,6 +14214,7 @@
         paintInfoButtons();
         var sel = $("languageSelect");
         if (sel) sel.value = langPref;
+        if (typeof paintToastWordSettings === "function") paintToastWordSettings();
         paintThemeSelect();
         if (typeof paintCustomDrinkPreview === "function") paintCustomDrinkPreview();
         if (typeof renderCustomDrinks === "function") renderCustomDrinks();
@@ -14075,6 +14277,71 @@
           } catch (e) { /* ignore */ }
         }
       }
+      function paintToastWordSettings() {
+        var effectiveMode = toastWordPref.mode === "auto"
+          ? (effectiveLang() === "de" ? "prost" : "cheers")
+          : toastWordPref.mode;
+        document.querySelectorAll("[data-toast-mode]").forEach(function (btn) {
+          var on = btn.getAttribute("data-toast-mode") === effectiveMode;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var row = $("toastCustomRow");
+        if (row) row.classList.toggle("hidden", effectiveMode !== "custom");
+        var input = $("toastCustomInput");
+        if (input && document.activeElement !== input) {
+          input.value = toastWordPref.custom || "";
+        }
+      }
+      function saveToastWordPref() {
+        try { localStorage.setItem(TOAST_WORD_KEY, JSON.stringify(toastWordPref)); } catch (e) { /* ignore */ }
+      }
+      function applyToastWordChange() {
+        saveToastWordPref();
+        paintToastWordSettings();
+        applyI18n();
+        var msg = $("toastWordMsg");
+        if (msg) {
+          msg.className = "form-msg ok";
+          msg.textContent = t("toastWordSaved");
+        }
+        toast(t("toastToast"));
+      }
+      document.querySelectorAll("[data-toast-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-toast-mode");
+          if (mode === "custom") {
+            toastWordPref.mode = "custom";
+            saveToastWordPref();
+            paintToastWordSettings();
+            var input = $("toastCustomInput");
+            if (input) { input.value = toastWordPref.custom || ""; input.focus(); }
+            if (toastWordPref.custom) applyToastWordChange();
+            return;
+          }
+          toastWordPref.mode = mode;
+          applyToastWordChange();
+        });
+      });
+      function saveCustomToastWord() {
+        var input = $("toastCustomInput");
+        var word = cleanToastWord(input ? input.value : "");
+        var msg = $("toastWordMsg");
+        if (!word) {
+          if (msg) {
+            msg.className = "form-msg error";
+            msg.textContent = t("toastCustomInvalid");
+          }
+          return;
+        }
+        toastWordPref = { mode: "custom", custom: word };
+        if (input) input.value = word;
+        applyToastWordChange();
+      }
+      $("toastCustomSave").addEventListener("click", saveCustomToastWord);
+      $("toastCustomInput").addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { ev.preventDefault(); saveCustomToastWord(); }
+      });
       $("languageSelect").addEventListener("change", function () {
         var v = $("languageSelect").value;
         langPref = (v === "de" || v === "en") ? v : "system";
