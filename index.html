@@ -4375,6 +4375,7 @@
       // Stored per user in localStorage; if the profile row carries a
       // custom_drinks column, it is merged in and kept in sync too.
       var customDrinksByUser = {}; // user_id -> [eigene Getränke von Freund:innen]
+      var customDrinksLoaded = false; // erst nach loadCustomDrinks() true
       // Ausgeblendete Standard-Sorten (Keys "Kategorie · Sorte"),
       // pro Nutzer:in auf diesem Gerät gespeichert.
       var hiddenStandardDrinks = [];
@@ -4489,8 +4490,40 @@
           }
         }
         customDrinks = merged;
+        customDrinksLoaded = true;
         saveCustomDrinksLocal();
         loadHiddenStandardDrinks();
+        pruneOrphanCustomDrinkImages();
+      }
+      // Eigene Bilder (Getränkebilder-Einstellungen) für Getränke, die
+      // es nicht mehr gibt (gelöscht / Reset / umbenannt), entfernen –
+      // sonst bleibt z. B. das Testbier-Bild nach dem Reset sichtbar.
+      // Gültig bleiben Kategorie-Bilder, alle Standard-Sorten (auch
+      // ausgeblendete, damit Einblenden das Bild zurückbringt) und
+      // die aktuell eigenen Getränke. Nur auf diesem Gerät gespeichert.
+      function pruneOrphanCustomDrinkImages() {
+        if (!customDrinksLoaded) return;
+        var valid = {};
+        CATEGORIES.forEach(function (cat) {
+          valid[cat.label] = true;
+          cat.variants.forEach(function (v) { valid[v.key] = true; });
+        });
+        customDrinks.forEach(function (d) { valid[d.category + " · " + d.name] = true; });
+        var changed = false;
+        Object.keys(customDrinkImages).forEach(function (key) {
+          if (!valid[key]) { delete customDrinkImages[key]; changed = true; }
+        });
+        if (changed) {
+          persistCustomDrinkImages();
+          renderCustomImageSettings();
+        }
+      }
+      function removeCustomDrinkImageEntry(category, name) {
+        var key = category + " · " + name;
+        if (customDrinkImages[key]) {
+          delete customDrinkImages[key];
+          persistCustomDrinkImages();
+        }
       }
       function saveCustomDrinksLocal() {
         try {
@@ -5161,6 +5194,7 @@
           pickerPosAt = 0;
           lastPickerSig = null;
           customDrinks = [];
+          customDrinksLoaded = false;
           hiddenStandardDrinks = [];
           favSelectsBuilt = false;
           favExtraCount = 0;
@@ -10101,6 +10135,9 @@
           return !(d.category === drink.category && d.name === drink.name);
         });
         persistCustomDrinks();
+        removeCustomDrinkImageEntry(drink.category, drink.name);
+        pruneOrphanCustomDrinkImages();
+        renderCustomImageSettings();
         refreshVariantWheel();
         restoreFavs();
         renderCustomDrinks();
@@ -10149,8 +10186,14 @@
         var restoreFavs = remapFavoriteDrinks(customDrinks.map(function (d) {
           return [customDrinkKeyOf(d), null];
         }));
+        var removedDrinks = customDrinks.slice();
         customDrinks = [];
         persistCustomDrinks();
+        removedDrinks.forEach(function (d) {
+          removeCustomDrinkImageEntry(d.category, d.name);
+        });
+        pruneOrphanCustomDrinkImages();
+        renderCustomImageSettings();
         hiddenStandardDrinks = [];
         saveHiddenStandardDrinks();
         $("customDrinksResetConfirm").classList.add("hidden");
@@ -10324,6 +10367,9 @@
             target.category + " · " + target.name, cat.label + " · " + name
           ]]);
           customDrinks[editIndex] = entry;
+          if (target.category !== cat.label || target.name !== name) {
+            removeCustomDrinkImageEntry(target.category, target.name);
+          }
         } else {
           customDrinks.push(entry);
         }
@@ -10380,6 +10426,7 @@
         } catch (e) { return false; }
       }
       function renderCustomImageSettings() {
+        pruneOrphanCustomDrinkImages();
         paintDrinkImageStyle();
         var select = $("customImageTarget");
         if (!select) return;
@@ -10893,6 +10940,37 @@
         }
         friendLastCheckinsLoading = true;
         renderFriends();
+        // Bevorzugt die RPC get_friend_last_checkins (siehe
+        // supabase-friend-last-checkin.sql): letzter Check-in je
+        // bestätigter:m Freund:in ohne 24h-Fenster, dafür ohne
+        // Koordinaten/Fotos. Solange die RPC im Backend fehlt
+        // (404), fällt die App auf die Einzelabfragen unten zurück –
+        // die sehen wegen der check_ins-RLS nur die letzten 24 Std.
+        api("/rest/v1/rpc/get_friend_last_checkins", { method: "POST", body: {} })
+          .then(function (res) {
+            if (!res.ok) throw new Error("rpc-missing");
+            return res.json();
+          })
+          .then(function (rows) {
+            if (seq !== friendLastSeq) return;
+            if (!Array.isArray(rows)) throw new Error("rpc-shape");
+            var byUser = {};
+            rows.forEach(function (row) {
+              if (row && row.user_id) byUser[row.user_id] = row;
+            });
+            ids.forEach(function (id) {
+              friendLastCheckins[id] = byUser[id] || null;
+              delete friendLastCheckinErrors[id];
+            });
+            friendLastCheckinsLoading = false;
+            renderFriends();
+          })
+          .catch(function () {
+            if (seq !== friendLastSeq) return;
+            loadFriendLastCheckinsDirect(ids, seq);
+          });
+      }
+      function loadFriendLastCheckinsDirect(ids, seq) {
         Promise.all(ids.map(function (id) {
           return fetchLastCheckin(id)
             .then(function (row) { return { id: id, row: row }; })
