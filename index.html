@@ -521,6 +521,60 @@
       }
       .bottom-nav button .nav-ico { font-size: 22px; line-height: 1; }
       .bottom-nav button.active { background: var(--gold-soft); color: var(--gold-strong); }
+      /* Mitte: erhobener Plus-Kreis für den Check-in (Standardansicht) */
+      .bottom-nav button.nav-checkin { background: transparent; }
+      .bottom-nav button.nav-checkin .nav-ico {
+        width: 54px; height: 54px; border-radius: 50%;
+        background: linear-gradient(180deg, var(--gold-strong), var(--gold));
+        color: var(--on-gold);
+        border: 4px solid var(--surface);
+        box-shadow: 0 8px 20px rgba(122, 79, 10, 0.35);
+        transform: translateY(-17px);
+        margin-bottom: -13px;
+      }
+      .bottom-nav button.nav-checkin .nav-ico .ico { width: 27px; height: 27px; stroke-width: 2.4; }
+      .bottom-nav button.nav-checkin.active { color: var(--gold-strong); }
+      .bottom-nav button.nav-checkin.active .nav-ico {
+        box-shadow: 0 8px 20px rgba(122, 79, 10, 0.35), 0 0 0 2px var(--gold);
+      }
+      .bottom-nav button.nav-checkin:active .nav-ico { transform: translateY(-17px) scale(0.94); }
+
+      /* Freunde: Plus oben rechts öffnet die Hinzufügen-Optionen */
+      .friends-head { align-items: center; }
+      .add-btn {
+        width: 44px; height: 44px; flex: none; border-radius: 50%;
+        border: 0; display: grid; place-items: center;
+        background: linear-gradient(180deg, var(--gold-strong), var(--gold));
+        color: var(--on-gold); box-shadow: var(--shadow);
+      }
+      .add-btn .ico { width: 24px; height: 24px; stroke-width: 2.4; vertical-align: 0; transition: transform 0.18s ease; }
+      .add-btn.open .ico { transform: rotate(45deg); }
+      @media (prefers-reduced-motion: reduce) { .add-btn .ico { transition: none; } }
+      .add-options { display: grid; gap: 8px; }
+      .add-option {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        min-height: 60px; padding: 10px 12px; text-align: left;
+        border: 1px solid var(--border); border-radius: 14px; background: var(--bg);
+      }
+      .add-option[aria-expanded="true"] { border-color: var(--gold); background: var(--gold-soft); }
+      .add-option-ico {
+        width: 40px; height: 40px; flex: none; border-radius: 50%;
+        background: var(--surface-2); color: var(--gold-strong);
+        display: grid; place-items: center;
+      }
+      .add-option-ico .ico { width: 21px; height: 21px; vertical-align: 0; }
+      .add-option-body { flex: 1; min-width: 0; }
+      .add-option-title { display: block; font-weight: 750; font-size: 15.5px; overflow-wrap: anywhere; }
+      .add-option-sub { display: block; color: var(--muted); font-size: 13px; margin-top: 1px; }
+      .add-option-chev { flex: none; color: var(--muted); display: grid; place-items: center; transition: transform 0.15s ease; }
+      .add-option-chev .ico { width: 19px; height: 19px; vertical-align: 0; }
+      .add-option[aria-expanded="true"] .add-option-chev { transform: rotate(90deg); }
+      @media (prefers-reduced-motion: reduce) { .add-option-chev { transition: none; } }
+      .friend-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+      .friend-panel-head h3 { margin: 0; }
+      .person-row.friend-active .person-avatar {
+        box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold);
+      }
       .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
       /* ---------- Cards / lists (Freunde, Gruppen, Profil) ---------- */
@@ -1647,6 +1701,8 @@
         <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6V4.5A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5V6M6.5 6.5l1 13A1.8 1.8 0 0 0 9.3 21h5.4a1.8 1.8 0 0 0 1.8-1.5l1-13M10 10.5v6M14 10.5v6"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.4 2.9 7.4 7 9 4.1-1.6 7-4.6 7-9V6z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-feed" viewBox="0 0 24 24"><path d="M9 6h10.5M9 12h10.5M9 18h10.5"/><circle cx="4.8" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.8" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.8" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
       </defs>
     </svg>
     <main class="wrap">
@@ -1748,7 +1804,7 @@
           <button id="logoutBtn" class="icon-btn" type="button" data-i18n="logOut">Abmelden</button>
         </header>
 
-        <div id="viewRunde">
+        <div id="viewCheckin">
           <div class="section-head">
             <h2 id="checkinTitle" data-i18n="whatDrinking">Was trinkst du?</h2>
           </div>
@@ -1780,8 +1836,11 @@
             <button id="slotCheckinBtn" class="primary slot-checkin-btn" type="button" data-i18n="checkInNow">Prost! Einchecken</button>
           </div>
 
+        </div>
+
+        <div id="viewFeed" class="hidden">
           <div class="section-head">
-            <h2 data-i18n="drinkingNow">In der Runde</h2>
+            <h2 data-i18n="navFeed">Feed</h2>
             <button id="refreshBtn" class="refresh-btn btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg><span data-i18n="refresh">Aktualisieren</span></button>
           </div>
           <div id="feed" class="feed"></div>
@@ -1805,11 +1864,44 @@
         </div>
 
         <div id="viewFreunde" class="hidden">
-          <div class="section-head">
+          <div id="groupDetail" class="hidden"></div>
+          <div id="friendsMain">
+          <div class="section-head friends-head">
             <h2 data-i18n="friends">Freunde</h2>
+            <button id="friendsAddBtn" class="add-btn" type="button" aria-expanded="false" aria-controls="friendsAddArea" aria-label="Freunde oder Gruppen hinzufügen" data-i18n-aria="addFriendsGroupsAria"><svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg></button>
           </div>
-
-          <div class="panel">
+          <div id="friendsAddArea" class="hidden">
+            <div class="panel add-panel">
+              <h3 data-i18n="addTitle">Hinzufügen</h3>
+              <div class="add-options">
+              <button class="add-option" type="button" data-add-option="invite" aria-expanded="false">
+                <span class="add-option-ico"><svg class="ico" aria-hidden="true"><use href="#i-qr"></use></svg></span>
+                <span class="add-option-body"><span class="add-option-title" data-i18n="inviteTitle">Freunde einladen</span><span class="add-option-sub" data-i18n="addInviteSub">Link oder QR-Code teilen</span></span>
+                <span class="add-option-chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+              </button>
+              <button class="add-option" type="button" data-add-option="find" aria-expanded="false">
+                <span class="add-option-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></span>
+                <span class="add-option-body"><span class="add-option-title" data-i18n="findFriend">Freund:in finden</span><span class="add-option-sub" data-i18n="addFindSub">Per Username suchen</span></span>
+                <span class="add-option-chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+              </button>
+              <button class="add-option" type="button" data-add-option="discover" aria-expanded="false">
+                <span class="add-option-ico"><svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                <span class="add-option-body"><span class="add-option-title" data-i18n="discoverPublic">Öffentliche Gruppen entdecken</span><span class="add-option-sub" data-i18n="addDiscoverSub">Gruppen finden und beitreten</span></span>
+                <span class="add-option-chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+              </button>
+              <button class="add-option" type="button" data-add-option="join" aria-expanded="false">
+                <span class="add-option-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+                <span class="add-option-body"><span class="add-option-title" data-i18n="joinPrivate">Privater Gruppe beitreten</span><span class="add-option-sub" data-i18n="addJoinSub">6-stelligen Code eingeben</span></span>
+                <span class="add-option-chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+              </button>
+              <button class="add-option" type="button" data-add-option="create" aria-expanded="false">
+                <span class="add-option-ico"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg></span>
+                <span class="add-option-body"><span class="add-option-title" data-i18n="newGroup">Neue Gruppe gründen</span><span class="add-option-sub" data-i18n="addCreateSub">Eigene Runde starten</span></span>
+                <span class="add-option-chev" aria-hidden="true"><svg class="ico"><use href="#i-chevron"></use></svg></span>
+              </button>
+              </div>
+            </div>
+          <div class="panel hidden" data-add-panel="invite">
             <h3 data-i18n="inviteTitle">Freunde einladen</h3>
             <p class="panel-note" data-i18n="inviteNote" data-info-note>Teile deinen persönlichen Link oder zeig den QR-Code – wer ihn öffnet, schickt dir nach dem Anmelden direkt eine Freundschaftsanfrage.</p>
             <div class="invite-layout">
@@ -1825,7 +1917,7 @@
               </div>
             </div>
           </div>
-          <div class="panel">
+          <div class="panel hidden" data-add-panel="find">
             <h3 data-i18n="findFriend">Freund:in finden</h3>
             <p class="panel-note" data-i18n="findFriendNote" data-info-note>Such nach dem anonymen Username und schick eine Anfrage.</p>
             <form id="friendSearchForm" class="inline-form">
@@ -1834,36 +1926,11 @@
             </form>
             <div id="friendSearchResults"></div>
           </div>
-          <div class="panel">
-            <h3 data-i18n="requestsToYou">Anfragen an dich</h3>
-            <div id="friendRequests"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
-          </div>
-          <div class="panel">
-            <h3 data-i18n="yourFriends">Deine Freunde</h3>
-            <div id="friendList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
-          </div>
-        </div>
-
-        <div id="viewGruppen" class="hidden">
-          <div id="groupDetail" class="hidden"></div>
-          <div id="groupsMain">
-          <div class="section-head">
-            <h2 data-i18n="groups">Gruppen</h2>
-          </div>
-          <div class="panel groups-mine" id="groupsMinePanel">
-            <h3 data-i18n="yourGroups">Deine Gruppen</h3>
-            <p class="panel-note" data-i18n="yourGroupsNote" data-info-note>Tippe auf eine Gruppe, um sie zu öffnen.</p>
-            <div id="myGroupList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
-            <div class="groups-quick-actions" id="groupsQuickActions">
-              <button id="groupDiscoverQuickBtn" class="btn-ghost btn-small btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span data-i18n="discoverShort">Entdecken</span></button>
-              <button id="groupNewQuickBtn" class="btn-ghost btn-small btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg><span data-i18n="newGroupShort">Neue Gruppe</span></button>
-            </div>
-          </div>
-          <div class="panel" id="groupDiscoverPanel">
+          <div class="panel hidden" id="groupDiscoverPanel" data-add-panel="discover">
             <h3 data-i18n="discoverPublic">Öffentliche Gruppen entdecken</h3>
             <div id="publicGroupList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
-          <div class="panel" id="groupJoinPanel">
+          <div class="panel hidden" id="groupJoinPanel" data-add-panel="join">
             <h3 data-i18n="joinPrivate">Privater Gruppe beitreten</h3>
             <p class="panel-note" data-i18n="joinPrivateNote" data-info-note>Gib den 6-stelligen Code ein, den du bekommen hast.</p>
             <form id="groupJoinForm" class="inline-form">
@@ -1871,7 +1938,7 @@
               <button id="groupJoinBtn" class="btn-gold" type="submit" data-i18n="join">Beitreten</button>
             </form>
           </div>
-          <div class="panel" id="groupCreatePanel">
+          <div class="panel hidden" id="groupCreatePanel" data-add-panel="create">
             <h3 data-i18n="newGroup">Neue Gruppe gründen</h3>
             <form id="groupCreateForm">
               <label class="field">
@@ -1911,6 +1978,20 @@
               <div style="margin-top:10px" data-i18n="codeFindNote" data-info-note>Den Code findest du jederzeit in der Gruppe unter „Einladen“.</div>
               <div id="groupCodeInvite"></div>
             </div>
+          </div>
+          </div>
+          <div class="panel groups-mine" id="groupsMinePanel">
+            <h3 data-i18n="yourGroups">Deine Gruppen</h3>
+            <p class="panel-note" data-i18n="yourGroupsNote" data-info-note>Tippe auf eine Gruppe, um sie zu öffnen.</p>
+            <div id="myGroupList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
+          </div>
+          <div class="panel hidden" id="friendRequestsPanel">
+            <h3 data-i18n="requestsToYou">Anfragen an dich</h3>
+            <div id="friendRequests"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
+          </div>
+          <div class="panel">
+            <div class="friend-panel-head"><h3 data-i18n="yourFriends">Deine Freunde</h3><span id="friendActiveSummary" class="badge hidden"></span></div>
+            <div id="friendList"><p class="panel-note" data-i18n="loading">Wird geladen …</p></div>
           </div>
           </div>
         </div>
@@ -2267,10 +2348,10 @@
         </div>
 
         <nav class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="mainNav">
-          <button id="tabRunde" type="button" class="active"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></span><span data-i18n="navRound">Start</span></button>
+          <button id="tabFeed" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-feed"></use></svg></span><span data-i18n="navFeed">Feed</span></button>
           <button id="tabKarte" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg></span><span data-i18n="navMap">Karte</span></button>
+          <button id="tabCheckin" type="button" class="nav-checkin active"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg></span><span data-i18n="navCheckin">Check-in</span></button>
           <button id="tabFreunde" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg></span><span data-i18n="navFriends">Freunde</span></button>
-          <button id="tabGruppen" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg></span><span data-i18n="navGroups">Gruppen</span></button>
           <button id="tabProfil" type="button"><span class="nav-ico"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg></span><span data-i18n="navProfile">Profil</span></button>
         </nav>
       </section>
@@ -2476,8 +2557,8 @@
       // Solange sie leer sind, öffnen die Datenschutz-/Support-Links
       // die Texte direkt in der App (siehe openLegal unten) – kein
       // toter Link, aber auch noch keine öffentliche Seite.
-      var PRIVACY_POLICY_URL = "https://frieder1337.github.io/another-round-web/privacy.html";
-      var SUPPORT_URL = "https://frieder1337.github.io/another-round-web/support.html";
+      var PRIVACY_POLICY_URL = "";
+      var SUPPORT_URL = "";
       var SESSION_KEY = "another-round-session";
       var THEME_KEY = "another-round-theme";
       /* ================= i18n (Deutsch / English) ================= */
@@ -2593,7 +2674,7 @@
           feedError: "Der Feed konnte nicht geladen werden.<br />Prüfe deine Verbindung und tippe auf „Aktualisieren“.",
           feedUpdated: "Zuletzt aktualisiert um {time} Uhr · aktualisiert sich automatisch",
           feedRefreshFailed: "Aktualisieren hat nicht geklappt – bist du online?",
-          feedEmpty: "Heute hat noch niemand eingecheckt.<br />Sei die erste Person und check oben ein Getränk ein!",
+          feedEmpty: "Heute hat noch niemand eingecheckt.<br />Sei die erste Person und check über das Plus in der Mitte ein Getränk ein!",
           feedActive: "Aktiv", feedEarlier: "Früher heute", feedAtTime: "um {time} Uhr", wasDrinking: "{name} hat {drink} getrunken",
           thatsYou: "das bist du", withParticipants: "mit {names}",
           prostOne: "{count} Prost", prostMany: "{count} Prosts", prostBtn: "Prost",
@@ -2638,7 +2719,7 @@
           goOwnProfile: "Zu deinem Profil",
           map: "Karte",
           mapAria: "Karte mit aktiven Check-ins",
-          mapEmpty: "Gerade ist niemand eingecheckt.<br />Check auf „Start“ ein Getränk ein, dann tauchst du hier auf der Karte auf.",
+          mapEmpty: "Gerade ist niemand eingecheckt.<br />Check über das Plus in der Mitte ein Getränk ein, dann tauchst du hier auf der Karte auf.",
           mapLoadFailed: "Die Karte konnte nicht geladen werden.<br />Die Liste unten zeigt alle aktiven Check-ins.",
           mapFilterAria: "Karte filtern", mapFriends: "Freunde", mapAll: "Alle",
           mapWhoNow: "Wer trinkt gerade?",
@@ -2674,7 +2755,7 @@
           showInFriendListsSavedOn: "Du erscheinst jetzt in Freundeslisten deiner Freunde",
           showInFriendListsSavedOff: "Du erscheinst jetzt nicht mehr in Freundeslisten anderer",
           friendsVisibleSaveFailed: "Das konnte nicht gespeichert werden. Prüfe deine Verbindung und versuch es noch einmal.",
-          feedEmptyWindow: "In den letzten {hours} Stunden hat niemand eingecheckt.<br />Stell unter Profil → Einstellungen einen längeren Zeitraum ein oder check oben selbst ein!",
+          feedEmptyWindow: "In den letzten {hours} Stunden hat niemand eingecheckt.<br />Stell unter Profil → Einstellungen einen längeren Zeitraum ein oder check über das Plus in der Mitte selbst ein!",
           routeAppNote: "„Fragen“ zeigt bei jeder Route Apple Maps und Google Maps zur Auswahl. Mit einer festen App öffnet die Route direkt dort.",
           youLabel: "Du", youAreHere: "Du bist hier",
           locateMe: "Zu meinem Standort",
@@ -2694,11 +2775,11 @@
           friendSearchPlaceholder: "Username, z. B. prostfreund", search: "Suchen",
           requestsToYou: "Anfragen an dich", yourFriends: "Deine Freunde", loading: "Wird geladen …",
           friendsLoadFailed: "Freunde konnten nicht geladen werden. Prüfe deine Verbindung.",
-          noRequests: "Keine offenen Anfragen. Such oben nach einem Username!",
+          noRequests: "Keine offenen Anfragen.",
           wantsToBeFriend: "möchte dein:e Freund:in sein", accept: "Annehmen", decline: "Ablehnen",
           requestSentWaiting: "Anfrage gesendet – wartet auf Antwort", withdraw: "Zurückziehen",
           requestWithdrawn: "Anfrage zurückgezogen.",
-          noFriendsYet: "Noch keine Freunde hier. Lad deine Runde ein und trinkt zusammen, egal wo ihr seid!",
+          noFriendsYet: "Noch keine Freunde hier. Lad deine Runde über das Plus oben rechts ein und trinkt zusammen, egal wo ihr seid!",
           mutualCheckins: "Ihr seht gegenseitig eure Check-ins", remove: "Entfernen",
           friendRemoved: "Freund:in entfernt.",
           friendshipAccepted: "Freundschaft angenommen!", requestDeclined: "Anfrage abgelehnt.",
@@ -2737,7 +2818,7 @@
           groupInviteShort: "Einladen", newGroupShort: "Neue Gruppe", discoverShort: "Entdecken",
           discoverPublic: "Öffentliche Gruppen entdecken",
           groupsLoadFailed: "Gruppen konnten nicht geladen werden. Prüfe deine Verbindung.",
-          noGroupsYet: "Du bist noch in keiner Gruppe. Gründe unten deine erste Runde oder tritt einer öffentlichen bei.",
+          noGroupsYet: "Du bist noch in keiner Gruppe. Gründe deine erste Runde oder tritt einer öffentlichen bei – beides geht über das Plus oben rechts.",
           inAllPublic: "Du bist schon in allen öffentlichen Gruppen. Prost!",
           noPublicYet: "Noch keine öffentlichen Gruppen da. Gründe die erste!",
           memberOne: "1 Mitglied", members: "{count} Mitglieder",
@@ -2755,7 +2836,7 @@
           newCodeFailed: "Neuer Code konnte nicht erzeugt werden. Versuch es noch einmal.",
           oldCodeInvalidConfirm: "Alter Code wird ungültig – wirklich erzeugen?",
           oldCodeWarning: "Ein früher geteilter Code gilt danach nicht mehr – der neue steht dann dauerhaft hier.",
-          codeLoading: "Code wird geladen …", backToGroups: "Zurück zu Gruppen",
+          codeLoading: "Code wird geladen …", backToGroups: "Zurück zu Freunden",
           privateGroupNote: "Private Gruppe – neue Mitglieder kommen nur mit dem Einladungscode des Admins dazu.",
           membersHeading: "Mitglieder", membersLoading: "Mitglieder werden geladen …",
           membersLoadFailed: "Mitglieder konnten nicht geladen werden. Prüfe deine Verbindung.",
@@ -2959,7 +3040,7 @@
           threadEarlierOne: "Verlauf · 1 weiteres Getränk",
           ownHistory: "Deine Check-in-Historie",
           ownHistoryNote: "Deine neuesten 100 Runden – die Statistiken oben zählen alle.",
-          ownHistoryEmpty: "Noch keine Check-ins. Deine erste Runde wartet auf „Start“!",
+          ownHistoryEmpty: "Noch keine Check-ins. Deine erste Runde wartet über das Plus in der Mitte!",
           ownHistoryFailed: "Historie konnte nicht geladen werden. Prüfe deine Verbindung.",
           today: "Heute", yesterday: "Gestern",
           editCheckin: "Dein Check-in", tapToEdit: "Tippen, um Tagline & Fotos zu bearbeiten",
@@ -2967,8 +3048,13 @@
           paceSavedToast: "Trinktempo gespeichert",
           durationMinutes: "{n} Minuten", durationHourOne: "1 Stunde",
           durationHours: "{n} Stunden",
-          navRound: "Start", navMap: "Karte", navFriends: "Freunde",
-          navGroups: "Gruppen", navProfile: "Profil", mainNav: "Hauptnavigation",
+          navFeed: "Feed", navMap: "Karte", navCheckin: "Check-in", navFriends: "Freunde",
+          navProfile: "Profil", mainNav: "Hauptnavigation",
+          addTitle: "Hinzufügen", addFriendsGroupsAria: "Freunde oder Gruppen hinzufügen",
+          addInviteSub: "Link oder QR-Code teilen", addFindSub: "Per Username suchen",
+          addDiscoverSub: "Gruppen finden und beitreten",
+          addJoinSub: "6-stelligen Code eingeben", addCreateSub: "Eigene Runde starten",
+          friendsActiveOne: "1 trinkt gerade", friendsActiveMany: "{count} trinken gerade",
           dualAria: "Dual-Foto aufnehmen", dualTitle: "Dual-Foto", dualClose: "Kamera schließen",
           dualDrinkAlt: "Dein Drink-Foto", dualPipAria: "Selfie-Vorschau",
           dualPreviewAlt: "Vorschau deines Dual-Fotos",
@@ -3171,7 +3257,7 @@
           feedError: "The feed couldn't be loaded.<br />Check your connection and tap “Refresh”.",
           feedUpdated: "Last updated at {time} · refreshes automatically",
           feedRefreshFailed: "Refreshing didn't work – are you online?",
-          feedEmpty: "Nobody has checked in today yet.<br />Be the first and check in a drink above!",
+          feedEmpty: "Nobody has checked in today yet.<br />Be the first and check in a drink with the plus in the middle!",
           feedActive: "Active", feedEarlier: "Earlier today", feedAtTime: "at {time}", wasDrinking: "{name} was drinking {drink}",
           thatsYou: "that's you", withParticipants: "with {names}",
           prostOne: "{count} cheers", prostMany: "{count} cheers", prostBtn: "Cheers",
@@ -3216,7 +3302,7 @@
           goOwnProfile: "Go to your profile",
           map: "Map",
           mapAria: "Map with active check-ins",
-          mapEmpty: "Nobody's checked in right now.<br />Check in a drink on the Home tab and you'll show up here on the map.",
+          mapEmpty: "Nobody's checked in right now.<br />Check in a drink with the plus in the middle and you'll show up here on the map.",
           mapLoadFailed: "The map couldn't be loaded.<br />The list below shows all active check-ins.",
           mapFilterAria: "Filter map", mapFriends: "Friends", mapAll: "Everyone",
           mapWhoNow: "Who's drinking now?",
@@ -3252,7 +3338,7 @@
           showInFriendListsSavedOn: "You now appear in your friends' friends lists",
           showInFriendListsSavedOff: "You no longer appear in other people's friends lists",
           friendsVisibleSaveFailed: "That couldn't be saved. Check your connection and try again.",
-          feedEmptyWindow: "Nobody has checked in during the last {hours} hours.<br />Pick a longer timeframe under Profile → Settings, or check in above!",
+          feedEmptyWindow: "Nobody has checked in during the last {hours} hours.<br />Pick a longer timeframe under Profile → Settings, or check in with the plus in the middle!",
           routeAppNote: "\u201CAsk\u201D shows Apple Maps and Google Maps to choose from for every route. Picking one app opens directions straight there.",
           youLabel: "You", youAreHere: "You are here",
           locateMe: "Go to my location",
@@ -3272,11 +3358,11 @@
           friendSearchPlaceholder: "Username, e.g. cheersfriend", search: "Search",
           requestsToYou: "Requests for you", yourFriends: "Your friends", loading: "Loading …",
           friendsLoadFailed: "Friends couldn't be loaded. Check your connection.",
-          noRequests: "No open requests. Search for a username above!",
+          noRequests: "No open requests.",
           wantsToBeFriend: "wants to be your friend", accept: "Accept", decline: "Decline",
           requestSentWaiting: "Request sent – waiting for a reply", withdraw: "Withdraw",
           requestWithdrawn: "Request withdrawn.",
-          noFriendsYet: "No friends here yet. Invite your round and drink together, wherever you are!",
+          noFriendsYet: "No friends here yet. Invite your round with the plus at the top right and drink together, wherever you are!",
           mutualCheckins: "You can see each other's check-ins", remove: "Remove",
           friendRemoved: "Friend removed.",
           friendshipAccepted: "Friendship accepted!", requestDeclined: "Request declined.",
@@ -3315,7 +3401,7 @@
           groupInviteShort: "Invite", newGroupShort: "New group", discoverShort: "Discover",
           discoverPublic: "Discover public groups",
           groupsLoadFailed: "Groups couldn't be loaded. Check your connection.",
-          noGroupsYet: "You're not in any group yet. Start your first round below or join a public one.",
+          noGroupsYet: "You're not in any group yet. Start your first round or join a public one – both live behind the plus at the top right.",
           inAllPublic: "You're already in all public groups. Cheers!",
           noPublicYet: "No public groups yet. Start the first one!",
           memberOne: "1 member", members: "{count} members",
@@ -3333,7 +3419,7 @@
           newCodeFailed: "A new code couldn't be generated. Please try again.",
           oldCodeInvalidConfirm: "The old code will stop working – generate anyway?",
           oldCodeWarning: "A previously shared code will stop working – the new one will stay here permanently.",
-          codeLoading: "Loading code …", backToGroups: "Back to groups",
+          codeLoading: "Loading code …", backToGroups: "Back to friends",
           privateGroupNote: "Private group – new members can only join with the admin's invite code.",
           membersHeading: "Members", membersLoading: "Loading members …",
           membersLoadFailed: "Members couldn't be loaded. Check your connection.",
@@ -3537,7 +3623,7 @@
           threadEarlierOne: "Thread · 1 earlier drink",
           ownHistory: "Your check-in history",
           ownHistoryNote: "Your latest 100 rounds – the stats above count them all.",
-          ownHistoryEmpty: "No check-ins yet. Your first round is waiting on the “Home” tab!",
+          ownHistoryEmpty: "No check-ins yet. Your first round is waiting behind the plus in the middle!",
           ownHistoryFailed: "History couldn't be loaded. Check your connection.",
           today: "Today", yesterday: "Yesterday",
           editCheckin: "Your check-in", tapToEdit: "Tap to edit tagline & photos",
@@ -3545,8 +3631,13 @@
           paceSavedToast: "Drinking pace saved",
           durationMinutes: "{n} minutes", durationHourOne: "1 hour",
           durationHours: "{n} hours",
-          navRound: "Home", navMap: "Map", navFriends: "Friends",
-          navGroups: "Groups", navProfile: "Profile", mainNav: "Main navigation",
+          navFeed: "Feed", navMap: "Map", navCheckin: "Check-in", navFriends: "Friends",
+          navProfile: "Profile", mainNav: "Main navigation",
+          addTitle: "Add", addFriendsGroupsAria: "Add friends or groups",
+          addInviteSub: "Share your link or QR code", addFindSub: "Search by username",
+          addDiscoverSub: "Find groups and join",
+          addJoinSub: "Enter a 6-digit code", addCreateSub: "Start your own round",
+          friendsActiveOne: "1 drinking now", friendsActiveMany: "{count} drinking now",
           dualAria: "Take a dual photo", dualTitle: "Dual photo", dualClose: "Close camera",
           dualDrinkAlt: "Your drink photo", dualPipAria: "Selfie preview",
           dualPreviewAlt: "Preview of your dual photo",
@@ -4227,7 +4318,7 @@
       var authMode = "login";  // login | register
       var checkingIn = false;
       var refreshTimer = null;
-      var currentView = "runde";       // runde | karte | freunde | gruppen | profil
+      var currentView = "checkin";     // feed | karte | checkin | freunde | profil
       var checkinMode = "alone";       // alone | friends
       var catIndex = 0;                // centered category (Bier)
       var varIndex = 0;                // centered variant (Helles)
@@ -5007,7 +5098,7 @@
         variantMemory = {};
         loadCustomDrinks();
         favSelectsBuilt = false;
-        setView("runde");
+        setView("checkin");
         setCheckinMode("alone");
         renderDrinkGrid();
         show("appView");
@@ -5480,17 +5571,20 @@
       $("modeAlone").addEventListener("click", function () { setCheckinMode("alone"); });
       $("modeFriends").addEventListener("click", function () { setCheckinMode("friends"); });
 
-      /* Bottom nav: Start / Karte / Freunde / Gruppen / Profil */
+      /* Bottom nav: Feed / Karte / Plus-Check-in (Mitte, Standard) /
+         Freunde (inkl. Gruppen) / Profil */
       function setView(view) {
+        if (view === "runde") view = "feed";
+        if (view === "gruppen") view = "freunde";
         currentView = view;
-        var tabs = { runde: "tabRunde", karte: "tabKarte", freunde: "tabFreunde", gruppen: "tabGruppen", profil: "tabProfil" };
-        var views = { runde: "viewRunde", karte: "viewKarte", freunde: "viewFreunde", gruppen: "viewGruppen", profil: "viewProfil" };
+        var tabs = { feed: "tabFeed", karte: "tabKarte", checkin: "tabCheckin", freunde: "tabFreunde", profil: "tabProfil" };
+        var views = { feed: "viewFeed", karte: "viewKarte", checkin: "viewCheckin", freunde: "viewFreunde", profil: "viewProfil" };
         Object.keys(tabs).forEach(function (key) {
           $(tabs[key]).classList.toggle("active", key === view);
           $(views[key]).classList.toggle("hidden", key !== view);
         });
         window.scrollTo({ top: 0 });
-        if (view === "runde" && slotBuilt) {
+        if (view === "checkin" && slotBuilt) {
           requestAnimationFrame(function () {
             scrollWheelTo($("catWheel"), catIndex, false);
             scrollWheelTo($("varWheel"), varIndex, false);
@@ -5509,7 +5603,6 @@
           if (map) setTimeout(function () { map.invalidateSize(); renderMap(true); }, 80);
         } else if (view === "freunde") {
           loadFriends();
-        } else if (view === "gruppen") {
           loadGroups();
         } else if (view === "profil") {
           renderProfile();
@@ -5517,10 +5610,10 @@
           loadOwnHistory(false);
         }
       }
-      $("tabRunde").addEventListener("click", function () { setView("runde"); });
+      $("tabFeed").addEventListener("click", function () { setView("feed"); });
       $("tabKarte").addEventListener("click", function () { setView("karte"); });
+      $("tabCheckin").addEventListener("click", function () { setView("checkin"); });
       $("tabFreunde").addEventListener("click", function () { setView("freunde"); });
-      $("tabGruppen").addEventListener("click", function () { setView("gruppen"); });
       $("tabProfil").addEventListener("click", function () { setView("profil"); });
       $("avatarInitial").addEventListener("click", function () {
         setView("profil");
@@ -5691,6 +5784,7 @@
                     toast(t("checkedInToast", { drink: drink.variantLabel || drink.label }));
                   }
                   ownHistoryLoadedAt = 0;
+                  if (checkinRow) setView("feed");
                   return refreshFeed(false);
                 });
             });
@@ -8415,12 +8509,7 @@
             "</span>";
           item.addEventListener("click", function () {
             closeNotifications();
-            setView(n.view || "runde");
-            if ((n.view || "runde") === "runde") {
-              setTimeout(function () {
-                $("feed").scrollIntoView({ behavior: "smooth", block: "start" });
-              }, 60);
-            }
+            setView(n.view || "feed");
           });
           list.appendChild(item);
         });
@@ -8536,14 +8625,14 @@
                 items.push({
                   id: "prost:" + (pr.id || (pr.check_in_id + ":" + pr.user_id)),
                   type: "prost", actorId: pr.user_id, time: pr.created_at || null,
-                  drink: drinkById[pr.check_in_id], view: "runde"
+                  drink: drinkById[pr.check_in_id], view: "feed"
                 });
               });
               (results[1] || []).forEach(function (cm) {
                 if (cm.user_id === me || !recent(cm.created_at)) return;
                 items.push({
                   id: "comment:" + cm.id, type: "comment", actorId: cm.user_id,
-                  time: cm.created_at || null, text: cm.body, view: "runde"
+                  time: cm.created_at || null, text: cm.body, view: "feed"
                 });
               });
             });
@@ -8587,7 +8676,7 @@
                 items.push({
                   id: "group:" + m.group_id + ":" + m.user_id + ":" + (joined || ""),
                   type: "group", actorId: m.user_id, time: joined,
-                  groupName: groupNames[m.group_id], view: "gruppen"
+                  groupName: groupNames[m.group_id], view: "freunde"
                 });
               });
             });
@@ -10064,7 +10153,14 @@
       }
       function friendLastMeta(person) {
         var c = knownLastCheckin(person.id);
-        if (c) return lastCheckinLine(c);
+        if (c) {
+          ensurePlace(c);
+          var line = lastCheckinLine(c);
+          if (c.venue_name || c.venue || validCoords(c)) {
+            line += " · " + placeLabel(c);
+          }
+          return line;
+        }
         if (friendLastCheckins[person.id] === null) return t("noCheckinVisible");
         if (friendLastCheckinErrors[person.id]) return t("lastCheckinLoadFailed");
         if (friendLastCheckinsLoading) return t("lastCheckinLoading");
@@ -10078,9 +10174,9 @@
         }
         return null;
       }
-      function personRow(person, meta, actions) {
+      function personRow(person, meta, actions, opts) {
         var row = document.createElement("div");
-        row.className = "person-row";
+        row.className = "person-row" + (opts && opts.active ? " friend-active" : "");
         var name = person.username || t("friendFallback");
         cacheProfile(person);
         var avatarHtml = person.avatar_url
@@ -10092,7 +10188,9 @@
             '" aria-label="' + esc(t("openProfileAria", { name: name })) + '">' +
             '<span class="person-avatar">' + avatarHtml + "</span></button>" +
           '<div class="row-body"><div class="row-title">' +
-            userNameLinkHtml(person.id, name, "row-title-link") + "</div>" +
+            userNameLinkHtml(person.id, name, "row-title-link") +
+            (opts && opts.badge ? ' <span class="badge">' + esc(opts.badge) + "</span>" : "") +
+            "</div>" +
           (meta ? '<div class="row-meta">' + esc(meta) + "</div>" : "") + "</div>";
         bindProfileLinks(row);
         if (actions && actions.length) {
@@ -10201,6 +10299,7 @@
             friendPickerLoading = false;
             friendPickerError = true;
             renderFriendPicker();
+            $("friendRequestsPanel").classList.remove("hidden");
             $("friendRequests").innerHTML = "";
             $("friendRequests").appendChild(emptyNote(t("friendsLoadFailed")));
             $("friendList").innerHTML = "";
@@ -10214,9 +10313,8 @@
 
         var reqBox = $("friendRequests");
         reqBox.innerHTML = "";
-        if (!incoming.length && !outgoing.length) {
-          reqBox.appendChild(emptyNote(t("noRequests")));
-        }
+        $("friendRequestsPanel").classList.toggle("hidden",
+          !incoming.length && !outgoing.length);
         incoming.forEach(function (r) {
           var person = knownProfile(r.user_id);
           reqBox.appendChild(personRow(person, person.tagline || t("wantsToBeFriend"), [
@@ -10236,13 +10334,37 @@
         if (!accepted.length) {
           listBox.appendChild(emptyNote(t("noFriendsYet")));
         }
-        accepted.forEach(function (r) {
+        // Übersicht: wer zuletzt eingecheckt hat, steht oben;
+        // ohne sichtbaren Check-in geht es ans Ende (dann Name).
+        var sorted = accepted.slice().sort(function (a, b) {
+          var ca = knownLastCheckin(otherId(a));
+          var cb = knownLastCheckin(otherId(b));
+          var ta = ca ? new Date(ca.created_at).getTime() : NaN;
+          var tb = cb ? new Date(cb.created_at).getTime() : NaN;
+          if (!isNaN(ta) && !isNaN(tb) && ta !== tb) return tb - ta;
+          if (!isNaN(ta) && isNaN(tb)) return -1;
+          if (isNaN(ta) && !isNaN(tb)) return 1;
+          var na = (knownProfile(otherId(a)).username || "");
+          var nb = (knownProfile(otherId(b)).username || "");
+          return na.localeCompare(nb, locale());
+        });
+        var activeCount = 0;
+        sorted.forEach(function (r) {
           var oid = otherId(r);
           var person = knownProfile(oid);
+          var last = knownLastCheckin(oid);
+          var active = !!(last && isActiveCheckin(last));
+          if (active) activeCount++;
           listBox.appendChild(personRow(person, friendLastMeta(person), [
             { label: t("remove"), onClick: function (b) { deleteFriendship(r, b, t("friendRemoved")); } }
-          ]));
+          ], active ? { active: true, badge: t("feedActive") } : null));
         });
+        var summary = $("friendActiveSummary");
+        summary.textContent = activeCount
+          ? t(activeCount === 1 ? "friendsActiveOne" : "friendsActiveMany",
+              { count: activeCount })
+          : "";
+        summary.classList.toggle("hidden", !activeCount);
       }
 
       function respondFriendRequest(row, accept, btn) {
@@ -10412,11 +10534,15 @@
       $("groupVisPublic").addEventListener("click", function () { setGroupVisibility("public"); });
       $("groupVisPrivate").addEventListener("click", function () { setGroupVisibility("private"); });
 
-      // Deine Gruppen stehen oben; Entdecken/Gründen darunter. Die
-      // Schnellknöpfe unter „Deine Gruppen“ springen dorthin.
+      // Gruppen stehen oben in „Freunde“; Entdecken/Beitreten/Gründen
+      // stecken hinter dem Plus oben rechts. Sprünge dorthin öffnen
+      // den Hinzufügen-Bereich, Sprünge zur Gruppenliste schließen ihn.
       function scrollToGroupPanel(id, focusId) {
         var el = $(id);
         if (!el) return;
+        var addKey = el.getAttribute("data-add-panel");
+        if (addKey) openFriendsAdd(addKey, true);
+        else if (id === "groupsMinePanel") closeFriendsAdd();
         var reduce = window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -10425,11 +10551,66 @@
           if (target) setTimeout(function () { target.focus({ preventScroll: true }); }, reduce ? 0 : 450);
         }
       }
-      $("groupDiscoverQuickBtn").addEventListener("click", function () {
-        scrollToGroupPanel("groupDiscoverPanel");
+      /* Freunde-Plus: Hinzufügen-Optionen (Freunde + Gruppen) erst
+         nach einem Tipp aufs Plus oben rechts, dann je Option ein
+         aufgeklapptes Panel. */
+      function setFriendsAddOpen(open) {
+        $("friendsAddArea").classList.toggle("hidden", !open);
+        var btn = $("friendsAddBtn");
+        btn.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (!open) {
+          document.querySelectorAll("[data-add-option]").forEach(function (b) {
+            b.setAttribute("aria-expanded", "false");
+          });
+          document.querySelectorAll("[data-add-panel]").forEach(function (panel) {
+            panel.classList.add("hidden");
+          });
+        }
+      }
+      function closeFriendsAdd() { setFriendsAddOpen(false); }
+      function openFriendsAdd(key, keepScroll) {
+        setFriendsAddOpen(true);
+        document.querySelectorAll("[data-add-option]").forEach(function (b) {
+          b.setAttribute("aria-expanded",
+            b.getAttribute("data-add-option") === key ? "true" : "false");
+        });
+        var target = null;
+        document.querySelectorAll("[data-add-panel]").forEach(function (panel) {
+          var on = panel.getAttribute("data-add-panel") === key;
+          panel.classList.toggle("hidden", !on);
+          if (on) target = panel;
+        });
+        if (key === "discover") loadGroups();
+        if (!keepScroll && target) {
+          var reduce = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          var focusId = { find: "friendSearchInput", join: "groupJoinCode", create: "groupName" }[key];
+          if (focusId) {
+            setTimeout(function () {
+              var input = $(focusId);
+              if (input) input.focus({ preventScroll: true });
+            }, reduce ? 0 : 450);
+          }
+        }
+      }
+      $("friendsAddBtn").addEventListener("click", function () {
+        var open = $("friendsAddArea").classList.contains("hidden");
+        setFriendsAddOpen(open);
+        if (open) loadGroups();
       });
-      $("groupNewQuickBtn").addEventListener("click", function () {
-        scrollToGroupPanel("groupCreatePanel", "groupName");
+      document.querySelectorAll("[data-add-option]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-add-option");
+          var panel = document.querySelector('[data-add-panel="' + key + '"]');
+          if (panel && !panel.classList.contains("hidden")) {
+            panel.classList.add("hidden");
+            btn.setAttribute("aria-expanded", "false");
+            return;
+          }
+          openFriendsAdd(key);
+        });
       });
 
       function sha256Hex(text) {
@@ -10837,10 +11018,10 @@
       // halten, aber nur neu rendern, wenn sich wirklich was ändert
       // (sonst verliert z. B. der Code-Kopieren-Knopf den Fokus).
       function syncGroupActiveFromFeed() {
-        if (currentView !== "gruppen" || detailGroup || !myGroups.length) return;
+        if (currentView !== "freunde" || detailGroup || !myGroups.length) return;
         var before = groupActiveSig;
         loadGroupActiveCounts().then(function () {
-          if (groupActiveSig !== before && currentView === "gruppen" && !detailGroup) {
+          if (groupActiveSig !== before && currentView === "freunde" && !detailGroup) {
             renderGroups();
           }
         });
@@ -10928,9 +11109,6 @@
       function renderGroups() {
         var mineBox = $("myGroupList");
         mineBox.innerHTML = "";
-        // Ohne eigene Gruppen steht der Gründen-Knopf schon im
-        // Leerzustand; die Schnellknöpfe wären doppelt.
-        $("groupsQuickActions").classList.toggle("hidden", !myGroups.length);
         if (!myGroups.length) {
           mineBox.appendChild(emptyNote(t("noGroupsYet")));
           var createBtn = document.createElement("button");
@@ -10938,7 +11116,7 @@
           createBtn.className = "btn-gold groups-empty-btn";
           createBtn.textContent = t("newGroup");
           createBtn.addEventListener("click", function () {
-            scrollToGroupPanel("groupCreatePanel", "groupName");
+            openFriendsAdd("create");
           });
           mineBox.appendChild(createBtn);
         }
@@ -10991,7 +11169,7 @@
         detailCheckinsError = false;
         detailStatsPeriod = "month";
         detailNowSig = "";
-        $("groupsMain").classList.add("hidden");
+        $("friendsMain").classList.add("hidden");
         $("groupDetail").classList.remove("hidden");
         window.scrollTo({ top: 0 });
         renderGroupDetail();
@@ -11014,7 +11192,7 @@
         detailNowSig = "";
         $("groupDetail").classList.add("hidden");
         $("groupDetail").innerHTML = "";
-        $("groupsMain").classList.remove("hidden");
+        $("friendsMain").classList.remove("hidden");
         window.scrollTo({ top: 0 });
         loadGroups();
       }
@@ -11174,7 +11352,7 @@
       // Feed auto-refresh while the detail is open: fold fresh feed
       // rows in and re-render only if who-is-drinking changed.
       function syncGroupDetailFromFeed() {
-        if (!detailGroup || currentView !== "gruppen" || !detailCheckins) return;
+        if (!detailGroup || currentView !== "freunde" || !detailCheckins) return;
         var ids = (detailMembers || []).map(function (m) { return m.user_id; });
         if (!ids.length) return;
         var byId = {};
@@ -12900,7 +13078,7 @@
             inviteFailed = true;
           }
           paintInviteBanner();
-          if (groupDone) setView("gruppen");
+          if (groupDone) setView("freunde");
           else if (friendDone) setView("freunde");
         }).catch(function () {
           inviteProcessing = false;
