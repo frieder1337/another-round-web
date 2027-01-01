@@ -459,6 +459,14 @@
       .var-wheel .slot-tile .drink-glyph { font-size: 56px; line-height: 1.1; }
       .slot-tile .tap-hint { font-size: 11px; font-weight: 700; color: var(--gold-strong); visibility: hidden; }
       .var-wheel .slot-tile.center .tap-hint { visibility: visible; }
+      /* +-Kachel ganz rechts im Sorten-Rad: eigene Sorte direkt anlegen */
+      .slot-add-tile .add-glyph {
+        width: 92px; height: 92px; border-radius: 18px;
+        border: 2px dashed var(--gold); background: var(--gold-soft);
+        display: grid; place-items: center; color: var(--gold-strong);
+      }
+      .slot-add-tile .add-glyph .ico { width: 44px; height: 44px; vertical-align: 0; }
+      .slot-add-tile .slot-name { color: var(--gold-strong); }
       .slot-divider {
         display: flex; align-items: center; gap: 10px; margin: 4px 22px;
         color: var(--gold); font-size: 14px;
@@ -888,14 +896,28 @@
       .custom-drink-add { width: 100%; margin-top: 10px; }
       .custom-drink-list { margin-top: 6px; }
       .custom-drink-row {
-        display: flex; align-items: center; gap: 11px;
+        display: flex; align-items: center; gap: 11px; flex-wrap: wrap;
         padding: 10px 2px; border-top: 1px solid var(--border);
       }
       .custom-drink-emoji {
         width: 42px; height: 42px; flex: none; border-radius: 13px;
         background: var(--surface-2); display: grid; place-items: center; font-size: 22px;
       }
-      .custom-drink-body { flex: 1; min-width: 0; }
+      .custom-drink-body { flex: 1; min-width: 120px; }
+      .custom-drink-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+      .custom-drink-actions .btn-ghost { min-height: 42px; padding: 0 12px; font-size: 14px; }
+      .custom-drink-move { min-width: 42px; font-size: 17px !important; }
+      .custom-drink-move:disabled { opacity: 0.35; }
+      .custom-drinks-reset { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+      .custom-drinks-reset-btn { width: 100%; color: var(--danger); }
+      .custom-drinks-reset-btn:disabled { opacity: 0.45; }
+      .custom-drinks-reset-confirm {
+        margin-top: 10px; padding: 12px; border: 1px solid var(--border);
+        border-radius: 14px; background: var(--bg);
+      }
+      .custom-drinks-reset-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .custom-drink-sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      .custom-drink-sheet-actions .primary { flex: 1; min-width: 150px; }
       .custom-drink-name { font-weight: 750; overflow-wrap: anywhere; }
       .custom-drink-cat { color: var(--muted); font-size: 13px; margin-top: 1px; }
       .custom-drink-delete { flex: none; color: var(--danger); }
@@ -2069,53 +2091,7 @@
               <p id="profileMsg" class="form-msg" role="status"></p>
             </form>
           
-  <form id="customDrinkForm" class="panel">
-              <h3 data-i18n="customDrinks">Eigene Getränke</h3>
-              <p class="panel-note" data-i18n="customDrinksNote" data-info-note>Leg eigene Sorten an – mit eigenem Bild oder Emoji. Sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.</p>
-              <div class="custom-drink-form">
-                <label class="field" style="margin:0">
-                  <span data-i18n="customDrinkCategory">Kategorie</span>
-                  <select id="customDrinkCategory" class="text-input"></select>
-                </label>
-                <label class="field" style="margin:0">
-                  <span data-i18n="customDrinkName">Name</span>
-                  <input id="customDrinkName" class="text-input" type="text" maxlength="40" placeholder="z. B. Kellerbier" data-i18n-placeholder="customDrinkPlaceholder" autocomplete="off" />
-                </label>
-              </div>
-              <div class="field custom-drink-visual-field">
-                <span data-i18n="customDrinkVisual">Bild oder Emoji</span>
-                <div class="custom-drink-visual">
-                  <div id="customDrinkPreview" class="custom-drink-preview" aria-hidden="true">🍺</div>
-                  <div class="custom-drink-visual-actions">
-                    <div class="custom-drink-visual-btns">
-                      <button id="customDrinkImageBtn" class="btn-ghost btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span id="customDrinkImageBtnLabel" data-i18n="customDrinkImageChoose">Bild auswählen</span></button>
-                      <button id="customDrinkImageRemove" class="btn-ghost hidden" type="button" data-i18n="customDrinkImageRemove">Bild entfernen</button>
-                    </div>
-                    <input id="customDrinkImageInput" type="file" accept="image/*" class="hidden" />
-                    <input id="customDrinkRowImageInput" type="file" accept="image/*" class="hidden" />
-                    <div class="custom-drink-emoji-row">
-                      <input id="customDrinkEmoji" type="text" maxlength="16" placeholder="🍺" autocomplete="off" aria-label="oder Emoji" data-i18n-aria="customDrinkEmojiLabel" />
-                      <div class="custom-drink-emoji-picks">
-                        <button type="button" data-custom-emoji="🍺" aria-label="🍺">🍺</button>
-                        <button type="button" data-custom-emoji="🍻" aria-label="🍻">🍻</button>
-                        <button type="button" data-custom-emoji="🍷" aria-label="🍷">🍷</button>
-                        <button type="button" data-custom-emoji="🥂" aria-label="🥂">🥂</button>
-                        <button type="button" data-custom-emoji="🍸" aria-label="🍸">🍸</button>
-                        <button type="button" data-custom-emoji="🍹" aria-label="🍹">🍹</button>
-                        <button type="button" data-custom-emoji="🥃" aria-label="🥃">🥃</button>
-                        <button type="button" data-custom-emoji="🥤" aria-label="🥤">🥤</button>
-                        <button type="button" data-custom-emoji="🧃" aria-label="🧃">🧃</button>
-                        <button type="button" data-custom-emoji="☕" aria-label="☕">☕</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <p class="panel-note custom-drink-visual-note" data-i18n="customDrinkVisualNote" data-info-note>So taucht dein Getränk im Rad und im Feed auf. Bilder werden quadratisch auf 256 px verkleinert und bleiben gespeichert.</p>
-              </div>
-              <button id="customDrinkAddBtn" class="btn-gold custom-drink-add" type="submit" data-i18n="customDrinkAdd">Getränk hinzufügen</button>
-              <p id="customDrinkMsg" class="form-msg" role="status"></p>
-              <div id="customDrinkList" class="custom-drink-list"></div>
-            </form>
+
           
           </div>
           <div id="profileSectionStatistik" class="hidden" role="tabpanel">
@@ -2290,6 +2266,74 @@
               </div>
               </div>
             </details>
+            <details class="panel settings-section" id="settingsCustomDrinksSection">
+              <summary>
+                <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-beer"></use></svg></span>
+                <span class="settings-section-head">
+                  <span class="settings-section-title" data-i18n="customDrinks">Eigene Getränke</span>
+                  <span class="settings-section-hint" data-i18n="settingsCustomDrinksHint">Eigene Sorten · Reihenfolge · Zurücksetzen</span>
+                </span>
+                <span class="settings-section-chevron" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+              </summary>
+              <div class="settings-section-body">
+  <form id="customDrinkForm">
+              <p class="panel-note" data-i18n="customDrinksNote" data-info-note>Eigene Sorten tauchen im Sorten-Rad unter ihrer Kategorie auf – ganz rechts im Rad legst du über das + direkt eine neue an. Hier kannst du sie bearbeiten, sortieren, löschen oder alles auf Standard zurücksetzen.</p>
+              <div class="custom-drink-form">
+                <label class="field" style="margin:0">
+                  <span data-i18n="customDrinkCategory">Kategorie</span>
+                  <select id="customDrinkCategory" class="text-input"></select>
+                </label>
+                <label class="field" style="margin:0">
+                  <span data-i18n="customDrinkName">Name</span>
+                  <input id="customDrinkName" class="text-input" type="text" maxlength="40" placeholder="z. B. Kellerbier" data-i18n-placeholder="customDrinkPlaceholder" autocomplete="off" />
+                </label>
+              </div>
+              <div class="field custom-drink-visual-field">
+                <span data-i18n="customDrinkVisual">Bild oder Emoji</span>
+                <div class="custom-drink-visual">
+                  <div id="customDrinkPreview" class="custom-drink-preview" aria-hidden="true">🍺</div>
+                  <div class="custom-drink-visual-actions">
+                    <div class="custom-drink-visual-btns">
+                      <button id="customDrinkImageBtn" class="btn-ghost btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span id="customDrinkImageBtnLabel" data-i18n="customDrinkImageChoose">Bild auswählen</span></button>
+                      <button id="customDrinkImageRemove" class="btn-ghost hidden" type="button" data-i18n="customDrinkImageRemove">Bild entfernen</button>
+                    </div>
+                    <input id="customDrinkImageInput" type="file" accept="image/*" class="hidden" />
+                    <input id="customDrinkRowImageInput" type="file" accept="image/*" class="hidden" />
+                    <div class="custom-drink-emoji-row">
+                      <input id="customDrinkEmoji" type="text" maxlength="16" placeholder="🍺" autocomplete="off" aria-label="oder Emoji" data-i18n-aria="customDrinkEmojiLabel" />
+                      <div class="custom-drink-emoji-picks">
+                        <button type="button" data-custom-emoji="🍺" aria-label="🍺">🍺</button>
+                        <button type="button" data-custom-emoji="🍻" aria-label="🍻">🍻</button>
+                        <button type="button" data-custom-emoji="🍷" aria-label="🍷">🍷</button>
+                        <button type="button" data-custom-emoji="🥂" aria-label="🥂">🥂</button>
+                        <button type="button" data-custom-emoji="🍸" aria-label="🍸">🍸</button>
+                        <button type="button" data-custom-emoji="🍹" aria-label="🍹">🍹</button>
+                        <button type="button" data-custom-emoji="🥃" aria-label="🥃">🥃</button>
+                        <button type="button" data-custom-emoji="🥤" aria-label="🥤">🥤</button>
+                        <button type="button" data-custom-emoji="🧃" aria-label="🧃">🧃</button>
+                        <button type="button" data-custom-emoji="☕" aria-label="☕">☕</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="panel-note custom-drink-visual-note" data-i18n="customDrinkVisualNote" data-info-note>So taucht dein Getränk im Rad und im Feed auf. Bilder werden quadratisch auf 256 px verkleinert und bleiben gespeichert.</p>
+              </div>
+              <button id="customDrinkAddBtn" class="btn-gold custom-drink-add" type="submit" data-i18n="customDrinkAdd">Getränk hinzufügen</button>
+              <p id="customDrinkMsg" class="form-msg" role="status"></p>
+              <div id="customDrinkList" class="custom-drink-list"></div>
+              <div class="custom-drinks-reset">
+                <button id="customDrinksResetBtn" class="btn-ghost custom-drinks-reset-btn" type="button" data-i18n="customDrinksReset">Auf Standard zurücksetzen</button>
+                <div id="customDrinksResetConfirm" class="custom-drinks-reset-confirm hidden" role="alertdialog" aria-labelledby="customDrinksResetConfirmText">
+                  <p id="customDrinksResetConfirmText" class="panel-note" style="margin:0" data-i18n="customDrinksResetConfirm">Alle eigenen Getränke löschen? Übrig bleiben nur die Standard-Sorten in jeder Kategorie.</p>
+                  <div class="custom-drinks-reset-actions">
+                    <button id="customDrinksResetYes" class="btn-ghost btn-small custom-drink-delete" type="button" data-i18n="customDrinksResetYes">Ja, zurücksetzen</button>
+                    <button id="customDrinksResetCancel" class="btn-ghost btn-small" type="button" data-i18n="cancel">Abbrechen</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+              </div>
+            </details>
             <details class="panel settings-section">
               <summary>
                 <span class="settings-section-icon"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg></span>
@@ -2366,6 +2410,62 @@
         </nav>
       </section>
     </main>
+
+    <div id="customDrinkSheetOverlay" class="notif-overlay sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="customDrinkSheetTitle">
+      <div class="notif-panel">
+        <div class="notif-head">
+          <h2 id="customDrinkSheetTitle">Eigene Sorte hinzufügen</h2>
+          <button id="customDrinkSheetClose" class="btn-ghost btn-small" type="button" data-i18n="close">Schließen</button>
+        </div>
+        <p class="panel-note" data-i18n="customDrinkSheetNote" data-info-note>Name, Kategorie und Bild oder Emoji – die Sorte taucht danach im Sorten-Rad unter ihrer Kategorie auf. Bilder werden quadratisch auf 256 px verkleinert.</p>
+        <form id="customDrinkSheetForm">
+          <div class="custom-drink-form">
+            <label class="field" style="margin:0">
+              <span data-i18n="customDrinkCategory">Kategorie</span>
+              <select id="customDrinkSheetCategory" class="text-input"></select>
+            </label>
+            <label class="field" style="margin:0">
+              <span data-i18n="customDrinkName">Name</span>
+              <input id="customDrinkSheetName" class="text-input" type="text" maxlength="40" placeholder="z. B. Kellerbier" data-i18n-placeholder="customDrinkPlaceholder" autocomplete="off" />
+            </label>
+          </div>
+          <div class="field custom-drink-visual-field">
+            <span data-i18n="customDrinkVisual">Bild oder Emoji</span>
+            <div class="custom-drink-visual">
+              <div id="customDrinkSheetPreview" class="custom-drink-preview" aria-hidden="true">🍺</div>
+              <div class="custom-drink-visual-actions">
+                <div class="custom-drink-visual-btns">
+                  <button id="customDrinkSheetImageBtn" class="btn-ghost btn-ico" type="button"><svg class="ico" aria-hidden="true"><use href="#i-camera"></use></svg><span id="customDrinkSheetImageBtnLabel" data-i18n="customDrinkImageChoose">Bild auswählen</span></button>
+                  <button id="customDrinkSheetImageRemove" class="btn-ghost hidden" type="button" data-i18n="customDrinkImageRemove">Bild entfernen</button>
+                </div>
+                <input id="customDrinkSheetImageInput" type="file" accept="image/*" class="hidden" />
+                <div class="custom-drink-emoji-row">
+                  <input id="customDrinkSheetEmoji" type="text" maxlength="16" placeholder="🍺" autocomplete="off" aria-label="oder Emoji" data-i18n-aria="customDrinkEmojiLabel" />
+                  <div class="custom-drink-emoji-picks">
+                        <button type="button" data-sheet-emoji="🍺" aria-label="🍺">🍺</button>
+                        <button type="button" data-sheet-emoji="🍻" aria-label="🍻">🍻</button>
+                        <button type="button" data-sheet-emoji="🍷" aria-label="🍷">🍷</button>
+                        <button type="button" data-sheet-emoji="🥂" aria-label="🥂">🥂</button>
+                        <button type="button" data-sheet-emoji="🍸" aria-label="🍸">🍸</button>
+                        <button type="button" data-sheet-emoji="🍹" aria-label="🍹">🍹</button>
+                        <button type="button" data-sheet-emoji="🥃" aria-label="🥃">🥃</button>
+                        <button type="button" data-sheet-emoji="🥤" aria-label="🥤">🥤</button>
+                        <button type="button" data-sheet-emoji="🧃" aria-label="🧃">🧃</button>
+                        <button type="button" data-sheet-emoji="☕" aria-label="☕">☕</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="customDrinkSheetMsg" class="form-msg" role="status"></p>
+          <div class="custom-drink-sheet-actions">
+            <button id="customDrinkSheetDelete" class="btn-ghost custom-drink-delete hidden" type="button" data-i18n="delete">Löschen</button>
+            <button id="customDrinkSheetCancel" class="btn-ghost" type="button" data-i18n="cancel">Abbrechen</button>
+            <button id="customDrinkSheetSubmit" class="primary" type="submit">Getränk hinzufügen</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <div id="editOverlay" class="notif-overlay hidden" role="dialog" aria-modal="true" aria-label="Dein Check-in bearbeiten" data-i18n-aria="editCheckin">
       <div class="notif-panel">
@@ -2988,7 +3088,7 @@
           deleteAccountBackendMissing: "Konto löschen ist auf dem Server noch nicht freigeschaltet (assets/supabase-app-store-readiness.sql einmalig im Supabase SQL-Editor ausführen). Dein Konto wurde nicht gelöscht.",
           accountDeleted: "Dein Konto wurde endgültig gelöscht.",
           customDrinks: "Eigene Getränke",
-          customDrinksNote: "Leg eigene Sorten an – mit eigenem Bild oder Emoji. Sie tauchen im Getränke-Rad unter ihrer Kategorie auf und lassen sich hier wieder löschen.",
+          customDrinksNote: "Eigene Sorten tauchen im Sorten-Rad unter ihrer Kategorie auf – ganz rechts im Rad legst du über das + direkt eine neue an. Hier kannst du sie bearbeiten, sortieren, löschen oder alles auf Standard zurücksetzen.",
           customDrinkVisual: "Bild oder Emoji",
           customDrinkImageChoose: "Bild auswählen", customDrinkImageChange: "Bild ändern",
           customDrinkImageRemove: "Bild entfernen", customDrinkEmojiLabel: "oder Emoji",
@@ -3000,13 +3100,30 @@
           customDrinkCategory: "Kategorie", customDrinkName: "Name",
           customDrinkPlaceholder: "z. B. Kellerbier",
           customDrinkAdd: "Getränk hinzufügen",
-          customDrinksEmpty: "Noch keine eigenen Getränke. Leg oben deine erste Sorte an!",
+          customDrinksEmpty: "Noch keine eigenen Getränke. Leg hier oder über das + im Sorten-Rad deine erste Sorte an!",
           customDrinkAdded: "„{name}“ ist jetzt unter {category} im Getränke-Rad.",
           customDrinkDeleted: "„{name}“ gelöscht.",
           customDrinkDeleteAria: "Eigenes Getränk {name} löschen",
           customDrinkInvalid: "Gib einen Namen mit 2 bis 40 Zeichen ein (ohne „·“).",
           customDrinkDuplicate: "„{name}“ gibt es unter {category} schon.",
           customDrinkLimit: "Mehr als 50 eigene Getränke gehen nicht – lösch zuerst eins.",
+          settingsCustomDrinksHint: "Eigene Sorten · Reihenfolge · Zurücksetzen",
+          customDrinkAddTile: "Eigene Sorte", customDrinkAddTileHint: "Hinzufügen",
+          customDrinkAddTileAria: "Eigene Sorte hinzufügen",
+          customDrinkAddTileBtn: "+ Eigene Sorte hinzufügen",
+          customDrinkSheetNote: "Name, Kategorie und Bild oder Emoji – die Sorte taucht danach im Sorten-Rad unter ihrer Kategorie auf. Bilder werden quadratisch auf 256 px verkleinert.",
+          customDrinkSheetAddTitle: "Eigene Sorte hinzufügen",
+          customDrinkSheetEditTitle: "Eigene Sorte bearbeiten",
+          customDrinkEdit: "Bearbeiten",
+          customDrinkEditAria: "Eigenes Getränk {name} bearbeiten",
+          customDrinkSave: "Änderungen speichern",
+          customDrinkSaved: "„{name}“ gespeichert.",
+          customDrinkMoveUpAria: "{name} im Sorten-Rad nach vorne schieben",
+          customDrinkMoveDownAria: "{name} im Sorten-Rad nach hinten schieben",
+          customDrinksReset: "Auf Standard zurücksetzen",
+          customDrinksResetConfirm: "Alle eigenen Getränke löschen? Übrig bleiben nur die Standard-Sorten in jeder Kategorie.",
+          customDrinksResetYes: "Ja, zurücksetzen",
+          customDrinksResetDone: "Eigene Getränke gelöscht – es gelten wieder die Standard-Sorten.",
           drinkImageStyle: "Getränkebilder",
           drinkStyleAi: "KI-Bilder", drinkStyleEmoji: "Emoji", drinkStyleCustom: "Eigenes Bild",
           customImageNote: "Lad für ein Getränk oder eine ganze Kategorie ein eigenes Bild hoch. Es gilt nur für deine Ansicht auf diesem Gerät – wo keins hinterlegt ist, bleibt das KI-Bild.",
@@ -3566,7 +3683,7 @@
           deleteAccountBackendMissing: "Account deletion isn't enabled on the server yet (run assets/supabase-app-store-readiness.sql once in the Supabase SQL editor). Your account was not deleted.",
           accountDeleted: "Your account has been permanently deleted.",
           customDrinks: "Your own drinks",
-          customDrinksNote: "Add your own drinks – with your own image or an emoji. They show up in the drink wheel under their category and can be deleted here.",
+          customDrinksNote: "Your drinks show up in the drink wheel under their category – use the + at the far right of the wheel to add one right there. Here you can edit, reorder or delete them, or reset everything to the standard drinks.",
           customDrinkVisual: "Image or emoji",
           customDrinkImageChoose: "Choose image", customDrinkImageChange: "Change image",
           customDrinkImageRemove: "Remove image", customDrinkEmojiLabel: "or emoji",
@@ -3578,13 +3695,30 @@
           customDrinkCategory: "Category", customDrinkName: "Name",
           customDrinkPlaceholder: "e.g. Kellerbier",
           customDrinkAdd: "Add drink",
-          customDrinksEmpty: "No drinks of your own yet. Add your first one above!",
+          customDrinksEmpty: "No drinks of your own yet. Add your first one here or via the + in the drink wheel!",
           customDrinkAdded: "“{name}” is now in the drink wheel under {category}.",
           customDrinkDeleted: "“{name}” deleted.",
           customDrinkDeleteAria: "Delete your drink {name}",
           customDrinkInvalid: "Enter a name with 2 to 40 characters (no “·”).",
           customDrinkDuplicate: "“{name}” already exists under {category}.",
           customDrinkLimit: "50 of your own drinks is the limit – delete one first.",
+          settingsCustomDrinksHint: "Your drinks · Order · Reset",
+          customDrinkAddTile: "Your drink", customDrinkAddTileHint: "Add yours",
+          customDrinkAddTileAria: "Add your own drink",
+          customDrinkAddTileBtn: "+ Add your own drink",
+          customDrinkSheetNote: "Name, category and image or emoji – your drink then shows up in the drink wheel under its category. Images are cropped square and shrunk to 256 px.",
+          customDrinkSheetAddTitle: "Add your own drink",
+          customDrinkSheetEditTitle: "Edit your drink",
+          customDrinkEdit: "Edit",
+          customDrinkEditAria: "Edit your drink {name}",
+          customDrinkSave: "Save changes",
+          customDrinkSaved: "“{name}” saved.",
+          customDrinkMoveUpAria: "Move {name} earlier in the drink wheel",
+          customDrinkMoveDownAria: "Move {name} later in the drink wheel",
+          customDrinksReset: "Reset to standard",
+          customDrinksResetConfirm: "Delete all of your own drinks? Only the standard drinks in each category will remain.",
+          customDrinksResetYes: "Yes, reset",
+          customDrinksResetDone: "Your drinks are deleted – the standard drinks are back.",
           drinkImageStyle: "Drink images",
           drinkStyleAi: "AI images", drinkStyleEmoji: "Emoji", drinkStyleCustom: "Your image",
           customImageNote: "Upload your own image for a drink or a whole category. It only applies to your view on this device – where none is set, the AI image stays.",
@@ -5181,6 +5315,21 @@
           });
           wheel.appendChild(btn);
         });
+        if (isVariant) {
+          // Ganz rechts: +-Kachel zum direkten Anlegen einer eigenen
+          // Sorte (aktuelle Kategorie ist im Sheet vorausgewählt).
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "slot-tile slot-add-tile";
+          addBtn.setAttribute("data-add-tile", "1");
+          addBtn.setAttribute("aria-label", t("customDrinkAddTileAria"));
+          addBtn.innerHTML =
+            '<span class="add-glyph">' + icon("plus") + "</span>" +
+            '<span class="slot-name">' + esc(t("customDrinkAddTile")) + "</span>" +
+            '<span class="tap-hint">' + esc(t("customDrinkAddTileHint")) + "</span>";
+          addBtn.addEventListener("click", function () { openCustomDrinkSheet(); });
+          wheel.appendChild(addBtn);
+        }
       }
 
       function buildSlotMachine() {
@@ -5225,17 +5374,23 @@
           tile.classList.toggle("selected", !!(mine && v && mine.drink === v.key));
         }
         var drink = currentDrink();
-        var checkedInHere = !!(mine && mine.drink === drink.key);
+        var onAddTile = varIndex >= variantsForCategory(currentCategory()).length;
+        var checkedInHere = !onAddTile && !!(mine && mine.drink === drink.key);
         // Beim Auswählen hilft die Kategorie als Kontext ("Bier · Helles");
         // ist man mit genau diesem Drink eingecheckt, steht wie im Feed
         // nur noch der Drink da ("Helles").
-        $("slotSelection").innerHTML = checkedInHere
-          ? esc(drink.variantLabel)
-          : '<span class="sel-cat">' + esc(categoryLabel(drink.category)) + " ·</span> " + esc(drink.variantLabel);
+        $("slotSelection").innerHTML = onAddTile
+          ? '<span class="sel-cat">' + esc(categoryLabel(currentCategory().label)) + " ·</span> " + esc(t("customDrinkAddTile"))
+          : checkedInHere
+            ? esc(drink.variantLabel)
+            : '<span class="sel-cat">' + esc(categoryLabel(drink.category)) + " ·</span> " + esc(drink.variantLabel);
         var btn = $("slotCheckinBtn");
         if (checkingIn) {
           btn.disabled = true;
           btn.textContent = t("checkingIn");
+        } else if (onAddTile) {
+          btn.disabled = false;
+          btn.textContent = t("customDrinkAddTileBtn");
         } else if (checkedInHere) {
           btn.disabled = false;
           btn.textContent = t("checkedInAs", { drink: drink.variantLabel });
@@ -5278,6 +5433,10 @@
       }, { passive: true });
 
       $("slotCheckinBtn").addEventListener("click", function () {
+        if (varIndex >= variantsForCategory(currentCategory()).length) {
+          openCustomDrinkSheet();
+          return;
+        }
         var centerTile = $("varWheel").children[varIndex];
         checkIn(currentDrink(), centerTile);
       });
@@ -9400,6 +9559,8 @@
         if (previous) select.value = previous;
         if (!select.value) select.value = CATEGORIES[0].label;
         paintCustomDrinkPreview();
+        var resetBtn = $("customDrinksResetBtn");
+        if (resetBtn) resetBtn.disabled = !customDrinks.length;
 
         var list = $("customDrinkList");
         list.innerHTML = "";
@@ -9414,7 +9575,9 @@
         customDrinks.slice().sort(function (a, b) {
           var byCat = CATEGORIES.findIndex(function (c) { return c.label === a.category; }) -
             CATEGORIES.findIndex(function (c) { return c.label === b.category; });
-          return byCat || a.name.localeCompare(b.name, locale());
+          // Innerhalb der Kategorie gilt die gespeicherte Reihenfolge
+          // (so steht sie auch im Sorten-Rad; ↑/↓ ändert sie).
+          return byCat;
         }).forEach(function (drink) {
           var cat = CATEGORIES.filter(function (c) { return c.label === drink.category; })[0];
           var row = document.createElement("div");
@@ -9439,36 +9602,41 @@
           catEl.textContent = categoryLabel(drink.category);
           body.appendChild(nameEl);
           body.appendChild(catEl);
+          var actions = document.createElement("span");
+          actions.className = "custom-drink-actions";
+          var siblings = customDrinks.filter(function (d) { return d.category === drink.category; });
+          var siblingIndex = siblings.indexOf(drink);
+          [["\u2191", -1, "customDrinkMoveUpAria", siblingIndex <= 0],
+           ["\u2193", 1, "customDrinkMoveDownAria", siblingIndex >= siblings.length - 1]
+          ].forEach(function (spec) {
+            var moveBtn = document.createElement("button");
+            moveBtn.type = "button";
+            moveBtn.className = "btn-ghost btn-small custom-drink-move";
+            moveBtn.textContent = spec[0];
+            moveBtn.disabled = spec[3];
+            moveBtn.setAttribute("aria-label", t(spec[2], { name: drink.name }));
+            moveBtn.setAttribute("data-custom-move",
+              encodeURIComponent(drink.category) + "|" + encodeURIComponent(drink.name) + "|" + spec[1]);
+            moveBtn.addEventListener("click", function () { moveCustomDrink(drink, spec[1]); });
+            actions.appendChild(moveBtn);
+          });
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn-ghost btn-small";
+          editBtn.textContent = t("customDrinkEdit");
+          editBtn.setAttribute("aria-label", t("customDrinkEditAria", { name: drink.name }));
+          editBtn.addEventListener("click", function () { openCustomDrinkSheet(drink); });
+          actions.appendChild(editBtn);
           var del = document.createElement("button");
           del.type = "button";
           del.className = "btn-ghost btn-small custom-drink-delete";
           del.textContent = t("delete");
           del.setAttribute("aria-label", t("customDrinkDeleteAria", { name: drink.name }));
-          del.addEventListener("click", function () {
-            customDrinks = customDrinks.filter(function (d) {
-              return !(d.category === drink.category && d.name === drink.name);
-            });
-            persistCustomDrinks();
-            refreshVariantWheel();
-            renderCustomDrinks();
-            var msg = $("customDrinkMsg");
-            msg.className = "form-msg ok";
-            msg.textContent = t("customDrinkDeleted", { name: drink.name });
-            toast(t("customDrinkDeleted", { name: drink.name }));
-          });
-          var imgBtn = document.createElement("button");
-          imgBtn.type = "button";
-          imgBtn.className = "btn-ghost btn-small btn-ico";
-          imgBtn.innerHTML = icon("camera") + "<span>" + esc(t("customDrinkImageShort")) + "</span>";
-          imgBtn.setAttribute("aria-label", t("customDrinkImageAria", { name: drink.name }));
-          imgBtn.addEventListener("click", function () {
-            customDrinkRowImageTarget = { category: drink.category, name: drink.name };
-            $("customDrinkRowImageInput").click();
-          });
+          del.addEventListener("click", function () { deleteCustomDrink(drink); });
+          actions.appendChild(del);
           row.appendChild(emoji);
           row.appendChild(body);
-          row.appendChild(imgBtn);
-          row.appendChild(del);
+          row.appendChild(actions);
           list.appendChild(row);
         });
       }
@@ -9596,6 +9764,318 @@
         msg.className = "form-msg ok";
         msg.textContent = t("customDrinkAdded", { name: name, category: categoryLabel(cat.label) });
         toast(t("customDrinkAdded", { name: name, category: categoryLabel(cat.label) }));
+      });
+
+      /* ===== Eigene Getränke verwalten: Sheet (Rad-+, Bearbeiten),
+         Reihenfolge, Löschen, Reset auf Standard ===== */
+      // Lieblingsgetränke, die auf eine umbenannte/gelöschte eigene
+      // Sorte zeigen, mit umziehen lassen (Auswahl + Profil). Gibt eine
+      // Funktion zurück, die die Auswahl nach refreshVariantWheel()
+      // wieder setzt (das Rad baut die Favoriten-Selects neu).
+      function remapFavoriteDrinks(pairs) {
+        function remapValue(value) {
+          for (var i = 0; i < pairs.length; i++) {
+            if (value === pairs[i][0]) return pairs[i][1];
+          }
+          return value;
+        }
+        var favIds = ["favDrink1", "favDrink2", "favDrink3"];
+        var favValues = favIds.map(function (id) { return $(id) ? $(id).value : ""; });
+        var nextValues = favValues.map(function (value, i) {
+          var mapped = remapValue(value);
+          if (mapped === null) {
+            mapped = FAV_DEFAULTS.filter(function (d) {
+              return favValues.indexOf(d) === -1;
+            })[0] || FAV_DEFAULTS[i] || FAV_DEFAULTS[0];
+          }
+          return mapped;
+        });
+        if (profile && Array.isArray(profile.favorite_drinks)) {
+          var before = profile.favorite_drinks.slice();
+          var after = before.map(function (value) {
+            var mapped = remapValue(value);
+            if (mapped === null) {
+              mapped = FAV_DEFAULTS.filter(function (d) {
+                return before.indexOf(d) === -1;
+              })[0] || FAV_DEFAULTS[0];
+            }
+            return mapped;
+          }).filter(function (value, i, arr) { return arr.indexOf(value) === i; });
+          if (JSON.stringify(after) !== JSON.stringify(before)) {
+            profile.favorite_drinks = after;
+            if (session) {
+              api("/rest/v1/profiles?id=eq." + encodeURIComponent(session.user.id), {
+                method: "PATCH",
+                prefer: "return=minimal",
+                body: { favorite_drinks: after }
+              }).catch(function () { /* Profil speichern korrigiert es sonst */ });
+            }
+          }
+        }
+        return function () {
+          favIds.forEach(function (id, i) {
+            if ($(id) && nextValues[i]) $(id).value = nextValues[i];
+          });
+        };
+      }
+      function customDrinkKeyOf(drink) { return drink.category + " · " + drink.name; }
+      function deleteCustomDrink(drink) {
+        var restoreFavs = remapFavoriteDrinks([[customDrinkKeyOf(drink), null]]);
+        customDrinks = customDrinks.filter(function (d) {
+          return !(d.category === drink.category && d.name === drink.name);
+        });
+        persistCustomDrinks();
+        refreshVariantWheel();
+        restoreFavs();
+        renderCustomDrinks();
+        var msg = $("customDrinkMsg");
+        msg.className = "form-msg ok";
+        msg.textContent = t("customDrinkDeleted", { name: drink.name });
+        toast(t("customDrinkDeleted", { name: drink.name }));
+      }
+      function moveCustomDrink(drink, dir) {
+        var index = customDrinks.indexOf(drink);
+        if (index === -1) return;
+        var swapIndex = -1;
+        for (var i = index + dir; i >= 0 && i < customDrinks.length; i += dir) {
+          if (customDrinks[i].category === drink.category) { swapIndex = i; break; }
+        }
+        if (swapIndex === -1) return;
+        var other = customDrinks[swapIndex];
+        customDrinks[swapIndex] = drink;
+        customDrinks[index] = other;
+        if (!persistCustomDrinks()) {
+          customDrinks[index] = drink;
+          customDrinks[swapIndex] = other;
+          var msg = $("customDrinkMsg");
+          msg.className = "form-msg error";
+          msg.textContent = t("customDrinkImageTooBig");
+          return;
+        }
+        refreshVariantWheel();
+        renderCustomDrinks();
+        var focusKey = encodeURIComponent(drink.category) + "|" +
+          encodeURIComponent(drink.name) + "|" + dir;
+        var focusBtn = document.querySelector('[data-custom-move="' + focusKey + '"]');
+        if (focusBtn && !focusBtn.disabled) focusBtn.focus();
+      }
+      // Reset auf Standard: alle eigenen Getränke weg, Standard-Sorten
+      // bleiben (mit Rückfrage, kein stilles Löschen).
+      $("customDrinksResetBtn").addEventListener("click", function () {
+        $("customDrinksResetConfirm").classList.remove("hidden");
+        $("customDrinksResetYes").focus();
+      });
+      $("customDrinksResetCancel").addEventListener("click", function () {
+        $("customDrinksResetConfirm").classList.add("hidden");
+        $("customDrinksResetBtn").focus();
+      });
+      $("customDrinksResetYes").addEventListener("click", function () {
+        var restoreFavs = remapFavoriteDrinks(customDrinks.map(function (d) {
+          return [customDrinkKeyOf(d), null];
+        }));
+        customDrinks = [];
+        persistCustomDrinks();
+        $("customDrinksResetConfirm").classList.add("hidden");
+        refreshVariantWheel();
+        restoreFavs();
+        renderCustomDrinks();
+        var msg = $("customDrinkMsg");
+        msg.className = "form-msg ok";
+        msg.textContent = t("customDrinksResetDone");
+        toast(t("customDrinksResetDone"));
+      });
+
+      var customDrinkSheetTarget = null; // {category, name} beim Bearbeiten, sonst null
+      var pendingSheetDrinkImage = "";
+      function paintCustomDrinkSheetPreview() {
+        var preview = $("customDrinkSheetPreview");
+        if (!preview) return;
+        var cat = CATEGORIES.filter(function (c) {
+          return c.label === $("customDrinkSheetCategory").value;
+        })[0] || CATEGORIES[0];
+        var emoji = cleanDrinkEmoji($("customDrinkSheetEmoji").value) || cat.emoji;
+        if (pendingSheetDrinkImage) {
+          preview.innerHTML = '<img src="' + esc(pendingSheetDrinkImage) + '" alt="" />';
+        } else {
+          preview.textContent = emoji;
+        }
+        $("customDrinkSheetImageRemove").classList.toggle("hidden", !pendingSheetDrinkImage);
+        $("customDrinkSheetImageBtnLabel").textContent =
+          t(pendingSheetDrinkImage ? "customDrinkImageChange" : "customDrinkImageChoose");
+        $("customDrinkSheetEmoji").placeholder = cat.emoji;
+      }
+      function paintCustomDrinkSheetLang() {
+        var select = $("customDrinkSheetCategory");
+        var previous = select.value;
+        select.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          var opt = document.createElement("option");
+          opt.value = cat.label;
+          opt.textContent = cat.emoji + " " + categoryLabel(cat.label);
+          select.appendChild(opt);
+        });
+        if (previous) select.value = previous;
+        $("customDrinkSheetTitle").textContent =
+          t(customDrinkSheetTarget ? "customDrinkSheetEditTitle" : "customDrinkSheetAddTitle");
+        $("customDrinkSheetSubmit").textContent =
+          t(customDrinkSheetTarget ? "customDrinkSave" : "customDrinkAdd");
+        paintCustomDrinkSheetPreview();
+      }
+      function openCustomDrinkSheet(drink) {
+        customDrinkSheetTarget = drink ? { category: drink.category, name: drink.name } : null;
+        pendingSheetDrinkImage = drink && drink.image ? drink.image : "";
+        $("customDrinkSheetName").value = drink ? drink.name : "";
+        $("customDrinkSheetEmoji").value = drink && drink.emoji ? drink.emoji : "";
+        $("customDrinkSheetDelete").classList.toggle("hidden", !drink);
+        var msg = $("customDrinkSheetMsg");
+        msg.className = "form-msg";
+        msg.textContent = "";
+        paintCustomDrinkSheetLang();
+        // Aus dem Rad: aktuelle Kategorie vorauswählen; beim Bearbeiten
+        // die Kategorie der Sorte.
+        $("customDrinkSheetCategory").value = drink ? drink.category : currentCategory().label;
+        paintCustomDrinkSheetPreview();
+        $("customDrinkSheetOverlay").classList.remove("hidden");
+        setTimeout(function () { $("customDrinkSheetName").focus(); }, 30);
+      }
+      function closeCustomDrinkSheet() {
+        $("customDrinkSheetOverlay").classList.add("hidden");
+        customDrinkSheetTarget = null;
+        pendingSheetDrinkImage = "";
+      }
+      $("customDrinkSheetClose").addEventListener("click", closeCustomDrinkSheet);
+      $("customDrinkSheetCancel").addEventListener("click", closeCustomDrinkSheet);
+      $("customDrinkSheetOverlay").addEventListener("click", function (ev) {
+        if (ev.target === this) closeCustomDrinkSheet();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" &&
+            !$("customDrinkSheetOverlay").classList.contains("hidden")) {
+          closeCustomDrinkSheet();
+        }
+      });
+      $("customDrinkSheetCategory").addEventListener("change", paintCustomDrinkSheetPreview);
+      $("customDrinkSheetImageBtn").addEventListener("click", function () {
+        $("customDrinkSheetImageInput").click();
+      });
+      $("customDrinkSheetImageInput").addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        this.value = "";
+        if (!file) return;
+        var msg = $("customDrinkSheetMsg");
+        msg.className = "form-msg";
+        msg.textContent = t("saving");
+        compressDrinkImage(file).then(function (dataUrl) {
+          pendingSheetDrinkImage = dataUrl;
+          paintCustomDrinkSheetPreview();
+          msg.textContent = "";
+        }).catch(function () {
+          msg.textContent = t("customImageFailed");
+          msg.classList.add("error");
+        });
+      });
+      $("customDrinkSheetImageRemove").addEventListener("click", function () {
+        pendingSheetDrinkImage = "";
+        paintCustomDrinkSheetPreview();
+      });
+      $("customDrinkSheetEmoji").addEventListener("input", function () {
+        if (cleanDrinkEmoji(this.value)) pendingSheetDrinkImage = "";
+        paintCustomDrinkSheetPreview();
+      });
+      document.querySelectorAll("[data-sheet-emoji]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          $("customDrinkSheetEmoji").value = btn.getAttribute("data-sheet-emoji");
+          pendingSheetDrinkImage = "";
+          paintCustomDrinkSheetPreview();
+        });
+      });
+      $("customDrinkSheetDelete").addEventListener("click", function () {
+        if (!customDrinkSheetTarget) return;
+        var drink = customDrinkDef(customDrinkSheetTarget.category, customDrinkSheetTarget.name);
+        closeCustomDrinkSheet();
+        if (drink) deleteCustomDrink(drink);
+      });
+      $("customDrinkSheetForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var msg = $("customDrinkSheetMsg");
+        msg.className = "form-msg";
+        var cat = CATEGORIES.filter(function (c) {
+          return c.label === $("customDrinkSheetCategory").value;
+        })[0] || CATEGORIES[0];
+        var name = $("customDrinkSheetName").value.replace(/\s+/g, " ").trim();
+        var target = customDrinkSheetTarget;
+        if (name.length < 2 || name.length > 40 || name.indexOf("·") !== -1) {
+          msg.textContent = t("customDrinkInvalid");
+          msg.classList.add("error");
+          return;
+        }
+        if (hasBlockedDrugTerm(name)) {
+          msg.textContent = t("drugNameBlockedDrink");
+          msg.classList.add("error");
+          return;
+        }
+        var duplicate = variantsForCategory(cat).some(function (v) {
+          if (target && v.custom && v.category === target.category &&
+              v.label.toLowerCase() === target.name.toLowerCase()) return false;
+          return v.label.toLowerCase() === name.toLowerCase();
+        });
+        if (duplicate) {
+          msg.textContent = t("customDrinkDuplicate", { name: name, category: categoryLabel(cat.label) });
+          msg.classList.add("error");
+          return;
+        }
+        if (!target && customDrinks.length >= 50) {
+          msg.textContent = t("customDrinkLimit");
+          msg.classList.add("error");
+          return;
+        }
+        var entry = { category: cat.label, name: name };
+        var chosenEmoji = cleanDrinkEmoji($("customDrinkSheetEmoji").value);
+        if (chosenEmoji) entry.emoji = chosenEmoji;
+        if (pendingSheetDrinkImage) entry.image = pendingSheetDrinkImage;
+        var restoreFavs = null;
+        var editIndex = -1, previousEntry = null;
+        if (target) {
+          for (var i = 0; i < customDrinks.length; i++) {
+            if (customDrinks[i].category === target.category &&
+                customDrinks[i].name === target.name) { editIndex = i; break; }
+          }
+          if (editIndex === -1) { closeCustomDrinkSheet(); return; }
+          previousEntry = customDrinks[editIndex];
+          restoreFavs = remapFavoriteDrinks([[
+            target.category + " · " + target.name, cat.label + " · " + name
+          ]]);
+          customDrinks[editIndex] = entry;
+        } else {
+          customDrinks.push(entry);
+        }
+        if (!persistCustomDrinks()) {
+          if (target) customDrinks[editIndex] = previousEntry;
+          else customDrinks.pop();
+          msg.textContent = t("customDrinkImageTooBig");
+          msg.classList.add("error");
+          return;
+        }
+        // Neue/geänderte Sorte im Rad zentrieren, damit man sie direkt sieht.
+        var variants = variantsForCategory(cat);
+        for (var j = 0; j < variants.length; j++) {
+          if (variants[j].custom && variants[j].label === name) {
+            variantMemory[cat.label] = j;
+            if (currentCategory().label === cat.label) varIndex = j;
+            break;
+          }
+        }
+        refreshVariantWheel();
+        if (restoreFavs) restoreFavs();
+        renderCustomDrinks();
+        closeCustomDrinkSheet();
+        var doneText = target
+          ? t("customDrinkSaved", { name: name })
+          : t("customDrinkAdded", { name: name, category: categoryLabel(cat.label) });
+        var settingsMsg = $("customDrinkMsg");
+        settingsMsg.className = "form-msg ok";
+        settingsMsg.textContent = doneText;
+        toast(doneText);
       });
 
       /* ================= Getränkebilder (Einstellungen) ================= */
@@ -13456,6 +13936,11 @@
         if (sel) sel.value = langPref;
         paintThemeSelect();
         if (typeof paintCustomDrinkPreview === "function") paintCustomDrinkPreview();
+        if (typeof renderCustomDrinks === "function") renderCustomDrinks();
+        if (typeof paintCustomDrinkSheetLang === "function" &&
+            !$("customDrinkSheetOverlay").classList.contains("hidden")) {
+          paintCustomDrinkSheetLang();
+        }
         paintFeedWindowPref();
         paintVisibilityPrefs();
         if (typeof renderBlockedList === "function") renderBlockedList();
@@ -13472,7 +13957,7 @@
         renderWrappedTeaser();
         if (!$("wrappedOverlay").classList.contains("hidden")) renderWrapped();
         // Transient messages are re-created in the new language on demand.
-        ["profileMsg", "settingsMsg", "usernameMsg", "customDrinkMsg", "customImageMsg", "changeEmailMsg", "resetMsg"].forEach(function (id) {
+        ["profileMsg", "settingsMsg", "usernameMsg", "customDrinkMsg", "customDrinkSheetMsg", "customImageMsg", "changeEmailMsg", "resetMsg"].forEach(function (id) {
           var el = $(id); if (el) { el.textContent = ""; el.className = "form-msg"; }
         });
         var searchBox = $("friendSearchResults");
